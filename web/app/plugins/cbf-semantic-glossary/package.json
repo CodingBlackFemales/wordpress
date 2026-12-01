@@ -33,7 +33,7 @@
 	"devDependencies": {
 		"@wordpress/scripts": "^36.1.0",
 		"copy-webpack-plugin": "^14.0.0",
-		"glob": "^13.0.6",
+		"glob": "^14.0.6",
 		"webpack-remove-empty-scripts": "^1.0.1"
 	},
 	"allowScripts": {
