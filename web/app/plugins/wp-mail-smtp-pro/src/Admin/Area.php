@@ -2,7 +2,9 @@
 
 namespace WPMailSMTP\Admin;
 
+use WPMailSMTP\Admin\Dashboard\Dashboard;
 use WPMailSMTP\Admin\Recommendations\RecommendedPlugins;
+use WPMailSMTP\Connect;
 use WPMailSMTP\Options;
 use WPMailSMTP\WP;
 
@@ -50,13 +52,22 @@ class Area {
 	private $recommended_plugins;
 
 	/**
+	 * Dashboard page orchestrator.
+	 *
+	 * @since 4.10.0
+	 *
+	 * @var Dashboard|null
+	 */
+	private $dashboard;
+
+	/**
 	 * List of official registered pages.
 	 *
 	 * @since 1.5.0
 	 *
 	 * @var array
 	 */
-	public static $pages_registered = [ 'general', 'logs', 'about', 'tools', 'reports', 'alerts' ];
+	public static $pages_registered = [ 'general', 'logs', 'about', 'tools', 'reports', 'alerts', 'setup-checklist', 'dashboard' ];
 
 	/**
 	 * Area constructor.
@@ -112,6 +123,8 @@ class Area {
 		// Outputs the plugin promotional admin footer.
 		add_action( 'in_admin_footer', [ $this, 'display_admin_footer' ] );
 
+		add_action( 'admin_footer', [ $this, 'display_upgrade_modal' ] );
+
 		// Outputs the plugin version in the admin footer.
 		add_filter( 'update_footer', [ $this, 'display_update_footer' ], PHP_INT_MAX );
 
@@ -131,7 +144,6 @@ class Area {
 
 		( new Review() )->hooks();
 		( new Education() )->hooks();
-		( new SetupWizard() )->hooks();
 		( new FlyoutMenu() )->hooks();
 
 		$this->recommended_plugins = new RecommendedPlugins();
@@ -139,6 +151,31 @@ class Area {
 		$this->recommended_plugins->hooks();
 
 		( new WooCommerceActiveLayerEducation() )->hooks();
+
+		$this->get_dashboard()->hooks();
+	}
+
+	/**
+	 * Get the Dashboard page orchestrator, built on first call.
+	 *
+	 * @since 4.10.0
+	 *
+	 * @return Dashboard
+	 */
+	public function get_dashboard() {
+
+		if ( $this->dashboard === null ) {
+			/**
+			 * Filter the Dashboard orchestrator instance.
+			 *
+			 * @since 4.10.0
+			 *
+			 * @param Dashboard $dashboard Dashboard orchestrator instance.
+			 */
+			$this->dashboard = apply_filters( 'wp_mail_smtp_admin_area_get_dashboard', new Dashboard() );
+		}
+
+		return $this->dashboard;
 	}
 
 	/**
@@ -332,6 +369,8 @@ class Area {
 			$this->get_menu_item_position()
 		);
 
+		$this->get_dashboard()->add_submenu_item( $access_capability );
+
 		add_submenu_page(
 			self::SLUG,
 			$this->get_current_tab_title() . ' &lsaquo; ' . \esc_html__( 'Settings', 'wp-mail-smtp' ),
@@ -368,14 +407,19 @@ class Area {
 		}
 
 		if ( ! wp_mail_smtp()->is_pro() ) {
-			add_submenu_page(
+			$upgrade_hook = add_submenu_page(
 				self::SLUG,
 				esc_html__( 'Upgrade to Pro', 'wp-mail-smtp' ),
 				esc_html__( 'Upgrade to Pro', 'wp-mail-smtp' ),
 				$access_capability,
-				// phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
-				esc_url( wp_mail_smtp()->get_upgrade_link( [ 'medium' => 'admin-menu', 'content' => 'Upgrade to Pro' ] ) )
+				self::SLUG . '-upgrade',
+				'__return_null'
 			);
+
+			// The page hook starts with the translated menu title, so use the one WP returns.
+			if ( $upgrade_hook ) {
+				add_action( 'load-' . $upgrade_hook, [ $this, 'redirect_upgrade_pro_menu' ] );
+			}
 		}
 	}
 
@@ -440,7 +484,7 @@ class Area {
 					<!-- Network wide setting -->
 					<div id="wp-mail-smtp-setting-row-multisite" class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-multisite wp-mail-smtp-clear">
 						<div class="wp-mail-smtp-setting-label">
-							<label for="wp-mail-smtp-setting-multisite-settings-control"><?php esc_html_e( 'Settings control', 'wp-mail-smtp' ); ?></label>
+							<label><?php esc_html_e( 'Settings control', 'wp-mail-smtp' ); ?></label>
 						</div>
 						<div class="wp-mail-smtp-setting-field">
 							<input name="wp-mail-smtp[general][nw_product_edu]" type="checkbox" value="true" id="wp-mail-smtp-setting-nw-product-edu" disabled>
@@ -458,7 +502,7 @@ class Area {
 					</div>
 
 					<div class="wp-mail-smtp-setting-row-no-setting">
-						<a href="<?php echo esc_url( wp_mail_smtp()->get_upgrade_link( [ 'medium' => 'network-settings', 'content' => '' ] ) ); // phpcs:ignore ?>" target="_blank" rel="noopener noreferrer" class="wp-mail-smtp-btn wp-mail-smtp-btn-lg wp-mail-smtp-btn-orange">
+						<a href="<?php echo esc_url( wp_mail_smtp()->get_upgrade_link( [ 'medium' => 'network-settings', 'content' => '' ] ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound ?>" target="_blank" rel="noopener noreferrer" class="wp-mail-smtp-btn wp-mail-smtp-btn-lg wp-mail-smtp-btn-orange">
 							<?php esc_html_e( 'Upgrade to WP Mail SMTP Pro', 'wp-mail-smtp' ); ?>
 						</a>
 					</div>
@@ -511,6 +555,9 @@ class Area {
 			function ( $classes ) {
 				$classes .= ' wp-mail-smtp-admin-page-body';
 
+				// Every design system utility is compiled under this class.
+				$classes .= ' wp-mail-smtp-scope';
+
 				if ( wp_mail_smtp()->is_pro() ) {
 					$classes .= ' wp-mail-smtp-pro';
 				} else {
@@ -547,12 +594,17 @@ class Area {
 		wp_enqueue_script(
 			'wp-mail-smtp-admin',
 			wp_mail_smtp()->assets_url . '/js/smtp-admin' . WP::asset_min() . '.js',
-			[ 'jquery', 'underscore' ],
+			[ 'jquery', 'underscore', 'wp-a11y' ],
 			WPMS_PLUGIN_VER,
 			false
 		);
 
 		$script_data = [
+			// Plain text for wp.a11y.speak(), which writes textContent: HTML entities would be read aloud.
+			'a11y'                    => [
+				'url_copied'        => __( 'The URL has been copied to your clipboard.', 'wp-mail-smtp' ),
+				'error_code_copied' => __( 'The error code has been copied to your clipboard.', 'wp-mail-smtp' ),
+			],
 			'text_provider_remove'    => esc_html__( 'Are you sure you want to reset the current provider connection? You will need to immediately create a new one to be able to send emails.', 'wp-mail-smtp' ),
 			'text_settings_not_saved' => esc_html__( 'Changes that you made to the settings are not saved!', 'wp-mail-smtp' ),
 			'default_mailer_notice'   => [
@@ -567,51 +619,43 @@ class Area {
 			],
 			'plugin_url'              => wp_mail_smtp()->plugin_url,
 			'education'               => [
-				'upgrade_icon_lock' => '<svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="lock" class="svg-inline--fa fa-lock fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M400 224h-24v-72C376 68.2 307.8 0 224 0S72 68.2 72 152v72H48c-26.5 0-48 21.5-48 48v192c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V272c0-26.5-21.5-48-48-48zm-104 0H152v-72c0-39.7 32.3-72 72-72s72 32.3 72 72v72z"></path></svg>',
-				'upgrade_title'     => esc_html__( '%name% is a PRO Feature', 'wp-mail-smtp' ),
-				'upgrade_content'   => esc_html__( 'We\'re sorry, the %name% mailer is not available on your plan. Please upgrade to the PRO plan to unlock all these awesome features.', 'wp-mail-smtp' ),
-				'upgrade_button'    => esc_html__( 'Upgrade to Pro', 'wp-mail-smtp' ),
-				'upgrade_url'       => add_query_arg( 'discount', 'SMTPLITEUPGRADE', wp_mail_smtp()->get_upgrade_link( '' ) ),
-				'upgrade_bonus'     => '<p>' .
-											sprintf(
-												wp_kses( /* Translators: %s - discount value $50. */
-													__( '<strong>Bonus:</strong> WP Mail SMTP users get <span>%s off</span> regular price,<br>applied at checkout.', 'wp-mail-smtp' ),
-													[
-														'strong' => [],
-														'span'   => [],
-														'br'     => [],
-													]
-												),
-												'$50'
-											)
-											. '</p>',
-				'upgrade_doc'       => sprintf(
-					'<a href="%1$s" target="_blank" rel="noopener noreferrer" class="already-purchased">%2$s</a>',
-					// phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
-					esc_url( wp_mail_smtp()->get_utm_url( 'https://wpmailsmtp.com/docs/how-to-upgrade-wp-mail-smtp-to-pro-version/', [ 'medium' => 'plugin-settings', 'content' => 'Pro Mailer Popup - Already purchased' ] ) ),
-					esc_html__( 'Already purchased?', 'wp-mail-smtp' )
-				),
-				'gmail'             => [
+				'upgrade_title'   => esc_html__( '%name% is a Pro Feature', 'wp-mail-smtp' ),
+				'upgrade_content' => esc_html__( 'Upgrade to WP Mail SMTP Pro to unlock %name% and everything you need to keep your WordPress emails sending smoothly.', 'wp-mail-smtp' ),
+				'upgrade_url'     => add_query_arg( 'discount', 'SMTPLITEUPGRADE', wp_mail_smtp()->get_upgrade_link( '' ) ),
+				'gmail'           => [
 					'one_click_setup_upgrade_title'   => wp_kses( __( 'One-Click Setup for Google Mailer <br> is a Pro Feature', 'wp-mail-smtp' ), [ 'br' => [] ] ),
 					'one_click_setup_upgrade_content' => esc_html__( 'We\'re sorry, One-Click Setup for Google Mailer is not available on your plan. Please upgrade to the Pro plan to unlock all these awesome features.', 'wp-mail-smtp' ),
 				],
-				'rate_limit'        => [
+				'rate_limit'      => [
 					'upgrade_title'   => wp_kses( __( 'Email Rate Limiting <br> is a Pro Feature', 'wp-mail-smtp' ), [ 'br' => [] ] ),
 					'upgrade_content' => esc_html__( 'We\'re sorry, Email Rate Limiting is not available on your plan. Please upgrade to the Pro plan to unlock all these awesome features.', 'wp-mail-smtp' ),
 				],
+			],
+			'connecting'              => esc_html__( 'Connecting...', 'wp-mail-smtp' ),
+			'server_error'            => esc_html__( 'A server error occurred. Please try again.', 'wp-mail-smtp' ),
+			'generic_error'           => esc_html__( 'An error occurred. Please try again.', 'wp-mail-smtp' ),
+			'upgrade_success_modal'   => [
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The is_pro() check is what this gates on.
+				'is_upgraded' => ! empty( $_GET[ Connect::UPGRADED_QUERY_ARG ] ) && wp_mail_smtp()->is_pro(),
+				'title'       => esc_html__( 'Welcome to WP Mail SMTP Pro!', 'wp-mail-smtp' ),
+				'content'     => esc_html__( 'WP Mail SMTP Pro has been successfully installed and activated. Feel free to close this window and start exploring your new Pro features.', 'wp-mail-smtp' ),
+				'button'      => esc_html__( 'Done', 'wp-mail-smtp' ),
+			],
+			'pro_installed_modal'     => [
+				'title'  => esc_html__( 'WP Mail SMTP Pro is installed', 'wp-mail-smtp' ),
+				'button' => esc_html__( 'Activate WP Mail SMTP Pro', 'wp-mail-smtp' ),
 			],
 			'all_mailers_supports'    => wp_mail_smtp()->get_providers()->get_supports_all(),
 			'nonce'                   => wp_create_nonce( 'wp-mail-smtp-admin' ),
 			'is_network_admin'        => is_network_admin(),
 			'ajax_url'                => admin_url( 'admin-ajax.php' ),
 			'lang_code'               => sanitize_key( WP::get_language_code() ),
+			'ok_text'                 => esc_html__( 'OK', 'wp-mail-smtp' ),
+			'copy_text'               => esc_attr__( 'Copy', 'wp-mail-smtp' ),
 			'sendlayer'               => [
-				'connect_nonce'   => wp_create_nonce( 'wp-mail-smtp-sendlayer-connect' ),
-				'return_url'      => $this->get_admin_page_url(),
-				'error_title'     => esc_html__( 'Error', 'wp-mail-smtp' ),
-				'error_text'      => esc_html__( 'An error occurred. Please try again.', 'wp-mail-smtp' ),
-				'server_error'    => esc_html__( 'A server error occurred. Please try again.', 'wp-mail-smtp' ),
-				'connecting_text' => esc_html__( 'Connecting...', 'wp-mail-smtp' ),
+				'connect_nonce' => wp_create_nonce( 'wp-mail-smtp-sendlayer-connect' ),
+				'return_url'    => $this->get_admin_page_url(),
+				'error_title'   => esc_html__( 'Error', 'wp-mail-smtp' ),
 			],
 			'plugin_install'          => [
 				'processing'         => esc_html__( 'Processing...', 'wp-mail-smtp' ),
@@ -620,11 +664,15 @@ class Area {
 				/* translators: %s - plugin name (e.g. WPConsent). */
 				'activate_with_name' => esc_html__( 'Activate %s', 'wp-mail-smtp' ),
 				'setup_now'          => esc_html__( 'Setup Now', 'wp-mail-smtp' ),
-				'error'              => esc_html__( 'Could not install a plugin. Please download from WordPress.org and install manually.', 'wp-mail-smtp' ),
+				'error'              => esc_html__( 'Could not install the plugin. Please download it from WordPress.org and install it manually.', 'wp-mail-smtp' ),
+				'error_activate'     => esc_html__( 'Could not activate the plugin. Please activate it from the Plugins page.', 'wp-mail-smtp' ),
 				'error_title'        => esc_html__( 'Error', 'wp-mail-smtp' ),
+				'manual_link'        => esc_html__( 'Install it manually from WordPress.org', 'wp-mail-smtp' ),
+				'manual_btn'         => esc_html__( 'Download', 'wp-mail-smtp' ),
 				'btn_ok'             => esc_html__( 'OK', 'wp-mail-smtp' ),
 			],
 			'dismiss_error'           => esc_html__( 'Could not dismiss the notice. Please try again.', 'wp-mail-smtp' ),
+			'ai_mcp_write_save_error' => esc_html__( 'Could not save the setting. Please try again.', 'wp-mail-smtp' ),
 			'hide_delivery_errors'    => [
 				'title'         => esc_html__( 'Are you sure?', 'wp-mail-smtp' ),
 				'content'       => wp_kses(
@@ -717,10 +765,8 @@ class Area {
 				'plugin_inactive'             => esc_html__( 'Inactive', 'wp-mail-smtp' ),
 				'plugin_processing'           => esc_html__( 'Processing...', 'wp-mail-smtp' ),
 				'plugin_visit'                => esc_html__( 'Visit Site', 'wp-mail-smtp' ),
-				'plugin_install_error'        => esc_html__( 'Could not install a plugin. Please download from WordPress.org and install manually.', 'wp-mail-smtp' ),
 				'plugin_install_activate_btn' => esc_html__( 'Install and Activate', 'wp-mail-smtp' ),
 				'plugin_activate_btn'         => esc_html__( 'Activate', 'wp-mail-smtp' ),
-				'plugin_download_btn'         => esc_html__( 'Download', 'wp-mail-smtp' ),
 			];
 
 			wp_localize_script(
@@ -755,6 +801,18 @@ class Area {
 		 * @param string $hook Current hook.
 		 */
 		do_action( 'wp_mail_smtp_admin_area_enqueue_assets', $hook );
+
+		/*
+		 * Tailwind utilities and the design system reset, enqueued last so they load after
+		 * everything above and anything hooked on the action: the cascade layers give them
+		 * `!important` strength, and source order settles ties within the same layer.
+		 */
+		wp_enqueue_style(
+			'wp-mail-smtp-admin-tailwind',
+			wp_mail_smtp()->assets_url . '/css/admin-tailwind.min.css',
+			[ 'wp-mail-smtp-admin' ],
+			WPMS_PLUGIN_VER
+		);
 	}
 
 	/**
@@ -1046,7 +1104,7 @@ class Area {
 	 * Tabs registered under the Tools parent page.
 	 *
 	 * The AI MCP tab registers only on WP 6.9+, where the Abilities API exists
-	 * and the plugin's read-only abilities are available for AI clients to use.
+	 * and the plugin's abilities are available for AI clients to use.
 	 *
 	 * @since 4.9.0
 	 *
@@ -1060,6 +1118,7 @@ class Area {
 			'action-scheduler' => Pages\ActionSchedulerTab::class,
 			'debug-events'     => Pages\DebugEventsTab::class,
 			'code-snippets'    => Pages\CodeSnippetsTab::class,
+			'email-detective'  => Pages\EmailDetectiveTab::class,
 		];
 
 		if ( function_exists( 'wp_register_ability' ) ) {
@@ -1293,6 +1352,10 @@ class Area {
 				Pages\AboutTab::ajax_plugin_activate();
 				break;
 
+			case 'ai_mcp_write_toggle':
+				Pages\AiMcpTab::ajax_save_write_enabled();
+				break;
+
 			case 'notice_dismiss':
 				$dismissal_response = $this->dismiss_notice_via_ajax();
 
@@ -1495,6 +1558,38 @@ class Area {
 	}
 
 	/**
+	 * Redirect the "Upgrade to Pro" WP menu link to the upgrade page.
+	 *
+	 * @since 4.11.0
+	 */
+	public function redirect_upgrade_pro_menu() {
+
+		if ( ! current_user_can( wp_mail_smtp()->get_capability_manage_options() ) ) {
+			return;
+		}
+
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
+		$referrer_screen = isset( $_GET['referrer_screen'] ) ? sanitize_key( $_GET['referrer_screen'] ) : '';
+		$referrer_tab    = isset( $_GET['referrer_tab'] ) ? sanitize_key( $_GET['referrer_tab'] ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+		$utm_content = 'Upgrade to Pro';
+
+		if ( ! empty( $referrer_screen ) ) {
+			$utm_content .= ' - ' . $referrer_screen;
+		}
+
+		if ( ! empty( $referrer_tab ) ) {
+			$utm_content .= ' -- ' . $referrer_tab;
+		}
+
+		// The upgrade page is external, so `wp_safe_redirect()` can't be used.
+		// phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect, WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+		wp_redirect( wp_mail_smtp()->get_upgrade_link( [ 'medium' => 'admin-menu', 'content' => $utm_content ] ) );
+		exit;
+	}
+
+	/**
 	 * Define inline styles for "Upgrade to Pro" left sidebar menu item.
 	 *
 	 * @since 3.4.0
@@ -1512,7 +1607,7 @@ class Area {
 			array_filter(
 				$submenu[ self::SLUG ],
 				function ( $item ) {
-					return strpos( urldecode( $item[2] ), 'wpmailsmtp.com/lite-upgrade' ) !== false;
+					return $item[2] === self::SLUG . '-upgrade';
 				}
 			)
 		);
@@ -1530,19 +1625,146 @@ class Area {
 			$submenu[ self::SLUG ][ $upgrade_link_position ][] = 'wp-mail-smtp-sidebar-upgrade-pro';
 		}
 
-		$current_screen      = get_current_screen();
-		$upgrade_utm_content = $current_screen === null ? 'Upgrade to Pro' : 'Upgrade to Pro - ' . $current_screen->base;
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$upgrade_utm_content = empty( $_GET['tab'] ) ? $upgrade_utm_content : $upgrade_utm_content . ' -- ' . sanitize_key( $_GET['tab'] );
+		$current_screen = get_current_screen();
 
-		// Add the correct utm_content to the menu item.
-		$submenu[ self::SLUG ][ $upgrade_link_position ][2] =
-			esc_url( wp_mail_smtp()->get_upgrade_link( [ 'medium' => 'admin-menu', 'content' => $upgrade_utm_content ] ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+		$submenu[ self::SLUG ][ $upgrade_link_position ][2] = esc_url(
+			add_query_arg(
+				array_filter(
+					[
+						'page'            => self::SLUG . '-upgrade',
+						'referrer_screen' => $current_screen === null ? '' : $current_screen->base,
+						// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+						'referrer_tab'    => isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : '',
+					]
+				),
+				'admin.php'
+			)
+		);
 		// phpcs:enable WordPress.WP.GlobalVariablesOverride.Prohibited
 
 		// Output inline styles.
 		echo '<style>a.wp-mail-smtp-sidebar-upgrade-pro { background-color: #00a32a !important; color: #fff !important; font-weight: 600 !important; }</style>';
 	}
+
+
+	/**
+	 * Render the upgrade modal card into the admin footer.
+	 *
+	 * @since 4.10.0
+	 */
+	public function display_upgrade_modal() {
+
+		if (
+			wp_mail_smtp()->is_pro() ||
+			! current_user_can( 'install_plugins' ) ||
+			! $this->is_admin_page()
+		) {
+			return;
+		}
+
+		$link_allowed_html = [
+			'a' => [
+				'class'  => [],
+				'href'   => [],
+				'target' => [],
+				'rel'    => [],
+			],
+		];
+
+		// phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+		$need_help_url = wp_mail_smtp()->get_utm_url( 'https://wpmailsmtp.com/docs/how-to-upgrade-wp-mail-smtp-to-pro-version/', [ 'medium' => 'plugin-settings', 'content' => 'Upgrade Modal - Need Help' ] );
+
+		$purchase_here_url = wp_mail_smtp()->get_upgrade_link( [ 'content' => 'Upgrade Modal - Purchase Here' ] );
+
+		// phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+		$account_url = wp_mail_smtp()->get_utm_url( 'https://wpmailsmtp.com/account/', [ 'medium' => 'plugin-settings', 'content' => 'Upgrade Modal - Account Dashboard' ] );
+		?>
+		<div class="wpms-upgrade-modal-source">
+			<div class="wpms-upgrade-modal wpms-license-key-card">
+
+				<!-- The header glyph sits outside the screens; both screens show it. -->
+				<i data-icon="fa6-solid--lock" aria-hidden="true" class="wpms-license-key-card__icon wpms:icon-[fa6-solid--lock]"></i>
+
+				<!-- Upsell screen. The heading and body are filled from the localized copy on open,
+				since which feature is being upsold is only known then. -->
+				<div data-screen="default" class="wpms-license-key-card__screen">
+					<p class="wpms-license-key-card__title"></p>
+					<p class="wpms-license-key-card__body"></p>
+					<button type="button" class="js-wp-mail-smtp-upgrade-modal-upgrade wp-mail-smtp-btn wp-mail-smtp-btn-orange wp-mail-smtp-btn-cta-large">
+						<?php esc_html_e( 'Upgrade to Pro', 'wp-mail-smtp' ); ?>
+					</button>
+					<div class="wpms-upgrade-modal__bonus">
+						<span class="wpms-upgrade-modal__bonus-check">
+							<i data-icon="fa6-solid--circle-check" aria-hidden="true" class="wpms-upgrade-modal__bonus-check-glyph wpms:icon-[fa6-solid--circle-check]"></i>
+						</span>
+						<p class="wpms-upgrade-modal__bonus-text">
+							<strong class="wpms-upgrade-modal__bonus-lead"><?php esc_html_e( 'Bonus:', 'wp-mail-smtp' ); ?></strong>
+							<?php esc_html_e( 'WP Mail SMTP users get', 'wp-mail-smtp' ); ?>
+							<span class="wpms-upgrade-modal__bonus-highlight"><?php esc_html_e( '50% off', 'wp-mail-smtp' ); ?></span>
+							<?php esc_html_e( 'regular price, automatically applied at checkout.', 'wp-mail-smtp' ); ?>
+						</p>
+						<button type="button" class="js-wp-mail-smtp-upgrade-modal-already-purchased wpms-upgrade-modal__alt-action">
+							<?php esc_html_e( 'Already purchased?', 'wp-mail-smtp' ); ?>
+						</button>
+					</div>
+				</div>
+
+				<!-- License screen. The error region is empty until a key is rejected. -->
+				<div data-screen="already-purchased" class="wpms-license-key-card__screen" hidden>
+					<p class="wpms-license-key-card__title">
+						<?php esc_html_e( 'Enter your License Key', 'wp-mail-smtp' ); ?>
+					</p>
+					<p class="wpms-license-key-card__body">
+						<?php
+						printf(
+							wp_kses(
+								/* translators: %s - URL to the upgrade documentation. */
+								__( 'Paste your license key below to verify your purchase and upgrade to WP Mail SMTP Pro. <a class="wpms-license-key-card__link" href="%s" target="_blank" rel="noopener noreferrer">Need Help?</a>', 'wp-mail-smtp' ),
+								$link_allowed_html
+							),
+							esc_url( $need_help_url )
+						);
+						?>
+					</p>
+					<div class="wpms-license-key-card__form">
+						<div class="wpms-license-key-card__field">
+							<input type="password" placeholder="<?php esc_attr_e( 'Paste your license key here', 'wp-mail-smtp' ); ?>" aria-label="<?php esc_attr_e( 'License key', 'wp-mail-smtp' ); ?>" class="js-wp-mail-smtp-upgrade-modal-license" />
+						</div>
+						<button type="button" class="js-wp-mail-smtp-upgrade-modal-connect wp-mail-smtp-btn wp-mail-smtp-btn-orange wp-mail-smtp-btn-cta-large">
+							<?php esc_html_e( 'Upgrade', 'wp-mail-smtp' ); ?>
+						</button>
+					</div>
+					<div role="alert" class="js-wp-mail-smtp-upgrade-modal-error wpms-license-key-card__error"></div>
+					<p class="wpms-license-key-card__desc">
+						<?php
+						printf(
+							wp_kses(
+								/* translators: %s - URL to the WP Mail SMTP account dashboard. */
+								__( 'Your license key can be found in your <a class="wpms-license-key-card__link" href="%s" target="_blank" rel="noopener noreferrer">WP Mail SMTP Account Dashboard</a>.', 'wp-mail-smtp' ),
+								$link_allowed_html
+							),
+							esc_url( $account_url )
+						);
+						?>
+					</p>
+					<p class="wpms-license-key-card__footer">
+						<?php
+						printf(
+							wp_kses(
+								/* translators: %s - URL to purchase a license. */
+								__( 'Don\'t have a license key yet? <a class="js-wp-mail-smtp-upgrade-modal-purchase wpms-license-key-card__link" href="%s" target="_blank" rel="noopener noreferrer">Purchase Here!</a>', 'wp-mail-smtp' ),
+								$link_allowed_html
+							),
+							esc_url( $purchase_here_url )
+						);
+						?>
+					</p>
+				</div>
+			</div>
+		</div>
+		<?php
+	}
+
 
 	/**
 	 * Display the promotional footer in our plugin pages.
@@ -1559,7 +1781,7 @@ class Area {
 		$title = esc_html__( 'Made with ♥ by the WP Mail SMTP team', 'wp-mail-smtp' );
 		$links = [
 			[
-				'url'    => wp_mail_smtp()->is_pro() ?
+				'url'     => wp_mail_smtp()->is_pro() ?
 					wp_mail_smtp()->get_utm_url(
 						'https://wpmailsmtp.com/account/support/',
 						[
@@ -1567,63 +1789,58 @@ class Area {
 							'content' => 'Contact Support',
 						]
 					) : 'https://wordpress.org/support/plugin/wp-mail-smtp/',
-				'text'   => esc_html__( 'Support', 'wp-mail-smtp' ),
-				'target' => '_blank',
+				'text'    => esc_html__( 'Support', 'wp-mail-smtp' ),
+				'target'  => '_blank',
+				'control' => 'contact_support',
 			],
 			[
-				'url'    => wp_mail_smtp()->get_utm_url(
+				'url'     => wp_mail_smtp()->get_utm_url(
 					'https://wpmailsmtp.com/docs/',
 					[
 						'medium'  => 'Plugin Footer',
 						'content' => 'Plugin Documentation',
 					]
 				),
-				'text'   => esc_html__( 'Docs', 'wp-mail-smtp' ),
-				'target' => '_blank',
+				'text'    => esc_html__( 'Docs', 'wp-mail-smtp' ),
+				'target'  => '_blank',
+				'control' => 'open_all_docs',
 			],
 		];
 
 		if ( ! wp_mail_smtp()->is_white_labeled() ) {
 			$links[] = [
-				'url'  => $this->get_admin_page_url( self::SLUG . '-about' ),
-				'text' => esc_html__( 'Free Plugins', 'wp-mail-smtp' ),
+				'url'     => $this->get_admin_page_url( self::SLUG . '-about' ),
+				'text'    => esc_html__( 'Free Plugins', 'wp-mail-smtp' ),
+				'control' => 'view_about_page',
 			];
 		}
 
 		$links_count = count( $links );
 		?>
-		<div class="wp-mail-smtp-footer-promotion">
+		<div class="wp-mail-smtp-footer-promotion" data-section="admin_footer">
 			<p><?php echo esc_html( $title ); ?></p>
 			<ul class="wp-mail-smtp-footer-promotion-links">
 			<?php foreach ( $links as $key => $item ) : ?>
 				<li>
 					<?php
-					$attrs = 'href="' . esc_url( $item['url'] ) . '"';
-
-					if ( isset( $item['target'] ) ) {
-						$attrs .= ' target="' . esc_attr( $item['target'] ) . '"';
-						$attrs .= ' rel="noopener noreferrer"';
-					}
-
-					$text    = esc_html( $item['text'] );
-					$divider = $links_count !== $key + 1 ? '<span>/</span>' : '';
-
 					printf(
-						'<a %1$s>%2$s</a>%3$s',
-						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-						$attrs,
-						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-						$text,
-						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-						$divider
+						'<a href="%1$s"%2$s data-control="%4$s">%3$s</a>',
+						esc_url( $item['url'] ),
+						isset( $item['target'] ) ? ' target="' . esc_attr( $item['target'] ) . '" rel="noopener noreferrer"' : '',
+						esc_html( $item['text'] ),
+						esc_attr( $item['control'] )
 					);
+
+					if ( $links_count !== $key + 1 ) {
+						echo '<span>/</span>';
+					}
 					?>
 				</li>
 			<?php endforeach; ?>
 			</ul>
 			<ul class="wp-mail-smtp-footer-promotion-social">
 				<li>
-					<a href="https://www.facebook.com/wpmailsmtp" target="_blank" rel="noopener noreferrer">
+					<a href="https://www.facebook.com/wpmailsmtp" target="_blank" rel="noopener noreferrer" data-control="open_social_profile" data-prop-network="facebook">
 						<svg width="16" height="16" aria-hidden="true">
 							<path fill="#A7AAAD" d="M16 8.05A8.02 8.02 0 0 0 8 0C3.58 0 0 3.6 0 8.05A8 8 0 0 0 6.74 16v-5.61H4.71V8.05h2.03V6.3c0-2.02 1.2-3.15 3-3.15.9 0 1.8.16 1.8.16v1.98h-1c-1 0-1.31.62-1.31 1.27v1.49h2.22l-.35 2.34H9.23V16A8.02 8.02 0 0 0 16 8.05Z"/>
 						</svg>
@@ -1631,7 +1848,7 @@ class Area {
 					</a>
 				</li>
 				<li>
-					<a href="https://x.com/wpmailsmtp" target="_blank" rel="noopener noreferrer">
+					<a href="https://x.com/wpmailsmtp" target="_blank" rel="noopener noreferrer" data-control="open_social_profile" data-prop-network="x">
 						<svg width="17" height="17" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 							<path fill="#A7AAAD" d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"/>
 						</svg>
@@ -1639,7 +1856,7 @@ class Area {
 					</a>
 				</li>
 				<li>
-					<a href="https://youtube.com/playlist?list=PLt2XcSO7dFmCUMO0ky46Od6U2oSaiNodP" target="_blank" rel="noopener noreferrer">
+					<a href="https://youtube.com/playlist?list=PLt2XcSO7dFmCUMO0ky46Od6U2oSaiNodP" target="_blank" rel="noopener noreferrer" data-control="open_social_profile" data-prop-network="youtube">
 						<svg width="17" height="16" aria-hidden="true">
 							<path fill="#A7AAAD" d="M16.63 3.9a2.12 2.12 0 0 0-1.5-1.52C13.8 2 8.53 2 8.53 2s-5.32 0-6.66.38c-.71.18-1.3.78-1.49 1.53C0 5.2 0 8.03 0 8.03s0 2.78.37 4.13c.19.75.78 1.3 1.5 1.5C3.2 14 8.51 14 8.51 14s5.28 0 6.62-.34c.71-.2 1.3-.75 1.49-1.5.37-1.35.37-4.13.37-4.13s0-2.81-.37-4.12Zm-9.85 6.66V5.5l4.4 2.53-4.4 2.53Z"/>
 						</svg>

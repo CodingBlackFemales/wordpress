@@ -115,26 +115,26 @@ class TraceMiddleware
     }
     private function commandArray(CommandInterface $cmd)
     {
-        return ['instance' => \spl_object_hash($cmd), 'name' => $cmd->getName(), 'params' => $this->getRedactedArray($cmd)];
+        return ['instance' => \spl_object_id($cmd), 'name' => $cmd->getName(), 'params' => $this->getRedactedArray($cmd)];
     }
     private function requestArray($request = null)
     {
-        return !$request instanceof RequestInterface ? [] : \array_filter(['instance' => \spl_object_hash($request), 'method' => $request->getMethod(), 'headers' => $this->redactHeaders($request->getHeaders()), 'body' => $this->streamStr($request->getBody()), 'scheme' => $request->getUri()->getScheme(), 'port' => $request->getUri()->getPort(), 'path' => $request->getUri()->getPath(), 'query' => $request->getUri()->getQuery()]);
+        return !$request instanceof RequestInterface ? [] : \array_filter(['instance' => \spl_object_id($request), 'method' => $request->getMethod(), 'headers' => $this->redactHeaders($request->getHeaders()), 'body' => $this->streamStr($request->getBody()), 'scheme' => $request->getUri()->getScheme(), 'port' => $request->getUri()->getPort(), 'path' => $request->getUri()->getPath(), 'query' => $request->getUri()->getQuery()]);
     }
     private function responseArray(?ResponseInterface $response = null)
     {
-        return !$response ? [] : ['instance' => \spl_object_hash($response), 'statusCode' => $response->getStatusCode(), 'headers' => $this->redactHeaders($response->getHeaders()), 'body' => $this->streamStr($response->getBody())];
+        return !$response ? [] : ['instance' => \spl_object_id($response), 'statusCode' => $response->getStatusCode(), 'headers' => $this->redactHeaders($response->getHeaders()), 'body' => $this->streamStr($response->getBody())];
     }
     private function resultArray($value)
     {
-        return $value instanceof ResultInterface ? ['instance' => \spl_object_hash($value), 'data' => $value->toArray()] : $value;
+        return $value instanceof ResultInterface ? ['instance' => \spl_object_id($value), 'data' => $value->toArray()] : $value;
     }
     private function exceptionArray($e)
     {
         if (!$e instanceof \Exception) {
             return $e;
         }
-        $result = ['instance' => \spl_object_hash($e), 'class' => \get_class($e), 'message' => $e->getMessage(), 'file' => $e->getFile(), 'line' => $e->getLine(), 'trace' => $e->getTraceAsString()];
+        $result = ['instance' => \spl_object_id($e), 'class' => \get_class($e), 'message' => $e->getMessage(), 'file' => $e->getFile(), 'line' => $e->getLine(), 'trace' => $e->getTraceAsString()];
         if ($e instanceof AwsException) {
             $result += ['type' => $e->getAwsErrorType(), 'code' => $e->getAwsErrorCode(), 'requestId' => $e->getAwsRequestId(), 'statusCode' => $e->getStatusCode(), 'result' => $this->resultArray($e->getResult()), 'request' => $this->requestArray($e->getRequest()), 'response' => $this->responseArray($e->getResponse())];
         }

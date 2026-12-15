@@ -7,12 +7,12 @@ use WPMailSMTP\Admin\Area;
 use WPMailSMTP\ConnectionInterface;
 use WPMailSMTP\MailCatcherInterface;
 use WPMailSMTP\Options;
+use WPMailSMTP\Pro\Deprecated\Emails\Logs\Logs as DeprecatedMethods;
 use WPMailSMTP\Pro\Emails\Logs\Attachments\Attachments;
 use WPMailSMTP\Pro\Emails\Logs\DeliveryVerification\DeliveryVerification;
 use WPMailSMTP\Pro\Emails\Logs\Providers\Common;
 use WPMailSMTP\Pro\Emails\Logs\Providers\SMTP;
 use WPMailSMTP\Pro\Emails\Logs\Webhooks\Webhooks;
-use WPMailSMTP\Pro\Tasks\EmailLogCleanupTask;
 use WPMailSMTP\Pro\Tasks\Logs\Sendlayer\VerifySentStatusTask as SendlayerVerifySentStatusTask;
 use WPMailSMTP\Pro\Tasks\Logs\Mailgun\VerifySentStatusTask as MailgunVerifySentStatusTask;
 use WPMailSMTP\Pro\Tasks\Logs\Sendinblue\VerifySentStatusTask as SendinblueVerifySentStatusTask;
@@ -32,6 +32,13 @@ use WPMailSMTP\Pro\Emails\Logs\Reports\Admin as ReportsAdmin;
  * @since 1.5.0
  */
 class Logs {
+
+	/**
+	 * Backward-compatibility methods relocated from this class.
+	 *
+	 * @since 4.11.0
+	 */
+	use DeprecatedMethods;
 
 	/**
 	 * Used for SMTP, because it has several points of failures
@@ -169,11 +176,6 @@ class Logs {
 		// Register the sent status verification tasks.
 		add_action( 'wp_mail_smtp_providers_mailer_verify_sent_status', [ $this, 'run_sent_status_verification' ], 10, 2 );
 
-		// Detect log retention period constant change.
-		if ( Options::init()->is_const_defined( 'logs', 'log_retention_period' ) ) {
-			add_action( 'admin_init', [ $this, 'detect_log_retention_period_constant_change' ] );
-		}
-
 		// Init logs table.
 		if ( $this->is_archive() ) {
 			add_action(
@@ -297,11 +299,6 @@ class Logs {
 		foreach ( $options['logs'] as $key => $value ) {
 			if ( $key === 'log_retention_period' ) {
 				$options['logs'][ $key ] = intval( $value );
-
-				// If this option has changed, cancel the recurring cleanup task.
-				if ( Options::init()->is_option_changed( $options['logs'][ $key ], 'logs', $key ) ) {
-					( new EmailLogCleanupTask() )->cancel();
-				}
 			} else {
 				$options['logs'][ $key ] = (bool) $value;
 			}
@@ -409,22 +406,6 @@ class Logs {
 		}
 
 		return $return;
-	}
-
-	/**
-	 * Detect log retention period constant change.
-	 *
-	 * @since 2.8.0
-	 */
-	public function detect_log_retention_period_constant_change() {
-
-		if ( ! WP::in_wp_admin() ) {
-			return;
-		}
-
-		if ( Options::init()->is_const_changed( 'logs', 'log_retention_period' ) ) {
-			( new EmailLogCleanupTask() )->cancel();
-		}
 	}
 
 	/**
@@ -675,18 +656,19 @@ class Logs {
 	 */
 	public function is_preview() {
 
-		// Nonce verification.
+		// Bail early unless we are on the logs preview page: nonce verification must not run on unrelated admin requests.
 		if (
-			! isset( $_GET['_wpnonce'] ) ||
-			! wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'wp_mail_smtp_pro_logs_log_preview' )
+			! wp_mail_smtp()->get_admin()->is_admin_page( 'logs' ) ||
+			! isset( $_GET['mode'] ) ||
+			$_GET['mode'] !== 'preview' ||
+			empty( $_GET['email_id'] )
 		) {
 			return false;
 		}
 
-		return wp_mail_smtp()->get_admin()->is_admin_page( 'logs' ) &&
-			isset( $_GET['mode'] ) &&
-			$_GET['mode'] === 'preview' &&
-			! empty( $_GET['email_id'] );
+		// Nonce verification.
+		return isset( $_GET['_wpnonce'] ) &&
+			wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'wp_mail_smtp_pro_logs_log_preview' );
 	}
 
 	/**
@@ -697,6 +679,23 @@ class Logs {
 	 * @return bool
 	 */
 	public function is_deleting() {
+
+		// Bail early unless we are on the logs delete page: nonce verification must not run on unrelated admin requests.
+		if (
+			! wp_mail_smtp()->get_admin()->is_admin_page( 'logs' ) ||
+			empty( $_REQUEST['email_id'] ) ||
+			! (
+				( // Single email deletion.
+					isset( $_REQUEST['mode'] ) && $_REQUEST['mode'] === 'delete'
+				) ||
+				( // Bulk email deletion.
+					( isset( $_REQUEST['action'] ) && $_REQUEST['action'] === 'delete' ) ||
+					( isset( $_REQUEST['action2'] ) && $_REQUEST['action2'] === 'delete' )
+				)
+			)
+		) {
+			return false;
+		}
 
 		$is_nonce_good = false;
 
@@ -711,21 +710,7 @@ class Logs {
 			$is_nonce_good = true;
 		}
 
-		if ( ! $is_nonce_good ) {
-			return false;
-		}
-
-		return wp_mail_smtp()->get_admin()->is_admin_page( 'logs' ) &&
-			! empty( $_REQUEST['email_id'] ) &&
-			(
-				( // Single email deletion.
-					isset( $_REQUEST['mode'] ) && $_REQUEST['mode'] === 'delete'
-				) ||
-				( // Bulk email deletion.
-					isset( $_REQUEST['action'] ) && $_REQUEST['action'] === 'delete' ||
-					isset( $_REQUEST['action2'] ) && $_REQUEST['action2'] === 'delete'
-				)
-			);
+		return $is_nonce_good;
 	}
 
 	/**

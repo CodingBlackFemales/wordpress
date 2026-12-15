@@ -291,14 +291,14 @@ class Table extends \WP_List_Table {
 	public function column_subject( $item ) {
 
 		$subject = '<strong>' .
-						'<a href="' . esc_url( $this->get_item_link( $item, 'edit' ) ) . '" class="row-title">' .
+						'<a href="' . esc_url( $this->get_item_link( $item, 'edit' ) ) . '" class="row-title" data-control="view_email_log">' .
 							esc_html( $item->get_subject() ) .
 						'</a>' .
 					'</strong>';
 
 		// View log action.
 		$actions[] = '<span class="view">
-						<a href="' . esc_url( $this->get_item_link( $item, 'edit' ) ) . '">' .
+						<a href="' . esc_url( $this->get_item_link( $item, 'edit' ) ) . '" data-control="view_email_log">' .
 							esc_html__( 'View Log', 'wp-mail-smtp-pro' ) .
 						'</a>
 					</span>';
@@ -308,6 +308,7 @@ class Table extends \WP_List_Table {
 			$actions[] = '<span class="view">
 							<a href="' . esc_url( $this->get_item_link( $item, 'view' ) ) . '"
 								class="thickbox email-preview"
+								data-control="preview_email"
 								title="' . Email::esc_subject_attr( $item->get_subject() ) . '">' .
 								esc_html__( 'View Email', 'wp-mail-smtp-pro' ) .
 							'</a>
@@ -317,7 +318,7 @@ class Table extends \WP_List_Table {
 		// Delete action.
 		if ( current_user_can( wp_mail_smtp()->get_pro()->get_logs()->get_manage_capability() ) ) {
 			$actions[] = '<span class="delete">
-							<a href="' . esc_url( $this->get_item_link( $item, 'delete' ) ) . '">' .
+							<a href="' . esc_url( $this->get_item_link( $item, 'delete' ) ) . '" data-control="delete_email_log">' .
 								esc_html__( 'Delete', 'wp-mail-smtp-pro' ) .
 							'</a>
 						</span>';
@@ -961,7 +962,7 @@ class Table extends \WP_List_Table {
 		) {
 			wp_nonce_field( 'wp_mail_smtp_pro_delete_log_entries', 'wp-mail-smtp-delete-log-entries-nonce', false );
 			printf(
-				'<button id="wp-mail-smtp-delete-all-logs-button" type="button" class="button">%s</button>',
+				'<button id="wp-mail-smtp-delete-all-logs-button" type="button" class="button" data-control="delete_all_email_logs">%s</button>',
 				esc_html__( 'Delete All Logs', 'wp-mail-smtp-pro' )
 			);
 		}
@@ -973,7 +974,7 @@ class Table extends \WP_List_Table {
 		) {
 			wp_nonce_field( RecheckDeliveryStatus::ARCHIVE_NONCE_ACTION, 'wp-mail-smtp-recheck-all-email-logs-status-nonce', false );
 			printf(
-				'<button id="wp-mail-smtp-recheck-all-email-logs-status-button" type="button" class="button">%s</button>',
+				'<button id="wp-mail-smtp-recheck-all-email-logs-status-button" type="button" class="button" data-control="recheck_all_delivery_statuses">%s</button>',
 				esc_html__( 'Re-check All Email Statuses', 'wp-mail-smtp-pro' )
 			);
 		}

@@ -100,7 +100,7 @@ class Mailer extends MailerAbstract {
 	 */
 	public function set_from( $email, $name ) {
 
-		if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+		if ( ! WP::is_email( $email ) ) {
 			return;
 		}
 
@@ -142,7 +142,7 @@ class Mailer extends MailerAbstract {
 			// Iterate over all emails for each type.
 			// There might be multiple cc/to/bcc emails.
 			foreach ( $emails as $email ) {
-				if ( ! isset( $email[0] ) || ! filter_var( $email[0], FILTER_VALIDATE_EMAIL ) ) {
+				if ( ! isset( $email[0] ) || ! WP::is_email( $email[0] ) ) {
 					continue;
 				}
 
@@ -171,7 +171,7 @@ class Mailer extends MailerAbstract {
 		$data = [];
 
 		foreach ( $emails as $email ) {
-			if ( ! isset( $email[0] ) || ! filter_var( $email[0], FILTER_VALIDATE_EMAIL ) ) {
+			if ( ! isset( $email[0] ) || ! WP::is_email( $email[0] ) ) {
 				continue;
 			}
 
@@ -423,7 +423,7 @@ class Mailer extends MailerAbstract {
 		$options = $this->connection_options->get_group( $this->mailer );
 
 		$text[] = '<strong>' . esc_html__( 'API Key:', 'wp-mail-smtp' ) . '</strong> ' .
-							( ! empty( $options['api_key'] ) ? 'Yes' : 'No' );
+							( ! empty( $options['api_key'] ) ? esc_html__( 'Yes', 'wp-mail-smtp' ) : esc_html__( 'No', 'wp-mail-smtp' ) );
 
 		return implode( '<br>', $text );
 	}

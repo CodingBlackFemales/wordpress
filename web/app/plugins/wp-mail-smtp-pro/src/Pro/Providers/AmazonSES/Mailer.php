@@ -160,7 +160,7 @@ class Mailer extends MailerAbstract {
 
 		$auth = new Auth( $this->connection );
 
-		$debug_items[] = '<strong>Access Key ID/Secret:</strong> ' . ( $auth->is_clients_saved() ? 'Yes' : 'No' );
+		$debug_items[] = '<strong>' . esc_html__( 'Access Key ID/Secret:', 'wp-mail-smtp-pro' ) . '</strong> ' . ( $auth->is_clients_saved() ? esc_html__( 'Yes', 'wp-mail-smtp-pro' ) : esc_html__( 'No', 'wp-mail-smtp-pro' ) );
 
 		return implode( '<br>', $debug_items );
 	}

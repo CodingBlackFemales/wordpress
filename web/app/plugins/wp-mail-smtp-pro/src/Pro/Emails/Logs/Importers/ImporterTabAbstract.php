@@ -193,6 +193,7 @@ abstract class ImporterTabAbstract extends PageAbstract implements ImporterTabAb
 				<button type="submit"
 						name="wp-mail-smtp-tools-log-importer-button"
 						id="wp-mail-smtp-tools-log-importer-button"
+						data-control="import_email_logs"
 						class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-orange wp-mail-smtp-tools-log-importer-<?php echo esc_attr( $this->slug ); ?>-button">
 
 					<span class="wp-mail-smtp-btn-text">

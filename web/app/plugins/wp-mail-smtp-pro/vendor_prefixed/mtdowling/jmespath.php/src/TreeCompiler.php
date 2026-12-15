@@ -10,6 +10,7 @@ class TreeCompiler
     private $indentation;
     private $source;
     private $vars;
+    private $scope;
     /**
      * @param array  $ast    AST to compile.
      * @param string $fnName The name of the function to generate.
@@ -19,7 +20,7 @@ class TreeCompiler
      */
     public function visit(array $ast, $fnName, $expr)
     {
-        $this->vars = [];
+        $this->vars = $this->scope = [];
         $this->source = $this->indentation = '';
         $this->write("<?php\n")->write('use JmesPath\\TreeInterpreter as Ti;')->write('use JmesPath\\FnDispatcher as Fd;')->write('use JmesPath\\Utils;')->write('')->write('function %s(Ti $interpreter, $value) {', $fnName)->indent()->dispatch($ast)->write('')->write('return $value;')->outdent()->write('}');
         return $this->source;
@@ -98,7 +99,7 @@ class TreeCompiler
     }
     private function visit_subexpression(array $node)
     {
-        return $this->dispatch($node['children'][0])->write('if ($value !== null) {')->indent()->dispatch($node['children'][1])->outdent()->write('}');
+        return $this->dispatch($node['children'][0])->dispatch($node['children'][1]);
     }
     private function visit_field(array $node)
     {
@@ -123,6 +124,23 @@ class TreeCompiler
     private function visit_pipe(array $node)
     {
         return $this->dispatch($node['children'][0])->dispatch($node['children'][1]);
+    }
+    private function visit_let(array $node)
+    {
+        $value = $this->makeVar('beforeLet');
+        $scope = $this->scope;
+        $bound = [];
+        $this->write('%s = $value;', $value);
+        foreach ($node['children'][0]['children'] as $binding) {
+            $var = $this->makeVar('let');
+            $this->dispatch($binding['children'][0])->write('%s = $value;', $var)->write('$value = %s;', $value);
+            $bound[$binding['value']] = $var;
+        }
+        // Bindings are only visible to the body, not to each other.
+        $this->scope = $bound + $scope;
+        $this->dispatch($node['children'][1]);
+        $this->scope = $scope;
+        return $this;
     }
     private function visit_multi_select_list(array $node)
     {
@@ -169,17 +187,35 @@ class TreeCompiler
     {
         return $this->write('// Visiting current node (no-op)');
     }
+    private function visit_variable(array $node)
+    {
+        if (isset($this->scope[$node['value']])) {
+            return $this->write('$value = %s;', $this->scope[$node['value']]);
+        }
+        return $this->write('throw new \\RuntimeException(%s);', \var_export('Undefined variable: $' . $node['value'], \true));
+    }
     private function visit_expref(array $node)
     {
         $child = \var_export($node['children'][0], \true);
-        return $this->write('$value = function ($value) use ($interpreter) {')->indent()->write('return $interpreter->visit(%s, $value);', $child)->outdent()->write('};');
+        $interpreter = '$interpreter';
+        if ($this->scope) {
+            $bindings = [];
+            foreach ($this->scope as $name => $var) {
+                $bindings[] = \var_export($name, \true) . ' => ' . $var;
+            }
+            $scoped = $this->makeVar('scoped');
+            $this->write('%s = $interpreter->withScope([%s]);', $scoped, \implode(', ', $bindings));
+            $interpreter = $scoped;
+        }
+        return $this->write('$value = function ($value) use (%s) {', $interpreter)->indent()->write('return %s->visit(%s, $value);', $interpreter, $child)->outdent()->write('};');
     }
     private function visit_flatten(array $node)
     {
         $this->dispatch($node['children'][0]);
-        $merged = $this->makeVar('merged');
+        $lists = $this->makeVar('lists');
+        $run = $this->makeVar('run');
         $val = $this->makeVar('val');
-        $this->write('// Visiting merge node')->write('if (!Utils::isArray($value)) {')->indent()->write('$value = null;')->outdent()->write('} else {')->indent()->write('%s = [];', $merged)->write('foreach ($value as %s) {', $val)->indent()->write('if (is_array(%s) && array_key_exists(0, %s)) {', $val, $val)->indent()->write('%s = array_merge(%s, %s);', $merged, $merged, $val)->outdent()->write('} elseif (%s !== []) {', $val)->indent()->write('%s[] = %s;', $merged, $val)->outdent()->write('}')->outdent()->write('}')->write('$value = %s;', $merged)->outdent()->write('}');
+        $this->write('// Visiting merge node')->write('if (!Utils::isArray($value)) {')->indent()->write('$value = null;')->outdent()->write('} else {')->indent()->write('if (!is_array($value)) { $value = Utils::toArray($value); }')->write('%s = [];', $lists)->write('%s = [];', $run)->write('foreach ($value as %s) {', $val)->indent()->write('if (is_array(%s)) {', $val)->indent()->write('if (!array_key_exists(0, %s)) {', $val)->indent()->write('if (%s !== []) { %s[] = %s; }', $val, $run, $val)->write('continue;')->outdent()->write('}')->outdent()->write('} elseif (%s instanceof \\ArrayAccess && Utils::isArray(%s)) {', $val, $val)->indent()->write('%s = Utils::toArray(%s);', $val, $val)->outdent()->write('} else {')->indent()->write('%s[] = %s;', $run, $val)->write('continue;')->outdent()->write('}')->write('if (%s !== []) { %s[] = %s; %s = []; }', $run, $lists, $run, $run)->write('%s[] = %s;', $lists, $val)->outdent()->write('}')->write('if (%s === []) {', $lists)->indent()->write('$value = %s;', $run)->outdent()->write('} else {')->indent()->write('%s[] = %s;', $lists, $run)->write('$value = array_merge(...%s);', $lists)->outdent()->write('}')->outdent()->write('}');
         return $this;
     }
     private function visit_projection(array $node)
@@ -194,7 +230,7 @@ class TreeCompiler
         } elseif ($node['from'] == 'array') {
             $this->write('if (!Utils::isArray($value)) { $value = null; }');
         }
-        $this->write('if ($value !== null) {')->indent()->write('%s = [];', $collected)->write('foreach ((array) $value as %s) {', $val)->indent()->write('$value = %s;', $val)->dispatch($node['children'][1])->write('if ($value !== null) {')->indent()->write('%s[] = $value;', $collected)->outdent()->write('}')->outdent()->write('}')->write('$value = %s;', $collected)->outdent()->write('}');
+        $this->write('if ($value !== null) {')->indent()->write('if (!is_array($value)) { $value = Utils::toArray($value); }')->write('%s = [];', $collected)->write('foreach ($value as %s) {', $val)->indent()->write('$value = %s;', $val)->dispatch($node['children'][1])->write('if ($value !== null) {')->indent()->write('%s[] = $value;', $collected)->outdent()->write('}')->outdent()->write('}')->write('$value = %s;', $collected)->outdent()->write('}');
         return $this;
     }
     private function visit_condition(array $node)
@@ -213,7 +249,7 @@ class TreeCompiler
         } elseif ($node['value'] == '!=') {
             $this->write('$value = !Utils::isEqual(%s, %s);', $a, $b);
         } else {
-            $this->write('$value = (is_int(%s) || is_float(%s)) && (is_int(%s) || is_float(%s)) && %s %s %s;', $a, $a, $b, $b, $a, $node['value'], $b);
+            $this->write('$value = (is_int(%s) || is_float(%s)) && (is_int(%s) || is_float(%s)) ? %s %s %s : null;', $a, $a, $b, $b, $a, $node['value'], $b);
         }
         return $this;
     }

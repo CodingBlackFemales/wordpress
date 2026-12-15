@@ -3,6 +3,7 @@
 namespace WPMailSMTP\Pro\AdditionalConnections\Admin;
 
 use WPMailSMTP\ConnectionInterface;
+use WPMailSMTP\Options;
 use WPMailSMTP\Pro\AdditionalConnections\AdditionalConnections;
 
 /**
@@ -86,16 +87,16 @@ class TestTab {
 		?>
 		<div id="wp-mail-smtp-setting-row-test_email_connection" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
 			<div class="wp-mail-smtp-setting-label">
-				<label for="wp-mail-smtp-setting-test_email_html">
+				<label id="wp-mail-smtp-setting-test_email_connection-label">
 					<?php esc_html_e( 'Connection', 'wp-mail-smtp-pro' ); ?>
 				</label>
 			</div>
 			<div class="wp-mail-smtp-setting-field">
-				<div class="wp-mail-smtp-connection-selector">
+				<div class="wp-mail-smtp-connection-selector" role="radiogroup" aria-labelledby="wp-mail-smtp-setting-test_email_connection-label">
 					<?php foreach ( $connections as $connection ) : ?>
 						<label for="wp-mail-smtp-setting-test_email_connection_<?php echo esc_attr( $connection->get_id() ); ?>">
 							<input type="radio" id="wp-mail-smtp-setting-test_email_connection_<?php echo esc_attr( $connection->get_id() ); ?>"
-										 name="wp-mail-smtp[test][connection]" value="<?php echo esc_attr( $connection->get_id() ); ?>"
+										 name="wp-mail-smtp[test][connection]" value="<?php echo esc_attr( $connection->get_id() ); ?>" data-prop-connection="<?php echo esc_attr( $this->get_connection_role( $connection ) ); ?>"
 										 <?php checked( $selected_id, $connection->get_id() ); ?>
 							/>
 							<span><?php echo esc_html( $connection->get_title() ); ?></span>
@@ -108,6 +109,24 @@ class TestTab {
 			</div>
 		</div>
 		<?php
+	}
+
+	/**
+	 * The role of a connection: primary, backup (the additional connection selected as backup) or additional.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @param ConnectionInterface $connection The Connection object.
+	 *
+	 * @return string
+	 */
+	private function get_connection_role( $connection ) {
+
+		if ( $connection->is_primary() ) {
+			return 'primary';
+		}
+
+		return $connection->get_id() === Options::init()->get( 'backup_connection', 'connection_id' ) ? 'backup' : 'additional';
 	}
 
 	/**

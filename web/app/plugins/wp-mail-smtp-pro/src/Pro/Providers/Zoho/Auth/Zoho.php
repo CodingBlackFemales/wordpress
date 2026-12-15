@@ -2,6 +2,7 @@
 
 namespace WPMailSMTP\Pro\Providers\Zoho\Auth;
 
+use WPMailSMTP\Pro\Providers\Zoho\Options as ZohoOptions;
 use WPMailSMTP\Vendor\League\OAuth2\Client\Provider\AbstractProvider;
 use WPMailSMTP\Vendor\League\OAuth2\Client\Provider\Exception\IdentityProviderException;
 use WPMailSMTP\Vendor\League\OAuth2\Client\Token\AccessToken;
@@ -115,13 +116,8 @@ class Zoho extends AbstractProvider {
 			}
 		}
 
-		// Check if the domain is set. Default to 'com' if not set.
-		if ( ! array_key_exists( $options['domain'], $this->account_endpoints ) ) {
-			$options['domain'] = 'com';
-		}
-
-		// Set the endpoint based on the domain.
-		$this->endpoint = $this->account_endpoints[ $options['domain'] ];
+		$this->domain   = ZohoOptions::normalize_domain( $options['domain'] );
+		$this->endpoint = $this->account_endpoints[ $this->domain ];
 	}
 
 	/**

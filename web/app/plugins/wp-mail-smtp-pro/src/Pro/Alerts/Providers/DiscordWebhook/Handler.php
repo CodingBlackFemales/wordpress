@@ -211,16 +211,18 @@ class Handler implements HandlerInterface {
 
 		if ( ! empty( $data['log_link'] ) ) {
 			$quick_links[] = sprintf(
-				'[Email Log [#%s]](%s)',
-				$data['log_id'],
+				'[%s](%s)',
+				/* translators: %s - Email Log ID. */
+				sprintf( esc_html__( 'Email Log [#%s]', 'wp-mail-smtp-pro' ), $data['log_id'] ),
 				$data['log_link']
 			);
 		}
 
 		if ( ! empty( $data['debug_event_link'] ) ) {
 			$quick_links[] = sprintf(
-				'[Debug Event [#%s]](%s)',
-				$data['debug_event_id'],
+				'[%s](%s)',
+				/* translators: %s - Debug Event ID. */
+				sprintf( esc_html__( 'Debug Event [#%s]', 'wp-mail-smtp-pro' ), $data['debug_event_id'] ),
 				$data['debug_event_link']
 			);
 		}
@@ -238,7 +240,8 @@ class Handler implements HandlerInterface {
 		$message_group_fields[] = [
 			'name'   => '',
 			'value'  => sprintf(
-				'[WP Mail SMTP Settings](%s)',
+				'[%s](%s)',
+				esc_html__( 'WP Mail SMTP settings', 'wp-mail-smtp-pro' ),
 				$settings_link
 			),
 			'inline' => false,

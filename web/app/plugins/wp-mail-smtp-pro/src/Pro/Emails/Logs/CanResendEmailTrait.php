@@ -25,6 +25,15 @@ trait CanResendEmailTrait {
 	protected $processing_email = null;
 
 	/**
+	 * Whether the last resent email was queued instead of sent.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @var bool
+	 */
+	protected $is_resent_email_queued = false;
+
+	/**
 	 * Email resend from email log instance.
 	 *
 	 * @since 2.9.0
@@ -67,6 +76,7 @@ trait CanResendEmailTrait {
 			'MIME-Version',
 			'X-WP-Mail-SMTP-Connection',
 			'X-WP-Mail-SMTP-Connection-Type',
+			'X-WP-Mail-SMTP-Queued',
 		];
 
 		$headers = array_filter(
@@ -82,10 +92,15 @@ trait CanResendEmailTrait {
 		$connections_manager->set_mail_connection( $connection );
 		$connections_manager->set_mail_backup_connection( false );
 
+		$this->is_resent_email_queued = false;
+
 		add_action( 'phpmailer_init', [ $this, 'set_attachments' ] );
+		add_filter( 'wp_mail_smtp_queue_enqueue_email_connection_data', [ $this, 'store_queued_email_connection' ] );
+
 		$is_sent = wp_mail( $to, $email->get_subject(), $email->get_content(), $headers );
 
 		remove_action( 'phpmailer_init', [ $this, 'set_attachments' ] );
+		remove_filter( 'wp_mail_smtp_queue_enqueue_email_connection_data', [ $this, 'store_queued_email_connection' ] );
 
 		$this->processing_email = null;
 
@@ -99,6 +114,23 @@ trait CanResendEmailTrait {
 		}
 
 		return $is_sent;
+	}
+
+	/**
+	 * Store the connection picked for the resend with the queued email, which is sent later.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @param array $connection_data Connection data the email is queued with.
+	 *
+	 * @return array
+	 */
+	public function store_queued_email_connection( $connection_data ) {
+
+		$this->is_resent_email_queued     = true;
+		$connection_data['connection_id'] = wp_mail_smtp()->get_connections_manager()->get_mail_connection()->get_id();
+
+		return $connection_data;
 	}
 
 	/**

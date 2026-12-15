@@ -182,10 +182,10 @@ class RetryMiddlewareV2
         if ($result->isConnectionError()) {
             return \true;
         }
-        if (!empty($errorCodes[$result->getAwsErrorCode()])) {
+        if (!empty($errorCodes[(string) $result->getAwsErrorCode()])) {
             return \true;
         }
-        if (!empty($statusCodes[$result->getStatusCode()])) {
+        if (!empty($statusCodes[(string) $result->getStatusCode()])) {
             return \true;
         }
         if (\count($retryCurlErrors) && ($previous = $result->getPrevious()) && $previous instanceof RequestException) {
@@ -219,7 +219,7 @@ class RetryMiddlewareV2
                     $throttlingErrors[$code] = \true;
                 }
             }
-            if (!empty($result->getAwsErrorCode()) && !empty($throttlingErrors[$result->getAwsErrorCode()])) {
+            if (!empty($result->getAwsErrorCode()) && !empty($throttlingErrors[(string) $result->getAwsErrorCode()])) {
                 return \true;
             }
             // Check error shape for the throttling trait

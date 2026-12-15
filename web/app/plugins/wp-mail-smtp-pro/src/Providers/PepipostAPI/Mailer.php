@@ -78,7 +78,7 @@ class Mailer extends MailerAbstract {
 	 */
 	public function set_from( $email, $name = '' ) {
 
-		if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+		if ( ! WP::is_email( $email ) ) {
 			return;
 		}
 
@@ -287,7 +287,7 @@ class Mailer extends MailerAbstract {
 
 		$email = $email_array[0];
 
-		if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+		if ( ! WP::is_email( $email ) ) {
 			return;
 		}
 
@@ -357,7 +357,7 @@ class Mailer extends MailerAbstract {
 	 */
 	public function get_debug_info() {
 
-		$sendgrid_text[] = '<strong>Api Key:</strong> ' . ( $this->is_mailer_complete() ? 'Yes' : 'No' );
+		$sendgrid_text[] = '<strong>' . esc_html__( 'API Key:', 'wp-mail-smtp' ) . '</strong> ' . ( $this->is_mailer_complete() ? esc_html__( 'Yes', 'wp-mail-smtp' ) : esc_html__( 'No', 'wp-mail-smtp' ) );
 
 		return implode( '<br>', $sendgrid_text );
 	}
@@ -430,7 +430,7 @@ class Mailer extends MailerAbstract {
 		$valid_emails = array_filter(
 			array_column( $items, 0 ),
 			function ( $email ) {
-				return filter_var( $email, FILTER_VALIDATE_EMAIL );
+				return WP::is_email( $email );
 			}
 		);
 
@@ -457,7 +457,7 @@ class Mailer extends MailerAbstract {
 		$data = [];
 
 		foreach ( $items as $item ) {
-			$email = filter_var( $item[0], FILTER_VALIDATE_EMAIL );
+			$email = WP::is_email( $item[0] ) ? $item[0] : false;
 
 			if ( empty( $email ) ) {
 				continue;

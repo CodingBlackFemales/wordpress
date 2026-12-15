@@ -59,15 +59,16 @@ class GetEmailLogAbility extends AbstractEmailLogAbility {
 	public function get_input_schema() {
 
 		return [
-			'type'       => 'object',
-			'properties' => [
+			'type'                 => 'object',
+			'properties'           => [
 				'log_id' => [
 					'description' => esc_html__( 'The ID of the logged email to retrieve.', 'wp-mail-smtp-pro' ),
 					'type'        => 'integer',
 					'minimum'     => 1,
 				],
 			],
-			'required'   => [ 'log_id' ],
+			'required'             => [ 'log_id' ],
+			'additionalProperties' => false,
 		];
 	}
 

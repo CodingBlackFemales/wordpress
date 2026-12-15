@@ -32,7 +32,8 @@ class DeliveryVerifier extends AbstractDeliveryVerifier {
 			[
 				'body'    => [
 					'limit'     => 10,
-					'messageId' => $this->get_email()->get_header( 'Message-ID' ),
+					// Send the ID back in the angle brackets Brevo returned it in.
+					'messageId' => '<' . $this->get_email()->get_message_id() . '>',
 				],
 				'headers' => [
 					'Accept'       => 'application/json',

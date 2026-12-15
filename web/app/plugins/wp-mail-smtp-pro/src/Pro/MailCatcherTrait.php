@@ -2,8 +2,10 @@
 
 namespace WPMailSMTP\Pro;
 
+use WPMailSMTP\ConnectionInterface;
 use WPMailSMTP\EmailSendingDebug;
 use WPMailSMTP\Pro\Alerts\Alerts;
+use WPMailSMTP\Providers\MailerAbstract;
 use WPMailSMTP\WP;
 use Exception;
 
@@ -37,7 +39,8 @@ trait MailCatcherTrait {
 		$connections_manager = wp_mail_smtp()->get_connections_manager();
 		$connection          = $connections_manager->get_mail_connection();
 
-		if ( ! $connection->is_primary() ) {
+		// A queued email already carries the header it was enqueued with.
+		if ( ! $connection->is_primary() && ! in_array( 'X-WP-Mail-SMTP-Connection', array_column( $this->getCustomHeaders(), 0 ), true ) ) {
 			$this->addCustomHeader( 'X-WP-Mail-SMTP-Connection', $connection->get_id() );
 		}
 
@@ -77,7 +80,19 @@ trait MailCatcherTrait {
 			];
 			$backup_debug = [];
 
-			if ( $backup_connections->is_ready() ) {
+			/**
+			 * Filters whether to skip sending the email via the backup connection after the primary one failed.
+			 *
+			 * @since 4.11.0
+			 *
+			 * @param bool                $skip          Whether to skip the backup connection. Default false.
+			 * @param MailerAbstract|null $mailer        Primary API mailer that failed, null for SMTP-based mailers.
+			 * @param string              $error_message Primary connection error message.
+			 * @param ConnectionInterface $connection    Primary connection.
+			 */
+			$skip_backup = (bool) apply_filters( 'wp_mail_smtp_pro_mailcatcher_skip_backup_connection', false, $this->latest_mailer, $error_message, $connection );
+
+			if ( ! $skip_backup && $backup_connections->is_ready() ) {
 				self::$is_backup_connection = true;
 				$is_backup_sent             = $backup_connections->send_email();
 				self::$is_backup_connection = false;

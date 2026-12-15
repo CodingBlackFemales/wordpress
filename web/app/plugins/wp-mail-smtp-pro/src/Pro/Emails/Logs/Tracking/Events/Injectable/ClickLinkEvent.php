@@ -61,7 +61,7 @@ class ClickLinkEvent extends AbstractInjectableEvent {
 			return $email_content;
 		}
 
-		$created_links = [];
+		$trackable_links = [];
 
 		foreach ( $links as $link ) {
 			$url = $link['url'];
@@ -89,27 +89,42 @@ class ClickLinkEvent extends AbstractInjectableEvent {
 				$url
 			);
 
-			if ( ! $is_trackable_url || isset( $created_links[ $url ] ) ) {
+			if ( ! $is_trackable_url || isset( $trackable_links[ $url ] ) ) {
 				continue;
 			}
 
-			$link_id = $this->add_link( $url );
+			$trackable_links[ $url ] = $link['attr'];
+		}
+
+		// Map each stored (sanitized) url to the first raw url that produced it.
+		$urls = [];
+
+		foreach ( array_keys( $trackable_links ) as $url ) {
+			$sanitized_url = esc_url_raw( $url );
+
+			if ( ! isset( $urls[ $sanitized_url ] ) ) {
+				$urls[ $sanitized_url ] = $url;
+			}
+		}
+
+		$link_ids = $this->add_links( $urls );
+
+		foreach ( $trackable_links as $url => $attr ) {
+			$sanitized_url = esc_url_raw( $url );
 
 			// Skip if link was not created.
-			if ( $link_id === false ) {
+			if ( ! isset( $link_ids[ $sanitized_url ] ) ) {
 				continue;
 			}
-
-			$created_links[ $url ] = $link_id;
 
 			$tracking_url = $this->get_tracking_url(
 				[
-					'object_id' => $link_id,
+					'object_id' => $link_ids[ $sanitized_url ],
 					'url'       => rawurlencode( $url ),
 				]
 			);
 
-			$html = str_replace( $link['attr'], 'href="' . $tracking_url . '"', $html );
+			$html = str_replace( $attr, 'href="' . $tracking_url . '"', $html );
 		}
 
 		return $html;
@@ -176,6 +191,108 @@ class ClickLinkEvent extends AbstractInjectableEvent {
 		$result = $wpdb->insert( Tracking::get_links_table_name(), $data, [ '%d', '%s' ] );
 
 		return $result !== false ? $wpdb->insert_id : false;
+	}
+
+	/**
+	 * Save tracked links to DB in one query, falling back to one query per link.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @param array $urls Raw urls from email, keyed by their sanitized form.
+	 *
+	 * @return array Link IDs, keyed by sanitized url.
+	 */
+	private function add_links( $urls ) {
+
+		if ( empty( $urls ) ) {
+			return [];
+		}
+
+		/**
+		 * Filters whether to save an email's tracked links with one multi-row insert instead of one insert per link.
+		 *
+		 * @since 4.11.0
+		 *
+		 * @param bool $is_bulk_insert Whether to save the links with one multi-row insert.
+		 */
+		$is_bulk_insert = apply_filters(
+			'wp_mail_smtp_pro_emails_logs_tracking_events_injectable_click_link_event_add_links_is_bulk_insert',
+			true
+		);
+
+		$link_ids = $is_bulk_insert ? $this->bulk_add_links( array_keys( $urls ) ) : false;
+
+		if ( $link_ids !== false ) {
+			return $link_ids;
+		}
+
+		$link_ids = [];
+
+		foreach ( $urls as $sanitized_url => $url ) {
+			$link_id = $this->add_link( $url );
+
+			if ( $link_id !== false ) {
+				$link_ids[ $sanitized_url ] = $link_id;
+			}
+		}
+
+		return $link_ids;
+	}
+
+	/**
+	 * Insert tracked links with a single multi-row query and read their IDs back.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @param array $urls Sanitized urls, unique.
+	 *
+	 * @return array|false Link IDs, keyed by url, or false if the links were not saved.
+	 */
+	private function bulk_add_links( $urls ) {
+
+		global $wpdb;
+
+		$table        = Tracking::get_links_table_name();
+		$email_log_id = intval( $this->get_email_log_id() );
+		$placeholders = implode( ', ', array_fill( 0, count( $urls ), '(%d, %s)' ) );
+		$values       = [];
+
+		foreach ( $urls as $url ) {
+			$values[] = $email_log_id;
+			$values[] = $url;
+		}
+
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+		$inserted = $wpdb->query(
+			$wpdb->prepare(
+				"INSERT INTO {$table} (email_log_id, url) VALUES {$placeholders}",
+				$values
+			)
+		);
+
+		if ( $inserted === false ) {
+			return false;
+		}
+
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT id, url FROM {$table} WHERE email_log_id = %d ORDER BY id",
+				$email_log_id
+			)
+		);
+		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+
+		$rows = (array) $rows;
+
+		// Multi-row insert IDs are not guaranteed consecutive, and the read may hit a lagging replica,
+		// so accept the rows only when they match the inserted urls one to one, in order.
+		if ( array_column( $rows, 'url' ) !== $urls ) {
+			$this->delete_links();
+
+			return false;
+		}
+
+		return array_combine( $urls, array_map( 'intval', array_column( $rows, 'id' ) ) );
 	}
 
 	/**

@@ -2,7 +2,7 @@
 
 namespace WPMailSMTP\Admin\Pages;
 
-use WPMailSMTP\Admin\Area;
+use WPMailSMTP\Abilities\AbstractWriteAbility;
 use WPMailSMTP\Admin\PageAbstract;
 use WPMailSMTP\Helpers\UI;
 use WPMailSMTP\OptimizedEmailSending;
@@ -68,18 +68,18 @@ class MiscTab extends PageAbstract {
 			<!-- Section Title -->
 			<div class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-content wp-mail-smtp-clear section-heading wp-mail-smtp-section-heading--has-divider no-desc">
 				<div class="wp-mail-smtp-setting-field">
-					<h2><?php echo $this->get_title(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
+					<h2><?php echo esc_html( $this->get_title() ); ?></h2>
 				</div>
 			</div>
 
 			<!-- Do not send -->
-			<div id="wp-mail-smtp-setting-row-do_not_send" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
+			<div id="wp-mail-smtp-setting-row-do_not_send" data-section="do_not_send" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
 				<div class="wp-mail-smtp-setting-label wp-mail-smtp-setting-label-with-tooltip">
 					<label for="wp-mail-smtp-setting-do_not_send">
 						<?php esc_html_e( 'Do Not Send', 'wp-mail-smtp' ); ?>
 					</label>
 					<span class="wp-mail-smtp-tooltip wp-mail-smtp-tooltip-with-icon">
-						<img src="<?php echo esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/info-circle.svg' ); ?>" width="15" height="15" alt="info"/>
+						<img src="<?php echo esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/info-circle.svg' ); ?>" width="15" height="15" alt="<?php esc_attr_e( 'Info', 'wp-mail-smtp' ); ?>"/>
 						<span class="wp-mail-smtp-tooltip-text wp-mail-smtp-tooltip-small-text">
 						<?php
 						printf(
@@ -117,14 +117,15 @@ class MiscTab extends PageAbstract {
 					<p class="desc">
 						<?php
 						if ( $options->is_const_defined( 'general', 'do_not_send' ) ) {
-							echo $options->get_const_set_message( 'WPMS_DO_NOT_SEND' ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							echo wp_kses_post( $options->get_const_set_message( 'WPMS_DO_NOT_SEND' ) );
 						} else {
 							printf(
 								wp_kses( /* translators: %s - The URL to the constants support article. */
-									__( 'Please read this <a href="%s" target="_blank" rel="noopener noreferrer">support article</a> if you want to enable this option using constants.', 'wp-mail-smtp' ),
+									UI::add_link_attributes( __( 'Please read this <a href="%s" target="_blank" rel="noopener noreferrer">support article</a> if you want to enable this option using constants.', 'wp-mail-smtp' ), [ '%s' => 'open_doc' ] ),
 									[
 										'a' => [
 											'href'   => [],
+											'data-control' => [],
 											'target' => [],
 											'rel'    => [],
 										],
@@ -144,35 +145,7 @@ class MiscTab extends PageAbstract {
 						}
 						?>
 					</p>
-					<?php
-					if ( wp_mail_smtp()->is_pro() ) {
-						$is_log_blocked_emails_const_defined = $options->is_const_defined( 'logs', 'log_blocked_emails' );
-						?>
-						<div style="margin-top: 10px; display: <?php echo (bool) $options->get( 'general', 'do_not_send' ) ? 'block' : 'none'; ?>;">
-							<?php
-							UI::toggle(
-								[
-									'name'     => 'wp-mail-smtp[logs][log_blocked_emails]',
-									'id'       => 'wp-mail-smtp-setting-log_blocked_emails',
-									'value'    => 'true',
-									'label'    => esc_html__( 'Log Blocked Emails', 'wp-mail-smtp' ),
-									'checked'  => (bool) $options->get( 'logs', 'log_blocked_emails' ),
-									'disabled' => $is_log_blocked_emails_const_defined,
-								]
-							);
-							?>
-							<p class="desc">
-								<?php esc_html_e( 'When selected, emails blocked by the "Do Not Send" option will be logged in the Email Log.', 'wp-mail-smtp' ); ?>
-							</p>
-							<?php if ( $is_log_blocked_emails_const_defined ) : ?>
-								<p class="desc">
-									<?php echo $options->get_const_set_message( 'WPMS_LOG_BLOCKED_EMAILS' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								</p>
-							<?php endif; ?>
-						</div>
-						<?php
-					}
-					?>
+					<?php $this->display_after_do_not_send_setting_field_description(); ?>
 				</div>
 			</div>
 
@@ -301,7 +274,7 @@ class MiscTab extends PageAbstract {
 			<?php endif; ?>
 
 			<!-- Summary Report Email -->
-			<div id="wp-mail-smtp-setting-row-summary-report-email" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
+			<div id="wp-mail-smtp-setting-row-summary-report-email" data-section="summary_report_email" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
 				<div class="wp-mail-smtp-setting-label">
 					<label for="wp-mail-smtp-setting-summary-report-email">
 						<?php esc_html_e( 'Disable Email Summaries', 'wp-mail-smtp' ); ?>
@@ -309,6 +282,8 @@ class MiscTab extends PageAbstract {
 				</div>
 				<div class="wp-mail-smtp-setting-field">
 					<?php
+					$is_summary_report_email_setting_available = $this->is_summary_report_email_setting_available();
+
 					UI::toggle(
 						[
 							'name'     => 'wp-mail-smtp[general][' . SummaryReportEmail::SETTINGS_SLUG . ']',
@@ -317,7 +292,7 @@ class MiscTab extends PageAbstract {
 							'checked'  => (bool) SummaryReportEmail::is_disabled(),
 							'disabled' => (
 								$options->is_const_defined( 'general', SummaryReportEmail::SETTINGS_SLUG ) ||
-								( wp_mail_smtp()->is_pro() && empty( Options::init()->get( 'logs', 'enabled' ) ) )
+								! $is_summary_report_email_setting_available
 							),
 						]
 					);
@@ -325,28 +300,26 @@ class MiscTab extends PageAbstract {
 					<p class="desc">
 						<?php esc_html_e( 'Disable Email Summaries weekly delivery.', 'wp-mail-smtp' ); ?>
 						<?php
-						if ( wp_mail_smtp()->is_pro() && empty( Options::init()->get( 'logs', 'enabled' ) ) ) {
+						if ( ! $is_summary_report_email_setting_available ) {
 							echo wp_kses(
-								sprintf( /* translators: %s - Email Log settings url. */
-									__( 'Please enable <a href="%s">Email Logging</a> first, before this setting can be configured.', 'wp-mail-smtp' ),
-									esc_url( wp_mail_smtp()->get_admin()->get_admin_page_url( Area::SLUG . '&tab=logs' ) )
-								),
+								$this->get_summary_report_email_setting_requirement_notice(),
 								[
 									'a' => [
 										'href' => [],
+										'data-control' => [],
 									],
 								]
 							);
 						} else {
 							printf(
-								'<a href="%1$s" target="_blank">%2$s</a>',
+								'<a data-control="preview_summary_email" href="%1$s" target="_blank">%2$s</a>',
 								esc_url( SummaryReportEmail::get_preview_link() ),
 								esc_html__( 'View Email Summary Example', 'wp-mail-smtp' )
 							);
 						}
 
 						if ( $options->is_const_defined( 'general', SummaryReportEmail::SETTINGS_SLUG ) ) {
-							echo '<br>' . $options->get_const_set_message( 'WPMS_SUMMARY_REPORT_EMAIL_DISABLED' ); //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							echo '<br>' . wp_kses_post( $options->get_const_set_message( 'WPMS_SUMMARY_REPORT_EMAIL_DISABLED' ) );
 						}
 						?>
 					</p>
@@ -354,7 +327,7 @@ class MiscTab extends PageAbstract {
 			</div>
 
 			<!-- Optimize email sending -->
-			<div id="wp-mail-smtp-setting-row-optimize-email-sending" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
+			<div id="wp-mail-smtp-setting-row-optimize-email-sending" data-section="optimize_email_sending" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
 				<div class="wp-mail-smtp-setting-label">
 					<label for="wp-mail-smtp-setting-optimize-email-sending">
 						<?php esc_html_e( 'Optimize Email Sending', 'wp-mail-smtp' ); ?>
@@ -375,10 +348,11 @@ class MiscTab extends PageAbstract {
 						<?php
 						printf(
 							wp_kses( /* translators: %1$s - Documentation URL. */
-								__( 'Send emails asynchronously, which will make pages with email requests load faster, but may delay email delivery by a minute or two. <a href="%1$s" target="_blank" rel="noopener noreferrer">Learn More</a>', 'wp-mail-smtp' ),
+								UI::add_link_attributes( __( 'Send emails asynchronously, which will make pages with email requests load faster, but may delay email delivery by a minute or two. <a href="%1$s" target="_blank" rel="noopener noreferrer">Learn More</a>', 'wp-mail-smtp' ), [ '%1$s' => 'open_doc' ] ),
 								[
 									'a' => [
 										'href'   => [],
+										'data-control' => [],
 										'rel'    => [],
 										'target' => [],
 									],
@@ -401,6 +375,38 @@ class MiscTab extends PageAbstract {
 
 			<!-- Rate limit -->
 			<?php $this->display_rate_limit_settings(); ?>
+
+			<?php if ( function_exists( 'wp_register_ability' ) ) : ?>
+				<!-- MCP write access -->
+				<div id="wp-mail-smtp-setting-row-ai_mcp_write_enabled" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
+					<div class="wp-mail-smtp-setting-label">
+						<label for="wp-mail-smtp-setting-ai_mcp_write_enabled">
+							<?php esc_html_e( 'Allow MCP Write Access', 'wp-mail-smtp' ); ?>
+						</label>
+					</div>
+					<div class="wp-mail-smtp-setting-field">
+						<?php
+						UI::toggle(
+							[
+								'name'     => 'wp-mail-smtp[general][ai_mcp_write_enabled]',
+								'id'       => 'wp-mail-smtp-setting-ai_mcp_write_enabled',
+								'value'    => 'true',
+								'checked'  => AbstractWriteAbility::is_write_enabled(),
+								'disabled' => $options->is_const_defined( 'general', 'ai_mcp_write_enabled' ),
+							]
+						);
+						?>
+						<p class="desc">
+							<?php echo esc_html( AiMcpTab::get_write_access_description() ); ?>
+						</p>
+						<?php if ( $options->is_const_defined( 'general', 'ai_mcp_write_enabled' ) ) : ?>
+							<p class="desc">
+								<?php echo wp_kses_post( $options->get_const_set_message( 'WPMS_AI_MCP_WRITE_ENABLED' ) ); ?>
+							</p>
+						<?php endif; ?>
+					</div>
+				</div>
+			<?php endif; ?>
 
 			<!-- Uninstall -->
 			<div id="wp-mail-smtp-setting-row-uninstall" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
@@ -433,6 +439,37 @@ class MiscTab extends PageAbstract {
 		</form>
 
 		<?php
+	}
+
+	/**
+	 * Display content after the Do Not Send setting field description.
+	 *
+	 * @since 4.10.1
+	 */
+	protected function display_after_do_not_send_setting_field_description() {}
+
+	/**
+	 * Whether the Email Summaries setting can be configured.
+	 *
+	 * @since 4.10.1
+	 *
+	 * @return bool
+	 */
+	protected function is_summary_report_email_setting_available() {
+
+		return true;
+	}
+
+	/**
+	 * Get the notice explaining what the Email Summaries setting requires before it can be configured.
+	 *
+	 * @since 4.10.1
+	 *
+	 * @return string
+	 */
+	protected function get_summary_report_email_setting_requirement_notice() {
+
+		return '';
 	}
 
 	/**
@@ -495,16 +532,13 @@ class MiscTab extends PageAbstract {
 	 *
 	 * @param array $data Tab data specific for the plugin ($_POST).
 	 */
-	public function process_post( $data ) { // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh
+	public function process_post( $data ) { // phpcs:ignore Generic.Metrics.CyclomaticComplexity.TooHigh, Generic.Metrics.CyclomaticComplexity.MaxExceeded
 
 		$options = Options::init();
 
 		// Unchecked checkboxes doesn't exist in $_POST, so we need to ensure we actually have them in data to save.
 		if ( empty( $data['general']['do_not_send'] ) ) {
 			$data['general']['do_not_send'] = false;
-		}
-		if ( empty( $data['logs']['log_blocked_emails'] ) ) {
-			$data['logs']['log_blocked_emails'] = false;
 		}
 		if ( empty( $data['general']['am_notifications_hidden'] ) ) {
 			$data['general']['am_notifications_hidden'] = false;
@@ -514,6 +548,9 @@ class MiscTab extends PageAbstract {
 		}
 		if ( empty( $data['general']['dashboard_widget_hidden'] ) ) {
 			$data['general']['dashboard_widget_hidden'] = false;
+		}
+		if ( function_exists( 'wp_register_ability' ) && empty( $data['general']['ai_mcp_write_enabled'] ) && ! $options->is_const_defined( 'general', 'ai_mcp_write_enabled' ) ) {
+			$data['general']['ai_mcp_write_enabled'] = false;
 		}
 		if ( empty( $data['general']['uninstall'] ) ) {
 			$data['general']['uninstall'] = false;

@@ -2,6 +2,7 @@
 
 namespace WPMailSMTP\Pro\Admin\Pages;
 
+use WPMailSMTP\Admin\Area;
 use WPMailSMTP\Admin\Pages\MiscTab as MiscTabLite;
 use WPMailSMTP\Helpers\UI;
 use WPMailSMTP\Options;
@@ -32,7 +33,7 @@ class MiscTab extends MiscTabLite {
 		];
 		?>
 		<div class="wp-mail-smtp-setting-group">
-			<div id="wp-mail-smtp-setting-row-rate_limit" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
+			<div id="wp-mail-smtp-setting-row-rate_limit" data-section="rate_limiting" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
 				<div class="wp-mail-smtp-setting-label">
 					<label for="<?php echo 'wp-mail-smtp-setting-' . esc_attr( $this->get_slug() ) . '-rate_limit_enabled'; ?>">
 						<?php esc_html_e( 'Email Rate Limiting', 'wp-mail-smtp-pro' ); ?>
@@ -53,10 +54,11 @@ class MiscTab extends MiscTabLite {
 					<?php
 					printf(
 						wp_kses( /* translators: %1$s - Documentation URL. */
-							__( 'Limit the number of emails this site will send in each time interval (per minute, hour, day, week and month). Emails that will cross those set limits will be queued and sent as soon as your limits allow. <a href="%1$s" target="_blank" rel="noopener noreferrer">Learn More</a>', 'wp-mail-smtp-pro' ),
+							UI::add_link_attributes( __( 'Limit the number of emails this site will send in each time interval (per minute, hour, day, week and month). Emails that will cross those set limits will be queued and sent as soon as your limits allow. <a href="%1$s" target="_blank" rel="noopener noreferrer">Learn More</a>', 'wp-mail-smtp-pro' ), [ '%1$s' => 'open_doc' ] ),
 							[
 								'a' => [
 									'href'   => [],
+									'data-control' => [],
 									'rel'    => [],
 									'target' => [],
 								],
@@ -88,6 +90,7 @@ class MiscTab extends MiscTabLite {
 							<div class="wp-mail-smtp-setting-field">
 								<input type="number"
 									   name="wp-mail-smtp[rate_limit][<?php echo esc_attr( $period ); ?>]"
+									   id="wp-mail-smtp-setting-rate_limit_<?php echo esc_attr( $period ); ?>"
 									   value="<?php echo esc_attr( $options->get( 'rate_limit', $period ) ); ?>"
 									   min="0"
 								/>
@@ -110,6 +113,77 @@ class MiscTab extends MiscTabLite {
 	}
 
 	/**
+	 * Display the Log Blocked Emails setting after the Do Not Send setting field description.
+	 *
+	 * @since 4.10.1
+	 */
+	protected function display_after_do_not_send_setting_field_description() {
+
+		$options = Options::init();
+
+		$is_log_blocked_emails_const_defined = $options->is_const_defined( 'logs', 'log_blocked_emails' );
+		?>
+		<div style="margin-top: 10px; display: <?php echo (bool) $options->get( 'general', 'do_not_send' ) ? 'block' : 'none'; ?>;">
+			<?php
+			UI::toggle(
+				[
+					'name'     => 'wp-mail-smtp[logs][log_blocked_emails]',
+					'id'       => 'wp-mail-smtp-setting-log_blocked_emails',
+					'value'    => 'true',
+					'label'    => esc_html__( 'Log Blocked Emails', 'wp-mail-smtp-pro' ),
+					'checked'  => (bool) $options->get( 'logs', 'log_blocked_emails' ),
+					'disabled' => $is_log_blocked_emails_const_defined,
+				]
+			);
+			?>
+			<p class="desc">
+				<?php esc_html_e( 'When selected, emails blocked by the "Do Not Send" option will be logged in the Email Log.', 'wp-mail-smtp-pro' ); ?>
+			</p>
+			<?php if ( $is_log_blocked_emails_const_defined ) : ?>
+				<p class="desc">
+					<?php echo $options->get_const_set_message( 'WPMS_LOG_BLOCKED_EMAILS' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</p>
+			<?php endif; ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Whether the Email Summaries setting can be configured.
+	 *
+	 * @since 4.10.1
+	 *
+	 * @return bool
+	 */
+	protected function is_summary_report_email_setting_available() {
+
+		return ! empty( Options::init()->get( 'logs', 'enabled' ) );
+	}
+
+	/**
+	 * Get the notice explaining what the Email Summaries setting requires before it can be configured.
+	 *
+	 * @since 4.10.1
+	 *
+	 * @return string
+	 */
+	protected function get_summary_report_email_setting_requirement_notice() {
+
+		return wp_kses(
+			sprintf( /* translators: %s - Email Log settings url. */
+				UI::add_link_attributes( __( 'Please enable <a href="%s">Email Logging</a> first, before this setting can be configured.', 'wp-mail-smtp-pro' ), [ '%s' => 'enable_email_log' ] ),
+				esc_url( wp_mail_smtp()->get_admin()->get_admin_page_url( Area::SLUG . '&tab=logs' ) )
+			),
+			[
+				'a' => [
+					'href' => [],
+					'data-control' => [],
+				],
+			]
+		);
+	}
+
+	/**
 	 * Process tab form submission ($_POST).
 	 *
 	 * @since 4.0.0
@@ -120,6 +194,10 @@ class MiscTab extends MiscTabLite {
 
 		if ( empty( $data['rate_limit']['enabled'] ) ) {
 			$data['rate_limit']['enabled'] = false;
+		}
+
+		if ( empty( $data['logs']['log_blocked_emails'] ) ) {
+			$data['logs']['log_blocked_emails'] = false;
 		}
 
 		parent::process_post( $data );

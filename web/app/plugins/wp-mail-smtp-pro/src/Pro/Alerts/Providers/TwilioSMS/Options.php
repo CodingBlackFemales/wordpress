@@ -3,6 +3,7 @@
 namespace WPMailSMTP\Pro\Alerts\Providers\TwilioSMS;
 
 use WPMailSMTP\Pro\Alerts\AbstractOptions;
+use WPMailSMTP\Helpers\UI;
 
 /**
  * Class Options. Twilio SMS settings.
@@ -30,7 +31,7 @@ class Options extends AbstractOptions {
 		$description = wp_kses(
 			sprintf(
 				/* translators: %s - Documentation link. */
-				__( 'To receive SMS alerts, you’ll need a Twilio account. <a href="%s" target="_blank" rel="noopener noreferrer">Read our documentation</a> to learn how to set up Twilio SMS, then enter your connection details below.', 'wp-mail-smtp-pro' ),
+				UI::add_link_attributes( __( 'To receive SMS alerts, you’ll need a Twilio account. <a href="%s" target="_blank" rel="noopener noreferrer">Read our documentation</a> to learn how to set up Twilio SMS, then enter your connection details below.', 'wp-mail-smtp-pro' ), [ '%s' => 'open_doc' ] ),
 				esc_url(
 					wp_mail_smtp()->get_utm_url(
 						'https://wpmailsmtp.com/docs/setting-up-email-alerts/#sms',
@@ -44,6 +45,7 @@ class Options extends AbstractOptions {
 			[
 				'a' => [
 					'href'   => [],
+					'data-control' => [],
 					'rel'    => [],
 					'target' => [],
 				],

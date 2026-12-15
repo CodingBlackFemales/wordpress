@@ -90,7 +90,7 @@ WPMailSMTP.Admin.Conditionals = WPMailSMTP.Admin.Conditionals || ( function( doc
 				// Placeholder has been selected.
 				$element = $( '<select>' );
 			} else if ( data.property.type === 'select' ) {
-				$element = $( '<select>' ).attr( {name: name, class: 'wp-mail-smtp-conditional__value'} );
+				$element = $( '<select>' ).attr( {name: name, class: 'wp-mail-smtp-conditional__value', 'data-field': 'smart_routing.condition_value'} );
 
 				if ( data.property.choices ) {
 					$.each( data.property.choices, function( value, label ) {
@@ -113,7 +113,7 @@ WPMailSMTP.Admin.Conditionals = WPMailSMTP.Admin.Conditionals || ( function( doc
 			} else {
 				var value = $ruleValue.prop( 'tagName' ).toLowerCase() === 'input' ? $ruleValue.val() : '';
 
-				$element = $( '<input>' ).attr( {type: 'text', value: value, name: name, class: 'wp-mail-smtp-conditional__value'} );
+				$element = $( '<input>' ).attr( {type: 'text', value: value, name: name, class: 'wp-mail-smtp-conditional__value', 'data-field': 'smart_routing.condition_value'} );
 			}
 
 			$rule.find( '.wp-mail-smtp-conditional__value-col' ).empty().append( $element );

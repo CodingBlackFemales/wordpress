@@ -11,6 +11,7 @@ use WPMailSMTP\Pro\Providers\Outlook\OneClick\Auth as OneClickAuth;
 use WPMailSMTP\Providers\MailerAbstract;
 use WPMailSMTP\Options as PluginOptions;
 use WPMailSMTP\WP;
+use WP_Error;
 
 /**
  * Class Mailer implements Mailer functionality.
@@ -248,7 +249,7 @@ class Mailer extends MailerAbstract {
 			return;
 		}
 
-		if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+		if ( ! WP::is_email( $email ) ) {
 			return;
 		}
 
@@ -305,7 +306,7 @@ class Mailer extends MailerAbstract {
 				$addr   = isset( $email[0] ) ? $email[0] : false;
 				$name   = isset( $email[1] ) ? $email[1] : false;
 
-				if ( ! filter_var( $addr, FILTER_VALIDATE_EMAIL ) ) {
+				if ( ! WP::is_email( $addr ) ) {
 					continue;
 				}
 
@@ -419,7 +420,7 @@ class Mailer extends MailerAbstract {
 			$addr = isset( $emails[0] ) ? $emails[0] : false;
 			$name = isset( $emails[1] ) ? $emails[1] : false;
 
-			if ( ! filter_var( $addr, FILTER_VALIDATE_EMAIL ) ) {
+			if ( ! WP::is_email( $addr ) ) {
 				continue;
 			}
 
@@ -705,9 +706,37 @@ class Mailer extends MailerAbstract {
 			$is_uploaded = $uploader->upload( $attachment, $message_id );
 
 			if ( is_wp_error( $is_uploaded ) ) {
-				DebugEvents::add_debug(
-					__( 'Outlook attachment upload failed.', 'wp-mail-smtp-pro' ) . WP::EOL . $is_uploaded->get_error_message()
+				$error_message = __( 'Outlook attachment upload failed.', 'wp-mail-smtp-pro' ) . WP::EOL . $is_uploaded->get_error_message();
+
+				/**
+				 * Filters whether a failed attachment upload aborts the send.
+				 *
+				 * Return false to log the failure and send the email without the attachment.
+				 *
+				 * @since 4.11.0
+				 *
+				 * @param bool           $abort       Whether to abort the send. Default true.
+				 * @param array          $attachment  The attachment that failed to upload.
+				 * @param WP_Error       $is_uploaded The upload error.
+				 * @param MailerAbstract $mailer      Mailer object.
+				 */
+				$abort = apply_filters( 'wp_mail_smtp_pro_providers_outlook_mailer_send_large_abort_on_upload_failure', true, $attachment, $is_uploaded, $this );
+
+				if ( ! $abort ) {
+					DebugEvents::add_debug( $error_message );
+
+					continue;
+				}
+
+				$this->remote_request(
+					"https://graph.microsoft.com/v1.0/me/messages/{$message_id}",
+					[
+						'method'  => 'DELETE',
+						'headers' => $this->get_headers(),
+					]
 				);
+
+				return new WP_Error( $is_uploaded->get_error_code(), $error_message );
 			}
 		}
 
@@ -788,10 +817,10 @@ class Mailer extends MailerAbstract {
 		$mg_text = [];
 
 		if ( ! $this->connection_options->get( $this->mailer, 'one_click_setup_enabled' ) ) {
-			$mg_text[] = '<strong>App ID/Pass:</strong> ' . ( $this->auth->is_clients_saved() ? 'Yes' : 'No' );
+			$mg_text[] = '<strong>' . esc_html__( 'App ID/Pass:', 'wp-mail-smtp-pro' ) . '</strong> ' . ( $this->auth->is_clients_saved() ? esc_html__( 'Yes', 'wp-mail-smtp-pro' ) : esc_html__( 'No', 'wp-mail-smtp-pro' ) );
 		}
 
-		$mg_text[] = '<strong>Tokens:</strong> ' . ( ! $this->auth->is_auth_required() ? 'Yes' : 'No' );
+		$mg_text[] = '<strong>' . esc_html__( 'Tokens:', 'wp-mail-smtp-pro' ) . '</strong> ' . ( ! $this->auth->is_auth_required() ? esc_html__( 'Yes', 'wp-mail-smtp-pro' ) : esc_html__( 'No', 'wp-mail-smtp-pro' ) );
 
 		return implode( '<br>', $mg_text );
 	}

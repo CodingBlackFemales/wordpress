@@ -3,7 +3,7 @@
 namespace WPMailSMTP\Pro\AdditionalConnections;
 
 use WPMailSMTP\Options;
-use WPMailSMTP\WP;
+use WPMailSMTP\Pro\Multisite;
 
 /**
  * Class ConnectionOptions.
@@ -81,7 +81,7 @@ class ConnectionOptions extends Options {
 	 */
 	protected function populate_options() {
 
-		if ( WP::use_global_plugin_settings() ) {
+		if ( Multisite::use_global_plugin_settings() ) {
 			$this->all_options = get_blog_option( get_main_site_id(), static::META_KEY, [] );
 		} else {
 			$this->all_options = get_option( static::META_KEY, [] );
@@ -123,6 +123,24 @@ class ConnectionOptions extends Options {
 		$all_options[ $this->connection_id ] = $options;
 
 		$this->save_options( $all_options, $once );
+	}
+
+	/**
+	 * Write the connections record to the database, the main site's one when network-wide settings are enabled.
+	 *
+	 * @since 4.10.5
+	 *
+	 * @param array $options Options to save.
+	 */
+	protected function update_stored_options( $options ) {
+
+		if ( ! Multisite::use_global_plugin_settings() ) {
+			parent::update_stored_options( $options );
+
+			return;
+		}
+
+		update_blog_option( get_main_site_id(), static::META_KEY, $options );
 	}
 
 	/**

@@ -66,8 +66,9 @@ class GetEmailStatsAbility extends AbstractEmailLogAbility {
 	public function get_input_schema() {
 
 		return [
-			'type'       => 'object',
-			'properties' => [
+			'type'                 => 'object',
+			'default'              => [],
+			'properties'           => [
 				'period'    => [
 					'description' => esc_html__( 'Predefined reporting period. Ignored when a custom date range is supplied.', 'wp-mail-smtp-pro' ),
 					'type'        => 'string',
@@ -81,6 +82,7 @@ class GetEmailStatsAbility extends AbstractEmailLogAbility {
 					'type'        => 'string',
 				],
 			],
+			'additionalProperties' => false,
 		];
 	}
 

@@ -2,8 +2,9 @@
 
 namespace WPMailSMTP\Providers\Mail;
 
-use WPMailSMTP\Admin\SetupWizard;
+use WPMailSMTP\Admin\SetupWizard\Launcher as SetupWizardLauncher;
 use WPMailSMTP\Providers\OptionsAbstract;
+use WPMailSMTP\Helpers\UI;
 
 /**
  * Class Option.
@@ -34,22 +35,30 @@ class Options extends OptionsAbstract {
 	public function display_options() {
 		?>
 
-		<blockquote>
+		<blockquote data-sub-section="description">
 			<?php
 			printf(
-				wp_kses( /* translators: %1$s - URL to all mailer doc page. %2$s - URL to the setup wizard. */
-					__( 'You currently have the <strong>Default (none)</strong> mailer selected, which won\'t improve email deliverability. Please select <a href="%1$s" target="_blank" rel="noopener noreferrer">any other email provider</a> and use the easy <a href="%2$s">Setup Wizard</a> to configure it.', 'wp-mail-smtp' ),
+				wp_kses(
+					UI::add_link_attributes(
+						/* translators: %1$s - URL to all mailer doc page. %2$s - URL to the setup wizard. */
+						__( 'You currently have the <strong>Default (none)</strong> mailer selected, which won\'t improve email deliverability. Please select <a href="%1$s" target="_blank" rel="noopener noreferrer">any other email provider</a> and use the easy <a href="%2$s">Setup Wizard</a> to configure it.', 'wp-mail-smtp' ),
+						[
+							'%1$s' => 'open_doc',
+							'%2$s' => 'launch_setup_wizard',
+						]
+					),
 					[
 						'strong' => [],
 						'a'      => [
 							'href'   => [],
+							'data-control' => [],
 							'rel'    => [],
 							'target' => [],
 						],
 					]
 				),
 				esc_url( wp_mail_smtp()->get_utm_url( 'https://wpmailsmtp.com/docs/a-complete-guide-to-wp-mail-smtp-mailers/', 'Default mailer - any other email provider' ) ),
-				esc_url( SetupWizard::get_site_url() )
+				esc_url( SetupWizardLauncher::get_url() )
 			);
 			?>
 		</blockquote>

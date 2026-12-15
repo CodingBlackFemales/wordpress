@@ -6,6 +6,8 @@
  */
 
 use WPMailSMTP\Pro\License\BundledLicense;
+use WPMailSMTP\Pro\Multisite;
+use WPMailSMTP\Pro\Options as ProOptions;
 
 /**
  * Pro plugin activation hook.
@@ -89,3 +91,13 @@ add_filter(
 		);
 	}
 );
+
+/*
+ * The Pro options object reads and saves the main site's settings record when network-wide settings are enabled.
+ *
+ * Added here because the first options read can happen as soon as `plugins_loaded` fires.
+ */
+add_filter( 'wp_mail_smtp_options_init', fn() => new ProOptions() );
+
+// Network-wide settings filters that have to be in place before `plugins_loaded` fires.
+( new Multisite() )->early_hooks();

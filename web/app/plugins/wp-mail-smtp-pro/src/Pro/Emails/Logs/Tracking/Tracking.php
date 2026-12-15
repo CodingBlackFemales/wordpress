@@ -175,8 +175,8 @@ class Tracking {
 
 		$event = $event_factory->create_event( $event_type, $email_log_id );
 
-		// Exit if HMAC authentication is failed.
-		if ( ! $event->verify_signature( $tracking_data, $args['hash'] ) ) {
+		// Exit if the event type is unknown or HMAC authentication is failed.
+		if ( $event === false || ! $event->verify_signature( $tracking_data, $args['hash'] ) ) {
 			return false;
 		}
 

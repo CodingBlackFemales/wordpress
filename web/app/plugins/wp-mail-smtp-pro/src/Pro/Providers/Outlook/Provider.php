@@ -5,7 +5,7 @@ namespace WPMailSMTP\Pro\Providers\Outlook;
 use WPMailSMTP\ConnectionInterface;
 use WPMailSMTP\Options;
 use WPMailSMTP\Pro\Providers\Outlook\OneClick\Auth as AuthOneClick;
-use WPMailSMTP\WP;
+use WPMailSMTP\Pro\Multisite;
 
 /**
  * Class Provider.
@@ -34,7 +34,7 @@ class Provider {
 		add_filter( 'wp_mail_smtp_providers_loader_get_entity', [ $this, 'swap_to_one_click_setup' ], 10, 4 );
 
 		// Display provider related admin notices.
-		if ( WP::use_global_plugin_settings() ) {
+		if ( Multisite::use_global_plugin_settings() ) {
 			add_action( 'network_admin_notices', [ $this, 'display_notices' ] );
 		} else {
 			add_action( 'admin_notices', [ $this, 'display_notices' ] );

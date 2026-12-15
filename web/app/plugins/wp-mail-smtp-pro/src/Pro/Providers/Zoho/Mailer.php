@@ -64,12 +64,12 @@ class Mailer extends MailerAbstract {
 		parent::__construct( $phpmailer, $connection );
 
 		$token        = $this->connection_options->get( $this->mailer, 'access_token' );
-		$domain       = $this->connection_options->get( $this->mailer, 'domain' );
+		$domain       = Options::normalize_domain( $this->connection_options->get( $this->mailer, 'domain' ) );
 		$user_details = $this->connection_options->get( $this->mailer, 'user_details' );
 		$account_id   = ! empty( $user_details['account_id'] ) ? $user_details['account_id'] : '';
 
 		// Define the root URL.
-		$this->root_url  = isset( ZohoAuth::$mail_endpoints[ $domain ] ) ? ZohoAuth::$mail_endpoints[ $domain ] : ZohoAuth::$mail_endpoints['com'];
+		$this->root_url  = ZohoAuth::$mail_endpoints[ $domain ];
 		$this->root_url .= $domain . '/api/accounts/' . $account_id . '/';
 
 		if ( ! empty( $token['access_token'] ) ) {
@@ -155,7 +155,7 @@ class Mailer extends MailerAbstract {
 				$addr = isset( $email[0] ) ? $email[0] : false;
 				$name = isset( $email[1] ) ? $email[1] : false;
 
-				if ( ! filter_var( $addr, FILTER_VALIDATE_EMAIL ) ) {
+				if ( ! WP::is_email( $addr ) ) {
 					continue;
 				}
 
@@ -432,9 +432,9 @@ class Mailer extends MailerAbstract {
 
 		$auth = new Auth( $this->connection );
 
-		$mg_text[] = '<strong>Domain:</strong> ' . (string) $this->connection_options->get( $this->mailer, 'domain' );
-		$mg_text[] = '<strong>Client ID/Secret:</strong> ' . ( $auth->is_clients_saved() ? 'Yes' : 'No' );
-		$mg_text[] = '<strong>Tokens:</strong> ' . ( ! $auth->is_auth_required() ? 'Yes' : 'No' );
+		$mg_text[] = '<strong>' . esc_html__( 'Domain:', 'wp-mail-smtp-pro' ) . '</strong> ' . (string) $this->connection_options->get( $this->mailer, 'domain' );
+		$mg_text[] = '<strong>' . esc_html__( 'Client ID/Secret:', 'wp-mail-smtp-pro' ) . '</strong> ' . ( $auth->is_clients_saved() ? esc_html__( 'Yes', 'wp-mail-smtp-pro' ) : esc_html__( 'No', 'wp-mail-smtp-pro' ) );
+		$mg_text[] = '<strong>' . esc_html__( 'Tokens:', 'wp-mail-smtp-pro' ) . '</strong> ' . ( ! $auth->is_auth_required() ? esc_html__( 'Yes', 'wp-mail-smtp-pro' ) : esc_html__( 'No', 'wp-mail-smtp-pro' ) );
 
 		return implode( '<br>', $mg_text );
 	}

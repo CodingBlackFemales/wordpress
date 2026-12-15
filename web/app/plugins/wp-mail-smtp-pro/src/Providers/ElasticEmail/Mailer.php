@@ -108,14 +108,14 @@ class Mailer extends MailerAbstract {
 	 */
 	public function set_from( $email, $name ) {
 
-		if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+		if ( ! WP::is_email( $email ) ) {
 			return;
 		}
 
 		$this->set_body_param(
 			[
 				'Content' => [
-					'From' => $this->address_format( [ $email, $name ] ),
+					'From' => $this->format_address( [ $email, $name ] ),
 				],
 			]
 		);
@@ -158,11 +158,11 @@ class Mailer extends MailerAbstract {
 			// Iterate over all emails for each type.
 			// There might be multiple cc/to/bcc emails.
 			foreach ( $emails as $email ) {
-				if ( ! isset( $email[0] ) || ! filter_var( $email[0], FILTER_VALIDATE_EMAIL ) ) {
+				if ( ! isset( $email[0] ) || ! WP::is_email( $email[0] ) ) {
 					continue;
 				}
 
-				$data[ $field ][] = $this->address_format( $email );
+				$data[ $field ][] = $this->format_address( $email );
 			}
 		}
 
@@ -191,11 +191,11 @@ class Mailer extends MailerAbstract {
 		$data = [];
 
 		foreach ( $emails as $email ) {
-			if ( ! isset( $email[0] ) || ! filter_var( $email[0], FILTER_VALIDATE_EMAIL ) ) {
+			if ( ! isset( $email[0] ) || ! WP::is_email( $email[0] ) ) {
 				continue;
 			}
 
-			$data[] = $this->address_format( $email );
+			$data[] = $this->format_address( $email );
 		}
 
 		if ( ! empty( $data ) ) {
@@ -328,8 +328,8 @@ class Mailer extends MailerAbstract {
 			$filetype = str_replace( ';', '', trim( $attachment[4] ) );
 
 			$data[] = [
-				'Name'          => empty( $attachment[2] ) ? 'file-' . wp_hash( microtime() ) . '.' . $filetype : trim( $attachment[2] ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
-				'BinaryContent' => base64_encode( $file ),
+				'Name'          => empty( $attachment[2] ) ? 'file-' . wp_hash( microtime() ) . '.' . $filetype : trim( $attachment[2] ),
+				'BinaryContent' => base64_encode( $file ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 				'ContentType'   => $attachment[4],
 			];
 		}
@@ -452,28 +452,5 @@ class Mailer extends MailerAbstract {
 		}
 
 		return false;
-	}
-
-	/**
-	 * Prepare address param.
-	 *
-	 * @since 4.3.0
-	 *
-	 * @param array $address Address array.
-	 *
-	 * @return array
-	 */
-	private function address_format( $address ) {
-
-		$email = isset( $address[0] ) ? $address[0] : false;
-		$name  = isset( $address[1] ) ? $address[1] : false;
-
-		$result = $email;
-
-		if ( ! empty( $name ) ) {
-			$result = "{$name} <{$email}>";
-		}
-
-		return $result;
 	}
 }

@@ -2,7 +2,9 @@
 
 namespace WPMailSMTP\Pro\Emails\Logs;
 
+use WPMailSMTP\Helpers\EmailAddress;
 use WPMailSMTP\Pro\AdditionalConnections\AdditionalConnections;
+use WPMailSMTP\Queue\Email as QueueEmail;
 
 /**
  * Class Resend (emails resend functionality).
@@ -27,6 +29,50 @@ class Resend {
 
 		add_action( 'wp_ajax_wp_mail_smtp_resend_email', [ $this, 'resend_email_ajax_handler' ] );
 		add_action( 'wp_ajax_wp_mail_smtp_bulk_resend_emails', [ $this, 'bulk_resend_emails_ajax_handler' ] );
+
+		// The queue sends an email later, after the connection picked for the resend is gone.
+		add_action( 'wp_mail_smtp_queue_send_email_before', [ $this, 'apply_queued_email_connection' ] );
+		add_action( 'wp_mail_smtp_queue_send_email_after', [ $this, 'reset_queued_email_connection' ] );
+	}
+
+	/**
+	 * Send a queued resent email through the connection picked for the resend.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @param QueueEmail $email The queued email.
+	 */
+	public function apply_queued_email_connection( $email ) {
+
+		$connection_data = $email->get_connection_data();
+
+		if ( empty( $connection_data['connection_id'] ) ) {
+			return;
+		}
+
+		$connections_manager = wp_mail_smtp()->get_connections_manager();
+		$connection          = $connections_manager->get_connection( $connection_data['connection_id'], false );
+
+		if ( ! $connection ) {
+			return;
+		}
+
+		$connections_manager->set_mail_connection( $connection );
+		$connections_manager->set_mail_backup_connection( false );
+	}
+
+	/**
+	 * Reset the connection of a queued resent email, also when the email was not sent.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @param QueueEmail $email The queued email.
+	 */
+	public function reset_queued_email_connection( $email ) {
+
+		if ( ! empty( $email->get_connection_data()['connection_id'] ) ) {
+			wp_mail_smtp()->get_connections_manager()->reset_mail_connection();
+		}
 	}
 
 	/**
@@ -66,6 +112,8 @@ class Resend {
 		if ( $email->get_id() === 0 ) {
 			wp_send_json_error( esc_html__( 'Invalid email ID.', 'wp-mail-smtp-pro' ) );
 		}
+
+		wp_mail_smtp()->get_pro()->get_product_events()->track_email_resent( false );
 
 		$is_sent = $this->send_email( $email, $recipients, $connection );
 
@@ -111,6 +159,8 @@ class Resend {
 
 		$this->schedule_emails_send( $email_ids, $connection_id );
 
+		wp_mail_smtp()->get_pro()->get_product_events()->track_email_resent( true );
+
 		wp_send_json_success( esc_html__( 'Emails were added to the send queue. If these selected emails have their email content, they will be resent shortly.', 'wp-mail-smtp-pro' ) );
 	}
 
@@ -129,11 +179,12 @@ class Resend {
 
 		$emails = explode( ',', $emails );
 		$emails = array_map( 'trim', $emails );
-		$emails = array_map( 'sanitize_email', $emails );
 
-		foreach ( $emails as $email ) {
-			if ( ! is_email( $email ) ) {
-				$errors->add( 'invalid_email', $email );
+		foreach ( $emails as $index => $email ) {
+			$emails[ $index ] = EmailAddress::get_valid_ascii_email( $email );
+
+			if ( ! $emails[ $index ] ) {
+				$errors->add( 'invalid_email', sanitize_email( $email ) );
 			}
 		}
 

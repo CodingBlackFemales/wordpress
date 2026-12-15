@@ -3,6 +3,7 @@
 namespace WPMailSMTP\Pro\Emails\Logs\Reports;
 
 use WPMailSMTP\Helpers\Helpers;
+use WPMailSMTP\Helpers\UI;
 use WPMailSMTP\WP;
 use WPMailSMTP\Admin\Area;
 use WPMailSMTP\Admin\ParentPageAbstract;
@@ -370,14 +371,14 @@ class Admin extends EmailReportsTab {
 	private function display_reports_disabled() {
 
 		?>
-		<div class="wp-mail-smtp-reports-note">
+		<div class="wp-mail-smtp-reports-note" data-section="email_log_disabled_notice">
 			<h2><?php esc_html_e( 'Email Log Required', 'wp-mail-smtp-pro' ); ?></h2>
 			<p>
 				<?php
 				esc_html_e( 'Email Reports provide valuable insights by aggregating data from the Email Log, allowing you to measure the success of your emails.', 'wp-mail-smtp-pro' );
 				?>
 			</p>
-			<a href="<?php echo esc_url( wp_mail_smtp()->get_admin()->get_admin_page_url( Area::SLUG . '&tab=logs' ) ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-orange wp-mail-smtp-btn-md">
+			<a href="<?php echo esc_url( wp_mail_smtp()->get_admin()->get_admin_page_url( Area::SLUG . '&tab=logs' ) ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-orange wp-mail-smtp-btn-md" data-control="enable_email_log">
 				<?php esc_html_e( 'Enable Email Log', 'wp-mail-smtp-pro' ); ?>
 			</a>
 		</div>
@@ -412,22 +413,30 @@ class Admin extends EmailReportsTab {
 		);
 		?>
 
-		<div class="wp-mail-smtp-reports-note errored">
+		<div class="wp-mail-smtp-reports-note errored" data-section="missing_tables_notice">
 			<h2><?php esc_html_e( 'Email Reports are Not Installed Correctly', 'wp-mail-smtp-pro' ); ?></h2>
 			<p>
 				<?php
 				if ( ! empty( $error_message ) ) {
 					echo wp_kses(
-						sprintf( /* translators: %1$s - create missing tables link; %2$s - contact support link. */
-							__( 'WP Mail SMTP is using custom database tables for some of its features. In order to work properly, the custom tables should be created, and it seems they are missing. Please try to <a href="%1$s">create the missing DB tables by clicking on this link</a>. If this issue persists, please <a href="%2$s" target="_blank" rel="noopener noreferrer">contact our support</a> and provide the error message below:', 'wp-mail-smtp-pro' ),
+						sprintf(
+							UI::add_link_attributes(
+								/* translators: %1$s - create missing tables link; %2$s - contact support link. */
+								__( 'WP Mail SMTP is using custom database tables for some of its features. In order to work properly, the custom tables should be created, and it seems they are missing. Please try to <a href="%1$s">create the missing DB tables by clicking on this link</a>. If this issue persists, please <a href="%2$s" target="_blank" rel="noopener noreferrer">contact our support</a> and provide the error message below:', 'wp-mail-smtp-pro' ),
+								[
+									'%1$s' => 'create_missing_tables',
+									'%2$s' => 'contact_support',
+								]
+							),
 							esc_url( $create_missing_tables_url ),
 							esc_url( $contact_support_url )
 						),
 						[
 							'a' => [
-								'href'   => [],
-								'target' => [],
-								'rel'    => [],
+								'href'         => [],
+								'target'       => [],
+								'rel'          => [],
+								'data-control' => [],
 							],
 						]
 					);
@@ -435,16 +444,24 @@ class Admin extends EmailReportsTab {
 					echo '<code>' . esc_html( $error_message ) . '</code>';
 				} else {
 					echo wp_kses(
-						sprintf( /* translators: %1$s - create missing tables link; %2$s - contact support link. */
-							__( 'WP Mail SMTP is using custom database tables for some of its features. In order to work properly, the custom tables should be created, and it seems they are missing. Please try to <a href="%1$s">create the missing DB tables by clicking on this link</a>. If this issue persists, please <a href="%2$s" target="_blank" rel="noopener noreferrer">contact our support</a>.', 'wp-mail-smtp-pro' ),
+						sprintf(
+							UI::add_link_attributes(
+								/* translators: %1$s - create missing tables link; %2$s - contact support link. */
+								__( 'WP Mail SMTP is using custom database tables for some of its features. In order to work properly, the custom tables should be created, and it seems they are missing. Please try to <a href="%1$s">create the missing DB tables by clicking on this link</a>. If this issue persists, please <a href="%2$s" target="_blank" rel="noopener noreferrer">contact our support</a>.', 'wp-mail-smtp-pro' ),
+								[
+									'%1$s' => 'create_missing_tables',
+									'%2$s' => 'contact_support',
+								]
+							),
 							esc_url( $create_missing_tables_url ),
 							esc_url( $contact_support_url )
 						),
 						[
 							'a' => [
-								'href'   => [],
-								'target' => [],
-								'rel'    => [],
+								'href'         => [],
+								'target'       => [],
+								'rel'          => [],
+								'data-control' => [],
 							],
 						]
 					);

@@ -87,6 +87,15 @@ class SettingsTab extends PageAbstract {
 				</div>
 			</div>
 
+			<?php
+			/**
+			 * Fires after a page's section heading, before its settings.
+			 *
+			 * @since 4.10.0
+			 */
+			do_action( 'wp_mail_smtp_admin_pages_after_section_heading' ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
+			?>
+
 			<!-- Enable Log -->
 			<div id="wp-mail-smtp-setting-row-logs_enabled" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
 				<div class="wp-mail-smtp-setting-label">
@@ -342,7 +351,7 @@ class SettingsTab extends PageAbstract {
 		$provider->verify_subscription();
 
 		?>
-		<div id="wp-mail-smtp-setting-row-webhooks_status" class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-text wp-mail-smtp-clear">
+		<div id="wp-mail-smtp-setting-row-webhooks_status" data-section="webhooks" class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-text wp-mail-smtp-clear">
 			<div class="wp-mail-smtp-setting-label">
 				<label>
 					<?php esc_html_e( 'Webhooks Status', 'wp-mail-smtp-pro' ); ?>
@@ -364,7 +373,7 @@ class SettingsTab extends PageAbstract {
 						<?php endif; ?>
 					</p>
 					<br>
-					<button class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish js-wp-mail-smtp-webhooks-unsubscribe">
+					<button data-control="unsubscribe_webhooks" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish js-wp-mail-smtp-webhooks-unsubscribe">
 						<?php esc_html_e( 'Unsubscribe', 'wp-mail-smtp-pro' ); ?>
 					</button>
 				<?php elseif ( $provider->get_setup_status() === Webhooks::BROKEN_SETUP ) : ?>
@@ -383,7 +392,7 @@ class SettingsTab extends PageAbstract {
 						</li>
 					</ol>
 					<br>
-					<button class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish js-wp-mail-smtp-webhooks-subscribe">
+					<button data-control="subscribe_webhooks" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish js-wp-mail-smtp-webhooks-subscribe">
 						<?php esc_html_e( 'Resubscribe', 'wp-mail-smtp-pro' ); ?>
 					</button>
 				<?php elseif ( $provider->get_setup_status() === Webhooks::FAILED_SETUP ) : ?>
@@ -398,7 +407,7 @@ class SettingsTab extends PageAbstract {
 					<br><br>
 					<?php echo esc_html( get_option( Webhooks::SUBSCRIPTION_ERROR_OPTION_NAME ) ); ?>
 					<br><br>
-					<button class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish js-wp-mail-smtp-webhooks-subscribe">
+					<button data-control="subscribe_webhooks" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish js-wp-mail-smtp-webhooks-subscribe">
 						<?php esc_html_e( 'Subscribe', 'wp-mail-smtp-pro' ); ?>
 					</button>
 				<?php elseif ( $provider->get_setup_status() === Webhooks::MANUAL_SETUP ) : ?>
@@ -409,7 +418,7 @@ class SettingsTab extends PageAbstract {
 						?>
 					</p>
 					<br>
-					<button class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish js-wp-mail-smtp-webhooks-subscribe">
+					<button data-control="subscribe_webhooks" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish js-wp-mail-smtp-webhooks-subscribe">
 						<?php esc_html_e( 'Subscribe', 'wp-mail-smtp-pro' ); ?>
 					</button>
 				<?php endif; ?>

@@ -22,23 +22,13 @@ class Options extends OptionsAbstract {
 	const SLUG = 'zoho';
 
 	/**
-	 * The list of Zoho domains.
-	 * The region in which the user's Zoho Account Data resides.
-	 * (One of the valid domains hosted with Zoho)
+	 * Zoho region domains.
 	 *
-	 * @since 2.3.0
+	 * @since 4.10.3
 	 *
-	 * @var array
+	 * @var string[]
 	 */
-	private $zoho_domains = [
-		'com'    => 'United States (US)',
-		'eu'     => 'Europe (EU)',
-		'in'     => 'India (IN)',
-		'com.cn' => 'China (CN)',
-		'com.au' => 'Australia (AU)',
-		'jp'     => 'Japan (JP)',
-		'ca'     => 'Canada (CA)',
-	];
+	private const DOMAINS = [ 'com', 'eu', 'in', 'com.cn', 'com.au', 'jp', 'ca' ];
 
 	/**
 	 * Outlook Options constructor.
@@ -55,12 +45,20 @@ class Options extends OptionsAbstract {
 				'slug'        => self::SLUG,
 				'title'       => esc_html__( 'Zoho Mail', 'wp-mail-smtp-pro' ),
 				'description' => sprintf(
-					wp_kses( /* translators: %1$s - URL to Zoho Mail page, %2$s - URL to Zoho Mail documentation page on WP Mail SMTP. */
-						__( '<a href="%1$s" target="_blank" rel="noopener noreferrer">Zoho Mail</a> allows you to create secure email accounts for your business without providing your credit card details. It\'s easy to connect to Zoho Mail using its API. This allows you to send WordPress emails from your Zoho Mail address.<br><br>To get started, read our <a href="%2$s" target="_blank" rel="noopener noreferrer">Zoho Mail documentation</a>.', 'wp-mail-smtp-pro' ),
+					wp_kses(
+						UI::add_link_attributes(
+							/* translators: %1$s - URL to Zoho Mail page, %2$s - URL to Zoho Mail documentation page on WP Mail SMTP. */
+							__( '<a href="%1$s" target="_blank" rel="noopener noreferrer">Zoho Mail</a> allows you to create secure email accounts for your business without providing your credit card details. It\'s easy to connect to Zoho Mail using its API. This allows you to send WordPress emails from your Zoho Mail address.<br><br>To get started, read our <a href="%2$s" target="_blank" rel="noopener noreferrer">Zoho Mail documentation</a>.', 'wp-mail-smtp-pro' ),
+							[
+								'%1$s' => 'open_provider_site',
+								'%2$s' => 'open_doc',
+							]
+						),
 						[
 							'br' => [],
 							'a'  => [
 								'href'   => [],
+								'data-control' => [],
 								'rel'    => [],
 								'target' => [],
 							],
@@ -101,7 +99,7 @@ class Options extends OptionsAbstract {
 		?>
 
 		<!-- Domain / Region -->
-		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-domain"
+		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-domain" data-sub-section="domain"
 		     class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-text wp-mail-smtp-clear">
 			<div class="wp-mail-smtp-setting-label">
 				<label for="wp-mail-smtp-setting-<?php echo esc_attr( $this->get_slug() ); ?>-domain"><?php esc_html_e( 'Region', 'wp-mail-smtp-pro' ); ?></label>
@@ -111,7 +109,7 @@ class Options extends OptionsAbstract {
 					<?php echo $this->connection_options->is_const_defined( $this->get_slug(), 'domain' ) ? 'disabled' : ''; ?>
 					name="wp-mail-smtp[<?php echo esc_attr( $this->get_slug() ); ?>][domain]"
 					id="wp-mail-smtp-setting-<?php echo esc_attr( $this->get_slug() ); ?>-domain">
-					<?php foreach ( $this->zoho_domains as $key => $label ) : ?>
+					<?php foreach ( $this->get_zoho_domains_list() as $key => $label ) : ?>
 						<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $current_domain, $key ); ?>><?php echo esc_html( $label ); ?></option>
 					<?php endforeach; ?>
 				</select>
@@ -122,7 +120,7 @@ class Options extends OptionsAbstract {
 		</div>
 
 		<!-- Client ID -->
-		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-client_id"
+		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-client_id" data-sub-section="client_id"
 			class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-text wp-mail-smtp-clear">
 			<div class="wp-mail-smtp-setting-label">
 				<label for="wp-mail-smtp-setting-<?php echo esc_attr( $this->get_slug() ); ?>-client_id"><?php esc_html_e( 'Client ID', 'wp-mail-smtp-pro' ); ?></label>
@@ -137,7 +135,7 @@ class Options extends OptionsAbstract {
 		</div>
 
 		<!-- Client secret -->
-		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-client_secret"
+		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-client_secret" data-sub-section="client_secret"
 			class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-text wp-mail-smtp-clear">
 			<div class="wp-mail-smtp-setting-label">
 				<label for="wp-mail-smtp-setting-<?php echo esc_attr( $this->get_slug() ); ?>-client_secret"><?php esc_html_e( 'Client Secret', 'wp-mail-smtp-pro' ); ?></label>
@@ -177,10 +175,11 @@ class Options extends OptionsAbstract {
 					value="<?php echo esc_attr( Auth::get_plugin_auth_url() ); ?>"
 					id="wp-mail-smtp-setting-<?php echo esc_attr( $this->get_slug() ); ?>-client_redirect"
 				/>
-				<button type="button" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-grey wp-mail-smtp-setting-copy"
+				<button type="button" data-control="copy_redirect_url" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-grey wp-mail-smtp-setting-copy"
 					title="<?php esc_attr_e( 'Copy URL to clipboard', 'wp-mail-smtp-pro' ); ?>"
 					data-source_id="wp-mail-smtp-setting-<?php echo esc_attr( $this->get_slug() ); ?>-client_redirect">
-					<span class="dashicons dashicons-admin-page"></span>
+					<span class="dashicons dashicons-admin-page" aria-hidden="true"></span>
+					<span class="screen-reader-text"><?php esc_html_e( 'Copy URL to clipboard', 'wp-mail-smtp-pro' ); ?></span>
 				</button>
 				<p class="desc">
 					<?php esc_html_e( 'This is the page on your site that you will be redirected to after you have authenticated with Zoho Mail.', 'wp-mail-smtp-pro' ); ?>
@@ -191,7 +190,7 @@ class Options extends OptionsAbstract {
 		</div>
 
 		<!-- Auth users button -->
-		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-authorize"
+		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-authorize" data-sub-section="authorize"
 			class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-text wp-mail-smtp-clear">
 			<div class="wp-mail-smtp-setting-label">
 				<label><?php esc_html_e( 'Authorization', 'wp-mail-smtp-pro' ); ?></label>
@@ -221,7 +220,7 @@ class Options extends OptionsAbstract {
 
 			<?php if ( $auth->is_auth_required() ) : ?>
 
-				<a href="<?php echo esc_url( $auth->get_auth_url() ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-orange">
+				<a data-control="authorize_mailer" href="<?php echo esc_url( $auth->get_auth_url() ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-orange">
 					<?php esc_html_e( 'Allow plugin to send emails using your Zoho Mail account', 'wp-mail-smtp-pro' ); ?>
 				</a>
 				<p class="desc">
@@ -230,7 +229,7 @@ class Options extends OptionsAbstract {
 
 			<?php else : ?>
 
-				<a href="<?php echo esc_url( wp_nonce_url( ( new ConnectionSettings( $this->connection ) )->get_admin_page_url(), 'zoho_remove', 'zoho_remove_nonce' ) ); ?>#wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-authorize" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-red js-wp-mail-smtp-provider-remove">
+				<a data-control="disconnect_mailer" href="<?php echo esc_url( wp_nonce_url( ( new ConnectionSettings( $this->connection ) )->get_admin_page_url(), 'zoho_remove', 'zoho_remove_nonce' ) ); ?>#wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-authorize" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-red js-wp-mail-smtp-provider-remove">
 					<?php esc_html_e( 'Remove OAuth Connection', 'wp-mail-smtp-pro' ); ?>
 				</a>
 				<span class="connected-as">
@@ -297,6 +296,40 @@ class Options extends OptionsAbstract {
 	}
 
 	/**
+	 * Get a known Zoho region domain, falling back to 'com' for anything else.
+	 *
+	 * @since 4.10.3
+	 *
+	 * @param mixed $domain The domain to check.
+	 *
+	 * @return string
+	 */
+	public static function normalize_domain( $domain ) {
+
+		return in_array( $domain, self::DOMAINS, true ) ? $domain : 'com';
+	}
+
+	/**
+	 * Get the list of Zoho domains (the regions in which a Zoho account data can reside).
+	 *
+	 * @since 4.10.2
+	 *
+	 * @return array Domain suffix => translated region label.
+	 */
+	private function get_zoho_domains_list() {
+
+		return [
+			'com'    => esc_html__( 'United States (US)', 'wp-mail-smtp-pro' ),
+			'eu'     => esc_html__( 'Europe (EU)', 'wp-mail-smtp-pro' ),
+			'in'     => esc_html__( 'India (IN)', 'wp-mail-smtp-pro' ),
+			'com.cn' => esc_html__( 'China (CN)', 'wp-mail-smtp-pro' ),
+			'com.au' => esc_html__( 'Australia (AU)', 'wp-mail-smtp-pro' ),
+			'jp'     => esc_html__( 'Japan (JP)', 'wp-mail-smtp-pro' ),
+			'ca'     => esc_html__( 'Canada (CA)', 'wp-mail-smtp-pro' ),
+		];
+	}
+
+	/**
 	 * Get zoho domains in label/value pairs.
 	 *
 	 * @since 2.6.0
@@ -307,7 +340,7 @@ class Options extends OptionsAbstract {
 
 		$data = [];
 
-		foreach ( $this->zoho_domains as $value => $label ) {
+		foreach ( $this->get_zoho_domains_list() as $value => $label ) {
 			$data[] = [
 				'label' => $label,
 				'value' => $value,

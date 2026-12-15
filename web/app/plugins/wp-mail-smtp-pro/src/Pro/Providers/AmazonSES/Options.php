@@ -4,7 +4,7 @@ namespace WPMailSMTP\Pro\Providers\AmazonSES;
 
 use WP_Error;
 use WPMailSMTP\ConnectionInterface;
-use WPMailSMTP\Geo;
+use WPMailSMTP\Pro\Geo;
 use WPMailSMTP\Helpers\UI;
 use WPMailSMTP\Providers\OptionsAbstract;
 
@@ -40,10 +40,11 @@ class Options extends OptionsAbstract {
 				                 // phpcs:disable
 				                 sprintf(
 					                 wp_kses( /* translators: %s - WPMailSMTP.com URL. */
-						                 __( 'To get started, read our <a href="%s" target="_blank" rel="noopener noreferrer">Amazon SES documentation</a>.', 'wp-mail-smtp-pro' ),
+						                 UI::add_link_attributes( __( 'To get started, read our <a href="%s" target="_blank" rel="noopener noreferrer">Amazon SES documentation</a>.', 'wp-mail-smtp-pro' ), [ '%s' => 'open_doc' ] ),
 						                 array(
 							                 'a' => array(
 								                 'href'   => array(),
+								                 'data-control' => array(),
 								                 'rel'    => array(),
 								                 'target' => array(),
 							                 ),
@@ -97,7 +98,7 @@ class Options extends OptionsAbstract {
 		?>
 
 		<!-- Access Key ID -->
-		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-client_id"
+		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-client_id" data-sub-section="client_id"
 			class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-text wp-mail-smtp-clear">
 			<div class="wp-mail-smtp-setting-label">
 				<label for="wp-mail-smtp-setting-<?php echo esc_attr( $this->get_slug() ); ?>-client_id">
@@ -114,7 +115,7 @@ class Options extends OptionsAbstract {
 		</div>
 
 		<!-- Secret Access Key -->
-		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-client_secret"
+		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-client_secret" data-sub-section="client_secret"
 			class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-text wp-mail-smtp-clear">
 			<div class="wp-mail-smtp-setting-label">
 				<label for="wp-mail-smtp-setting-<?php echo esc_attr( $this->get_slug() ); ?>-client_secret">
@@ -145,17 +146,19 @@ class Options extends OptionsAbstract {
 			</div>
 		</div>
 
+		<?php $is_current_mailer = $this->get_slug() === $this->connection->get_mailer_slug(); ?>
+
 		<!-- Closest Region -->
-		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-region"
+		<div id="wp-mail-smtp-setting-row-<?php echo esc_attr( $this->get_slug() ); ?>-region" data-sub-section="region"
 			class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-text wp-mail-smtp-clear">
 			<div class="wp-mail-smtp-setting-label">
-				<label for="wp-mail-smtp-setting-<?php echo esc_attr( $this->get_slug() ); ?>-region">
+				<label<?php echo $is_current_mailer ? ' for="wp-mail-smtp-setting-' . esc_attr( $this->get_slug() ) . '-region"' : ''; ?>>
 					<?php esc_html_e( 'Closest Region', 'wp-mail-smtp-pro' ); ?>
 				</label>
 			</div>
 			<div class="wp-mail-smtp-setting-field">
 				<?php
-				if ( $this->get_slug() === $this->connection->get_mailer_slug() ) {
+				if ( $is_current_mailer ) {
 					$is_region_guessed = false;
 					$current_region    = Auth::prepare_region( $this->connection_options->get( $this->get_slug(), 'region' ) );
 
@@ -280,7 +283,7 @@ class Options extends OptionsAbstract {
 		<?php endif; ?>
 
 		<p>
-			<button type="button" title="<?php esc_attr_e( 'Add new SES identity', 'wp-mail-smtp-pro' ); ?>"
+			<button type="button" data-control="add_sender_identity" title="<?php esc_attr_e( 'Add new SES identity', 'wp-mail-smtp-pro' ); ?>"
 			   class="js-wp-mail-smtp-providers-<?php echo esc_attr( $this->get_slug() ); ?>-register-identity-modal-button wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish">
 				<?php esc_html_e( 'Add New', 'wp-mail-smtp-pro' ); ?>
 			</button>
@@ -363,7 +366,7 @@ class Options extends OptionsAbstract {
 	 */
 	private function get_closest_region() {
 
-		$site = Geo::get_location_by_ip( Geo::get_ip_by_domain( Geo::get_site_domain() ) );
+		$site = Geo::get_location_by_ip( Geo::get_ip_by_domain() );
 
 		if ( empty( $site ) ) {
 			return '';
@@ -459,14 +462,16 @@ class Options extends OptionsAbstract {
 					<div class="wp-mail-smtp-ses-dkim-records__row wp-mail-smtp-ses-dkim-records__row--record">
 						<div class="wp-mail-smtp-ses-dkim-records__col wp-mail-smtp-ses-dkim-records__col--record">
 							<input type="text" class="js-wp-mail-smtp-ses-dkim-records-input" value="<?php echo esc_attr( $record['name'] ); ?>" readonly="readonly"/>
-							<button class="js-wp-mail-smtp-ses-dkim-records-copy-btn">
-								<span class="dashicons dashicons-admin-page"></span>
+							<button type="button" class="js-wp-mail-smtp-ses-dkim-records-copy-btn">
+								<span class="dashicons dashicons-admin-page" aria-hidden="true"></span>
+								<span class="screen-reader-text"><?php esc_html_e( 'Copy record name to clipboard', 'wp-mail-smtp-pro' ); ?></span>
 							</button>
 						</div>
 						<div class="wp-mail-smtp-ses-dkim-records__col wp-mail-smtp-ses-dkim-records__col--record">
 							<input type="text" class="js-wp-mail-smtp-ses-dkim-records-input" value="<?php echo esc_attr( $record['value'] ); ?>" readonly="readonly"/>
-							<button class="js-wp-mail-smtp-ses-dkim-records-copy-btn">
-								<span class="dashicons dashicons-admin-page"></span>
+							<button type="button" class="js-wp-mail-smtp-ses-dkim-records-copy-btn">
+								<span class="dashicons dashicons-admin-page" aria-hidden="true"></span>
+								<span class="screen-reader-text"><?php esc_html_e( 'Copy record value to clipboard', 'wp-mail-smtp-pro' ); ?></span>
 							</button>
 						</div>
 					</div>
@@ -477,13 +482,14 @@ class Options extends OptionsAbstract {
 				<?php
 				printf(
 					wp_kses( /* translators: %s - URL to Amazon SES documentation. */
-						__( 'For information on how to add CNAME DNS records, <br><a href="%s" target="_blank" rel="noopener noreferrer">please refer to the Amazon SES documentation</a>.', 'wp-mail-smtp-pro' ),
+						UI::add_link_attributes( __( 'For information on how to add CNAME DNS records, <br><a href="%s" target="_blank" rel="noopener noreferrer">please refer to the Amazon SES documentation</a>.', 'wp-mail-smtp-pro' ), [ '%s' => 'open_doc' ] ),
 						[
 							'br' => true,
 							'a'  => [
 								'href'   => true,
 								'target' => true,
 								'rel'    => true,
+								'data-control' => true,
 							],
 						]
 					),
@@ -530,13 +536,14 @@ class Options extends OptionsAbstract {
 		$notice .= '<p>' .
 			sprintf(
 				wp_kses( /* translators: %s - URL to Amazon SES documentation. */
-					__( 'For information on how to add TXT DNS records, please <br><a href="%s" target="_blank" rel="noopener noreferrer">refer to the Amazon SES documentation</a>.', 'wp-mail-smtp-pro' ),
+					UI::add_link_attributes( __( 'For information on how to add TXT DNS records, please <br><a href="%s" target="_blank" rel="noopener noreferrer">refer to the Amazon SES documentation</a>.', 'wp-mail-smtp-pro' ), [ '%s' => 'open_doc' ] ),
 					[
 						'br' => true,
 						'a'  => [
 							'href'   => true,
 							'target' => true,
 							'rel'    => true,
+							'data-control' => true,
 						],
 					]
 				),

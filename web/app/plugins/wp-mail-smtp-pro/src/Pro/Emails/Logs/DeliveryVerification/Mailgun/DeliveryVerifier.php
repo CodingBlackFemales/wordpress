@@ -51,7 +51,7 @@ class DeliveryVerifier extends AbstractDeliveryVerifier {
 					'ascending'  => 'yes',
 					'limit'      => 10,
 					'pretty'     => 'yes',
-					'message-id' => trim( $this->get_email()->get_header( 'Message-ID' ), '<>' ),
+					'message-id' => $this->get_email()->get_message_id(),
 				],
 				$endpoint
 			),

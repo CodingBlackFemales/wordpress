@@ -81,7 +81,7 @@ class Handler implements HandlerInterface {
 			array_filter(
 				$connections,
 				function ( $connection ) {
-					return isset( $connection['send_to'] ) && is_email( $connection['send_to'] );
+					return isset( $connection['send_to'] ) && WP::is_email( $connection['send_to'] );
 				}
 			),
 			SORT_REGULAR
@@ -100,7 +100,8 @@ class Handler implements HandlerInterface {
 			'headers' => [
 				'Content-Type'  => 'application/json',
 				'X-Licence-Key' => wp_mail_smtp()->get_license_key(),
-				'X-Site-Domain' => wp_parse_url( WP::get_site_url(), PHP_URL_HOST ),
+				'X-Site-Domain' => wp_parse_url( wp_mail_smtp()->get_license_site_url()->get(), PHP_URL_HOST ),
+				'X-Site-Url'    => wp_mail_smtp()->get_license_site_url()->get(),
 			],
 			'user-agent' => Helpers::get_default_user_agent(),
 			'body'    => wp_json_encode(

@@ -14,6 +14,13 @@ use WPMailSMTP\Uploads;
 class Attachments {
 
 	/**
+	 * Queued attachments directory, relative to the WPMailSMTP upload directory.
+	 *
+	 * @since 4.11.0
+	 */
+	private const UPLOADS_SUBDIR = 'queue_attachments';
+
+	/**
 	 * Process a list of file attachments.
 	 *
 	 * @since 4.0.0
@@ -26,9 +33,9 @@ class Attachments {
 
 		$attachments = array_map(
 			function( $attachment ) {
-				[ $path, , $name, , , $is_string_attachment ] = $attachment;
+				[ $path, , , , , $is_string_attachment ] = $attachment;
 
-				$path = $this->process_attachment( $path, $name, $is_string_attachment );
+				$path = $this->process_attachment( $path, $is_string_attachment );
 
 				if ( ! empty( $path ) ) {
 					$attachment[0] = $path;
@@ -49,12 +56,11 @@ class Attachments {
 	 * @since 4.0.0
 	 *
 	 * @param string $path                 The path to obfuscate.
-	 * @param string $name                 The name of the file at $path.
 	 * @param bool   $is_string_attachment Whether this attachment is a string attachment.
 	 *
 	 * @return string|false New path of the attachment, or false for no path.
 	 */
-	private function process_attachment( $path, $name = '', $is_string_attachment = false ) {
+	private function process_attachment( $path, $is_string_attachment = false ) {
 
 		$file_content = $this->get_attachment_file_content( $path, $is_string_attachment );
 
@@ -62,12 +68,7 @@ class Attachments {
 			return false;
 		}
 
-		if ( ! $is_string_attachment && $name === '' ) {
-			$name = wp_basename( $path );
-		}
-
-		$name            = sanitize_file_name( $name );
-		$obfuscated_path = $this->store_file( $file_content, $name );
+		$obfuscated_path = $this->store_file( $file_content );
 
 		if ( empty( $obfuscated_path ) ) {
 			return $path;
@@ -104,41 +105,27 @@ class Attachments {
 	 *
 	 * @since 4.0.0
 	 *
-	 * @param string $file_content      The file's contents.
-	 * @param string $original_filename The original file's name.
+	 * @param string $file_content The file's contents.
 	 *
 	 * @return string The file's path.
 	 */
-	private function store_file( $file_content, $original_filename ) {
+	private function store_file( $file_content ) {
 
-		$uploads_directory = $this->get_uploads_directory();
+		// Queued attachments are private and only read from disk, so the folder denies all web access.
+		$uploads_directory = Uploads::upload_dir( self::UPLOADS_SUBDIR, true, true );
 
 		if ( is_wp_error( $uploads_directory ) ) {
 			return false;
 		}
 
-		if ( ! is_dir( $uploads_directory ) ) {
-			wp_mkdir_p( $uploads_directory );
+		$uploads_directory = trailingslashit( $uploads_directory['path'] );
 
-			// Check if the .htaccess exists in the root upload directory, if not - create it.
-			Uploads::create_upload_dir_htaccess_file();
-
-			// Check if the index.html exists in the directories, if not - create them.
-			Uploads::create_index_html_file( Uploads::upload_dir()['path'] );
-			Uploads::create_index_html_file( $uploads_directory );
-		}
-
-		$file_extension    = pathinfo( $original_filename, PATHINFO_EXTENSION );
-		$filename          = wp_unique_filename( $uploads_directory, wp_generate_password( 32, false, false ) . '.' . $file_extension );
-		$uploads_directory = trailingslashit( $uploads_directory );
-
-		if ( ! is_writeable( $uploads_directory ) ) {
-			return false;
-		}
+		// A fixed extension keeps attachment content from being executable; the original name and type travel with the email.
+		$filename = wp_unique_filename( $uploads_directory, wp_generate_password( 32, false, false ) . '.tmp' );
 
 		$upload_path = $uploads_directory . $filename;
 
-		if ( file_put_contents( $upload_path, $file_content ) !== false ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_read_file_put_contents
+		if ( file_put_contents( $upload_path, $file_content ) !== false ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 			return $upload_path;
 		}
 
@@ -218,7 +205,7 @@ class Attachments {
 		}
 
 		foreach ( $files as $file ) {
-			@unlink( $file );
+			wp_delete_file( $file );
 		}
 	}
 
@@ -231,12 +218,12 @@ class Attachments {
 	 */
 	private function get_uploads_directory() {
 
-		$uploads_directory = Uploads::upload_dir();
+		$uploads_directory = Uploads::upload_dir( self::UPLOADS_SUBDIR, false );
 
 		if ( is_wp_error( $uploads_directory ) ) {
 			return $uploads_directory;
 		}
 
-		return trailingslashit( trailingslashit( $uploads_directory['path'] ) . 'queue_attachments' );
+		return trailingslashit( $uploads_directory['path'] );
 	}
 }

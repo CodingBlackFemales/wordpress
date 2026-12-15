@@ -126,7 +126,7 @@ class Attachment {
 
 		if ( empty( $existing_attachment ) ) {
 			$this->path = $this->store_file( $original_attachment_content, $original_attachment_name );
-			$this->id   = $this->create( $this->path, $this->hash );
+			$this->id   = ! empty( $this->path ) ? $this->create( $this->path, $this->hash ) : false;
 		} else {
 			$this->path = $existing_attachment['path'];
 			$this->id   = $existing_attachment['id'];
@@ -262,17 +262,16 @@ class Attachment {
 
 		$this->folder_name = sanitize_key( uniqid() );
 
-		$upload_folder = Attachments::get_root_uploads_directory() . $this->folder_name;
+		$attachments_dir = Uploads::upload_dir( 'attachments' );
 
-		if ( ! is_dir( $upload_folder ) ) {
-			wp_mkdir_p( $upload_folder );
+		if ( is_wp_error( $attachments_dir ) ) {
+			return false;
+		}
 
-			// Check if the .htaccess exists in the root upload directory, if not - create it.
-			Uploads::create_upload_dir_htaccess_file();
+		$upload_folder = trailingslashit( $attachments_dir['path'] ) . $this->folder_name;
 
-			// Check if the index.html exists in the directories, if not - create them.
-			Uploads::create_index_html_file( Uploads::upload_dir()['path'] );
-			Uploads::create_index_html_file( Attachments::get_root_uploads_directory() );
+		if ( ! wp_mkdir_p( $upload_folder ) ) {
+			return false;
 		}
 
 		$file_extension = pathinfo( $original_filename, PATHINFO_EXTENSION );
@@ -439,6 +438,10 @@ class Attachment {
 
 		$upload_folder = Attachments::get_root_uploads_directory();
 
+		if ( empty( $upload_folder ) ) {
+			return '';
+		}
+
 		return trailingslashit( $upload_folder . sanitize_key( $folder ) ) . sanitize_file_name( $filename );
 	}
 
@@ -455,6 +458,10 @@ class Attachment {
 	private function build_attachment_url( $folder, $filename ) {
 
 		$upload_folder_url = Attachments::get_root_uploads_url();
+
+		if ( empty( $upload_folder_url ) ) {
+			return '';
+		}
 
 		return trailingslashit( $upload_folder_url . sanitize_key( $folder ) ) . sanitize_file_name( $filename );
 	}

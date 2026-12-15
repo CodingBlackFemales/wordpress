@@ -230,7 +230,7 @@ class Mailer extends MailerAbstract {
 
 		$credentials = $this->connection_options->get( 'gmail', 'one_click_setup_credentials' );
 
-		$debug[] = '<strong>Key/Token:</strong> ' . ( ! empty( $credentials['key'] ) && ! empty( $credentials['token'] ) ? 'Yes' : 'No' );
+		$debug[] = '<strong>' . esc_html__( 'Key/Token:', 'wp-mail-smtp-pro' ) . '</strong> ' . ( ! empty( $credentials['key'] ) && ! empty( $credentials['token'] ) ? esc_html__( 'Yes', 'wp-mail-smtp-pro' ) : esc_html__( 'No', 'wp-mail-smtp-pro' ) );
 
 		return implode( '<br>', $debug );
 	}

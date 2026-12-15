@@ -207,9 +207,13 @@ class Attachments {
 	 */
 	public static function get_root_uploads_directory() {
 
-		$upload_directory = Uploads::upload_dir();
+		$attachments_dir = Uploads::upload_dir( 'attachments', false );
 
-		return trailingslashit( trailingslashit( $upload_directory['path'] ) . 'attachments' );
+		if ( is_wp_error( $attachments_dir ) ) {
+			return '';
+		}
+
+		return trailingslashit( $attachments_dir['path'] );
 	}
 
 	/**
@@ -221,9 +225,13 @@ class Attachments {
 	 */
 	public static function get_root_uploads_url() {
 
-		$upload_directory = Uploads::upload_dir();
+		$attachments_dir = Uploads::upload_dir( 'attachments', false );
 
-		return trailingslashit( trailingslashit( $upload_directory['url'] ) . 'attachments' );
+		if ( is_wp_error( $attachments_dir ) ) {
+			return '';
+		}
+
+		return trailingslashit( $attachments_dir['url'] );
 	}
 
 	/**
