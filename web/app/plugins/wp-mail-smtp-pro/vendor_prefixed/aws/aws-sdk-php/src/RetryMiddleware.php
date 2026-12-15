@@ -110,10 +110,10 @@ class RetryMiddleware
         if ($error->isConnectionError()) {
             return \true;
         }
-        if (isset($errorCodes[$error->getAwsErrorCode()])) {
+        if (isset($errorCodes[(string) $error->getAwsErrorCode()])) {
             return \true;
         }
-        if (isset($statusCodes[$error->getStatusCode()])) {
+        if (isset($statusCodes[(string) $error->getStatusCode()])) {
             return \true;
         }
         if (\count($retryCurlErrors) && ($previous = $error->getPrevious()) && $previous instanceof RequestException) {

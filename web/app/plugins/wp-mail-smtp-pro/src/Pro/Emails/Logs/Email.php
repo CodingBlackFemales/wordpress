@@ -583,7 +583,7 @@ class Email {
 		$date     = false;
 
 		if ( ! empty( $this->date_sent ) ) {
-			$date_sent_string = is_a( $this->date_sent, DateTime::class ) ? $this->date_sent->format( WP::datetime_mysql_format() ) : $this->date_sent;
+			$date_sent_string = $this->date_sent instanceof DateTime ? $this->date_sent->format( WP::datetime_mysql_format() ) : $this->date_sent;
 			$date             = DateTime::createFromFormat( WP::datetime_mysql_format(), $date_sent_string, $timezone );
 		}
 
@@ -688,9 +688,10 @@ class Email {
 
 		$content_type_header = $this->get_header( 'Content-Type' );
 
-		list( , $charset_content ) = explode( ';', $content_type_header );
-		if ( false !== stripos( $charset_content, 'charset=' ) ) {
-			$charset = trim( str_replace( array( 'charset=', '"' ), '', $charset_content ) );
+		$content_type_parts = explode( ';', $content_type_header );
+
+		if ( isset( $content_type_parts[1] ) && stripos( $content_type_parts[1], 'charset=' ) !== false ) {
+			$charset = trim( str_replace( [ 'charset=', '"' ], '', $content_type_parts[1] ) );
 		}
 
 		return $charset;

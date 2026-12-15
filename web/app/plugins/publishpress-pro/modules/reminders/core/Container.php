@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPress\Reminders\
  * @author      PublishPress <help@publishpress.com>
@@ -14,7 +15,4 @@ defined('ABSPATH') or die('No direct script access allowed.');
 /**
  * Class Container
  */
-class Container extends \PublishPress\Pimple\Container
-{
-
-}
+class Container extends \PublishPress\Pimple\Container {}

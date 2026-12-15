@@ -2,7 +2,7 @@
 
 namespace WPMailSMTP\Pro\Providers\Gmail\Api;
 
-use WPMailSMTP\Geo;
+use WPMailSMTP\Pro\Geo;
 use WP_Error;
 use WPMailSMTP\Helpers\Helpers;
 

@@ -136,7 +136,7 @@ class Mailer extends MailerAbstract {
 	 */
 	public function set_from( $email, $name = '' ) {
 
-		if ( ! filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
+		if ( ! WP::is_email( $email ) ) {
 			return;
 		}
 
@@ -186,7 +186,7 @@ class Mailer extends MailerAbstract {
 				$addr   = isset( $email[0] ) ? $email[0] : false;
 				$name   = isset( $email[1] ) ? $email[1] : false;
 
-				if ( ! filter_var( $addr, FILTER_VALIDATE_EMAIL ) ) {
+				if ( ! WP::is_email( $addr ) ) {
 					continue;
 				}
 
@@ -226,7 +226,7 @@ class Mailer extends MailerAbstract {
 
 		$first_email = reset( $emails );
 
-		if ( ! isset( $first_email[0] ) || ! filter_var( $first_email[0], FILTER_VALIDATE_EMAIL ) ) {
+		if ( ! isset( $first_email[0] ) || ! WP::is_email( $first_email[0] ) ) {
 			return;
 		}
 
@@ -521,7 +521,7 @@ class Mailer extends MailerAbstract {
 
 		$mailersend = $this->connection_options->get_group( $this->mailer );
 
-		$text[] = '<strong>Api Key:</strong> ' . ( ! empty( $mailersend['api_key'] ) ? 'Yes' : 'No' );
+		$text[] = '<strong>' . esc_html__( 'API Key:', 'wp-mail-smtp' ) . '</strong> ' . ( ! empty( $mailersend['api_key'] ) ? esc_html__( 'Yes', 'wp-mail-smtp' ) : esc_html__( 'No', 'wp-mail-smtp' ) );
 
 		return implode( '<br>', $text );
 	}

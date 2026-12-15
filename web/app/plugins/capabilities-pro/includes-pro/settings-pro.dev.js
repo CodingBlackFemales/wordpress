@@ -8,7 +8,7 @@ jQuery(document).ready(function ($) {
         ppCapabilitiesHideSpinners();
 
         var msg = '';
-        var captions = jQuery.parseJSON(ppCapabilitiesSettings.keyStatus.replace(/&quot;/g, '"'));
+        var captions = JSON.parse(ppCapabilitiesSettings.keyStatus.replace(/&quot;/g, '"'));
 
         if (typeof data != 'object' || typeof data['license'] == 'undefined') {
             msg = ppCapabilitiesSettings.errCaption;
@@ -58,7 +58,7 @@ jQuery(document).ready(function ($) {
     }
 
     // click handlers for activate / deactivate button
-    $('.publishpress-caps-manage #activation-button').bind('click', function (e) {
+    $('.publishpress-caps-manage #activation-button').on('click', function (e) {
         $(this).closest('td').find('.waiting').show();
         $(this).prop('disabled', true);
 
@@ -76,7 +76,7 @@ jQuery(document).ready(function ($) {
                 error: ppCapabilitiesAjaxConnectFailure
             });
         } else {
-            var key = jQuery.trim($(".publishpress-caps-manage #edd_key").val());
+            var key = String($(".publishpress-caps-manage #edd_key").val() || '').trim();
 
             if (!key) {
                 $(".publishpress-caps-manage #activation-status").html(ppCapabilitiesSettings.noEntryCaption);

@@ -1,7 +1,9 @@
 <?php
+defined('ABSPATH') || exit;
 
 class RevisionaryCompat {
     private $saved_meta_keys = [];
+    private $comparison_meta_limited = false;
     private $rest_buffer_controller = [];
     private $rest_method = '';
     private $rest_params = false;
@@ -12,11 +14,20 @@ class RevisionaryCompat {
     private $post_revision_fields = [];
     private $field_revision_created = [];
     private $creating_field_revision = false;
+    private $copying_postmeta = [];
+    private $copying_post_insert = 0;
+    private $duplicate_archive_pending_meta = '_rvy_duplicate_field_archive_pending';
 
     function __construct() {
+        require_once __DIR__ . '/compat/SiteGround.php';
+        RevisionarySiteGround::init();
         require_once __DIR__ . '/visual-compare-fields/BuilderCompare.php';
+        require_once __DIR__ . '/compat/BuilderWorkflow.php';
+        require_once __DIR__ . '/compat/AvadaIntegration.php';
+        RevisionaryAvadaIntegration::init();
+        RevisionaryBuilderWorkflow::init();
         add_action('after_setup_theme', ['RevisionaryBuilderCompare', 'init'], 100);
-        add_action('init', ['RevisionaryBuilderCompare', 'init'], 2);
+        add_action('init', ['RevisionaryBuilderCompare', 'init'], 20);
 
         add_action('wp_ajax_revisionary_update_ignored_meta_fields', [$this, 'ajaxUpdateIgnoredMetaFields']);
         add_action('revisionary_option_ui_visual_compare_options', [$this, 'ignoredMetaFieldsSettingsUI']);
@@ -36,16 +47,17 @@ class RevisionaryCompat {
 
         add_filter('visual_post_compare_script_dependencies', [$this, 'fltVisualCompareScriptDependencies']);
 
-        if (defined('FL_BUILDER_VERSION')) {
+        if (defined('FL_BUILDER_VERSION') && !rvy_get_option('permissions_compat_mode')) {
             add_action('rvy_init', function($revisionary) {
                 require_once(dirname(__FILE__).'/compat/beaver-builder.php');
                 new RevisionaryBeaverBuilder();
             });
 			
 			add_action('fl_builder_after_save_layout', [$this, 'flt_after_save_layout'], 10, 4);
+			add_action('fl_builder_after_save_draft', [$this, 'act_after_save_beaver_draft'], 10, 2);
         }
 
-        if (defined('ET_BUILDER_PLUGIN_VERSION') || (false !== stripos(get_template(), 'divi'))) {
+        if (!rvy_get_option('permissions_compat_mode') && (defined('ET_BUILDER_PLUGIN_VERSION') || (false !== stripos(get_template(), 'divi')))) {
             add_filter('et_builder_should_load_framework',
                 function($load) {
                     if (!empty($_REQUEST['action']) && ('revise' == $_REQUEST['action'])) {         //phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -76,7 +88,7 @@ class RevisionaryCompat {
             );
         }
 
-        if (defined('ELEMENTOR_VERSION') && !defined('RVY_DISABLE_ELEMENTOR_INTEGRATION')) {
+        if (defined('ELEMENTOR_VERSION') && !defined('RVY_DISABLE_ELEMENTOR_INTEGRATION') && !rvy_get_option('permissions_compat_mode')) {
             require_once(dirname(__FILE__).'/compat/elementor.php');
             new RevisionaryElementor();
         }
@@ -105,6 +117,11 @@ class RevisionaryCompat {
         add_filter('add_post_metadata', [$this, 'fltCreateFieldRevision'], 10, 5);
         add_filter('update_post_metadata', [$this, 'fltCreateFieldRevision'], 10, 5);
         add_filter('delete_post_metadata', [$this, 'fltCreateFieldRevision'], 10, 5);
+        add_action('revisionary_pre_copy_postmeta', [$this, 'beginPostmetaCopy'], 1, 3);
+        add_action('revisionary_post_copy_postmeta', [$this, 'endPostmetaCopy'], 100, 3);
+        add_action('revisionary_pre_copy_post_insert', [$this, 'beginPostInsertCopy'], 1, 2);
+        add_action('revisionary_post_copy_post_insert', [$this, 'endPostInsertCopy'], 100, 3);
+        add_action('save_post', [$this, 'clearDuplicateArchivePending'], PHP_INT_MAX, 3);
 
         // WooCommerce (Product Variations)
         if (class_exists('WooCommerce')) {
@@ -277,9 +294,12 @@ class RevisionaryCompat {
         global $revisionary;
 
         if (null !== $check
+        || !empty($this->copying_postmeta[$post_id])
+        || $this->copying_post_insert
+        || get_post_meta($post_id, $this->duplicate_archive_pending_meta, true)
         || $this->creating_field_revision
         || !empty($this->field_revision_created[$post_id])
-        || $this->isFrontEndPageView()
+        || $this->isReadOnlyPageView($post_id)
         ) {
             return $check;
         }
@@ -297,6 +317,7 @@ class RevisionaryCompat {
             if (!$post instanceof WP_Post
             || rvy_in_revision_workflow($post)
             || !is_user_logged_in()
+            || !rvy_can_read_post($post_id)
             || !current_user_can('edit_post', $post_id)
             || (defined('DOING_CRON') && DOING_CRON)
             || empty($revisionary->enabled_post_types_archive[$post->post_type])
@@ -326,19 +347,28 @@ class RevisionaryCompat {
         return $check;
     }
 
-    // Page builders and themes (e.g. Divi) update cache meta while rendering a page. Those writes are not edits,
-    // and the resulting revision insert fires save_post handlers which may purge the page's generated CSS mid-request.
-    private function isFrontEndPageView() {
-        if (is_admin() || wp_doing_ajax() || wp_doing_cron()
-        || (defined('REST_REQUEST') && REST_REQUEST)
-        || (defined('WP_CLI') && WP_CLI)
-        ) {
+    // Rendering can initialize field or cache metadata without a user edit.
+    // Keep frontend renders and read-only duplicate editor loads out of history.
+    private function isReadOnlyPageView($post_id) {
+        if (wp_doing_cron() || (defined('WP_CLI') && WP_CLI)) {
             return false;
         }
 
         $method = !empty($_SERVER['REQUEST_METHOD']) ? strtoupper(sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD']))) : '';
 
-        return in_array($method, ['GET', 'HEAD'], true);
+        if (!in_array($method, ['GET', 'HEAD'], true)) {
+            return false;
+        }
+
+        // The pending marker is cleared by the duplicate's first save (often
+        // publication). Reopening its editor can still initialize plugin fields
+        // afterward; those read-only writes must not create additional history.
+        if (get_post_meta($post_id, '_rvy_source_post_id', true)) {
+            return true;
+        }
+
+        return !is_admin() && !wp_doing_ajax()
+            && !(defined('REST_REQUEST') && REST_REQUEST);
     }
 
     private function putFieldRevision($post) {
@@ -413,6 +443,42 @@ class RevisionaryCompat {
         return false;
     }
 
+    /** Suppress meta-only history while the plugin is copying a post or revision. */
+    function beginPostmetaCopy($from_post, $to_post_id, $args = []) {
+        $to_post_id = (int) $to_post_id;
+        if ($to_post_id) {
+            $this->copying_postmeta[$to_post_id] = ($this->copying_postmeta[$to_post_id] ?? 0) + 1;
+        }
+    }
+
+    /** Suppress field history while the new duplicate is being initialized by wp_insert_post callbacks. */
+    function beginPostInsertCopy($source_post_id, $data = []) {
+        $this->copying_post_insert++;
+    }
+
+    function endPostInsertCopy($source_post_id, $copy_id = 0, $data = []) {
+        $this->copying_post_insert = max(0, $this->copying_post_insert - 1);
+    }
+
+    /** Ignore editor initialization writes on a duplicate until its first actual post update. */
+    function clearDuplicateArchivePending($post_id, $post, $update) {
+        if (!$update || !($post instanceof WP_Post) || rvy_in_revision_workflow($post)) {
+            return;
+        }
+
+        delete_post_meta($post_id, $this->duplicate_archive_pending_meta);
+    }
+
+    function endPostmetaCopy($from_post, $to_post_id, $args = []) {
+        $to_post_id = (int) $to_post_id;
+        if (empty($this->copying_postmeta[$to_post_id])) { return; }
+        if (1 === $this->copying_postmeta[$to_post_id]) {
+            unset($this->copying_postmeta[$to_post_id]);
+        } else {
+            $this->copying_postmeta[$to_post_id]--;
+        }
+    }
+
     function actArchivePostMeta($revision_id, $post_id) {
         global $revisionary;
 
@@ -444,12 +510,25 @@ class RevisionaryCompat {
     }
 
     function fltVisualCompareScriptDependencies($dependencies) {
+        // The bundled JSON filenames hash paths relative to the Free plugin root.
+        add_filter('load_script_textdomain_relative_path', [$this, 'fltVisualCompareTranslationPath']);
+
         $handle = $this->registerVisualCompareFieldsScript();
         $this->localizeIgnoredMetaFieldsScript($handle);
         $this->enqueueVisualCompareFieldsStyle();
 
         $dependencies[] = $handle;
         return array_values(array_unique($dependencies));
+    }
+
+    public function fltVisualCompareTranslationPath($relative) {
+        $prefix = 'lib/vendor/publishpress/publishpress-revisions/';
+        $script = 'includes/visual-post-compare/visual-post-compare-standalone';
+        if (in_array($relative, [$prefix . $script . '.js', $prefix . $script . '.dev.js'], true)) {
+            return substr($relative, strlen($prefix));
+        }
+
+        return $relative;
     }
 
     private function registerVisualCompareFieldsScript() {
@@ -467,7 +546,7 @@ class RevisionaryCompat {
         );
 
         if (function_exists('wp_set_script_translations')) {
-            wp_set_script_translations($handle, 'revisionary', REVISIONARY_PRO_ABSPATH . '/languages');
+            wp_set_script_translations($handle, 'revisionary-pro', REVISIONARY_PRO_ABSPATH . '/languages');
         }
 
         return $handle;
@@ -618,53 +697,47 @@ class RevisionaryCompat {
         return $result;
     }
 
+    /** Read authorized current-user or site-wide comparison preferences. */
+    public function comparisonPreferences($list_type) {
+        if (!in_array($list_type, ['ignored', 'suppressed'], true)
+            || ('suppressed' === $list_type ? !$this->canSuppressMetaFields() : !$this->canManageIgnoredMetaFields())) {
+            return new WP_Error('revisionary_comparison_denied', __('You cannot manage these comparison preferences.', 'revisionary-pro'));
+        }
+        $key = 'suppressed' === $list_type ? 'rvy_compare_suppressed_field_catalog' : 'rvy_compare_ignored_field_catalog';
+        return ['listType' => $list_type, 'ignoredFields' => 'suppressed' === $list_type ? $this->suppressedMetaFields() : $this->ignoredMetaFields(),
+            'providers' => $this->sanitizeIgnoredFieldProviders('suppressed' === $list_type ? get_option($key, []) : get_user_meta(get_current_user_id(), $key, true))];
+    }
+
+    /** Persist sanitized field identifiers/catalog labels; field values are never stored here. */
+    public function saveComparisonPreferences($list_type, $operation, array $fields, array $providers = []) {
+        $current = $this->comparisonPreferences($list_type);
+        if (is_wp_error($current)) { return $current; }
+        if (!in_array($operation, ['add', 'replace'], true)) { return new WP_Error('revisionary_comparison_invalid', __('Unknown comparison operation.', 'revisionary-pro')); }
+        $fields = array_values(array_unique(array_filter(array_map('sanitize_text_field', $fields))));
+        $fields = $operation === 'replace' ? $fields : array_values(array_unique(array_merge($current['ignoredFields'], $fields)));
+        $catalog = $this->mergeIgnoredFieldCatalog($current['providers'], $this->sanitizeIgnoredFieldProviders($providers), $fields);
+        $catalog_key = 'suppressed' === $list_type ? 'rvy_compare_suppressed_field_catalog' : 'rvy_compare_ignored_field_catalog';
+        if ('suppressed' === $list_type) {
+            update_option('rvy_compare_suppress_meta_fields', $fields, false);
+            update_option($catalog_key, $catalog, false);
+        } else {
+            update_user_meta(get_current_user_id(), 'rvy_compare_ignore_meta_fields', $fields);
+            update_user_meta(get_current_user_id(), $catalog_key, $catalog);
+        }
+        $saved = $this->comparisonPreferences($list_type);
+        return !is_wp_error($saved) && $saved['ignoredFields'] === $fields && $saved['providers'] === $catalog
+            ? $saved + ['count' => count($fields)] : new WP_Error('revisionary_comparison_unconfirmed', __('Comparison preference saving could not be confirmed. Read them again.', 'revisionary-pro'));
+    }
+
     public function ajaxUpdateIgnoredMetaFields() {
         check_ajax_referer('revisionary_compare_ignore_meta_fields', 'nonce');
-		$list_type = !empty($_POST['listType']) && 'suppressed' === sanitize_key(wp_unslash($_POST['listType'])) ? 'suppressed' : 'ignored';
-		$can_update = 'suppressed' === $list_type ? $this->canSuppressMetaFields() : $this->canManageIgnoredMetaFields();
-        if (!$can_update) {
-			$message = 'suppressed' === $list_type
-				? esc_html__('You are not allowed to suppress comparison fields.', 'revisionary-pro')
-				: esc_html__('You are not allowed to change ignored fields.', 'revisionary-pro');
-            wp_send_json_error(['message' => $message], 403);
-        }
-
+        $list_type = !empty($_POST['listType']) && 'suppressed' === sanitize_key(wp_unslash($_POST['listType'])) ? 'suppressed' : 'ignored';
         $operation = !empty($_POST['operation']) ? sanitize_key(wp_unslash($_POST['operation'])) : 'add';
-        $posted_fields = isset($_POST['fields']) ? (array) wp_unslash($_POST['fields']) : [];                           // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-        $posted_fields = array_values(array_unique(array_filter(array_map('sanitize_text_field', $posted_fields))));
-		$current_fields = 'suppressed' === $list_type ? $this->suppressedMetaFields() : $this->ignoredMetaFields();
-        $ignored_fields = 'replace' === $operation
-            ? $posted_fields
-            : array_values(array_unique(array_merge($current_fields, $posted_fields)));
-
-        $providers = [];
-        if (!empty($_POST['providers'])) {
-            $decoded = json_decode(wp_unslash($_POST['providers']), true);                                              // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-            if (is_array($decoded)) {
-                $providers = $this->sanitizeIgnoredFieldProviders($decoded);
-            }
-        }
-		$catalog_key = 'suppressed' === $list_type ? 'rvy_compare_suppressed_field_catalog' : 'rvy_compare_ignored_field_catalog';
-		$stored_catalog = 'suppressed' === $list_type
-			? get_option($catalog_key, [])
-			: get_user_meta(get_current_user_id(), $catalog_key, true);
-        $catalog = $this->sanitizeIgnoredFieldProviders($stored_catalog);
-        $catalog = $this->mergeIgnoredFieldCatalog($catalog, $providers, $ignored_fields);
-
-		if ('suppressed' === $list_type) {
-			update_option('rvy_compare_suppress_meta_fields', $ignored_fields, false);
-			update_option($catalog_key, $catalog, false);
-		} else {
-			update_user_meta(get_current_user_id(), 'rvy_compare_ignore_meta_fields', $ignored_fields);
-			update_user_meta(get_current_user_id(), $catalog_key, $catalog);
-		}
-
-        wp_send_json_success([
-			'listType' => $list_type,
-            'ignoredFields' => $ignored_fields,
-            'count' => count($ignored_fields),
-            'providers' => $catalog,
-        ]);
+        $fields = isset($_POST['fields']) ? (array) wp_unslash($_POST['fields']) : [];                          // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        $providers = !empty($_POST['providers']) ? json_decode(wp_unslash($_POST['providers']), true) : [];     // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        $result = $this->saveComparisonPreferences($list_type, $operation, $fields, is_array($providers) ? $providers : []);
+        if (is_wp_error($result)) { wp_send_json_error(['message' => $result->get_error_message()], 403); }
+        wp_send_json_success($result);
     }
 
     public function enqueueIgnoredMetaFieldsSettings($hook_suffix = '') {
@@ -813,32 +886,25 @@ class RevisionaryCompat {
         <?php
     }
 	
-	function flt_after_save_layout( $post_id, $publish, $data, $settings ) {
-		// Beaver Builder passes the publish intent to this hook. Do not infer it
-		// from request payload details, which vary between builder versions.
-		if ( !$publish || !rvy_in_revision_workflow($post_id) ) {
+	function act_after_save_beaver_draft($post_id, $post_status) {
+		// Beaver commits draft posts in save_draft(), but leaves pending posts
+		// with only its private layout buffer changed. Update must save the
+		// workflow revision itself, without submitting or approving it.
+		if (false !== strpos($post_status, 'draft') || !rvy_in_revision_workflow($post_id)
+			|| !current_user_can('edit_post', $post_id)) {
 			return;
 		}
-
-		$post = get_post($post_id);
-
-		if ( !$post ) {
-			return;
-		}
-
-		// Revisionary's workflow actions perform the authoritative capability checks.
-		switch ($post->post_mime_type) {
-				case 'draft-revision' :
-					require_once(dirname(REVISIONARY_FILE).'/admin/revision-action_rvy.php');	
-					rvy_revision_submit($post_id);
-					break;
-	
-				case 'pending-revision' :
-					require_once( dirname(REVISIONARY_FILE).'/admin/revision-action_rvy.php');	
-					rvy_revision_approve($post_id);
-					break;
-		}
+		FLBuilderModel::save_layout(false);
 	}
+
+	function flt_after_save_layout( $post_id, $publish, $data, $settings ) {
+        // Beaver's authenticated native save owns the transition. Complete it
+        // before its response can cause the browser to leave the builder.
+        if (class_exists('RevisionaryBeaverBuilder')) {
+            RevisionaryBeaverBuilder::completeWorkflowSave($post_id, $publish);
+        }
+    }
+
 
     function bufferPolylangData($post_id) {
         $this->polylang_descripts = [];
@@ -964,6 +1030,26 @@ class RevisionaryCompat {
         return array_merge($extra_fields, array_fill_keys(array_keys($acf_to), true));
     }
 
+    /**
+     * Bulk metadata reads may contain serialized storage values. Decode legacy
+     * arrays without ever constructing an application object or calling its hooks.
+     */
+    private function decodeComparisonMeta($value) {
+        if (!is_string($value) || !is_serialized($value)) {
+            return $value;
+        }
+        if (strlen($value) > 1048576) {
+            $this->comparison_meta_limited = true;
+            return null;
+        }
+        $decoded = @unserialize(trim($value), ['allowed_classes' => false, 'max_depth' => 32]); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize -- Decode legacy metadata with allowed_classes false and bounded max_depth; no application objects are instantiated.
+        if (false === $decoded && 'b:0;' !== trim($value)) {
+            $this->comparison_meta_limited = true;
+            return null;
+        }
+        return $decoded;
+    }
+
     function flt_revision_diff_ui($return, $compare_from, $compare_to, $args) {
         if (!is_array($args)) {
             return $return;
@@ -1001,6 +1087,7 @@ class RevisionaryCompat {
         )));
 
         foreach($extra_fields as $field => $name) {
+            $this->comparison_meta_limited = false;
             if ($skip_meta_prefixes = apply_filters('revisionary_unrevisioned_prefixes', [], $compare_to)) {
                 foreach($skip_meta_prefixes as $prefix) {
                     if (0 === strpos($field, $prefix)) {
@@ -1014,13 +1101,13 @@ class RevisionaryCompat {
             }
 
             $content_to = (isset($to_meta[$field])) ? $to_meta[$field] : '';
-		    $content_to = maybe_unserialize($content_to);
+		    $content_to = $this->decodeComparisonMeta($content_to);
 
 		    // ===== TO META =====
             if (is_array($content_to)) {
                 $any_nonscalar = false;
                 foreach($content_to as $k => $subval) {
-				  $subval = maybe_unserialize($subval);
+				  $subval = $this->decodeComparisonMeta($subval);
 				  
 				  if (is_array($subval) ) {
 					$any_sub_nonscalar = false;
@@ -1054,6 +1141,13 @@ class RevisionaryCompat {
             }
 
             if (!is_scalar($content_to)) {
+                if (!$this->comparison_meta_limited) { continue; }
+                $return[] = [
+                    'id' => $id_prefix . $field,
+                    'name' => $title . esc_html(is_string($name) ? $name : $field),
+                    'diff' => '<p class="revisionary-comparison-unavailable">' . esc_html__('This field cannot be compared because its stored value exceeds comparison limits or cannot be decoded safely.', 'revisionary') . '</p>',
+                ];
+                $title = '';
                 continue;
             }
 		   // =======================
@@ -1068,7 +1162,7 @@ class RevisionaryCompat {
             if (is_array($content_from)) {
                 $any_nonscalar = false;
                 foreach($content_from as $k => $subval) {
-				  $subval = maybe_unserialize($subval);
+				  $subval = $this->decodeComparisonMeta($subval);
 				  
 				  if (is_array($subval) ) {
 					$any_sub_nonscalar = false;
@@ -1102,6 +1196,13 @@ class RevisionaryCompat {
             }
 
             if (!is_scalar($content_from)) {
+                if (!$this->comparison_meta_limited) { continue; }
+                $return[] = [
+                    'id' => $id_prefix . $field,
+                    'name' => $title . esc_html(is_string($name) ? $name : $field),
+                    'diff' => '<p class="revisionary-comparison-unavailable">' . esc_html__('This field cannot be compared because its stored value exceeds comparison limits or cannot be decoded safely.', 'revisionary') . '</p>',
+                ];
+                $title = '';
                 continue;
             }
 		   // =======================

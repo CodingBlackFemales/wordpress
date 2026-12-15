@@ -3,7 +3,7 @@
 namespace WPMailSMTP\Pro;
 
 use WPMailSMTP\Admin\Area;
-use WPMailSMTP\Admin\DebugEvents\DebugEvents;
+use WPMailSMTP\Admin\Dashboard\Page as DashboardPage;
 use WPMailSMTP\EmailSendingDebug;
 use WPMailSMTP\Options;
 use WPMailSMTP\Pro\Tasks\LicenseCheckTask;
@@ -11,6 +11,8 @@ use WPMailSMTP\Tasks\NotificationsUpdateTask;
 use WPMailSMTP\UsageTracking\SendUsageTask;
 use WPMailSMTP\WP;
 use WPMailSMTP\Pro\Emails\Logs\Email;
+use WPMailSMTP\Pro\Admin\Pages\NetworkSettingsTab;
+use WPMailSMTP\Pro\Deprecated\Multisite as DeprecatedMethods;
 
 /**
  * Add support for WP Multisite functionality.
@@ -18,6 +20,13 @@ use WPMailSMTP\Pro\Emails\Logs\Email;
  * @since 2.2.0
  */
 class Multisite {
+
+	/**
+	 * Backward-compatibility methods relocated from this class.
+	 *
+	 * @since 4.10.5
+	 */
+	use DeprecatedMethods;
 
 	/**
 	 * Initialize the functionality.
@@ -31,14 +40,21 @@ class Multisite {
 			return;
 		}
 
+		// Network-wide mode: the Setup Checklist menu item belongs to the network admin.
+		add_filter( 'wp_mail_smtp_setup_checklist_menu_get_menu_hook', [ $this, 'filter_setup_checklist_menu_hook' ] );
+
+		// Network-wide mode: plugin notices in the network admin.
+		add_action( 'init', [ $this, 'add_network_admin_notices' ] );
+
 		// Remove the lite WPMS settings page (used only for the WPMS product education).
 		remove_action( 'network_admin_menu', [ wp_mail_smtp()->get_admin(), 'add_wpms_network_wide_setting_product_education_page' ] );
 
 		// Add the plugin admin pages for WPMS and remove unneeded menu items.
 		add_action( 'network_admin_menu', [ wp_mail_smtp()->get_admin(), 'add_admin_options_page' ] );
 
-		// Add the multisite plugin setting.
-		add_filter( 'wp_mail_smtp_admin_settings_tab_display', [ $this, 'add_multisite_network_wide_setting' ] );
+		// Network admin: the General tab with the multisite plugin setting. Runs before the
+		// License class re-registers the license key field on this filter.
+		add_filter( 'wp_mail_smtp_admin_get_pages', [ $this, 'replace_settings_tab' ], 5 );
 
 		// Filter plugin settings save process.
 		add_filter( 'wp_mail_smtp_options_set', [ $this, 'multisite_network_wide_filter_options_set' ] );
@@ -46,11 +62,8 @@ class Multisite {
 		// Process the settings tab post submission data.
 		add_filter( 'wp_mail_smtp_settings_tab_process_post', [ $this, 'multisite_network_wide_process_settings_tab_post' ] );
 
-		// Filter the core plugin options population.
-		add_filter( 'wp_mail_smtp_populate_options', [ $this, 'filter_populate_options' ] );
-
 		// Filter the crypto key option.
-		add_filter( 'wp_mail_smtp_helpers_crypto_get_secret_key', [ $this, 'filter_crypto_secret_key' ] );
+		add_filter( 'wp_mail_smtp_helpers_crypto_get_secret_key_blog_id', [ $this, 'filter_crypto_secret_key_blog_id' ] );
 
 		// Filter the WP::admin_url.
 		add_filter( 'wp_mail_smtp_admin_url', [ $this, 'filter_wp_admin_url' ], 10, 3 );
@@ -63,8 +76,9 @@ class Multisite {
 		add_filter( 'wp_mail_smtp_outlook_get_plugin_auth_url', [ $this, 'change_outlook_auth_redirect_url' ] );
 		add_filter( 'wp_mail_smtp_pro_providers_outlook_one_click_auth_get_plugin_auth_url', [ $this, 'change_outlook_oneclick_auth_redirect_url' ] );
 
-		// Remove other settings tabs if on network admin and the global settings options is disabled.
-		add_filter( 'wp_mail_smtp_admin_get_pages', [ $this, 'maybe_remove_other_setting_tabs' ] );
+		// Remove other settings tabs if on network admin and the global settings options is
+		// disabled. Runs last: each feature registers its own tab on this filter.
+		add_filter( 'wp_mail_smtp_admin_get_pages', [ $this, 'maybe_remove_other_setting_tabs' ], PHP_INT_MAX );
 
 		// Remove WP update nag on plugin pages.
 		add_action( 'admin_init', [ $this, 'remove_wp_update_nag' ] );
@@ -92,6 +106,12 @@ class Multisite {
 
 		// Check if on network admin and subsite related request.
 		if ( $this->is_network_admin_subsite_related_request() ) {
+
+			// Display network admin dashboard site selector.
+			add_action(
+				'wp_mail_smtp_admin_dashboard_page_title_actions',
+				[ $this, 'display_network_admin_site_selector' ]
+			);
 
 			// Display network admin email logs site selector.
 			add_action(
@@ -122,6 +142,10 @@ class Multisite {
 				3
 			);
 
+			// Switch blog on dashboard page.
+			add_action( 'wp-mail-smtp_page_wp-mail-smtp-dashboard', [ $this, 'switch_blog_to_selection' ], 0 );
+			add_action( 'wp-mail-smtp_page_wp-mail-smtp-dashboard', 'restore_current_blog', PHP_INT_MAX );
+
 			// Switch blog on email logs page.
 			add_action( 'wp-mail-smtp_page_wp-mail-smtp-logs', [ $this, 'switch_blog_to_selection' ], 0 );
 			add_action( 'wp-mail-smtp_page_wp-mail-smtp-logs', 'restore_current_blog', PHP_INT_MAX );
@@ -147,11 +171,7 @@ class Multisite {
 		}
 
 		// Handle network admin subsite related AJAX request.
-		if (
-			WP::is_doing_self_ajax() &&
-			! empty( $_REQUEST['network_admin_subsite_related_request'] ) && // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			current_user_can( 'manage_network' )
-		) {
+		if ( $this->is_network_admin_ajax_request() ) {
 			add_action( 'admin_init', [ $this, 'switch_blog_to_selection' ], 0 );
 		}
 
@@ -166,7 +186,6 @@ class Multisite {
 			! WP::in_wp_admin() &&
 			! WP::is_doing_ajax() &&
 			! is_network_admin() &&
-			! wp_doing_cron() &&
 			! get_transient( 'wp_mail_smtp_ms_init_migrations_daily' )
 		) {
 			$migrations = wp_mail_smtp()->get_migrations();
@@ -247,64 +266,21 @@ class Multisite {
 	}
 
 	/**
-	 * Add the multisite network_wide plugin setting
-	 * HTML output.
+	 * Replace the General tab in the network admin with the one that has the multisite plugin setting.
 	 *
-	 * @since 2.2.0
+	 * @since 4.10.5
 	 *
-	 * @param string $settings_output Default HTML output for General settings tab.
+	 * @param array $pages Admin pages.
 	 *
-	 * @return string
+	 * @return array
 	 */
-	public function add_multisite_network_wide_setting( $settings_output ) {
+	public function replace_settings_tab( $pages ) {
 
-		// If not on multisite and not on main site, output normal plugin settings.
-		if ( ! is_multisite() || ! is_network_admin() ) {
-			return $settings_output;
+		if ( is_network_admin() && isset( $pages['settings'] ) ) {
+			$pages['settings'] = new NetworkSettingsTab();
 		}
 
-		// Fetch fresh plugin options with updated general->network_wide setting.
-		$global_settings_enabled = (bool) Options::init()->get( 'general', 'network_wide' );
-
-		ob_start();
-		?>
-		<!-- Multisite Section Title -->
-		<div class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-content wp-mail-smtp-clear section-heading no-desc" id="wp-mail-smtp-setting-row-multisite-heading">
-			<div class="wp-mail-smtp-setting-field">
-				<h2><?php esc_html_e( 'Multisite', 'wp-mail-smtp-pro' ); ?></h2>
-			</div>
-		</div>
-
-		<!-- Network wide setting -->
-		<div id="wp-mail-smtp-setting-row-multisite" class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-multisite wp-mail-smtp-clear">
-			<div class="wp-mail-smtp-setting-label">
-				<label for="wp-mail-smtp-setting-multisite-settings-control"><?php esc_html_e( 'Settings control', 'wp-mail-smtp-pro' ); ?></label>
-			</div>
-			<div class="wp-mail-smtp-setting-field">
-				<input name="wp-mail-smtp[general][network_wide]" type="checkbox"
-					value="true" <?php checked( $global_settings_enabled ); ?>
-					id="wp-mail-smtp-setting-network-wide">
-
-				<label for="wp-mail-smtp-setting-network-wide">
-					<?php esc_html_e( 'Make the plugin settings global network-wide', 'wp-mail-smtp-pro' ); ?>
-				</label>
-
-				<p class="desc">
-					<?php esc_html_e( 'If disabled, each subsite of this multisite will have its own WP Mail SMTP settings page that has to be configured separately.', 'wp-mail-smtp-pro' ); ?>
-					<br>
-					<?php esc_html_e( 'If enabled, these global settings will manage email sending for all subsites of this multisite.', 'wp-mail-smtp-pro' ); ?>
-				</p>
-			</div>
-		</div>
-
-		<?php
-		$settings = ob_get_clean();
-
-		if ( $global_settings_enabled ) {
-			$settings .= $settings_output;
-		}
-
-		return $settings;
+		return $pages;
 	}
 
 	/**
@@ -391,7 +367,7 @@ class Multisite {
 	 */
 	public function maybe_remove_plugin_admin_pages_from_child_sites() {
 
-		if ( WP::use_global_plugin_settings() ) {
+		if ( self::use_global_plugin_settings() ) {
 			add_action(
 				'admin_menu',
 				function () {
@@ -420,10 +396,102 @@ class Multisite {
 	}
 
 	/**
+	 * Register the filters that have to be in place before `plugins_loaded` fires.
+	 *
+	 * @since 4.10.5
+	 */
+	public function early_hooks() { // phpcs:ignore WPForms.PHP.HooksMethod.InvalidPlaceForAddingHooks
+
+		// Keeps the deprecated WP::use_global_plugin_settings() answering correctly.
+		add_filter( 'wp_mail_smtp_wp_use_global_plugin_settings', [ $this, 'use_global_plugin_settings' ] );
+
+		// Early priority, so other callbacks still get the last word on the capability.
+		add_filter( 'wp_mail_smtp_core_get_capability_manage_global_options', [ $this, 'filter_capability_manage_global_options' ], 1 );
+		add_filter( 'wp_mail_smtp_wp_get_site_url_blog_id', [ $this, 'filter_site_url_blog_id' ] );
+	}
+
+	/**
+	 * Require a network admin for global actions when the network-wide setting is enabled.
+	 *
+	 * @since 4.10.5
+	 *
+	 * @param string $capability Capability for global actions.
+	 *
+	 * @return string
+	 */
+	public function filter_capability_manage_global_options( $capability ) {
+
+		return self::use_global_plugin_settings() ? 'manage_network_options' : $capability;
+	}
+
+	/**
+	 * Identify the install by the main site's URL when the network-wide setting is enabled.
+	 *
+	 * @since 4.10.5
+	 *
+	 * @param int|null $blog_id Site ID, null for the current site.
+	 *
+	 * @return int|null
+	 */
+	public function filter_site_url_blog_id( $blog_id ) {
+
+		return self::use_global_plugin_settings() ? get_main_site_id() : $blog_id;
+	}
+
+	/**
+	 * Register the Setup Checklist menu item in the network admin when the network-wide setting is enabled.
+	 *
+	 * @since 4.10.5
+	 *
+	 * @param string $menu_hook Menu hook name.
+	 *
+	 * @return string
+	 */
+	public function filter_setup_checklist_menu_hook( $menu_hook ) {
+
+		return self::use_global_plugin_settings() ? 'network_admin_menu' : $menu_hook;
+	}
+
+	/**
+	 * Show the plugin notices in the network admin when the network-wide setting is enabled.
+	 *
+	 * @since 4.10.5
+	 */
+	public function add_network_admin_notices() { // phpcs:ignore WPForms.PHP.HooksMethod.InvalidPlaceForAddingHooks
+
+		if ( ! self::use_global_plugin_settings() || ! current_user_can( wp_mail_smtp()->get_capability_manage_options() ) ) {
+			return;
+		}
+
+		add_action( 'network_admin_notices', [ WP::class, 'display_admin_notices' ] );
+		add_action( 'network_admin_notices', [ wp_mail_smtp(), 'display_general_notices' ] );
+	}
+
+	/**
+	 * Whether the network-wide setting is enabled.
+	 *
+	 * @since 4.10.5
+	 *
+	 * @return bool
+	 */
+	public static function use_global_plugin_settings() {
+
+		if ( ! is_multisite() ) {
+			return false;
+		}
+
+		$main_site_options = get_blog_option( get_main_site_id(), Options::META_KEY, [] );
+
+		return ! empty( $main_site_options['general']['network_wide'] );
+	}
+
+	/**
 	 * Filter the core plugin options population.
 	 * Use the main site options if the network_wide is enabled.
+	 * No longer hooked: the Pro options class reads the main site's record itself.
 	 *
-	 * @since 2.2.0
+	 * @since      2.2.0
+	 * @deprecated 4.10.0
 	 *
 	 * @param array $options Default plugin options.
 	 *
@@ -431,7 +499,9 @@ class Multisite {
 	 */
 	public function filter_populate_options( $options ) {
 
-		if ( ! WP::use_global_plugin_settings() ) {
+		_deprecated_function( __METHOD__, '4.10.0' );
+
+		if ( ! self::use_global_plugin_settings() ) {
 			return $options;
 		}
 
@@ -472,7 +542,7 @@ class Multisite {
 	 */
 	public function change_gmail_auth_redirect_url( $url ) {
 
-		if ( ! WP::use_global_plugin_settings() ) {
+		if ( ! self::use_global_plugin_settings() ) {
 			return $url;
 		}
 
@@ -497,7 +567,7 @@ class Multisite {
 	 */
 	public function change_outlook_auth_redirect_url( $url ) {
 
-		if ( ! WP::use_global_plugin_settings() ) {
+		if ( ! self::use_global_plugin_settings() ) {
 			return $url;
 		}
 
@@ -516,7 +586,7 @@ class Multisite {
 	 */
 	public function change_outlook_oneclick_auth_redirect_url( $url ) {
 
-		if ( ! WP::use_global_plugin_settings() ) {
+		if ( ! self::use_global_plugin_settings() ) {
 			return $url;
 		}
 
@@ -543,7 +613,7 @@ class Multisite {
 
 		if (
 			is_network_admin() &&
-			! WP::use_global_plugin_settings() &&
+			! self::use_global_plugin_settings() &&
 			! empty( $tabs['settings'] )
 		) {
 			return [ 'settings' => $tabs['settings'] ];
@@ -589,7 +659,7 @@ class Multisite {
 	 */
 	public function maybe_change_main_menu_admin_bar_menu_href( $href ) {
 
-		if ( WP::use_global_plugin_settings() ) {
+		if ( self::use_global_plugin_settings() ) {
 			return add_query_arg( 'page', Area::SLUG, network_admin_url( 'admin.php' ) );
 		}
 
@@ -608,7 +678,7 @@ class Multisite {
 	public function maybe_disable_notifications( $access ) {
 
 		if (
-			WP::use_global_plugin_settings() &&
+			self::use_global_plugin_settings() &&
 			! is_network_admin()
 		) {
 			$access = false;
@@ -618,20 +688,34 @@ class Multisite {
 	}
 
 	/**
-	 * Use the global plugin settings crypto secret key if network-wide setting is enabled.
+	 * Use the main site's crypto secret key if network-wide setting is enabled.
 	 *
-	 * @since 2.5.3
+	 * @since 4.11.0
 	 *
-	 * @param string $key Default crypto secret key.
+	 * @param int|null $blog_id Site ID the key is stored on, or null for the current site.
 	 *
-	 * @return string
+	 * @return int|null
 	 */
-	public function filter_crypto_secret_key( $key ) {
-		if ( WP::use_global_plugin_settings() ) {
-			return get_blog_option( get_main_site_id(), 'wp_mail_smtp_mail_key' );
-		}
+	public function filter_crypto_secret_key_blog_id( $blog_id ) {
 
-		return $key;
+		return self::use_global_plugin_settings() ? get_main_site_id() : $blog_id;
+	}
+
+	/**
+	 * Whether this is a plugin AJAX request the network admin made.
+	 *
+	 * `is_network_admin()` answers from the request's entry point, and admin-ajax.php
+	 * defines no `WP_NETWORK_ADMIN`, so it is always false there whatever screen called it.
+	 *
+	 * @since 4.10.0
+	 *
+	 * @return bool
+	 */
+	public function is_network_admin_ajax_request() {
+
+		return WP::is_doing_self_ajax() &&
+			! empty( $_REQUEST['network_admin_subsite_related_request'] ) && // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			current_user_can( 'manage_network' );
 	}
 
 	/**
@@ -648,6 +732,7 @@ class Multisite {
 		if (
 			is_network_admin() &&
 			(
+				wp_mail_smtp()->get_admin()->is_admin_page( 'dashboard' ) ||
 				wp_mail_smtp()->get_admin()->is_admin_page( 'logs' ) ||
 				( wp_mail_smtp()->get_admin()->is_admin_page( 'tools' ) && $current_tab === 'export' ) ||
 				( wp_mail_smtp()->get_admin()->is_admin_page( 'reports' ) && ( $current_tab === '' || $current_tab === 'reports' ) )
@@ -669,7 +754,9 @@ class Multisite {
 		$form_action    = wp_mail_smtp()->get_admin()->get_admin_page_url();
 		$current_action = current_action();
 
-		if ( $current_action === 'wp_mail_smtp_pro_emails_logs_admin_archive_page_display_header' ) {
+		if ( $current_action === 'wp_mail_smtp_admin_dashboard_page_title_actions' ) {
+			$form_action = DashboardPage::get_url();
+		} elseif ( $current_action === 'wp_mail_smtp_pro_emails_logs_admin_archive_page_display_header' ) {
 			$form_action = wp_mail_smtp()->get_pro()->get_logs()->get_admin_page_url();
 		} elseif ( $current_action === 'wp_mail_smtp_admin_page_tools_export_display_header' ) {
 			$form_action = wp_mail_smtp()->get_admin()->get_parent_pages()['tools']->get_link( 'export' );
@@ -738,7 +825,7 @@ class Multisite {
 	public function network_admin_filter_options( $options ) {
 
 		// Skip subsite options change, if network wide setting is enabled.
-		if ( WP::use_global_plugin_settings() ) {
+		if ( self::use_global_plugin_settings() ) {
 			return $options;
 		}
 
@@ -830,7 +917,6 @@ class Multisite {
 
 		$results = array_map(
 			function ( $site_id ) {
-
 				return [
 					'id'   => intval( $site_id ),
 					'text' => esc_html( get_blog_details( $site_id )->blogname ),
@@ -861,7 +947,7 @@ class Multisite {
 	 */
 	public function unset_global_tasks_on_subsites( $tasks ) {
 
-		if ( WP::use_global_plugin_settings() && ! is_main_site() ) {
+		if ( self::use_global_plugin_settings() && ! is_main_site() ) {
 			$tasks_to_remove = [
 				NotificationsUpdateTask::class,
 				LicenseCheckTask::class,
@@ -890,7 +976,7 @@ class Multisite {
 	 */
 	public function render_aggregated_subsite_errors() {
 
-		if ( ! WP::use_global_plugin_settings() || ! is_network_admin() ) {
+		if ( ! self::use_global_plugin_settings() || ! is_network_admin() ) {
 			return;
 		}
 
@@ -1024,7 +1110,7 @@ class Multisite {
 			wp_send_json_error();
 		}
 
-		if ( ! WP::use_global_plugin_settings() || ! is_multisite() ) {
+		if ( ! self::use_global_plugin_settings() || ! is_multisite() ) {
 			wp_send_json_error();
 		}
 

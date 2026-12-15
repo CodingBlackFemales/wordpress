@@ -1,4 +1,6 @@
 <?php
+
+defined('ABSPATH') || exit;
 /*
 Copyright 2026 PublishPress
 

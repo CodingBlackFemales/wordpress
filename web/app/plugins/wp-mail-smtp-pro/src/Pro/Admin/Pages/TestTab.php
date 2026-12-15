@@ -64,6 +64,8 @@ class TestTab extends TestTabLite {
 				'body'     => esc_html__( 'Be the first to know when emails fail, with details to fix fast', 'wp-mail-smtp-pro' ),
 				'url'      => add_query_arg( 'tab', 'alerts', wp_mail_smtp()->get_admin()->get_admin_page_url() ),
 				'complete' => $this->is_any_alert_provider_enabled(),
+				'control'  => 'manage_feature',
+				'feature'  => 'email_alerts',
 			],
 			[
 				'icon'     => $assets_url . '/images/test-success/icon-email-log.svg',
@@ -71,10 +73,12 @@ class TestTab extends TestTabLite {
 				'body'     => esc_html__( 'Keep a record of every email sent from your site for easy tracking', 'wp-mail-smtp-pro' ),
 				'url'      => add_query_arg( 'tab', 'logs', wp_mail_smtp()->get_admin()->get_admin_page_url() ),
 				'complete' => (bool) $options->get( 'logs', 'enabled' ),
+				'control'  => 'enable_email_log',
+				'feature'  => 'email_logging',
 			],
 		];
 		?>
-		<div class="wpms-test-email-success-banner wp-mail-smtp-test-success-banner wp-mail-smtp-test-success-banner--pro-setup-pending">
+		<div class="wpms-test-email-success-banner wp-mail-smtp-test-success-banner wp-mail-smtp-test-success-banner--pro-setup-pending" data-section="test_email_success_banner">
 			<?php $this->display_success_banner_dismiss(); ?>
 
 			<div class="wpms:flex wpms:flex-col wpms:gap-md wpms:p-md">
@@ -113,13 +117,15 @@ class TestTab extends TestTabLite {
 								</button>
 							<?php elseif ( ! empty( $tile['quick_connect'] ) ) : ?>
 								<button type="button"
+									data-control="add_connection"
+									data-prop-feature="backup_connections"
 									class="wp-mail-smtp-btn wp-mail-smtp-btn-sm wp-mail-smtp-btn-light-grey js-wp-mail-smtp-sendlayer-quick-connect-btn wpms:self-start wpms:mt-auto! wpms:focus:outline-none! wpms:focus:shadow-none!"
 									data-mode="backup_mailer"
 									data-utm-content="Test Email Success - Backup Mailer Tile">
 									<?php esc_html_e( 'Setup Now', 'wp-mail-smtp-pro' ); ?>
 								</button>
 							<?php else : ?>
-								<a href="<?php echo esc_url( $tile['url'] ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-sm wp-mail-smtp-btn-light-grey wpms:self-start wpms:mt-auto!">
+								<a href="<?php echo esc_url( $tile['url'] ); ?>" data-control="<?php echo esc_attr( $tile['control'] ); ?>" data-prop-feature="<?php echo esc_attr( $tile['feature'] ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-sm wp-mail-smtp-btn-light-grey wpms:self-start wpms:mt-auto!">
 									<?php esc_html_e( 'Setup Now', 'wp-mail-smtp-pro' ); ?>
 								</a>
 							<?php endif; ?>
@@ -156,7 +162,7 @@ class TestTab extends TestTabLite {
 			return;
 		}
 		?>
-		<div class="wpms-test-email-success-banner wp-mail-smtp-test-success-banner wp-mail-smtp-test-success-banner--pro-setup-done">
+		<div class="wpms-test-email-success-banner wp-mail-smtp-test-success-banner wp-mail-smtp-test-success-banner--pro-setup-done" data-section="test_email_success_banner">
 			<?php $this->display_success_banner_dismiss(); ?>
 
 			<div class="wpms:flex wpms:flex-col wpms:gap-md wpms:p-md">
@@ -194,6 +200,8 @@ class TestTab extends TestTabLite {
 							</div>
 							<div class="wpms-test-email-success-banner__card-actions wpms:flex wpms:items-center wpms:flex-wrap wpms:gap-[12px] wpms:mt-auto!">
 								<button type="button"
+									data-control="install_partner_plugin"
+									data-prop-plugin="<?php echo esc_attr( $product['slug'] ); ?>"
 									class="wp-mail-smtp-btn wp-mail-smtp-btn-sm wp-mail-smtp-btn-light-grey js-wp-mail-smtp-plugin-install-btn status-download"
 									data-plugin="<?php echo esc_attr( $product['install_url'] ); ?>"
 									data-settings-url="<?php echo esc_url( $product['settings_page_url'] ); ?>">
@@ -331,6 +339,8 @@ class TestTab extends TestTabLite {
 				'url'           => $backup_settings_url,
 				'complete'      => $is_complete,
 				'quick_connect' => false,
+				'control'       => 'add_connection',
+				'feature'       => 'backup_connections',
 			];
 		}
 
@@ -345,6 +355,8 @@ class TestTab extends TestTabLite {
 			'url'           => $backup_settings_url,
 			'complete'      => $is_complete,
 			'quick_connect' => true,
+			'control'       => 'add_connection',
+			'feature'       => 'backup_connections',
 		];
 	}
 }

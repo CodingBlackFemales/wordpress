@@ -3,6 +3,7 @@
 namespace WPMailSMTP\Pro\Alerts\Providers\Push;
 
 use WPMailSMTP\Pro\Alerts\AbstractOptions;
+use WPMailSMTP\Helpers\UI;
 
 /**
  * Class Options.
@@ -30,7 +31,7 @@ class Options extends AbstractOptions {
 		$description = wp_kses(
 			sprintf(
 			/* translators: %s - Documentation link. */
-				__( 'To receive push notifications on this device, you\'ll need to allow our plugin to send notifications via this browser. <a href="%s" target="_blank" rel="noopener noreferrer">Read our documentation on setting up Push Notification alerts</a>.', 'wp-mail-smtp-pro' ),
+				UI::add_link_attributes( __( 'To receive push notifications on this device, you\'ll need to allow our plugin to send notifications via this browser. <a href="%s" target="_blank" rel="noopener noreferrer">Read our documentation on setting up Push Notification alerts</a>.', 'wp-mail-smtp-pro' ), [ '%s' => 'open_doc' ] ),
 				esc_url(
 					wp_mail_smtp()->get_utm_url(
 						'https://wpmailsmtp.com/docs/setting-up-email-alerts/#push-notifications',
@@ -44,6 +45,7 @@ class Options extends AbstractOptions {
 			[
 				'a' => [
 					'href'   => [],
+					'data-control' => [],
 					'rel'    => [],
 					'target' => [],
 				],
@@ -59,12 +61,13 @@ class Options extends AbstractOptions {
 					echo wp_kses(
 						sprintf(
 						/* translators: %s - Plugin general settings page link. */
-							__( 'This integration will not work without a valid WP Mail SMTP license key. <a href="%s">Please verify your license key</a>.', 'wp-mail-smtp-pro' ),
+							UI::add_link_attributes( __( 'This integration will not work without a valid WP Mail SMTP license key. <a href="%s">Please verify your license key</a>.', 'wp-mail-smtp-pro' ), [ '%s' => 'activate_license' ] ),
 							esc_url( wp_mail_smtp()->get_admin()->get_admin_page_url() )
 						),
 						[
 							'a' => [
-								'href' => [],
+								'href'         => [],
+								'data-control' => [],
 							],
 						]
 					);
@@ -117,6 +120,7 @@ class Options extends AbstractOptions {
 				</div>
 
 				<button class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish"
+								data-control="subscribe_push_notifications"
 								id="wp-mail-smtp-setting-alert-push_notifications-subscribe"
 								data-provider="<?php echo esc_attr( $this->get_slug() ); ?>"
 								disabled>

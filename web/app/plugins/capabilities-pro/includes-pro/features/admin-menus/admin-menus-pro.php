@@ -8,7 +8,12 @@ class AdminMenusPro
     {
         add_filter('pp_capabilities_admin_menus_new_menu_enabled', '__return_true');
         add_action('pp_capabilities_admin_menus_enqueue_scripts', [$this, 'enqueueScripts']);
-        if (is_admin() && pp_capabilities_feature_enabled('admin-menus')) {
+        add_action('admin_init', [$this, 'registerAjaxHandler']);
+    }
+
+    public function registerAjaxHandler()
+    {
+        if (function_exists('pp_capabilities_feature_enabled') && pp_capabilities_feature_enabled('admin-menus')) {
             add_action('wp_ajax_ppc_add_new_admin_menu', [$this, 'ajaxAddNewAdminMenu']);
         }
     }
@@ -43,6 +48,22 @@ class AdminMenusPro
 
             $custom_admin_menus = !empty(get_option('ppc_admin_menus_custom_menus')) ? (array) get_option('ppc_admin_menus_custom_menus', []) : [];
 
+            $raw_url = is_array($menu_data) ? ($menu_data[2] ?? '') : '';
+            if (!is_string($raw_url) || $raw_url === '' || !in_array($menu_type, ['menu', 'submenu'], true)) {
+                $response['message'] = __('Invalid custom menu.', 'capabilities-pro');
+                wp_send_json($response);
+                return;
+            }
+
+            $url = pp_capabilities_normalize_custom_admin_menu_url($raw_url);
+            $group = $menu_type === 'menu' ? 'menus' : 'submenus';
+            if (pp_capabilities_find_custom_admin_menu_key($url, (array) ($custom_admin_menus[$group] ?? [])) !== null) {
+                $response['message'] = __('A custom menu with this URL already exists.', 'capabilities-pro');
+                wp_send_json($response);
+                return;
+            }
+
+            $menu_data[2] = $url;
             $new_menu = [
                 'form_menu_type' => $form_menu_type,
                 'menu_type' => $menu_type,
@@ -55,11 +76,23 @@ class AdminMenusPro
                 $new_menu['separator_color'] = $separator_color;
             }
 
-            if ($menu_type == 'menu') {
-                $custom_admin_menus['menus'][$menu_data[2]] = $new_menu;
-            } else {
-                $new_menu['menu_parent'] = $menu_parent;
-                $custom_admin_menus['submenus'][$menu_data[2]] = $new_menu;
+            if ($menu_type === 'submenu') {
+                $new_menu['menu_parent'] = pp_capabilities_normalize_custom_admin_menu_url($menu_parent);
+            }
+            $custom_admin_menus[$group][$url] = $new_menu;
+
+            if ($raw_url !== $url) {
+                $normalized_order = [];
+                foreach ($menu_order as $parent => $children) {
+                    $parent_key = $menu_type === 'menu' && $parent === $raw_url ? $url : $parent;
+                    $normalized_order[$parent_key] = array_map(
+                        static function ($child) use ($raw_url, $url) {
+                            return $child === $raw_url ? $url : $child;
+                        },
+                        (array) $children
+                    );
+                }
+                $menu_order = $normalized_order;
             }
 
             // update new menu

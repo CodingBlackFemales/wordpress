@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\BBPress;
 
+\defined('ABSPATH') || exit;
+
 class Helper
 {
     public static function bbp_role_caps($caps, $role)

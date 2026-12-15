@@ -63,15 +63,16 @@ class File {
 		$f         = fopen( 'php://temp', 'wb+' );
 		$separator = Export::get_config( 'export', 'csv_export_separator' );
 		$enclosure = '"';
+		$escape    = '\\';
 
 		$data = new TableData( $request );
 
 		if ( $request->get_arg( 'step' ) === 1 ) {
-			fputcsv( $f, $data->get_columns(), $separator, $enclosure );
+			fputcsv( $f, $data->get_columns(), $separator, $enclosure, $escape );
 		}
 
 		foreach ( $data->get_row() as $row ) {
-			fputcsv( $f, $row, $separator, $enclosure );
+			fputcsv( $f, $row, $separator, $enclosure, $escape );
 		}
 
 		rewind( $f );
@@ -273,30 +274,14 @@ class File {
 	 */
 	public function get_tmpdir() {
 
-		$upload_dir = Uploads::upload_dir();
+		$export_dir = Uploads::upload_dir( 'export' );
 
-		if ( is_wp_error( $upload_dir ) ) {
-			return $upload_dir;
+		if ( is_wp_error( $export_dir ) ) {
+			return $export_dir;
 		}
-
-		$upload_path = $upload_dir['path'];
-
-		$export_path = trailingslashit( $upload_path ) . 'export';
-		if ( ! file_exists( $export_path ) ) {
-			wp_mkdir_p( $export_path );
-		}
-
-		// Check if the .htaccess exists in the upload directory, if not - create it.
-		Uploads::create_upload_dir_htaccess_file();
-
-		// Check if the index.html exists in the directories, if not - create it.
-		Uploads::create_index_html_file( $upload_path );
-		Uploads::create_index_html_file( $export_path );
 
 		// Normalize slashes for Windows.
-		$export_path = wp_normalize_path( $export_path );
-
-		return $export_path;
+		return wp_normalize_path( $export_dir['path'] );
 	}
 
 	/**

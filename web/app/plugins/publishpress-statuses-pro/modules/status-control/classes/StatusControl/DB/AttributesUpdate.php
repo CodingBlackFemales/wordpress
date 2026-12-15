@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses\StatusControl\DB;
 
+\defined('ABSPATH') || exit;
+
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 class AttributesUpdate

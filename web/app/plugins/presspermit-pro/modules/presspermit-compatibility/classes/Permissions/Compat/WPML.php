@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat;
 
+\defined('ABSPATH') || exit;
+
 class WPML
 {
     function __construct()

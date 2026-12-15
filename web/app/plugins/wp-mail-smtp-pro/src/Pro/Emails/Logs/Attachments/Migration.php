@@ -84,6 +84,7 @@ class Migration extends MigrationAbstract {
 	 * Create the email attachments DB table structure.
 	 *
 	 * @since 2.9.0
+	 * @since 4.11.0 Added the `id` primary key column.
 	 */
 	protected function migrate_to_2() {
 
@@ -95,9 +96,11 @@ class Migration extends MigrationAbstract {
 		$charset_collate = $wpdb->get_charset_collate();
 
 		$sql = "CREATE TABLE IF NOT EXISTS `$table` (
+		    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 		    `email_log_id` INT UNSIGNED NOT NULL,
 		    `attachment_id` INT UNSIGNED,
 		    `filename` TEXT,
+		    PRIMARY KEY (id),
 		    UNIQUE KEY uq_email_attachments (email_log_id, attachment_id, filename(190)),
 		    INDEX email_log (email_log_id)
 		)

@@ -342,7 +342,9 @@ class AttachmentsUploader {
 			$body = json_decode( $body );
 		}
 
-		if ( ! empty( $body->error->message ) ) {
+		if ( is_wp_error( $response ) ) {
+			$error_text = $response->get_error_message();
+		} elseif ( ! empty( $body->error->message ) ) {
 			$message = $body->error->message;
 			$code    = ! empty( $body->error->code ) ? $body->error->code : '';
 
@@ -355,6 +357,9 @@ class AttachmentsUploader {
 			$error_text = $message . WP::EOL . $error_text;
 		}
 
-		return new WP_Error( wp_remote_retrieve_response_code( $response ), $error_text );
+		// A transport failure has no HTTP status, and WP_Error drops its message when the code is empty.
+		$error_code = is_wp_error( $response ) ? $response->get_error_code() : wp_remote_retrieve_response_code( $response );
+
+		return new WP_Error( $error_code, $error_text );
 	}
 }

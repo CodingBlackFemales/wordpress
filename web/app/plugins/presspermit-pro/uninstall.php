@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 if (get_option('presspermit_delete_settings_on_uninstall')) {
     global $wpdb;
 

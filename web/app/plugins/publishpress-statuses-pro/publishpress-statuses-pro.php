@@ -1,15 +1,17 @@
 <?php
+
+defined('ABSPATH') || exit;
 /**
  * Plugin Name: PublishPress Statuses Pro
  * Plugin URI:  https://publishpress.com/statuses
  * Description: Manage and create post statuses to customize your editorial workflow
- * Version: 1.3.6
+ * Version: 1.3.7
  * Author: PublishPress
  * Author URI:  https://publishpress.com/
  * Text Domain: publishpress-statuses
  * Domain Path: /languages/
  * Requires at least: 5.5
- * Requires PHP: 7.2.5
+ * Requires PHP: 8.2
  * License: GPLv3
  *
  * Copyright (c) 2026 PublishPress
@@ -41,7 +43,7 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
  global $wp_version;
 
- $min_php_version = '7.2.5';
+ $min_php_version = '8.2';
  $min_wp_version  = '5.5';
  
  $invalid_php_version = version_compare(phpversion(), $min_php_version, '<');
@@ -198,7 +200,7 @@ if (!defined('PUBLISHPRESS_STATUSES_PRO_FILE')) {
         }
         
         if (empty($interrupt_load)) {
-            define('PUBLISHPRESS_STATUSES_PRO_VERSION', '1.3.6');
+            define('PUBLISHPRESS_STATUSES_PRO_VERSION', '1.3.7');
             define('PUBLISHPRESS_STATUSES_EDD_ITEM_ID', 336700);
 
             define('PUBLISHPRESS_STATUSES_PRO_URL', trailingslashit(plugins_url('', __FILE__)));
@@ -274,6 +276,7 @@ if (!defined('PUBLISHPRESS_STATUSES_PRO_FILE')) {
                         'post',
                         [
                             'hierarchical'          => false,
+                            'public'                => false,
                             'query_var'             => false,
                             'rewrite'               => false,
                             'show_ui'               => false,

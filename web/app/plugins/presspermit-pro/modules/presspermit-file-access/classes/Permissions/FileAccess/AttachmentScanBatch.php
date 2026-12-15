@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\FileAccess;
 
+\defined('ABSPATH') || exit;
+
 class AttachmentScanBatch
 {
     const CRON_HOOK = 'presspermit_attachment_scan_batch';

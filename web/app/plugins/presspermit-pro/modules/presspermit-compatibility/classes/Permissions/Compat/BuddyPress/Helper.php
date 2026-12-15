@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\BuddyPress;
 
+\defined('ABSPATH') || exit;
+
 class Helper
 {
     public static function roleCaps($caps, $role)

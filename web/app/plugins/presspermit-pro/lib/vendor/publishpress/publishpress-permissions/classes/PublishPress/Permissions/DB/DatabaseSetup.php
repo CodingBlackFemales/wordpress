@@ -2,6 +2,8 @@
 
 namespace PublishPress\Permissions\DB;
 
+\defined('ABSPATH') || exit;
+
 class DatabaseSetup
 {
     function __construct($last_db_ver = false)
@@ -32,7 +34,7 @@ class DatabaseSetup
         // note: dbDelta requires two spaces after PRIMARY KEY, no spaces between KEY columns
 
         // Groups table def 
-        $tabledefs = "CREATE TABLE $wpdb->pp_groups (
+        $tabledefs = "CREATE TABLE IF NOT EXISTS $wpdb->pp_groups (
          ID bigint(20) NOT NULL auto_increment,
          group_name text NOT NULL,
          group_description text NOT NULL,
@@ -54,7 +56,7 @@ class DatabaseSetup
         }
 
         // User2Group table def
-        $tabledefs .= "CREATE TABLE $wpdb->pp_group_members (
+        $tabledefs .= "CREATE TABLE IF NOT EXISTS $wpdb->pp_group_members (
          group_id bigint(20) unsigned NOT NULL default '0',
          user_id bigint(20) unsigned NOT NULL default '0',
          member_type varchar(32) NOT NULL default 'member',
@@ -79,7 +81,7 @@ class DatabaseSetup
                                                 (<=40)     (<=32)         (<=32)        (<=32)    (<=32)
             assigner_id: ID of user who stored the role
         */
-        $tabledefs .= "CREATE TABLE $wpdb->ppc_roles (
+        $tabledefs .= "CREATE TABLE IF NOT EXISTS $wpdb->ppc_roles (
          assignment_id bigint(20) unsigned NOT NULL auto_increment,
          agent_id bigint(20) unsigned NOT NULL,
          agent_type varchar(32) NOT NULL,
@@ -106,7 +108,7 @@ class DatabaseSetup
             assigner_id: ID of user who stored the exception
         */
 
-        $tabledefs .= "CREATE TABLE $wpdb->ppc_exceptions (
+        $tabledefs .= "CREATE TABLE IF NOT EXISTS $wpdb->ppc_exceptions (
          exception_id bigint(20) unsigned NOT NULL auto_increment,
          agent_type varchar(32) NOT NULL,
          agent_id bigint(20) unsigned NOT NULL,
@@ -134,7 +136,7 @@ class DatabaseSetup
             inherited_from: eitem_id value from propagating parent
             assigner_id: ID of user who stored the exception item
         */
-        $tabledefs .= "CREATE TABLE $wpdb->ppc_exception_items (
+        $tabledefs .= "CREATE TABLE IF NOT EXISTS $wpdb->ppc_exception_items (
          eitem_id bigint(20) unsigned NOT NULL auto_increment,
          exception_id bigint(20) unsigned NOT NULL,
          item_id bigint(20) unsigned NOT NULL,

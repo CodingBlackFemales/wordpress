@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 $default_toggle = ['default' => 'Default', 'enable' => 'Enabled', 'disable' => 'Disabled'];
 

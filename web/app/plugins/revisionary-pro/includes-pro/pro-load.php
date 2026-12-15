@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 class RevisionaryPro {
     private static $instance = null;
@@ -15,8 +16,6 @@ class RevisionaryPro {
     }
 
     private function __construct() {
-        global $script_name;
-
         add_filter('default_options_rvy', [$this, 'fltDefaultOptions']);
         add_filter('options_sitewide_rvy', [$this, 'fltDefaultOptionScope']);
         add_filter('wp_revisions_to_keep', [$this, 'fltMaybeSkipRevisionCreation'], 10, 2);
@@ -50,64 +49,8 @@ class RevisionaryPro {
             $notification_defaults->fixRevisionScheduledNotification();
         }
 
-        if (defined('PUBLISHPRESS_VERSION')) {    
-            if (get_option('revisionary_pro_restore_notifications') && version_compare(PUBLISHPRESS_VERSION, '4.7.1-beta', '>=')
-            && ((empty($script_name) || ('plugin-install.php' != $script_name)))
-            ) {
-                add_action('init', 
-                    function() {
-                        require_once(__DIR__ . '/NotificationDefaults.php');
-                        
-                        if (empty($notification_defaults)) {
-                            $notification_defaults = new \PublishPress\Revisions\NotificationDefaults();
-                        }
-                        
-                        $notification_defaults->restoreDefaultNotificationWorkflows();
-                    }
-                );
-            }
-            
-            if (rvy_get_option('use_publishpress_notifications')) {
-                if ($flush_notifications = version_compare(PUBLISHPRESS_REVISIONS_PRO_VERSION, '3.6.1', '<') && get_option('revisionary_pro_flush_notifications')) {
-                    delete_option('revisionary_pro_flush_notifications');
-                }
-
-                $flush_notifications = $flush_notifications || defined('PUBLISHPRESS_STATUSES_FLUSH_NOTIFICATIONS');
-
-                if ($activated = get_option('revisionary_pro_activate')) {
-                    delete_option('revisionary_pro_activate');
-                }
-
-                $activated = $activated || did_action('revisionary_pro_activate');
-
-                require_once(__DIR__ . '/RevisionNotifications.php');
-                new \PublishPress\Revisions\RevisionNotifications();
-
-                // Possible future use: selectively set / clear these options
-                // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
-                /*
-                if (defined('PUBLISHPRESS_REVISIONS_PRO_VERSION') && version_compare($last_ver, '3.6.0-rc6', '<')) {
-                    update_option('revisionary_pro_flush_notifications', true);
-                    delete_option('_pp_statuses_planner_default_revision_notifications');
-                    delete_option('_pp_statuses_default_revision_notifications');
-                }
-                */
-
-                if (!get_option('_pp_statuses_planner_default_revision_notifications') || $activated || !empty($flush_notifications)) {
-                    require_once(__DIR__ . '/NotificationDefaults.php');
-                    
-                    if (empty($notification_defaults)) {
-                        $notification_defaults = new \PublishPress\Revisions\NotificationDefaults();
-                    }
-                    
-                    $notification_defaults->applyRevisionDefaults($flush_notifications);
-                }
-            } else {
-                if (is_admin()) {
-                    add_filter('posts_clauses_request', [$this, 'fltPostsClauses'], 50, 2);
-                }
-            }
-        }
+        // Planner also loads at priority -10. Wait for both plugin loaders.
+        add_action('plugins_loaded', [$this, 'loadPlannerNotifications'], 0);
 
         add_action(
             'admin_print_scripts',
@@ -173,6 +116,137 @@ class RevisionaryPro {
         );
 
         add_filter('rvy_revision_statuses', [$this, 'fltRevisionStatusObjects'], 50, 2);
+
+        add_filter('admin_body_class', [$this, 'fltSettingsLicenseTabBodyClass']);
+        add_action('admin_enqueue_scripts', [$this, 'actEnqueueSettingsLicenseTabScript'], 20);
+    }
+
+    public function fltSettingsLicenseTabBodyClass($classes)
+    {
+        if (!$this->isRevisionarySettingsScreen()) {
+            return $classes;
+        }
+
+        if ($this->isRevisionaryLicenseSettingsTabRequest()) {
+            $classes .= ' rvy-settings-license-tab';
+        }
+
+        return $classes;
+    }
+
+    public function actEnqueueSettingsLicenseTabScript()
+    {
+        if (!$this->isRevisionarySettingsScreen()) {
+            return;
+        }
+
+        $script_path = REVISIONARY_PRO_ABSPATH . '/includes-pro/settings-license-tab.js';
+        if (!file_exists($script_path)) {
+            return;
+        }
+
+        wp_enqueue_script(
+            'revisionary-pro-settings-license-tab',
+            plugins_url('includes-pro/settings-license-tab.js', REVISIONARY_PRO_FILE),
+            ['jquery', 'revisionary-settings'],
+            filemtime($script_path),
+            true
+        );
+    }
+
+    private function isRevisionarySettingsScreen()
+    {
+        global $pagenow;
+
+        return is_admin()
+            && !empty($pagenow)
+            && 'admin.php' === $pagenow
+            && !empty($_REQUEST['page']) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            && in_array(
+                sanitize_key(wp_unslash($_REQUEST['page'])), // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                ['revisionary-settings', 'rvy-net_options', 'rvy-default_options'],
+                true
+            );
+    }
+
+    private function isRevisionaryLicenseSettingsTabRequest()
+    {
+        if (empty($_REQUEST['ppr_tab'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            return false;
+        }
+
+        $tab = sanitize_key(
+            str_replace(
+                ['#', 'ppr-tab-'],
+                '',
+                wp_unslash($_REQUEST['ppr_tab']) // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+            )
+        );
+
+        return 'license' === $tab;
+    }
+
+    public function loadPlannerNotifications() {
+        global $script_name;
+
+        if (defined('PUBLISHPRESS_VERSION')) {    
+            if (get_option('revisionary_pro_restore_notifications') && version_compare(PUBLISHPRESS_VERSION, '4.7.1-beta', '>=')
+            && ((empty($script_name) || ('plugin-install.php' != $script_name)))
+            ) {
+                add_action('init', 
+                    function() {
+                        require_once(__DIR__ . '/NotificationDefaults.php');
+                        
+                        if (empty($notification_defaults)) {
+                            $notification_defaults = new \PublishPress\Revisions\NotificationDefaults();
+                        }
+                        
+                        $notification_defaults->restoreDefaultNotificationWorkflows();
+                    }
+                );
+            }
+            
+            if (rvy_get_option('use_publishpress_notifications')) {
+                if ($flush_notifications = version_compare(PUBLISHPRESS_REVISIONS_PRO_VERSION, '3.6.1', '<') && get_option('revisionary_pro_flush_notifications')) {
+                    delete_option('revisionary_pro_flush_notifications');
+                }
+
+                $flush_notifications = $flush_notifications || defined('PUBLISHPRESS_STATUSES_FLUSH_NOTIFICATIONS');
+
+                if ($activated = get_option('revisionary_pro_activate')) {
+                    delete_option('revisionary_pro_activate');
+                }
+
+                $activated = $activated || did_action('revisionary_pro_activate');
+
+                require_once(__DIR__ . '/RevisionNotifications.php');
+                new \PublishPress\Revisions\RevisionNotifications();
+
+                // Possible future use: selectively set / clear these options
+                // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
+                /*
+                if (defined('PUBLISHPRESS_REVISIONS_PRO_VERSION') && version_compare($last_ver, '3.6.0-rc6', '<')) {
+                    update_option('revisionary_pro_flush_notifications', true);
+                    delete_option('_pp_statuses_planner_default_revision_notifications');
+                    delete_option('_pp_statuses_default_revision_notifications');
+                }
+                */
+
+                if (!get_option('_pp_statuses_planner_default_revision_notifications') || $activated || !empty($flush_notifications)) {
+                    require_once(__DIR__ . '/NotificationDefaults.php');
+                    
+                    if (empty($notification_defaults)) {
+                        $notification_defaults = new \PublishPress\Revisions\NotificationDefaults();
+                    }
+                    
+                    $notification_defaults->applyRevisionDefaults($flush_notifications);
+                }
+            } else {
+                if (is_admin()) {
+                    add_filter('posts_clauses_request', [$this, 'fltPostsClauses'], 50, 2);
+                }
+            }
+        }
     }
 
     function fltRevisionStatusObjects($statuses, $args = []) {

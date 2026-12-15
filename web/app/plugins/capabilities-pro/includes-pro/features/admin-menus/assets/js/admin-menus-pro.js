@@ -4,6 +4,23 @@ jQuery(document).ready(function ($) {
   var generateRandomCharacters = tools.generateRandomCharacters;
   var isSeparatorMenuType = tools.isSeparatorMenuType;
 
+  function normalizeMenuUrl(url) {
+    var prefixes = ppCapabilitiesProAdminMenus.adminUrlPrefixes || [];
+    for (var index = 0; index < prefixes.length; index++) {
+      var prefix = prefixes[index];
+      if (url.indexOf(prefix) === 0 && url.length > prefix.length) {
+        return url.slice(prefix.length);
+      }
+    }
+    return url;
+  }
+
+  function hasMenuUrl(rowType, menuUrl) {
+    return $('.menu-table-body tr.ppc-menu-row.' + rowType).filter(function () {
+      return normalizeMenuUrl($(this).attr('data-main-slug') || '') === menuUrl;
+    }).length > 0;
+  }
+
   /**
    * Save custom menu
    */
@@ -33,7 +50,7 @@ jQuery(document).ready(function ($) {
     var menuTitle           = $.trim(menuTitleField.val());
     var menuSeparatorStyle  = menuSeparatorStyleField.val();
     var menuSeparatorColor  = menuSeparatorColorField.val();
-    var menuUrl             = menuUrlField.val();
+    var menuUrl             = normalizeMenuUrl($.trim(menuUrlField.val()));
     var menuCapability      = menuCapabilityField.val();
 
     var menuPositionSlugType = formTable.find('.add-menu-after').find('option:selected').attr('data-option_type');
@@ -110,7 +127,7 @@ jQuery(document).ready(function ($) {
           menuIcon
         ];
 
-        if ($('.menu-table-body tr.ppc-menu-row.parent-menu[data-main-slug="' + menuUrl + '"]').length > 0) {
+        if (hasMenuUrl('parent-menu', menuUrl)) {
           error_form = true;
           $('.admin-menu-response-message').append('<div class="notice notice-error"><p>' + ppCapabilitiesProAdminMenus.duplicateMenuError + '</p></div>');
         }
@@ -122,7 +139,7 @@ jQuery(document).ready(function ($) {
           menuUrl
         ];
 
-        if ($('.menu-table-body tr.ppc-menu-row.child-menu[data-main-slug="' + menuUrl + '"]').length > 0) {
+        if (hasMenuUrl('child-menu', menuUrl)) {
           error_form = true;
           $('.admin-menu-response-message').append('<div class="notice notice-error"><p>' + ppCapabilitiesProAdminMenus.duplicateSubMenuError + '</p></div>');
         }

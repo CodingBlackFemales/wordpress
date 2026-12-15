@@ -12,23 +12,23 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-10T09:46:29+00:00\n"
-"PO-Revision-Date: 2026-10-02 19:10+0000\n"
+"PO-Revision-Date: 2026-12-10 22:40+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: publishpress-pro\n"
 "Language: ko_KR\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: publishpress-pro.php, fuzzy
+#: publishpress-pro.php:4
 #. Plugin Name of the plugin
 msgid "PublishPress Planner Pro"
 msgstr "PublishPress Planner Pro"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:5
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:6
 #. Description of the plugin
 msgid ""
 "PublishPress Planner helps you plan and publish content inside WordPress. "
@@ -37,222 +37,248 @@ msgstr ""
 "퍼블리시프레스 플래너는 워드프레스 내에서 콘텐츠를 계획하고 게시하는 데 도움을 줍니다. 기능으로는 콘텐츠 달력, 칸반 보드 및 알림이 "
 "포함됩니다."
 
-#: publishpress-pro.php
+#: publishpress-pro.php:8
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "퍼블리시프레스"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:9
 #. Author URI of the plugin
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
 
-#: checkup.php:42
+#: checkup.php:41
 msgid "Warning"
 msgstr "경고"
 
-#: checkup.php:56
+#: checkup.php:52
 msgid ""
 "Please, deactivate and remove PublishPress Slack before using PublishPress "
 "Pro."
 msgstr "퍼블리시프레스 프로를 사용하기 전에 퍼블리시프레스 슬랙을 비활성화하고 제거하십시오."
 
-#: checkup.php:64
+#: checkup.php:60
 msgid ""
 "Please, deactivate and remove PublishPress Reminders before using "
 "PublishPress Pro."
 msgstr "퍼블리시프레스 프로를 사용하기 전에 퍼블리시프레스 리마인더를 비활성화하고 제거하십시오."
 
-#: checkup.php:77
+#: checkup.php:73
 msgid ""
 "It seems like you have multiple PublishPress Pro running. Please, "
 "deactivate and remove one of them."
 msgstr "여러 개의 퍼블리시프레스 프로가 실행되고 있는 것 같습니다. 그 중 하나를 비활성화하고 제거하십시오."
 
-#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:27
-#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:82
+#: core/Mcp/Extension.php:23
+msgid "Test the configured Planner Slack connection"
+msgstr "구성된 Planner Slack 연결 테스트"
+
+#: core/Mcp/Extension.php:24
+msgid ""
+"Send the native synthetic test message to Planner's configured Slack "
+"destination. No arbitrary destination or message is accepted. Requires "
+"active Slack and manage_options. dry_run checks configuration without "
+"sending."
+msgstr ""
+"Planner에 구성된 Slack 대상으로 기본 합성 테스트 메시지를 보냅니다. 임의의 대상이나 메시지는 허용되지 않습니다. "
+"Slack이 활성화되어 있고 manage_options 권한이 있어야 합니다. dry_run은 메시지를 보내지 않고 구성을 확인합니다."
+
+#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:28
+#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:83
 msgid "Network Administrator"
 msgstr "네트워크 관리자"
 
-#: modules/calendar-pro/calendar-pro.php:56
+#: modules/calendar-pro/calendar-pro.php:60
 msgid "Content Calendar Pro"
 msgstr "콘텐츠 달력 프로"
 
-#: modules/calendar-pro/calendar-pro.php:130
-#: modules/content-board-pro/content-board-pro.php:139
-#: modules/content-overview-pro/content-overview-pro.php:139
+#: modules/calendar-pro/calendar-pro.php:131
+#: modules/content-board-pro/content-board-pro.php:141
+#: modules/content-overview-pro/content-overview-pro.php:141
 msgid "An error occured"
 msgstr "오류가 발생했습니다"
 
-#: modules/calendar-pro/calendar-pro.php:133
-#: modules/content-board-pro/content-board-pro.php:143
-#: modules/content-overview-pro/content-overview-pro.php:143
+#: modules/calendar-pro/calendar-pro.php:134
+#: modules/content-board-pro/content-board-pro.php:145
+#: modules/content-overview-pro/content-overview-pro.php:145
 msgid "Error validating nonce. Please reload this page and try again."
 msgstr "Nonce 유효성 검사 오류. 이 페이지를 다시 로드하고 다시 시도하십시오."
 
-#: modules/calendar-pro/calendar-pro.php:135
-#: modules/content-board-pro/content-board-pro.php:145
-#: modules/content-overview-pro/content-overview-pro.php:145
+#: modules/calendar-pro/calendar-pro.php:136
+#: modules/content-board-pro/content-board-pro.php:147
+#: modules/content-overview-pro/content-overview-pro.php:147
 msgid "Invalid form request."
 msgstr "유효하지 않은 양식 요청입니다."
 
-#: modules/calendar-pro/calendar-pro.php:147
-#: modules/content-board-pro/content-board-pro.php:157
-#: modules/content-overview-pro/content-overview-pro.php:157
+#: modules/calendar-pro/calendar-pro.php:152
+#: modules/content-board-pro/content-board-pro.php:163
+#: modules/content-overview-pro/content-overview-pro.php:163
 msgid "Error fetching post data."
 msgstr "게시물 데이터 가져오기 오류."
 
-#: modules/calendar-pro/calendar-pro.php:149
-#: modules/calendar-pro/calendar-pro.php:153
-#: modules/content-board-pro/content-board-pro.php:159
-#: modules/content-board-pro/content-board-pro.php:163
-#: modules/content-overview-pro/content-overview-pro.php:159
-#: modules/content-overview-pro/content-overview-pro.php:163
+#: modules/calendar-pro/calendar-pro.php:154
+#: modules/calendar-pro/calendar-pro.php:165
+#: modules/content-board-pro/content-board-pro.php:165
+#: modules/content-board-pro/content-board-pro.php:176
+#: modules/content-overview-pro/content-overview-pro.php:165
+#: modules/content-overview-pro/content-overview-pro.php:176
 msgid "You do not have permission to edit this post."
 msgstr "이 게시물을 편집할 권한이 없습니다."
 
-#: modules/calendar-pro/calendar-pro.php:219
-#: modules/content-board-pro/content-board-pro.php:227
-#: modules/content-overview-pro/content-overview-pro.php:228
+#: modules/calendar-pro/calendar-pro.php:222
+#: modules/content-board-pro/content-board-pro.php:231
+#: modules/content-overview-pro/content-overview-pro.php:232
 msgid "Changes saved!"
 msgstr "변경 사항이 저장되었습니다!"
 
-#: modules/calendar-pro/calendar-pro.php:271
-#: modules/content-board-pro/content-board-pro.php:279
-#: modules/content-overview-pro/content-overview-pro.php:280
+#: modules/calendar-pro/calendar-pro.php:275
+#: modules/content-board-pro/content-board-pro.php:284
+#: modules/content-overview-pro/content-overview-pro.php:285
 msgid "SEO score"
 msgstr "SEO 점수"
 
-#: modules/calendar-pro/calendar-pro.php:272
-#: modules/calendar-pro/calendar-pro.php:316
-#: modules/content-board-pro/content-board-pro.php:280
-#: modules/content-board-pro/content-board-pro.php:354
-#: modules/content-overview-pro/content-overview-pro.php:281
-#: modules/content-overview-pro/content-overview-pro.php:355
+#: modules/calendar-pro/calendar-pro.php:276
+#: modules/calendar-pro/calendar-pro.php:321
+#: modules/content-board-pro/content-board-pro.php:285
+#: modules/content-board-pro/content-board-pro.php:361
+#: modules/content-overview-pro/content-overview-pro.php:286
+#: modules/content-overview-pro/content-overview-pro.php:362
 msgid "Readability"
 msgstr "읽기 쉬움"
 
-#: modules/calendar-pro/calendar-pro.php:273
-#: modules/content-board-pro/content-board-pro.php:281
-#: modules/content-overview-pro/content-overview-pro.php:282
+#: modules/calendar-pro/calendar-pro.php:277
+#: modules/content-board-pro/content-board-pro.php:286
+#: modules/content-overview-pro/content-overview-pro.php:287
 msgid "SEO Title"
 msgstr "SEO 제목"
 
-#: modules/calendar-pro/calendar-pro.php:274
-#: modules/content-board-pro/content-board-pro.php:282
-#: modules/content-overview-pro/content-overview-pro.php:283
+#: modules/calendar-pro/calendar-pro.php:278
+#: modules/content-board-pro/content-board-pro.php:287
+#: modules/content-overview-pro/content-overview-pro.php:288
 msgid "Meta Description"
 msgstr "메타 설명"
 
-#: modules/calendar-pro/calendar-pro.php:275
-#: modules/content-board-pro/content-board-pro.php:283
-#: modules/content-overview-pro/content-overview-pro.php:284
+#: modules/calendar-pro/calendar-pro.php:279
+#: modules/content-board-pro/content-board-pro.php:288
+#: modules/content-overview-pro/content-overview-pro.php:289
 msgid "Focus Keywords"
 msgstr "포커스 키워드"
 
-#: modules/calendar-pro/calendar-pro.php:276
-#: modules/content-board-pro/content-board-pro.php:284
-#: modules/content-overview-pro/content-overview-pro.php:285
+#: modules/calendar-pro/calendar-pro.php:280
+#: modules/content-board-pro/content-board-pro.php:289
+#: modules/content-overview-pro/content-overview-pro.php:290
 msgid "Outgoing internal links"
 msgstr "외부 내부 링크"
 
-#: modules/calendar-pro/calendar-pro.php:277
-#: modules/content-board-pro/content-board-pro.php:285
-#: modules/content-overview-pro/content-overview-pro.php:286
+#: modules/calendar-pro/calendar-pro.php:281
+#: modules/content-board-pro/content-board-pro.php:290
+#: modules/content-overview-pro/content-overview-pro.php:291
 msgid "Received internal links"
 msgstr "수신된 내부 링크"
 
-#: modules/calendar-pro/calendar-pro.php:278
-#: modules/content-board-pro/content-board-pro.php:286
-#: modules/content-overview-pro/content-overview-pro.php:287
+#: modules/calendar-pro/calendar-pro.php:282
+#: modules/content-board-pro/content-board-pro.php:291
+#: modules/content-overview-pro/content-overview-pro.php:292
 msgid "Facebook Title"
 msgstr "페이스북 제목"
 
-#: modules/calendar-pro/calendar-pro.php:279
-#: modules/content-board-pro/content-board-pro.php:287
-#: modules/content-overview-pro/content-overview-pro.php:288
+#: modules/calendar-pro/calendar-pro.php:283
+#: modules/content-board-pro/content-board-pro.php:292
+#: modules/content-overview-pro/content-overview-pro.php:293
 msgid "Facebook Description"
 msgstr "페이스북 설명"
 
-#: modules/calendar-pro/calendar-pro.php:280
-#: modules/content-board-pro/content-board-pro.php:288
-#: modules/content-overview-pro/content-overview-pro.php:289
+#: modules/calendar-pro/calendar-pro.php:284
+#: modules/content-board-pro/content-board-pro.php:293
+#: modules/content-overview-pro/content-overview-pro.php:294
 msgid "Facebook Image"
 msgstr "페이스북 이미지"
 
-#: modules/calendar-pro/calendar-pro.php:281
-#: modules/content-board-pro/content-board-pro.php:289
-#: modules/content-overview-pro/content-overview-pro.php:290
+#: modules/calendar-pro/calendar-pro.php:285
+#: modules/content-board-pro/content-board-pro.php:294
+#: modules/content-overview-pro/content-overview-pro.php:295
 msgid "Twitter Title"
 msgstr "트위터 제목"
 
-#: modules/calendar-pro/calendar-pro.php:282
-#: modules/content-board-pro/content-board-pro.php:290
-#: modules/content-overview-pro/content-overview-pro.php:291
+#: modules/calendar-pro/calendar-pro.php:286
+#: modules/content-board-pro/content-board-pro.php:295
+#: modules/content-overview-pro/content-overview-pro.php:296
 msgid "Twitter Description"
 msgstr "트위터 설명"
 
-#: modules/calendar-pro/calendar-pro.php:283
-#: modules/content-board-pro/content-board-pro.php:291
-#: modules/content-overview-pro/content-overview-pro.php:292
+#: modules/calendar-pro/calendar-pro.php:287
+#: modules/content-board-pro/content-board-pro.php:296
+#: modules/content-overview-pro/content-overview-pro.php:297
 msgid "Twitter Image"
 msgstr "트위터 이미지"
 
-#: modules/calendar-pro/calendar-pro.php:304
-#: modules/content-board-pro/content-board-pro.php:311
-#: modules/content-board-pro/content-board-pro.php:342
-#: modules/content-overview-pro/content-overview-pro.php:312
-#: modules/content-overview-pro/content-overview-pro.php:343
+#: modules/calendar-pro/calendar-pro.php:309
+#: modules/content-board-pro/content-board-pro.php:317
+#: modules/content-board-pro/content-board-pro.php:349
+#: modules/content-overview-pro/content-overview-pro.php:318
+#: modules/content-overview-pro/content-overview-pro.php:350
 msgid "PublishPress Checklists"
 msgstr "퍼블리시프레스 체크리스트"
 
-#: modules/calendar-pro/calendar-pro.php:305
-#: modules/content-board-pro/content-board-pro.php:312
-#: modules/content-board-pro/content-board-pro.php:343
-#: modules/content-overview-pro/content-overview-pro.php:313
-#: modules/content-overview-pro/content-overview-pro.php:344
+#: modules/calendar-pro/calendar-pro.php:310
+#: modules/content-board-pro/content-board-pro.php:318
+#: modules/content-board-pro/content-board-pro.php:350
+#: modules/content-overview-pro/content-overview-pro.php:319
+#: modules/content-overview-pro/content-overview-pro.php:351
 msgid "You do not have any checklists requirement enabled."
 msgstr "체크리스트 요구 사항이 활성화되어 있지 않습니다."
 
-#: modules/calendar-pro/calendar-pro.php:313
-#: modules/content-board-pro/content-board-pro.php:320
-#: modules/content-board-pro/content-board-pro.php:351
-#: modules/content-overview-pro/content-overview-pro.php:321
-#: modules/content-overview-pro/content-overview-pro.php:352
+#: modules/calendar-pro/calendar-pro.php:318
+#: modules/content-board-pro/content-board-pro.php:326
+#: modules/content-board-pro/content-board-pro.php:358
+#: modules/content-overview-pro/content-overview-pro.php:327
+#: modules/content-overview-pro/content-overview-pro.php:359
 msgid "Yoast SEO"
 msgstr "요스트 SEO"
 
-#: modules/calendar-pro/calendar-pro.php:315
-#: modules/content-board-pro/content-board-pro.php:353
-#: modules/content-overview-pro/content-overview-pro.php:354
+#: modules/calendar-pro/calendar-pro.php:320
+#: modules/content-board-pro/content-board-pro.php:360
+#: modules/content-overview-pro/content-overview-pro.php:361
 msgid "SEO Scores"
 msgstr "SEO 점수"
 
-#: modules/content-board-pro/content-board-pro.php:55
+#: modules/content-board-pro/content-board-pro.php:60
 msgid "Content Board Pro"
 msgstr "콘텐츠 보드 프로"
 
-#: modules/content-overview-pro/content-overview-pro.php:55
+#: modules/content-overview-pro/content-overview-pro.php:60
 msgid "Content Overview Pro"
 msgstr "콘텐츠 개요 프로"
 
-#: modules/elementor/elementor.php:54
+#: modules/elementor/elementor.php:55
 msgid "Elementor Integration"
 msgstr "엘리멘터 통합"
+
+#: modules/includes/class-update-post-authorization.php:249
+msgid "You do not have permission to move post to selected post status."
+msgstr "선택한 게시물 상태로 게시물을 이동할 권한이 없습니다."
+
+#: modules/includes/class-update-post-authorization.php:250
+msgid "You do not have permission to change the author of this post."
+msgstr "이 게시물의 작성자를 변경할 권한이 없습니다."
+
+#: modules/includes/class-update-post-authorization.php:251
+msgid "You do not have permission to assign these terms."
+msgstr "이 용어를 할당할 권한이 없습니다."
 
 #: modules/notifynetworkadmin/notifynetworkadmin.php:58
 msgid "Notify Network Admin"
 msgstr "네트워크 관리자에게 알리기"
 
-#: modules/prosettings/prosettings.php:102
+#: modules/prosettings/prosettings.php:106
 msgid "License"
 msgstr "라이선스"
 
-#: modules/prosettings/prosettings.php:185
+#: modules/prosettings/prosettings.php:175
 msgid "License key:"
 msgstr "라이선스 키:"
 
-#: modules/prosettings/prosettings.php:193
+#: modules/prosettings/prosettings.php:183
 msgid "Display PublishPress branding in the admin:"
 msgstr "관리자에게 PublishPress 브랜딩 표시:"
 
@@ -260,119 +286,119 @@ msgstr "관리자에게 PublishPress 브랜딩 표시:"
 msgid "After the content is published"
 msgstr "콘텐츠가 게시된 후"
 
-#: modules/reminders/core/Workflow/Step/Event/BeforePublishing.php:30
+#: modules/reminders/core/Workflow/Step/Event/BeforePublishing.php:31
 msgid "Before the selected publish date"
 msgstr "선택한 게시 날짜 이전"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:76
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:78
 msgid "Amount"
 msgstr "금액"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:77
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:79
 msgid "Unit of time"
 msgstr "시간 단위"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:78
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:80
 msgid "Hours"
 msgstr "시간"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:79
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:81
 msgid "Days"
 msgstr "일"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:80
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:82
 msgid "Weeks"
 msgstr "주"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:81
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:83
 msgid "Months"
 msgstr "개월"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:82
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:84
 msgid "For content in this status"
 msgstr "이 상태의 콘텐츠에 대해"
 
-#: modules/reminders/reminders.php:54
+#: modules/reminders/reminders.php:55
 msgid "Reminders"
 msgstr "알림"
 
-#: modules/reminders/reminders.php:197
+#: modules/reminders/reminders.php:200
 msgid "Interval to look for scheduled posts:"
 msgstr "예약된 게시물을 찾기 위한 간격:"
 
-#: modules/reminders/reminders.php:221
+#: modules/reminders/reminders.php:224
 msgid "Not scheduled"
 msgstr "예약되지 않음"
 
-#: modules/reminders/reminders.php:227
+#: modules/reminders/reminders.php:230
 msgid "now"
 msgstr "지금"
 
-#: modules/reminders/reminders.php:230
+#: modules/reminders/reminders.php:233
 #, php-format
 msgid "%s seconds"
 msgstr "%s 초"
 
-#: modules/reminders/reminders.php:241
+#: modules/reminders/reminders.php:244
 msgid "Never"
 msgstr "절대"
 
-#: modules/reminders/reminders.php:249
+#: modules/reminders/reminders.php:251
 msgid "Next run"
 msgstr "다음 실행"
 
-#: modules/reminders/reminders.php:251
+#: modules/reminders/reminders.php:253
 msgid ""
 "How often should we check for scheduled posts? This enables PublishPress to "
 "process notifications for scheduled content."
 msgstr "예약된 게시물을 얼마나 자주 확인해야 합니까? 이는 PublishPress가 예약된 콘텐츠에 대한 알림을 처리할 수 있게 합니다."
 
-#: modules/reminders/reminders.php:253
+#: modules/reminders/reminders.php:257
 msgid "Click here for more information."
 msgstr "자세한 정보는 여기 클릭하십시오."
 
-#: modules/reminders/reminders.php:304
+#: modules/reminders/reminders.php:312
 msgid "Every 10 minutes"
 msgstr "10분마다"
 
-#: modules/reminders/reminders.php:305
+#: modules/reminders/reminders.php:313
 msgid "Every 15 minutes"
 msgstr "15분마다"
 
-#: modules/reminders/reminders.php:306
+#: modules/reminders/reminders.php:314
 msgid "Every 20 minutes"
 msgstr "20분마다"
 
-#: modules/reminders/reminders.php:307
+#: modules/reminders/reminders.php:315
 msgid "Every 30 minutes"
 msgstr "30분마다"
 
-#: modules/reminders/reminders.php:308
+#: modules/reminders/reminders.php:316
 msgid "Every 45 minutes"
 msgstr "45분마다"
 
-#: modules/revision-integration/revision-integration.php:56
+#: modules/revision-integration/revision-integration.php:55
 msgid "PublishPress Revision Integration"
 msgstr "PublishPress 수정 통합"
 
-#: modules/revision-integration/revision-integration.php:184
-#: modules/revision-integration/revision-integration.php:351
-#: modules/revision-integration/revision-integration.php:357
+#: modules/revision-integration/revision-integration.php:181
+#: modules/revision-integration/revision-integration.php:350
+#: modules/revision-integration/revision-integration.php:356
 #: modules/revision-integration/revision-integration.php:376
-#: modules/revision-integration/revision-integration.php:431
-#: modules/revision-integration/revision-integration.php:437
+#: modules/revision-integration/revision-integration.php:433
+#: modules/revision-integration/revision-integration.php:439
 msgid "Revision Status"
 msgstr "수정 상태"
 
-#: modules/revision-integration/revision-integration.php:188
+#: modules/revision-integration/revision-integration.php:185
 msgid "All statuses"
 msgstr "모든 상태"
 
-#: modules/revision-integration/revision-integration.php:276, fuzzy
+#: modules/revision-integration/revision-integration.php:274, fuzzy
 msgid "[Rev]"
 msgstr "[Rev]"
 
-#: modules/revision-integration/revision-integration.php:301
+#: modules/revision-integration/revision-integration.php:299
 msgid "Show Revisions"
 msgstr "수정 내용 보기"
 
@@ -381,11 +407,25 @@ msgstr "수정 내용 보기"
 msgid "Slack"
 msgstr "슬랙"
 
-#: modules/slack/library/Workflow/Step/Channel/Slack.php:188
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:202
+msgid "You cannot change this notification preference."
+msgstr "이 알림 기본 설정을 변경할 수 없습니다."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:209
+msgid ""
+"Enter a Slack channel, a Slack user, an email address, or leave the field "
+"blank."
+msgstr "Slack 채널, Slack 사용자 또는 이메일 주소를 입력하거나 필드를 비워 두세요."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:215
+msgid "Preference saving could not be confirmed."
+msgstr "기본 설정이 저장되었는지 확인할 수 없습니다."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:245
 msgid "Slack channel:"
 msgstr "슬랙 채널:"
 
-#: modules/slack/library/Workflow/Step/Channel/Slack.php:189
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:246
 msgid ""
 "Slack channel in which notification will be sent to. For example #general, "
 "@username, or user@email.com"
@@ -528,28 +568,37 @@ msgstr "토큰을 찾을 수 없습니다. PublishPress > 설정 > Slack으로 �
 msgid "Please, go to PublishPress > Settings > Slack and reconnect to Slack"
 msgstr "PublishPress > 설정 > Slack으로 이동하여 Slack에 다시 연결해 주세요."
 
-#: modules/slack/slack.php:879
+#: modules/slack/slack.php:880
 msgid "Slack OAuth token not found on PublishPress. Please, reconnect to Slack"
 msgstr "PublishPress에서 Slack OAuth 토큰을 찾을 수 없습니다. Slack에 다시 연결해 주세요."
 
-#: modules/slack/slack.php:955
-#: modules/slack/slack.php:1005
-#: modules/slack/slack.php:1025
+#: modules/slack/slack.php:908
+msgid "The Slack notification body is empty or invalid."
+msgstr "Slack 알림 본문이 비어 있거나 유효하지 않습니다."
+
+#: modules/slack/slack.php:911
+msgid "The Slack notification exceeds the 50-block message limit."
+msgstr "Slack 알림이 메시지 블록 50개 제한을 초과합니다."
+
+#: modules/slack/slack.php:965
+#: modules/slack/slack.php:983
+#: modules/slack/slack.php:1001
+#: modules/slack/slack.php:1021
 msgid "Access denied"
 msgstr "접근이 거부되었습니다"
 
-#: modules/slack/slack.php:964
-msgid "Invalid OAuth token"
-msgstr "유효하지 않은 OAuth 토큰"
+#: modules/slack/slack.php:968
+msgid "Connect Slack in Planner settings first."
+msgstr "먼저 Planner 설정에서 Slack을 연결하세요."
 
-#: modules/slack/slack.php:969
+#: modules/slack/slack.php:973
 msgid "Hey, congrats! Everything looks good on PublishPress Pro's Slack settings."
 msgstr "안녕하세요, 축하합니다! PublishPress Pro의 Slack 설정이 모두 정상입니다."
 
-#: modules/slack/slack.php:981
-msgid "Error from Slack: "
-msgstr "Slack에서의 오류: "
+#: modules/slack/slack.php:974
+msgid "Slack did not confirm delivery. Check the native connection settings."
+msgstr "Slack에서 전송을 확인하지 않았습니다. 기본 연결 설정을 확인하세요."
 
-#: modules/slack/slack.php:1089
+#: modules/slack/slack.php:1085
 msgid "Error from PublshPress.com: "
 msgstr "PublshPress.com에서의 오류: "

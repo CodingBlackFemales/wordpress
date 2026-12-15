@@ -1,10 +1,20 @@
 <?php
 namespace PublishPress\Revisions;
 
+\defined('ABSPATH') || exit;
+
 require_once(REVISIONARY_PRO_ABSPATH . '/includes-pro/pro-maint.php');
 
-if (isset($_GET['rvy_ajax_settings'])) {
-switch ($_GET['rvy_ajax_settings']) {
+if ('POST' !== ($_SERVER['REQUEST_METHOD'] ?? '')) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Strict HTTP method comparison only; nonce and capability checks follow for each activation action.
+    wp_die('Method not allowed.', '', ['response' => 405]);
+}
+nocache_headers();
+header('Cache-Control: no-store, private');
+
+$rvy_ajax_settings = isset($_POST['rvy_ajax_settings']) ? sanitize_key(wp_unslash($_POST['rvy_ajax_settings'])) : '';
+$key = isset($_POST['key']) ? sanitize_text_field(wp_unslash($_POST['key'])) : '';
+
+switch ($rvy_ajax_settings) {
     case 'activate_key':
         check_admin_referer('wp_ajax_pp_activate_key');
         if (
@@ -13,14 +23,14 @@ switch ($_GET['rvy_ajax_settings']) {
             return;
         }
 
-        if (empty($_GET['key'])) {
+        if (empty($key)) {
             return;
         }
 
         $request_vars = [
             'edd_action' => "activate_license",
             'item_id' => REVISIONARY_EDD_ITEM_ID,
-            'license' => sanitize_key($_GET['key']),
+            'license' => sanitize_text_field($key),
             'url' => site_url(''),
         ];
 
@@ -28,7 +38,7 @@ switch ($_GET['rvy_ajax_settings']) {
 
         $result = json_decode($response);
         if (is_object($result) && ('valid' == $result->license)) {
-            $setting = ['license_status' => $result->license, 'license_key' => sanitize_key($_GET['key']), 'expire_date' => $result->expires];
+            $setting = ['license_status' => $result->license, 'license_key' => sanitize_text_field($key), 'expire_date' => $result->expires];
             revisionary()->updateOption('edd_key', $setting);
         }
 
@@ -64,5 +74,4 @@ switch ($_GET['rvy_ajax_settings']) {
         exit();
 
         break;
-}
 }

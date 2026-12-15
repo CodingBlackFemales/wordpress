@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPress\Reminders
  * @author      PublishPress <help@publishpress.com>
@@ -53,7 +54,7 @@ class Services implements ServiceProviderInterface
     public function register(Pimple $container)
     {
         $container['view'] = function ($c) {
-            return new View;
+            return new View();
         };
 
         $container['module'] = function ($c) {

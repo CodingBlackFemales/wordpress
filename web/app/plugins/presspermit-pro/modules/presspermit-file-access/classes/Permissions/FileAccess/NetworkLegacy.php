@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\FileAccess;
 
+\defined('ABSPATH') || exit;
+
 class NetworkLegacy {
     function __construct() {
         require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/NetworkLegacyHooks.php');

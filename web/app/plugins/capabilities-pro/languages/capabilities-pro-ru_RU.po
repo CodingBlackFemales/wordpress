@@ -12,13 +12,13 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-03-03 12:30+0000\n"
-"PO-Revision-Date: 2026-10-14 11:02+0000\n"
+"PO-Revision-Date: 2026-11-27 08:52+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: capabilities-pro\n"
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+">= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1: 2);\n"
 "Language: ru_RU\n"
 ">= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1: 2);\n"
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1: 2);\n"
 "Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
 
 #: capabilities-pro.php:3, fuzzy
@@ -391,7 +391,7 @@ msgstr "Сохранить изменения"
 #: includes-pro/features/admin-features-block-url.php:358
 #: includes-pro/features/admin-features-css-hide.php:278
 #: includes-pro/features/admin-features-css-hide.php:377
-#: includes-pro/features/admin-menus/admin-menus-pro.php:26
+#: includes-pro/features/admin-menus/admin-menus-pro.php:31
 #: includes-pro/features/config/custom-config.php:179
 #: includes-pro/features/config/custom-config.php:248
 msgid "An error occured!"
@@ -562,15 +562,15 @@ msgstr "Целевой URL"
 msgid "URL wildcard"
 msgstr "URL с подстановочными знаками"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:31
+#: includes-pro/features/admin-menus/admin-menus-pro.php:36
 msgid "Security check failed"
 msgstr "Ошибка проверки безопасности"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:33
+#: includes-pro/features/admin-menus/admin-menus-pro.php:38
 msgid "Permission denied"
 msgstr "Доступ запрещен"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:76
+#: includes-pro/features/admin-menus/admin-menus-pro.php:81
 msgid "New menu added successfully. Reloading page..."
 msgstr "Новое меню успешно добавлено. Перезагрузка страницы..."
 
@@ -814,18 +814,17 @@ msgstr[2] ""
 "Your PublishPress license key (for plugin updates) will expire in %d days. "
 "For updates and priority support, <a href=\"%s\">please renew</a>."
 msgstr[0] ""
-"Ваш ключ лицензии PublishPress истечет через %d день. Для обновлений и "
-"приоритетной поддержки, <a href=\"%s\">пожалуйста, продлите</a>."
+"Срок действия лицензионного ключа PublishPress истечёт через %d день. Для "
+"получения обновлений и приоритетной поддержки <a href=\"%s\">продлите "
+"лицензию</a>."
 msgstr[1] ""
-"Ваш ключ лицензии PublishPress (для обновлений плагина) истечет через %d "
-"дня. Для обновлений и приоритетной поддержки, <a href=\"%s\">пожалуйста, "
-"продлите</a>."
+"Срок действия лицензионного ключа PublishPress (для обновлений плагина) "
+"истечёт через %d дня. Для получения обновлений и приоритетной поддержки <a "
+"href=\"%s\">продлите лицензию</a>."
 msgstr[2] ""
-"Your PublishPress license key (for plugin updates) will expire in %d days. "
-"For updates and priority support, <a href=\"%s\">please renew</a>.Ваш ключ "
-"лицензии PublishPress (для обновлений плагина) истечет через %d дней. Для "
-"обновлений и приоритетной поддержки, <a href=\"%s\">пожалуйста, "
-"продлите</a>."
+"Срок действия лицензионного ключа PublishPress (для обновлений плагина) "
+"истечёт через %d дней. Для получения обновлений и приоритетной поддержки <a "
+"href=\"%s\">продлите лицензию</a>."
 
 #: includes-pro/settings-ui.php:331
 msgid "Key Expired"

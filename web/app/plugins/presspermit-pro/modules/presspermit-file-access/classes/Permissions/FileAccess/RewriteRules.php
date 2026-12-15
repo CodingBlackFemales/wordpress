@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\FileAccess;
 
+\defined('ABSPATH') || exit;
+
 if (is_multisite() && get_site_option('ms_files_rewriting')) {
     require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/RewriteRulesNetLegacy.php');
 }
@@ -17,13 +19,128 @@ class RewriteRules
 {
     public static function insertWithMarkers($file_path, $marker_text, $insertion)
     {
-        if ($insertion || file_exists($file_path)) {
-		    if (function_exists('insert_with_markers')) {
-		        $retval = insert_with_markers($file_path, $marker_text, explode("\n", $insertion));
-		    } else {
-			    $retval = self::doInsertWithMarkers($file_path, $marker_text, explode("\n", $insertion));
-		    }
+        return self::replaceMarkedRules($file_path, $marker_text, $insertion);
+    }
+
+    /** Serialize reads and replacements using a lock that survives renaming the rules file. */
+    public static function replaceMarkedRules($filename, $marker, $rules, array $obsolete_markers = [], $replace_legacy_in_place = false)
+    {
+        if ('' === trim($rules) && !file_exists($filename) && !is_link($filename)) {
+            return true;
         }
+
+        $lock = fopen($filename . '.pp-lock', 'c'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Use a local sidecar lock that survives atomic replacement.
+        if (!$lock) {
+            return false;
+        }
+
+        $temporary = false;
+        try {
+            if (!flock($lock, LOCK_EX | LOCK_NB)) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_flock -- Serialize local rule reads and writes.
+                return false;
+            }
+
+            clearstatcache(true, $filename);
+            if (is_link($filename)) {
+                return false;
+            }
+
+            $exists = file_exists($filename);
+            $metadata = $exists ? stat($filename) : null;
+            if ($exists && (!$metadata || !is_file($filename) || !wp_is_writable($filename))) {
+                return false;
+            }
+
+            $original = $exists ? file_get_contents($filename) : ''; // phpcs:ignore WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown -- Read the local rules file while holding the lock.
+            if (false === $original) {
+                return false;
+            }
+
+            $contents = $original;
+            $markers = array_merge($obsolete_markers, [$marker]);
+            $replacement_marker = $marker;
+            if ($replace_legacy_in_place && '' !== trim($rules)) {
+                // Keep an existing canonical block in place, or reuse the first legacy block.
+                foreach (array_merge([$marker], $obsolete_markers) as $candidate) {
+                    if (preg_match('~^# BEGIN ' . preg_quote($candidate, '~') . '[ \t]*\r?$~m', $original)) {
+                        $replacement_marker = $candidate;
+                        break;
+                    }
+                }
+            }
+
+            foreach ($markers as $old_marker) {
+                $escaped = preg_quote($old_marker, '~');
+                $boundaries = '~^# (?:BEGIN|END) ' . $escaped . '[ \t]*\r?$~m';
+                $count = preg_match_all($boundaries, $contents);
+                if (false === $count || ($count && 2 !== $count)) {
+                    return false;
+                }
+
+                $pattern = '~^# BEGIN ' . $escaped . '[ \t]*\r?$.*?^# END ' . $escaped . '[ \t]*\r?(?:\n|$)~ms';
+                $block = ($old_marker === $replacement_marker && '' !== trim($rules))
+                    ? "# BEGIN {$marker}\n" . rtrim($rules, "\r\n") . "\n# END {$marker}\n"
+                    : '';
+                if ($count) {
+                    $contents = preg_replace_callback($pattern, static function () use ($block) {
+                        return $block;
+                    }, $contents, 1, $replaced);
+                    if (null === $contents || 1 !== $replaced) {
+                        return false;
+                    }
+                } elseif ('' !== $block) {
+                    if ('' !== $contents && "\n" !== substr($contents, -1)) {
+                        $contents .= "\n";
+                    }
+                    $contents .= $block;
+                }
+            }
+
+            if ($contents === $original) {
+                return true;
+            }
+
+            $directory = dirname($filename);
+            $temporary = tempnam($directory, '.htaccess.pp-'); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_tempnam -- Stage the replacement in the same directory for an atomic rename.
+            if (!$temporary || realpath(dirname($temporary)) !== realpath($directory)
+                || file_put_contents($temporary, $contents) !== strlen($contents) // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Write the local temporary file before replacing live rules.
+                || !self::preserveRuleFilePermissions($temporary, $metadata)) {
+                return false;
+            }
+
+            return rename($temporary, $filename); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_rename -- Atomically replace the local rules file.
+        } finally {
+            if ($temporary && file_exists($temporary)) {
+                wp_delete_file($temporary);
+            }
+            fclose($lock);
+        }
+    }
+
+    private static function preserveRuleFilePermissions($temporary, $metadata)
+    {
+        if (!$metadata) {
+            return chmod($temporary, 0644); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.chmod_chmod -- Set the default mode for a new local rules file.
+        }
+
+        if (fileowner($temporary) !== $metadata['uid'] && !chown($temporary, $metadata['uid'])) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.chmod_chown -- Preserve the existing rules file owner before replacement.
+            return false;
+        }
+        if (filegroup($temporary) !== $metadata['gid'] && !chgrp($temporary, $metadata['gid'])) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.chmod_chgrp -- Preserve the existing rules file group before replacement.
+            return false;
+        }
+
+        $mode = $metadata['mode'] & 07777;
+        if (!chmod($temporary, $mode)) { // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.chmod_chmod -- Preserve the existing rules file mode before replacement.
+            return false;
+        }
+
+        clearstatcache(true, $temporary);
+        $replacement = stat($temporary);
+        return $replacement
+            && $replacement['uid'] === $metadata['uid']
+            && $replacement['gid'] === $metadata['gid']
+            && ($replacement['mode'] & 07777) === $mode;
     }
 
     public static function siteConfigSupportsRewrite()
@@ -57,20 +174,46 @@ class RewriteRules
             $$var = $args[$var];
         }
 
-        update_option('presspermit_file_htaccess_date', self::timeGMT());
+        require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/AttachmentFiles.php');
+        $owners = null;
+        $explicit = null;
+        $saved_paths = null;
 
         if (!self::siteConfigSupportsRewrite()) {
-            return;
+            return false;
         } else {
-            $rules = ($include_pp_rules) ? self::buildSiteFileRules($args) : '';
+            $rules = ($include_pp_rules) ? self::buildSiteFileRules($args, $owners, $explicit, $saved_paths) : '';
 
             if (defined('PP_NGINX_CFG_PATH')) {
                 require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/RewriteRulesNginx.php');
                 $args['regenerate_keys'] = false;
-                $rules_nginx = ($include_pp_rules) ? RewriteRulesNginx::buildSiteFileConfig($args) : '';
+                $rules_nginx = ($include_pp_rules) ? RewriteRulesNginx::buildSiteFileConfig($args, $owners) : '';
             }
         }
 
+        AttachmentFiles::checkBudget();
+        $pending = get_option('presspermit_file_rules_publication_pending');
+        $was_pending = (bool) $pending;
+        $publication = [
+            'id' => wp_generate_uuid4(),
+            'previous' => $pending['previous'] ?? (array) get_option('presspermit_protected_file_owners', []),
+            'next' => $include_pp_rules ? (array) $owners : [],
+        ];
+        if (is_array($pending) && isset($pending['next'])) {
+            $publication['uncertain'] = $pending['uncertain'] ?? [];
+            foreach ($pending['previous'] + $pending['next'] as $path => $owner) {
+                if (($pending['previous'][$path] ?? null) !== ($pending['next'][$path] ?? null)) {
+                    $publication['uncertain'][$path] = true;
+                }
+            }
+        }
+        update_option('presspermit_file_rules_publication_pending', $publication, false);
+        if (get_option('presspermit_file_rules_publication_pending') !== $publication) {
+            return false;
+        }
+
+        $success = true;
+        $published = false;
         $uploads = FileAccess::getUploadInfo();
 
         // If a filter has changed MU basedir, don't filter file attachments for this site because we might not be able to regenerate the basedir for rule removal at RS deactivation
@@ -78,21 +221,76 @@ class RewriteRules
 
             if (!defined('PP_NGINX_CFG_PATH') || !defined('PP_NO_HTACCESS')) {
                 $htaccess_path = trailingslashit($uploads['basedir']) . '.htaccess';
-                self::insertWithMarkers($htaccess_path, 'Press Permit', $rules);
+                $success = self::replaceMarkedRules(
+                    $htaccess_path,
+                    'PublishPress Permissions',
+                    $rules,
+                    ['PressPermit', 'Press Permit'],
+                    true
+                );
+                $published = $success;
             }
 
             if (defined('PP_NGINX_CFG_PATH')) {
-                // prior to 2.1.16, main site rules marker did not include " - site 1" suffix. Clear this old instance if it exists to prevent ambiguity on subsequent updates. 
-                if (is_multisite() && is_main_site()) {
-                    RewriteRulesNginx::insertWithMarkers(PP_NGINX_CFG_PATH, 'Press Permit', [], ['invalidate_marker_suffix' => ' - site', 'update_only' => true]);
+                if (!RewriteRulesNginx::replaceSiteRules(
+                    PP_NGINX_CFG_PATH,
+                    $blog_id,
+                    $rules_nginx,
+                    is_multisite() && is_main_site()
+                )) {
+                    $success = false;
+                } else {
+                    $published = true;
                 }
-
-                self::insertWithMarkers(PP_NGINX_CFG_PATH, "Press Permit - site $blog_id", $rules_nginx);
             }
         }
+        if (!$success) {
+            if (!$published && !$was_pending) {
+                delete_option('presspermit_file_rules_publication_pending');
+            }
+            FileAccess::expireFileRules();
+            return false;
+        }
+
+        $options = [];
+        if ($include_pp_rules) {
+            $options['presspermit_protected_file_owners'] = $owners;
+            $options['presspermit_file_htaccess_date'] = self::timeGMT();
+        } else {
+            $options['presspermit_protected_file_owners'] = null;
+            $options['presspermit_file_htaccess_date'] = null;
+        }
+        if (isset($args['incremental_paths'], $args['incremental_explicit'])) {
+            $options['presspermit_file_attachment_paths'] = $args['incremental_paths'];
+            $options['presspermit_file_explicit_owners'] = $args['incremental_explicit'];
+        } elseif (!isset($args['incremental_owners'])) {
+            $options['presspermit_file_attachment_paths'] = $saved_paths;
+            $options['presspermit_file_explicit_owners'] = $explicit;
+        }
+
+        foreach ($options as $name => $value) {
+            if (null === $value) {
+                delete_option($name);
+            } else {
+                update_option($name, $value, false);
+            }
+            if (get_option($name, null) !== (is_int($value) ? (string) $value : $value)
+                && get_option($name, null) !== $value) {
+                FileAccess::expireFileRules();
+                return false;
+            }
+        }
+
+        delete_option('presspermit_file_rules_publication_pending');
+        if (get_option('presspermit_file_rules_publication_pending')) {
+            FileAccess::expireFileRules();
+            return false;
+        }
+
+        return $success;
     }
 
-    static function &buildSiteFileRules($args = [])
+    static function &buildSiteFileRules($args = [], &$owners = null, &$explicit = null, &$saved_paths = null)
     {
         $defaults = ['regenerate_keys' => false];
         $args = array_merge($defaults, (array)$args);
@@ -112,25 +310,25 @@ class RewriteRules
         $arr_url = wp_parse_url($baseurl);
         $rewrite_base = $arr_url['path'];
 
-        $has_postmeta = [];
+        $new_rules = '';
 
-        if (!$regenerate_keys) {
-            // phpcs Note: Direct query on posts table during admin operation to query to retrieve posts without further filtering
-
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-            if ($key_results = $wpdb->get_results(
-                "SELECT pm.meta_value, p.guid, p.ID FROM $wpdb->postmeta AS pm INNER JOIN $wpdb->posts AS p ON p.ID = pm.post_id WHERE pm.meta_key = '_rs_file_key'"
-            )) {
-                foreach ($key_results as $row) {
-                    $has_postmeta[$row->ID] = $row->meta_value;
-                }
+        require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/AttachmentFiles.php');
+        if (isset($args['incremental_owners'])) {
+            $owners = $args['incremental_owners'];
+        } else {
+            require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/Analyst.php');
+            AttachmentFiles::checkBudget();
+            $attachment_results = Analyst::identifyProtectedAttachments();
+            AttachmentFiles::checkBudget();
+            if ((!empty($args['prepare_incremental']) || presspermit()->getOption('incremental_file_rules')) && !is_multisite()
+                && !defined('PP_NGINX_CFG_PATH')) {
+                $owners = AttachmentFiles::inventory($attachment_results ?: [], $explicit, $saved_paths, true);
+            } else {
+                $owners = $attachment_results ? AttachmentFiles::inventory($attachment_results) : [];
             }
         }
 
-        $new_rules = '';
-
-        require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/Analyst.php');
-        if (!$attachment_results = Analyst::identifyProtectedAttachments()) {
+        if (!$owners) {
             return $new_rules;
         }
 
@@ -153,124 +351,17 @@ class RewriteRules
         $new_rules .= "RewriteEngine On\n";
         $new_rules .= "RewriteBase $rewrite_base\n\n";
 
-        if (presspermit()->getOption('file_access_apply_redirect')) {
-            $main_rewrite_rule = "RewriteRule ^(.*) {$home_root}index.php?attachment=$1&pp_rewrite=1 [NC,L,R=301]\n";
-        
-        } elseif (defined('PRESSPERMIT_FILE_ACCESS_DISCARD_QUERYSTRING')) {
-        	$main_rewrite_rule = "RewriteRule ^(.*) {$home_root}index.php?attachment=$1&pp_rewrite=1 [NC,L]\n";
-        } else {
-            $main_rewrite_rule = "RewriteRule ^(.*) {$home_root}index.php?attachment=$1&pp_rewrite=1 [NC,L,QSA]\n";
+        foreach ($owners as $path => $owner) {
+            AttachmentFiles::checkBudget();
+            $pattern = preg_quote($path, '#');
+            $pattern = str_replace([' ', "\t", '"'], ['\\x20', '\\x09', '\\x22'], $pattern);
+            // mod_rewrite reads %N in a substitution as a RewriteCond backreference, so "%2F" would
+            // collapse to "F". Escape each % so the encoded path reaches PHP intact.
+            $target = str_replace('%', '\\%', rawurlencode($path));
+            // Every request re-enters PHP authorization, including URLs bearing old keys.
+            $new_rules .= "RewriteRule ^{$pattern}$ {$home_root}index.php?attachment={$target}&pp_rewrite=1 [NC,L,NE]\n";
         }
 
-        $htaccess_urls = [];
-
-        $attachment_id_csv = implode("','", array_map('intval', array_keys($attachment_results)));
-
-        // phpcs Note: Direct query on posts table during admin operation to query to retrieve posts without further filtering
-
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        $unfiltered_ids = $wpdb->get_col(
-            "SELECT post_id FROM $wpdb->postmeta WHERE meta_key = '_pp_file_filtering'"
-            . " AND meta_value = '0' AND post_id IN ('$attachment_id_csv')"  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-        );
-
-        if ($pass_small_thumbs = presspermit()->getOption('small_thumbnails_unfiltered')) {
-            $thumbnail_ids_csv = implode("','", array_map('intval', array_keys($attachment_results)));
-
-            // phpcs Note: Direct query on posts table during admin operation to query to retrieve posts without further filtering
-
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-            $thumb_filtered_ids = $wpdb->get_col(
-                "SELECT post_id FROM $wpdb->postmeta WHERE meta_key = '_pp_file_filtering'"
-                . " AND meta_value = 'all' AND post_id IN ('$thumbnail_ids_csv')"  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-            );
-        } else {
-            $thumb_filtered_ids = [];
-        }
-
-        $thumb_width = (int)get_option('thumbnail_size_w');
-        $thumb_height = (int)get_option('thumbnail_size_h');
-
-        foreach ($attachment_results as $row) {
-            if (false === strpos($row->guid, $baseurl))  // no need to include any attachments which are not in the uploads folder
-                continue;
-
-            if (in_array($row->ID, $unfiltered_ids))
-                continue;
-
-            if (!empty($has_postmeta[$row->ID])) {
-                $key = $has_postmeta[$row->ID];
-            } else {
-                $key = urlencode(str_replace('.', '', uniqid(strval(rand()), true)));  // phpcs:ignore WordPress.WP.AlternativeFunctions.rand_rand
-            }
-
-            if (!isset($has_postmeta[$row->ID]) || ($key != $has_postmeta[$row->ID])) {
-                update_post_meta($row->ID, "_rs_file_key", $key);
-                $has_postmeta[$row->ID] = $key;
-
-                // Propagate the same key to any duplicate attachment records sharing the same file path
-                // (e.g. orphaned records from site cloning/migration with a stale guid domain).
-                $rel_path_for_sync = str_replace($baseurl, '', $row->guid);
-
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-                $duplicate_ids = $wpdb->get_col(
-                    $wpdb->prepare(
-                        "SELECT post_id FROM $wpdb->postmeta WHERE meta_key = '_wp_attached_file' AND meta_value = %s AND post_id != %d",
-                        $rel_path_for_sync,
-                        $row->ID
-                    )
-                );
-
-                foreach ($duplicate_ids as $dup_id) {
-                    update_post_meta((int)$dup_id, '_rs_file_key', $key);
-                    $has_postmeta[(int)$dup_id] = $key;
-                }
-            }
-
-            if (isset($htaccess_urls[$row->guid]))  // if a file is attached to multiple protected posts, use a single rewrite rule for it
-                continue;
-
-            $htaccess_urls[$row->guid] = true;
-
-            $rel_path = str_replace($baseurl, '', $row->guid);
-
-            // escape spaces
-            $file_path = str_replace(' ', '\s', $rel_path);
-
-            // escape horiz tabs (yes, at least one user has them in filenames)
-            $file_path = str_replace(chr(9), '\t', $file_path);
-
-            // strip out all other nonprintable characters.  Affected files will not be filtered, but we avoid 500 error.  Possible TODO: advisory in file attachment utility
-            $file_path = preg_replace('/[\x00-\x1f\x7f]/', '', $file_path);
-
-            // escape all other regular expression operator characters
-            $file_path = preg_replace('/[\^\$\.\+\[\]\(\)\{\}]/', '\\\$0', $file_path);
-
-            if (0 === strpos($row->post_mime_type, 'image') && $pos_ext = strrpos($file_path, '\.')) {
-                $thumb_path = substr($file_path, 0, $pos_ext);
-                $ext = substr($file_path, $pos_ext + 2);
-
-                $new_rules .= "RewriteCond %{REQUEST_URI} ^(.*)/$thumb_path" . '(|-scaled|-[0-9]{2,4}x[0-9]{2,4})\.' . $ext . "$ [NC]\n";  // covers main file and thumbnails that use standard naming pattern
-                if ($pass_small_thumbs && !in_array($row->ID, $thumb_filtered_ids))
-                    $new_rules .= "RewriteCond %{REQUEST_URI} !^(.*)" . $thumb_width . 'x' . $thumb_height . "\.jpg$ [NC]\n";
-
-                $new_rules .= "RewriteCond %{QUERY_STRING} !^(.*)rs_file_key=$key(.*)\n";
-                $new_rules .= $main_rewrite_rule;
-
-                // if resized image file(s) exist, include rules for them
-                $guid_pos_ext = strrpos($rel_path, '.');
-                $pattern = $uploads['path'] . '/' . substr($rel_path, 0, $guid_pos_ext) . '-??????????????' . substr($rel_path, $guid_pos_ext);
-                if (glob($pattern)) {
-                    $new_rules .= "RewriteCond %{REQUEST_URI} ^(.*)/$thumb_path" . '-[0-9,a-f]{14}\.' . $ext . "$ [NC]\n";
-                    $new_rules .= "RewriteCond %{QUERY_STRING} !^(.*)rs_file_key=$key(.*)\n";
-                    $new_rules .= $main_rewrite_rule;
-                }
-            } else {
-                $new_rules .= "RewriteCond %{REQUEST_URI} ^(.*)/$file_path" . "$ [NC]\n";
-                $new_rules .= "RewriteCond %{QUERY_STRING} !^(.*)rs_file_key=$key(.*)\n";
-                $new_rules .= $main_rewrite_rule;
-            }
-        } // end foreach protected attachment
 
         if (is_multisite() && Network::msBlogsRewriting()) {
             $file_filtered_sites = (array)get_site_option('presspermit_file_filtered_sites');
@@ -304,112 +395,4 @@ class RewriteRules
     {
         return strtotime(gmdate("Y-m-d H:i:s"));
     }
-	
-	/**
-	 * Inserts an array of strings into a file (.htaccess ), placing it between
-	 * BEGIN and END markers.
-	 *
-	 * Replaces existing marked info. Retains surrounding
-	 * data. Creates file if none exists.
-	 *
-	 * @since 1.5.0
-	 *
-	 * @param string       $filename  Filename to alter.
-	 * @param string       $marker    The marker to alter.
-	 * @param array|string $insertion The new content to insert.
-	 * @return bool True on write success, false on failure.
-	 */
-	private static function doInsertWithMarkers( $filename, $marker, $insertion ) {
-		// phpcs Note: Already confirmed file is writable
-
-        // phpcs:disable WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_is_writable
-        // phpcs:disable WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_touch
-        // phpcs:disable WordPress.WP.AlternativeFunctions.file_system_read_fopen
-        // phpcs:disable WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_flock
-        // phpcs:disable WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fwrite
-        // phpcs:disable WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_ftruncate
-
-        if ( ! file_exists( $filename ) ) {
-			if ( ! is_writable( dirname( $filename ) ) ) {
-				return false;
-			}
-			if ( ! touch( $filename ) ) {
-				return false;
-			}
-		} elseif ( ! is_writable( $filename ) ) {
-			return false;
-        }
-
-		if ( ! is_array( $insertion ) ) {
-			$insertion = explode( "\n", $insertion );
-		}
-
-		$start_marker = "# BEGIN {$marker}";
-		$end_marker   = "# END {$marker}";
-
-		$fp = fopen( $filename, 'r+' );
-		if ( ! $fp ) {
-			return false;
-		}
-
-		// Attempt to get a lock. If the filesystem supports locking, this will block until the lock is acquired.
-		flock( $fp, LOCK_EX );
-
-		$lines = array();
-		while ( ! feof( $fp ) ) {
-			$lines[] = rtrim( fgets( $fp ), "\r\n" );
-		}
-
-		// Split out the existing file into the preceding lines, and those that appear after the marker
-		$pre_lines    = $post_lines = $existing_lines = array();
-		$found_marker = $found_end_marker = false;
-		foreach ( $lines as $line ) {
-			if ( ! $found_marker && false !== strpos( $line, $start_marker ) ) {
-				$found_marker = true;
-				continue;
-			} elseif ( ! $found_end_marker && false !== strpos( $line, $end_marker ) ) {
-				$found_end_marker = true;
-				continue;
-			}
-			if ( ! $found_marker ) {
-				$pre_lines[] = $line;
-			} elseif ( $found_marker && $found_end_marker ) {
-				$post_lines[] = $line;
-			} else {
-				$existing_lines[] = $line;
-			}
-		}
-
-		// Check to see if there was a change
-		if ( $existing_lines === $insertion ) {
-			flock( $fp, LOCK_UN );
-			fclose( $fp );
-
-			return true;
-		}
-
-		// Generate the new file data
-		$new_file_data = implode(
-			"\n",
-			array_merge(
-				$pre_lines,
-				array( $start_marker ),
-				$insertion,
-				array( $end_marker ),
-				$post_lines
-			)
-		);
-
-		// Write to the start of the file, and truncate it to that length
-		fseek( $fp, 0 );
-		$bytes = fwrite( $fp, $new_file_data );
-		if ( $bytes ) {
-			ftruncate( $fp, ftell( $fp ) );
-		}
-		fflush( $fp );
-		flock( $fp, LOCK_UN );
-		fclose( $fp );
-
-		return (bool) $bytes;
-	}
 }

@@ -1,11 +1,14 @@
 <?php
 namespace PublishPress\Permissions;
 
+\defined('ABSPATH') || exit;
+
 class CirclesHooks
 {
     function __construct() 
     {
         require_once(PRESSPERMIT_CIRCLES_ABSPATH . '/db-config.php');
+        add_action('presspermit_delete_group', [$this, 'actDeleteGroup'], 10, 2);
 
         add_filter('presspermit_default_options', [$this, 'default_options']);
 
@@ -32,6 +35,25 @@ class CirclesHooks
         // Post Update: filter user selection
         add_filter('wp_insert_post_data', [$this, 'fltPostData'], 50, 2);
     }
+
+    public static function actDeleteGroup($group_id, $agent_type = 'pp_group')
+    {
+        if ('pp_group' !== $agent_type) {
+            return;
+        }
+        global $wpdb;
+
+        // phpcs Note: Direct query on plugin table for plugin admin operation
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $wpdb->query(
+            $wpdb->prepare(
+                "DELETE FROM $wpdb->pp_circles WHERE group_type = 'pp_group' AND group_id = %d",
+                $group_id
+            )
+        );
+    }
+
 
     function default_options($def)
     {
@@ -238,7 +260,7 @@ class CirclesHooks
         if (current_user_can('pp_exempt_edit_circle')) {
             return $data;
         }
-        
+
         if ($user_circles = Circles::getCircleMembers('edit')) {
             $post_type = $postarr['post_type'];
 

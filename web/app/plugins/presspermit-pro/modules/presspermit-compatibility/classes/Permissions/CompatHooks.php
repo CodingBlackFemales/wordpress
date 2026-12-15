@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions;
 
+\defined('ABSPATH') || exit;
+
 class CompatHooks
 {
     var $doing_nav_menu = false;
@@ -61,6 +63,8 @@ class CompatHooks
         // Elementor
         if (defined('ELEMENTOR_VERSION') && $this->isModuleEnabled('elementor_compatibility')) {
             add_filter('user_has_cap', [$this, 'fltElementorEditPostsCap'], 10, 3);
+            add_action('admin_enqueue_scripts', [$this, 'elementorDocumentContext']);
+            add_filter('heartbeat_received', [$this, 'refreshElementorDocumentContext'], 10, 2);
         }
 
         // Beaver Builder (FL Builder)
@@ -321,50 +325,109 @@ class CompatHooks
         }
     }
 
+    public function elementorDocumentContext()
+    {
+        global $pagenow;
+        if ('post.php' !== $pagenow || 'GET' !== ($_SERVER['REQUEST_METHOD'] ?? '') // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Compare the HTTP method only; it is not stored or rendered.
+            || !isset($_GET['action'], $_GET['post']) || !is_string($_GET['action']) || !is_scalar($_GET['post']) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only editor routing, followed by exact edit_post authorization.
+            || 'elementor' !== sanitize_key(wp_unslash($_GET['action']))) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only editor context, authorized against its document below.
+            return;
+        }
+        $post_id = absint(wp_unslash($_GET['post'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Exact edit_post authorization below.
+        $post = get_post($post_id);
+        if (!$post || 'elementor_library' === $post->post_type || !current_user_can('edit_post', $post_id)) {
+            return;
+        }
+        $url = plugins_url('common/js/elementor-context.js', PRESSPERMIT_COMPAT_FILE);
+        wp_enqueue_script('presspermit-elementor-context', $url, ['jquery', 'wp-api-fetch', 'heartbeat'], PRESSPERMIT_PRO_VERSION, false);
+        wp_add_inline_script('presspermit-elementor-context', 'window.ppElementorContext = ' . wp_json_encode([
+            'post' => $post_id,
+            'nonce' => wp_create_nonce('pp-elementor-document_' . get_current_blog_id() . '_' . $post_id),
+            'root' => rest_url(),
+        ]) . ';', 'before');
+    }
+
+    public function refreshElementorDocumentContext($response, $data)
+    {
+        $post_id = isset($data['pp_elementor_post']) ? absint($data['pp_elementor_post']) : 0;
+        $post = $post_id ? get_post($post_id) : null;
+        if ($post && 'elementor_library' !== $post->post_type && current_user_can('edit_post', $post_id)) {
+            $response['pp_elementor_nonce'] = wp_create_nonce('pp-elementor-document_' . get_current_blog_id() . '_' . $post_id);
+        }
+        return $response;
+    }
+
     // Work around Elementor requiring edit_posts capability regardless of what post type is being edited
     function fltElementorEditPostsCap($wp_sitecaps, $orig_reqd_caps, $args = [])
     {
-        global $current_user;
+        global $current_user, $pagenow;
 
-        if ($args[1] != $current_user->ID) {
+        if (
+            empty($args[0])
+            || !empty($wp_sitecaps['edit_posts'])
+            || 'edit_posts' !== $args[0]
+            || 'edit_posts' !== reset($orig_reqd_caps)
+            || (int) ($args[1] ?? 0) !== (int) $current_user->ID
+        ) {
             return $wp_sitecaps;
         }
 
-        if (('elementor' == PWP::REQUEST_key('action'))) {
-            if ($post_id = PWP::REQUEST_int('post')) {
-                if ('elementor_library' == get_post_field('post_type', $post_id)) {
-                    return $wp_sitecaps;
-                }
-                
-                if ('edit_posts' == reset($orig_reqd_caps)) {
-                    if ($post_status = get_post_field('post_status', $post_id)) {
-                        if ($status_obj = get_post_status_object($post_status)) {
-                            $disable_filter = empty($status_obj->public) && empty($status_obj->private);
-                        }
-                    }
-                    
-                    if (!empty($disable_filter)) {
-                        remove_filter('user_has_cap', [$this, 'fltElementorEditPostsCap'], 10, 3);
-                    }
+        $request_method = strtoupper($_SERVER['REQUEST_METHOD'] ?? ''); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Compare the HTTP method only; this value is not stored or rendered.
 
-                    $type_exists = post_type_exists(get_post_field('post_type', $post_id));
+        // Elementor asks for the primitive capability while loading an existing
+        // document editor. Keep the temporary allowance on this read-only screen.
+        if (
+            is_admin()
+            && 'GET' === $request_method
+            && 'post.php' === $pagenow
+            && isset($_GET['action'], $_GET['post']) && is_string($_GET['action']) && is_scalar($_GET['post']) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only Elementor editor routing; post-specific edit authorization is checked below.
+            && 'elementor' === sanitize_key(wp_unslash($_GET['action'])) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only Elementor editor routing; post-specific edit authorization is checked below.
+        ) {
+            $post_id = absint(wp_unslash($_GET['post'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only Elementor editor routing; post-specific edit authorization is checked below.
+            $post = $post_id ? get_post($post_id) : null;
 
-                    if (!$type_exists || current_user_can('edit_post', $post_id)) {
-                        $wp_sitecaps['edit_posts'] = true;
-
-                        // This request occurs first. Set a transient to validate edit_posts grant for subsequent globals request
-                        set_transient("editing_post-{$current_user->ID}", true, 30);
-                    }
-
-                    if (!empty($disable_filter)) {
-                        add_filter('user_has_cap', [$this, 'fltElementorEditPostsCap'], 10, 3);
-                    }
-                }
-            }
-        } elseif ($is_elementor_globals = defined('REST_REQUEST') && REST_REQUEST 
-        && strpos(PWP::SERVER_url('REQUEST_URI'), 'elementor/') && strpos(PWP::SERVER_url('REQUEST_URI'), '/globals')) {
-            if (get_transient("editing_post-{$current_user->ID}")) {
+            if (
+                $post
+                && post_type_exists($post->post_type)
+                && 'elementor_library' !== $post->post_type
+                && current_user_can('edit_post', $post_id)
+            ) {
                 $wp_sitecaps['edit_posts'] = true;
+            }
+
+            return $wp_sitecaps;
+        }
+
+        // Elementor's globals endpoint follows the editor request. Bind its
+        // clearance to that exact document and to a read-only REST request.
+        if (
+            defined('REST_REQUEST')
+            && REST_REQUEST
+            && in_array($request_method, ['GET', 'HEAD'], true)
+            && function_exists('rest_get_server')
+        ) {
+            $rest_server = rest_get_server();
+            if (method_exists($rest_server, 'get_current_route')) {
+                $route = $rest_server->get_current_route();
+            } else {
+                global $wp;
+                $route = isset($wp->query_vars['rest_route']) ? (string) $wp->query_vars['rest_route'] : '';
+            }
+
+            if ('/elementor/v1/globals' === untrailingslashit($route)) {
+                $post_id = isset($_GET['_pp_elementor_post']) ? absint(wp_unslash($_GET['_pp_elementor_post'])) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Document nonce verified below.
+                $nonce = isset($_GET['_pp_elementor_nonce']) && is_string($_GET['_pp_elementor_nonce']) ? sanitize_text_field(wp_unslash($_GET['_pp_elementor_nonce'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Document nonce verified below.
+                $post = $post_id ? get_post($post_id) : null;
+
+                if (
+                    $post
+                    && wp_verify_nonce($nonce, 'pp-elementor-document_' . get_current_blog_id() . '_' . $post_id)
+                    && post_type_exists($post->post_type)
+                    && 'elementor_library' !== $post->post_type
+                    && current_user_can('edit_post', $post_id)
+                ) {
+                    $wp_sitecaps['edit_posts'] = true;
+                }
             }
         }
 

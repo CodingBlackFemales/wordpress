@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\WPML;
 
+\defined('ABSPATH') || exit;
+
 class GroupEdit
 {
     private $buffer_current_lang = '';
@@ -60,6 +62,8 @@ class GroupEdit
                         , "post_{$type_obj->name}"
                     )
                 )) {
+                    // Mirrored translations must be excluded from the selectable source posts.
+                    // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in
                     $type_obj->_default_query['post__not_in'] = $omit_ids;
                     $type_obj->_default_query['suppress_filters'] = false;
                 }

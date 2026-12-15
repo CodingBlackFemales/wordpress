@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions;
 
+\defined('ABSPATH') || exit;
+
 class Compat {
     public static function mirrorExceptionItems($via_item_source, $source_id, $target_ids, $postmeta_key = false)
     {

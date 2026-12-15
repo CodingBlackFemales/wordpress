@@ -112,7 +112,7 @@ class ConditionalLogicSettings {
 				echo '<td class="wp-mail-smtp-conditional__property-col">';
 
 				printf(
-					'<select name="%1$s[conditionals][%2$s][%3$s][property]" class="wp-mail-smtp-conditional__property" data-groupid="%2$s" data-ruleid="%3$s">',
+					'<select name="%1$s[conditionals][%2$s][%3$s][property]" class="wp-mail-smtp-conditional__property" data-field="smart_routing.condition_property" data-groupid="%2$s" data-ruleid="%3$s">',
 					esc_attr( $field_name ),
 					esc_attr( $group_id ),
 					esc_attr( $rule_id )
@@ -140,7 +140,7 @@ class ConditionalLogicSettings {
 				echo '<td class="wp-mail-smtp-conditional__operator-col">';
 
 				printf(
-					'<select name="%s[conditionals][%s][%s][operator]" class="wp-mail-smtp-conditional__operator">',
+					'<select name="%s[conditionals][%s][%s][operator]" class="wp-mail-smtp-conditional__operator" data-field="smart_routing.condition_operator">',
 					esc_attr( $field_name ),
 					esc_attr( $group_id ),
 					esc_attr( $rule_id )
@@ -197,7 +197,7 @@ class ConditionalLogicSettings {
 
 					if ( $property_type === 'select' ) {
 						printf(
-							'<select name="%1$s[conditionals][%2$s][%3$s][value]" class="wp-mail-smtp-conditional__value">',
+							'<select name="%1$s[conditionals][%2$s][%3$s][value]" class="wp-mail-smtp-conditional__value" data-field="smart_routing.condition_value">',
 							esc_attr( $field_name ),
 							esc_attr( $group_id ),
 							esc_attr( $rule_id )
@@ -217,7 +217,7 @@ class ConditionalLogicSettings {
 						echo '</select>';
 					} else {
 						printf(
-							'<input type="text" name="%s[conditionals][%s][%s][value]" value="%s" class="wp-mail-smtp-conditional__value">',
+							'<input type="text" name="%s[conditionals][%s][%s][value]" value="%s" class="wp-mail-smtp-conditional__value" data-field="smart_routing.condition_value">',
 							esc_attr( $field_name ),
 							esc_attr( $group_id ),
 							esc_attr( $rule_id ),
@@ -232,9 +232,9 @@ class ConditionalLogicSettings {
 
 				// Rule actions.
 				echo '<td class="wp-mail-smtp-conditional__actions">';
-				echo '<button class="wp-mail-smtp-conditional__add-rule wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-grey" title="' . esc_attr__( 'Create new rule', 'wp-mail-smtp-pro' ) . '">' . esc_html_x( 'And', 'Conditional Logic: new rule logic.', 'wp-mail-smtp-pro' ) . '</button>';
+				echo '<button data-control="add_condition" class="wp-mail-smtp-conditional__add-rule wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-grey" title="' . esc_attr__( 'Create new rule', 'wp-mail-smtp-pro' ) . '">' . esc_html_x( 'And', 'Conditional Logic: new rule logic.', 'wp-mail-smtp-pro' ) . '</button>';
 
-				echo '<button class="wp-mail-smtp-conditional__delete-rule" title="' . esc_attr__( 'Delete rule', 'wp-mail-smtp-pro' ) . '"><i class="dashicons dashicons-trash" aria-hidden="true"></i></button>';
+				echo '<button data-control="delete_condition" class="wp-mail-smtp-conditional__delete-rule" title="' . esc_attr__( 'Delete rule', 'wp-mail-smtp-pro' ) . '"><i class="dashicons dashicons-trash" aria-hidden="true"></i></button>';
 				echo '</td>';
 
 				echo '</tr>'; // Close individual rule table row.
@@ -249,7 +249,7 @@ class ConditionalLogicSettings {
 
 		endforeach; // End foreach() for conditional logic groups.
 
-		echo '<button class="wp-mail-smtp-conditional__add-group wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-grey">' . esc_html__( 'Add New Group', 'wp-mail-smtp-pro' ) . '</button>';
+		echo '<button data-control="add_condition_group" class="wp-mail-smtp-conditional__add-group wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-grey">' . esc_html__( 'Add New Group', 'wp-mail-smtp-pro' ) . '</button>';
 
 		echo '</div>'; // Close block markup.
 

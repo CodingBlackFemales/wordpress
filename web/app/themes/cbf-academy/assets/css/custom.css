@@ -201,6 +201,7 @@ theme and to LearnDash, which the plugin knows nothing about.
 .learndash-wrapper:not(.ld-registration__outer-wrapper):not(.learndash-wrapper--modern)
   a.glossary-ref:not(.button):not(.screen-reader-shortcut) {
   color: var(--glossary-ref-color, inherit);
+  font-weight: 700;
   text-decoration: underline dotted var(--glossary-ref-underline-color, #3858e9);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;

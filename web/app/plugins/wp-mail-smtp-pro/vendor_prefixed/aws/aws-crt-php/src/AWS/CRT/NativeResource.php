@@ -21,7 +21,7 @@ abstract class NativeResource
         if (\is_null(self::$crt)) {
             self::$crt = new CRT();
         }
-        self::$resources[\spl_object_hash($this)] = 1;
+        self::$resources[\spl_object_id($this)] = 1;
     }
     protected function acquire($handle)
     {
@@ -37,6 +37,6 @@ abstract class NativeResource
     {
         // Should have been destroyed and released by derived resource
         \assert($this->native == null);
-        unset(self::$resources[\spl_object_hash($this)]);
+        unset(self::$resources[\spl_object_id($this)]);
     }
 }

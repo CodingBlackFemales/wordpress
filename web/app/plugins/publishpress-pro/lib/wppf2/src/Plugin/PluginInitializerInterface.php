@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     WPPF2
  * @author      PublishPress <help@publishpress.com>
@@ -24,7 +25,7 @@ interface PluginInitializerInterface
     public function __construct(
         HooksHandlerInterface $hooksHandler,
         TranslatorInterface $textDomainLoader,
-        $pluginDirPath
+        $pluginDirPath,
     );
 
     /**

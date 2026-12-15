@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 return [
     'contact_form_7' => [

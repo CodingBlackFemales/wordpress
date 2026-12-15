@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPress\Notifications
  * @author      PublishPress <help@publishpress.com>
@@ -7,7 +8,6 @@
  */
 
 namespace PublishPress\Addon\Reminders\Util;
-
 
 class Time
 {

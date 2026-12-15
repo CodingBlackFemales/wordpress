@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:ignore PublishPressStandards.Composer.RequirePluginExtra.MissingFile, PublishPressStandards.Files.RequireGitAttributes.Missing -- Bundled module uses parent plugin build metadata.
 /**
  * Plugin Name: PressPermit File Acces
  * Plugin URI:  https://publishpress.com/press-permit
@@ -30,7 +30,7 @@ You should have received a copy of the GNU General Public License
 along with this plugin.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-if (!defined('ABSPATH')) exit; // Exit if accessed directly
+defined('ABSPATH') || exit;
 
 if (defined('PRESSPERMIT_FILEACCESS_FILE')) {
     add_action(
@@ -74,6 +74,9 @@ if (defined('PRESSPERMIT_FILEACCESS_FILE')) {
         require_once(__DIR__ . '/classes/Permissions/FileAccessHooks.php');
         new \PublishPress\Permissions\FileAccessHooks();
 
+        require_once(__DIR__ . '/classes/Permissions/FileAccess/RuleFlush.php');
+        add_action(\PublishPress\Permissions\FileAccess\RuleFlush::REBUILD_HOOK, ['\PublishPress\Permissions\FileAccess\RuleFlush', 'runQueuedRebuild']);
+
         require_once(__DIR__ . '/classes/Permissions/FileAccess/RuleFlushBatch.php');
         \PublishPress\Permissions\FileAccess\RuleFlushBatch::init();
 
@@ -91,6 +94,7 @@ if (defined('PRESSPERMIT_FILEACCESS_FILE')) {
         delete_option('presspermit_file_access_deactivate');
 
         require_once(__DIR__ . '/classes/Permissions/FileAccess.php');
+        \PublishPress\Permissions\FileAccess::expireFileRules();
         \PublishPress\Permissions\FileAccess::flushAllFileRules();
     }
     

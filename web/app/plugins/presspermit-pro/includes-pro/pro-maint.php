@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions;
 
+\defined('ABSPATH') || exit;
+
 class PressPermitMaint {
     public static function adminRedirectCheck() {
         if (!PWP::empty_REQUEST('presspermit_refresh_updates') && check_admin_referer('presspermit_refresh_updates') && current_user_can('pp_manage_settings') && current_user_can('update_plugins') && PWP::SERVER_url('HTTP_HOST')) {

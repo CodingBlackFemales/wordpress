@@ -1,24 +1,29 @@
 <?php
 namespace PublishPress\StatusesPro;
-
+\defined('ABSPATH') || exit;
 class LicenseActivationAjax {
     function __construct() {
-        if (isset($_GET['publishpress_statuses_ajax_settings'])) {
-            switch ($_GET['publishpress_statuses_ajax_settings']) {
+        if (isset($_POST['publishpress_statuses_ajax_settings'])) {
+            if (!current_user_can('manage_options')) {
+                wp_die(esc_html__('Sorry, you are not allowed to manage the license.', 'publishpress-statuses-pro'), '', ['response' => 403]);
+            }
+
+            $operation = sanitize_key(wp_unslash($_POST['publishpress_statuses_ajax_settings']));
+            switch ($operation) {
                 case 'activate_key':
                     check_admin_referer('wp_ajax_pp_activate_key');
                     if (is_multisite() && !is_super_admin() && (self::isNetworkActivated() || self::isMuPlugin())) {
                         return;
                     }
             
-                    if (empty($_GET['key'])) {
+                    if (empty($_POST['key'])) {
                         return;
                     }
             
                     $request_vars = [
                         'edd_action' => "activate_license",
                         'item_id' => PUBLISHPRESS_STATUSES_EDD_ITEM_ID,
-                        'license' => sanitize_key($_GET['key']),
+                        'license' => sanitize_key(wp_unslash($_POST['key'])),
                         'url' => site_url(''),
                     ];
             
@@ -26,7 +31,7 @@ class LicenseActivationAjax {
             
                     $result = json_decode($response);
                     if (is_object($result) && ('valid' == $result->license)) {
-                        $setting = ['license_status' => $result->license, 'license_key' => sanitize_key($_GET['key']), 'expire_date' => $result->expires];
+                        $setting = ['license_status' => $result->license, 'license_key' => sanitize_key(wp_unslash($_POST['key'])), 'expire_date' => $result->expires];
                         update_option('publishpress_statuses_edd_key', $setting);
                     }
             

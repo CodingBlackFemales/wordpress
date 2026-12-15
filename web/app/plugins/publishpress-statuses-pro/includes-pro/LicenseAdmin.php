@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\StatusesPro;
 
+\defined('ABSPATH') || exit;
+
 class LicenseAdmin {
     function __construct() {
         global $pagenow;

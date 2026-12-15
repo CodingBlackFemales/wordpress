@@ -5,7 +5,7 @@ namespace WPMailSMTP\Pro\AdditionalConnections;
 use WPMailSMTP\ConnectionInterface;
 use WPMailSMTP\Pro\AdditionalConnections\Admin\SettingsTab;
 use WPMailSMTP\Pro\AdditionalConnections\Admin\TestTab;
-use WPMailSMTP\WP;
+use WPMailSMTP\Pro\Multisite;
 
 /**
  * Class AdditionalConnections.
@@ -199,7 +199,7 @@ class AdditionalConnections {
 
 		unset( $connections[ $connection_id ] );
 
-		if ( WP::use_global_plugin_settings() ) {
+		if ( Multisite::use_global_plugin_settings() ) {
 			update_blog_option( get_main_site_id(), ConnectionOptions::META_KEY, $connections );
 		} else {
 			update_option( ConnectionOptions::META_KEY, $connections, 'no' );
@@ -221,7 +221,8 @@ class AdditionalConnections {
 
 		$additional_connections = $this->get_connections_raw();
 
-		return isset( $additional_connections[ $connection_id ] );
+		// A null key is deprecated since PHP 8.5; it always matched the empty-string key.
+		return isset( $additional_connections[ $connection_id ?? '' ] );
 	}
 
 	/**
@@ -255,7 +256,7 @@ class AdditionalConnections {
 	 */
 	private function get_connections_raw() {
 
-		if ( WP::use_global_plugin_settings() ) {
+		if ( Multisite::use_global_plugin_settings() ) {
 			$connections = get_blog_option( get_main_site_id(), ConnectionOptions::META_KEY, [] );
 		} else {
 			$connections = get_option( ConnectionOptions::META_KEY, [] );

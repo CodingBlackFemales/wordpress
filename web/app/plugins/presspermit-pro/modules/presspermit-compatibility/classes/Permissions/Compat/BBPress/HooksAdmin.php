@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\BBPress;
 
+\defined('ABSPATH') || exit;
+
 class HooksAdmin
 {
     function __construct() 

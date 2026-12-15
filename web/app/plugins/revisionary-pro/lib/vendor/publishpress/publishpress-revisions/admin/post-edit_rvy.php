@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 /*
  * Post Edit: UI modifications for Classic Editor
@@ -20,6 +21,9 @@ class RvyPostEdit {
     }
 
     function act_admin_head() {
+        // An early Classic prediction can be superseded by a builder's filter.
+        $screen = get_current_screen();
+        if ($screen && $screen->is_block_editor()) { return; }
         global $post;
         ?>
         <script type="text/javascript">
@@ -55,7 +59,7 @@ class RvyPostEdit {
                 var rvyDeleteURL = {};
                 <?php
                 foreach ($revisions as $revision) {
-                    if (!current_user_can('read_post', $revision->ID) || wp_is_post_autosave($revision)) {
+                    if (!rvy_can_read_post($revision->ID) || wp_is_post_autosave($revision)) {
                         continue;
                     }
 
@@ -109,7 +113,8 @@ class RvyPostEdit {
         $args['timezoneOffset'] = 0 - $wp_timezone->getOffset($utc_time);
 
         if (('revision' == $post->post_type) || rvy_in_revision_workflow($post)) {
-            wp_enqueue_script('rvy_object_edit', RVY_URLPATH . "/admin/rvy_revision-classic-edit{$suffix}.js", ['jquery', 'jquery-form'], PUBLISHPRESS_REVISIONS_VERSION, true);
+            wp_enqueue_script('rvy_editor_save', RVY_URLPATH . '/admin/revision-editor-save.js', [], PUBLISHPRESS_REVISIONS_VERSION, true);
+            wp_enqueue_script('rvy_object_edit', RVY_URLPATH . "/admin/rvy_revision-classic-edit{$suffix}.js", ['jquery', 'jquery-form', 'rvy_editor_save'], PUBLISHPRESS_REVISIONS_VERSION, true);
 
             $args = array_merge($args, \PublishPress\Revisions\PostEditorWorkflowUI::revisionLinkParams(compact('post', 'do_pending_revisions', 'do_scheduled_revisions')));
 
@@ -127,7 +132,6 @@ class RvyPostEdit {
 
             $args['isStatusesPro'] = rvy_status_revisions_active($post->post_type);
 
-            $args['disableSubmitUntilSave'] = !defined('ET_BUILDER_PLUGIN_VERSION') && (false === stripos(get_template(), 'divi')) && !defined('REVISIONARY_EDITOR_NO_BUTTON_DISABLE');
 
             $args['revisionCaption'] = esc_html__('Revision', 'revisionary');
 
@@ -158,7 +162,7 @@ class RvyPostEdit {
                     $args['createScheduledRevisionNonce'] = wp_create_nonce('create_scheduled_revision');
 
                     $args['newRevisionDirectLink'] = (rvy_get_option('create_revision_direct_link')) 
-                    ? rvy_admin_url("admin.php?page=rvy-revisions&post={$post->ID}&action=revise")
+                    ? rvy_creation_action_url($post->ID, 'revise')
                     : false;
 
                     wp_localize_script( 'rvy_object_edit', 'rvyObjEdit', $args );
@@ -243,11 +247,10 @@ class RvyPostEdit {
             return;
         }
 
-        if ($type_obj = get_post_type_object($post->post_type)) {
-            if (empty($type_obj->public) && empty($type_obj->publicly_queryable)) {
-                return;
-            }
+        if (!rvy_revision_has_public_preview($post)) {
+            return;
         }
+        $type_obj = get_post_type_object($post->post_type);
 
         ?>
         <?php
@@ -348,6 +351,10 @@ class RvyPostEdit {
             return;
         }
 
+        if (!rvy_can_change_revision_author($post->ID)) {
+            return;
+        }
+
         $published_post_id = rvy_post_id($post->ID);
         $published_author = get_post_field('post_author', $published_post_id);
 
@@ -381,7 +388,7 @@ class RvyPostEdit {
             //});
 
             $(document).on('change', 'div.rvy-author-selection select', function(e) {
-                var data = {'rvy_ajax_field': 'author_select', 'rvy_ajax_value': <?php echo esc_attr($post->ID);?>, 'rvy_selection': $('div.rvy-author-selection select').val(), '_rvynonce': '<?php echo esc_attr(wp_create_nonce('author_select'));?>'};
+                var data = {'rvy_ajax_field': 'author_select', 'rvy_ajax_value': <?php echo esc_attr($post->ID);?>, 'rvy_selection': $('div.rvy-author-selection select').val(), '_rvynonce': '<?php echo esc_attr(wp_create_nonce('author_select_' . $post->ID));?>'};
 
                 // Keep focus on the select while saving (WCAG 2.4.3); announce the result (WCAG 4.1.3)
                 $('div.rvy-author-selection select').attr('aria-busy', 'true');

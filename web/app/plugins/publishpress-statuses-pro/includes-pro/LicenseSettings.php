@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\StatusesPro;
 
+\defined('ABSPATH') || exit;
+
 class LicenseSettings {
     function __construct() {
         add_action('publishpress_statuses_add_settings_field', [$this, 'actAddSettingsField']);

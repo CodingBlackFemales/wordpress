@@ -76,8 +76,8 @@ class Export {
 				'prc_2_no_email_logs' => esc_html__( 'No email logs found after applying your filters.', 'wp-mail-smtp-pro' ),
 				'prc_3_done'          => esc_html__( 'The file was generated successfully.', 'wp-mail-smtp-pro' ),
 				'prc_3_partially'     => esc_html__( 'The file was generated partially. Please check below notices.', 'wp-mail-smtp-pro' ),
-				'prc_3_download'      => esc_html__( 'If the download does not start automatically', 'wp-mail-smtp-pro' ),
-				'prc_3_click_here'    => esc_html__( 'click here', 'wp-mail-smtp-pro' ),
+				/* translators: %1$s - opening link tag, %2$s - closing link tag. */
+				'prc_3_download'      => esc_html__( 'If the download does not start automatically, %1$sclick here%2$s.', 'wp-mail-smtp-pro' ),
 			],
 		];
 

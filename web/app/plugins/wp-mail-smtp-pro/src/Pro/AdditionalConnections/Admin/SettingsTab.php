@@ -10,6 +10,7 @@ use WPMailSMTP\Pro\AdditionalConnections\AdditionalConnections;
 use WPMailSMTP\Pro\AdditionalConnections\Connection;
 use WPMailSMTP\Pro\Emails\Logs\Admin\PageAbstract;
 use WPMailSMTP\WP;
+use WPMailSMTP\Helpers\UI;
 
 /**
  * Class SettingsTab.
@@ -265,12 +266,12 @@ class SettingsTab extends AdditionalConnectionsTab {
 	private function display_header( $is_singular = false ) {
 
 		?>
-		<div class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-content section-heading wp-mail-smtp-additional-connections-header">
+		<div class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-content section-heading wp-mail-smtp-additional-connections-header" data-section="header">
 			<div class="wp-mail-smtp-setting-field">
 				<h2 class="wp-mail-smtp-additional-connections-header__heading">
 					<?php esc_html_e( 'Additional Connections', 'wp-mail-smtp-pro' ); ?>
 					<?php if ( ! $is_singular ) : ?>
-						<a href="<?php echo esc_url( $this->get_connection_url( 'new' ) ); ?>">
+						<a data-control="add_connection" href="<?php echo esc_url( $this->get_connection_url( 'new' ) ); ?>" class="js-wp-mail-smtp-additional-connections-add">
 							<?php esc_html_e( 'Add New', 'wp-mail-smtp-pro' ); ?>
 						</a>
 					<?php endif; ?>
@@ -280,7 +281,7 @@ class SettingsTab extends AdditionalConnectionsTab {
 					<?php
 					echo wp_kses(
 						sprintf( /* translators: %s - Additional Connections documentation page URL. */
-							__( 'Create additional connections to set a backup for your Primary Connection or to configure Smart Routing. <a href="%s" target="_blank" rel="noopener noreferrer">Learn More</a>.', 'wp-mail-smtp-pro' ),
+							UI::add_link_attributes( __( 'Create additional connections to set a backup for your Primary Connection or to configure Smart Routing. <a href="%s" target="_blank" rel="noopener noreferrer">Learn More</a>.', 'wp-mail-smtp-pro' ), [ '%s' => 'open_doc' ] ),
 							esc_url(
 								wp_mail_smtp()->get_utm_url(
 									'https://wpmailsmtp.com/docs/configuring-additional-connections/',
@@ -293,6 +294,7 @@ class SettingsTab extends AdditionalConnectionsTab {
 						[
 							'a' => [
 								'href'   => [],
+								'data-control' => [],
 								'target' => [],
 								'rel'    => [],
 							],
@@ -309,6 +311,15 @@ class SettingsTab extends AdditionalConnectionsTab {
 				<?php endif; ?>
 			</div>
 		</div>
+
+		<?php
+		/**
+		 * Fires after a page's section heading, before its settings.
+		 *
+		 * @since 4.10.0
+		 */
+		do_action( 'wp_mail_smtp_admin_pages_after_section_heading' ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
+		?>
 		<?php
 	}
 
@@ -327,20 +338,20 @@ class SettingsTab extends AdditionalConnectionsTab {
 			return;
 		}
 		?>
-		<div class="wp-mail-smtp-additional-connections-list">
+		<div class="wp-mail-smtp-additional-connections-list" data-section="connection_list">
 			<div class="wp-mail-smtp-additional-connections-list__header">
 				<?php esc_html_e( 'Saved Connections', 'wp-mail-smtp-pro' ); ?>
 			</div>
 
 			<ul class="wp-mail-smtp-additional-connections-list__items">
 				<?php foreach ( array_values( $connections ) as $i => $connection ) : ?>
-					<li class="wp-mail-smtp-additional-connections-list__item">
+					<li class="wp-mail-smtp-additional-connections-list__item" data-prop-connection="<?php echo esc_attr( $this->get_connection_relation( $connection->get_id() ) === 'backup' ? 'backup' : 'additional' ); ?>">
 						<?php echo esc_html( $i + 1 ); ?>.
-						<a href="<?php echo esc_url( $this->get_connection_url( 'edit', $connection->get_id() ) ); ?>" class="wp-mail-smtp-additional-connections-list__link">
+						<a data-control="manage_connection" href="<?php echo esc_url( $this->get_connection_url( 'edit', $connection->get_id() ) ); ?>" class="wp-mail-smtp-additional-connections-list__link">
 							<?php echo esc_html( $connection->get_title() ); ?>
 						</a>
 						<?php $this->display_connection_error_icon( $connection->get_id() ); ?>
-						<a href="<?php echo esc_url( $this->get_connection_url( 'edit', $connection->get_id() ) ); ?>" class="wp-mail-smtp-additional-connections-list__btn wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-grey">
+						<a data-control="manage_connection" href="<?php echo esc_url( $this->get_connection_url( 'edit', $connection->get_id() ) ); ?>" class="wp-mail-smtp-additional-connections-list__btn wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-grey">
 							<i class="dashicons dashicons-edit"></i>
 						</a>
 					</li>
@@ -383,15 +394,15 @@ class SettingsTab extends AdditionalConnectionsTab {
 	private function display_no_connections() {
 
 		?>
-		<div class="wp-mail-smtp-additional-connections-no-items">
+		<div class="wp-mail-smtp-additional-connections-no-items" data-section="empty_state">
 			<?php
 			$this->display_header();
 			$this->display_education_screenshots();
 			$this->display_education_features_list();
 			?>
 
-			<p class="wp-mail-smtp-submit">
-				<a href="<?php echo esc_url( $this->get_connection_url( 'new' ) ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-cta wp-mail-smtp-btn-orange">
+			<p class="wp-mail-smtp-submit js-wp-mail-smtp-additional-connections-add">
+				<a data-control="add_connection" href="<?php echo esc_url( $this->get_connection_url( 'new' ) ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-cta wp-mail-smtp-btn-orange">
 					<?php esc_html_e( 'Get Started', 'wp-mail-smtp-pro' ); ?>
 				</a>
 			</p>
@@ -428,7 +439,7 @@ class SettingsTab extends AdditionalConnectionsTab {
 		$mailer              = $connection->get_mailer();
 		?>
 
-		<form method="POST" action="" autocomplete="off" class="wp-mail-smtp-connection-settings-form">
+		<form method="POST" action="" autocomplete="off" class="wp-mail-smtp-connection-settings-form" data-prop-connection="<?php echo esc_attr( $connection_relation === 'backup' ? 'backup' : 'additional' ); ?>">
 			<?php $this->wp_nonce_field(); ?>
 
 			<input type="hidden" name="is_new" value="<?php echo intval( $is_new ); ?>">
@@ -452,19 +463,19 @@ class SettingsTab extends AdditionalConnectionsTab {
 			<?php endif; ?>
 
 			<!-- Connection name -->
-			<div id="wp-mail-smtp-setting-row-from_email" class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-email wp-mail-smtp-clear">
+			<div id="wp-mail-smtp-setting-row-connection_name" class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-email wp-mail-smtp-clear">
 				<div class="wp-mail-smtp-setting-label">
-					<label for="wp-mail-smtp-setting-from_email"><?php esc_html_e( 'Connection Nickname', 'wp-mail-smtp-pro' ); ?></label>
+					<label for="wp-mail-smtp-setting-connection_name"><?php esc_html_e( 'Connection Nickname', 'wp-mail-smtp-pro' ); ?></label>
 				</div>
 				<div class="wp-mail-smtp-setting-field">
 					<input name="wp-mail-smtp[connection][name]" type="text"
 								 value="<?php echo esc_attr( $connection->get_options()->get( 'connection', 'name' ) ); ?>"
-								 id="wp-mail-smtp-setting-from_email" spellcheck="false"
+								 id="wp-mail-smtp-setting-connection_name" spellcheck="false"
 								 required
 					/>
 
 					<?php if ( ! $is_new && $mailer->is_mailer_complete() ) : ?>
-						<a href="<?php echo esc_url( $this->get_connection_url( 'switch_with_primary', $connection_id ) ); ?>" class="js-wp-mail-smtp-switch-additional-connection-with-primary wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish">
+						<a data-control="set_primary_connection" href="<?php echo esc_url( $this->get_connection_url( 'switch_with_primary', $connection_id ) ); ?>" class="js-wp-mail-smtp-switch-additional-connection-with-primary wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish">
 							<?php esc_html_e( 'Use as Primary Connection', 'wp-mail-smtp-pro' ); ?>
 						</a>
 					<?php endif; ?>
@@ -477,7 +488,7 @@ class SettingsTab extends AdditionalConnectionsTab {
 				<?php $this->display_save_btn(); ?>
 
 				<?php if ( ! $is_new ) : ?>
-					<a href="<?php echo esc_url( $this->get_connection_url( 'delete', $connection_id ) ); ?>" class="js-wp-mail-smtp-delete-additional-connection wp-mail-smtp-additional-connection-actions__delete-link" data-relation="<?php echo esc_attr( $connection_relation ); ?>">
+					<a data-control="delete_connection" href="<?php echo esc_url( $this->get_connection_url( 'delete', $connection_id ) ); ?>" class="js-wp-mail-smtp-delete-additional-connection wp-mail-smtp-additional-connection-actions__delete-link" data-relation="<?php echo esc_attr( $connection_relation ); ?>">
 						<?php esc_attr_e( 'Delete Connection', 'wp-mail-smtp-pro' ); ?>
 					</a>
 				<?php endif; ?>

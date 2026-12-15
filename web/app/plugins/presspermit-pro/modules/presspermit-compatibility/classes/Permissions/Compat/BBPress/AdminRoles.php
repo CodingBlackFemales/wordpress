@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\BBPress;
 
+\defined('ABSPATH') || exit;
+
 class AdminRoles
 {
     public static function fltCanSetExceptions($can, $operation, $for_item_type, $args = [])

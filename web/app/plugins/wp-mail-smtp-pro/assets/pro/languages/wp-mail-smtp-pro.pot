@@ -1,13 +1,13 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Mail SMTP 4.9.0\n"
+"Project-Id-Version: WP Mail SMTP 4.11.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-mail-smtp-pro\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-24T10:17:06+00:00\n"
+"POT-Creation-Date: 2026-12-09T09:17:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.7.1\n"
 "X-Domain: wp-mail-smtp-pro\n"
@@ -26,8 +26,8 @@ msgid "Send WordPress emails reliably via SMTP or API using SendLayer, Brevo, SM
 msgstr ""
 
 #. Author of the plugin
-#: src/Pro/Admin/DashboardWidget.php:231
-#: src/Pro/Admin/DashboardWidget.php:522
+#: src/Pro/Admin/DashboardWidget.php:232
+#: src/Pro/Admin/DashboardWidget.php:523
 #: src/Pro/Emails/Logs/Webhooks/Providers/Sendinblue/Subscriber.php:58
 #: src/Pro/Emails/Logs/Webhooks/Providers/SparkPost/Subscriber.php:58
 msgid "WP Mail SMTP"
@@ -53,6 +53,187 @@ msgstr ""
 msgid "Filter by mailer slug (e.g. smtp, gmail, sendlayer)."
 msgstr ""
 
+#: src/Pro/Abilities/Alerts/AddAlertAbility.php:38
+msgid "Add Alert"
+msgstr ""
+
+#: src/Pro/Abilities/Alerts/AddAlertAbility.php:50
+msgid "Add a connection to an alert channel, for example an email recipient. Channels that need a webhook URL, token or other secret can't be added this way: the user enters them on the Alerts page. The channel must also be enabled, which update-settings can change with alert.<channel>.enabled."
+msgstr ""
+
+#: src/Pro/Abilities/Alerts/AddAlertAbility.php:66
+msgid "Alert channel, as listed by list-alerts with addable true."
+msgstr ""
+
+#: src/Pro/Abilities/Alerts/AddAlertAbility.php:70
+msgid "Connection fields, for example send_to for the email channel."
+msgstr ""
+
+#: src/Pro/Abilities/Alerts/AddAlertAbility.php:140
+msgid "The fields must be an object."
+msgstr ""
+
+#. translators: %s is the URL of the plugin alerts page.
+#: src/Pro/Abilities/Alerts/AddAlertAbility.php:187
+msgid "API keys, passwords and webhook URLs can't be set by an AI assistant. Ask the user to enter them here: %s"
+msgstr ""
+
+#. translators: %s is the name of a connection field.
+#: src/Pro/Abilities/Alerts/AddAlertAbility.php:224
+msgid "The %s field must be a single value."
+msgstr ""
+
+#. translators: %s is a comma-separated list of connection field names.
+#: src/Pro/Abilities/Alerts/AddAlertAbility.php:237
+msgid "Unknown fields: %s"
+msgstr ""
+
+#: src/Pro/Abilities/Alerts/ListAlertsAbility.php:38
+msgid "List Alerts"
+msgstr ""
+
+#: src/Pro/Abilities/Alerts/ListAlertsAbility.php:50
+msgid "List alert channels with their connections. Secrets are masked. Only channels marked addable can get new connections from add-alert; the others are set up on the Alerts page given in alerts_url. A channel sends alerts only while it is enabled, which update-settings can change with alert.<channel>.enabled."
+msgstr ""
+
+#: src/Pro/Abilities/Alerts/RemoveAlertAbility.php:36
+msgid "Remove Alert"
+msgstr ""
+
+#: src/Pro/Abilities/Alerts/RemoveAlertAbility.php:48
+msgid "Permanently remove a connection from an alert channel. The remaining connections are renumbered from 0. Without an index the last connection is removed."
+msgstr ""
+
+#: src/Pro/Abilities/Alerts/RemoveAlertAbility.php:64
+msgid "Alert channel, as listed by list-alerts."
+msgstr ""
+
+#: src/Pro/Abilities/Alerts/RemoveAlertAbility.php:69
+msgid "Connection index, as returned by list-alerts. Defaults to the last connection."
+msgstr ""
+
+#: src/Pro/Abilities/Alerts/RemoveAlertAbility.php:141
+msgid "The index must be a whole number."
+msgstr ""
+
+#: src/Pro/Abilities/ConnectionIdTrait.php:45
+msgid "No connection with this ID."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/AbstractConnectionAbility.php:64
+msgid "ID of the connection, as returned by list-connections."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/AddConnectionAbility.php:38
+msgid "Add Connection"
+msgstr ""
+
+#: src/Pro/Abilities/Connections/AddConnectionAbility.php:50
+msgid "Add an Additional Connection. SMTP host, port and encryption are set by the user on the connection page. API keys and passwords can't be set through this ability: the connection is added without them, and the result holds a link where the user enters them."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/AddConnectionAbility.php:70
+msgid "Connection name shown in the admin."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/AddConnectionAbility.php:75
+msgid "Map of setting key to value. Must include mail.mailer."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/AddConnectionAbility.php:101
+msgid "ID of the new connection."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/AddConnectionAbility.php:105
+#: src/Pro/Abilities/Connections/ListConnectionsAbility.php:91
+msgid "Page where the user enters the connection's API key or password."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/AddConnectionAbility.php:195
+msgid "API keys, passwords and the SMTP host, port and encryption can't be set by an AI assistant. Add the connection without them, then ask the user to enter them at the settings_url in the result."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/ListConnectionsAbility.php:37
+msgid "List Connections"
+msgstr ""
+
+#: src/Pro/Abilities/Connections/ListConnectionsAbility.php:49
+msgid "List Additional Connections with their settings. Secrets are never returned, only whether they are set."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/ListConnectionsAbility.php:95
+msgid "Connection settings; secrets are reported as set or not set."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/RemoveConnectionAbility.php:35
+msgid "Remove Connection"
+msgstr ""
+
+#: src/Pro/Abilities/Connections/RemoveConnectionAbility.php:47
+msgid "Permanently remove an Additional Connection. Refused while it is the Backup Connection or is used by a Smart Routing rule."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/SetBackupConnectionAbility.php:35
+msgid "Set Backup Connection"
+msgstr ""
+
+#: src/Pro/Abilities/Connections/SetBackupConnectionAbility.php:47
+msgid "Set the Backup Connection used when the primary connection fails to send. An empty connection ID clears it."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/SetBackupConnectionAbility.php:61
+msgid "ID of the connection to use as backup, or an empty string to clear the Backup Connection."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/SetBackupConnectionAbility.php:88
+msgid "ID of the Backup Connection, empty when cleared."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/UpdateConnectionAbility.php:36
+msgid "Update Connection"
+msgstr ""
+
+#: src/Pro/Abilities/Connections/UpdateConnectionAbility.php:48
+msgid "Change settings of an Additional Connection. SMTP host, port and encryption are set by the user on the connection page. API keys and passwords can't be set through this ability; ask the user to enter them on the connection page."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/UpdateConnectionAbility.php:65
+msgid "Map of setting key to new value."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/UpdateConnectionAbility.php:91
+msgid "Keys that were stored."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/UpdateConnectionAbility.php:96
+msgid "Keys skipped because a wp-config constant overrides them."
+msgstr ""
+
+#: src/Pro/Abilities/Connections/UpdateConnectionAbility.php:159
+msgid "Provide at least one setting to update."
+msgstr ""
+
+#: src/Pro/Abilities/EmailLogs/AbstractEmailLogWriteAbility.php:52
+msgid "IDs of the logged emails."
+msgstr ""
+
+#. translators: %d - maximum number of email IDs.
+#: src/Pro/Abilities/EmailLogs/AbstractEmailLogWriteAbility.php:98
+msgid "Provide between 1 and %d email IDs."
+msgstr ""
+
+#: src/Pro/Abilities/EmailLogs/DeleteEmailLogsAbility.php:35
+msgid "Delete Email Logs"
+msgstr ""
+
+#: src/Pro/Abilities/EmailLogs/DeleteEmailLogsAbility.php:47
+msgid "Permanently delete logged emails, with their attachments and tracking events."
+msgstr ""
+
+#: src/Pro/Abilities/EmailLogs/DeleteEmailLogsAbility.php:75
+msgid "Number of deleted email logs."
+msgstr ""
+
 #: src/Pro/Abilities/EmailLogs/GetEmailLogAbility.php:37
 msgid "Get Email Log"
 msgstr ""
@@ -65,11 +246,12 @@ msgstr ""
 msgid "The ID of the logged email to retrieve."
 msgstr ""
 
-#: src/Pro/Abilities/EmailLogs/GetEmailLogAbility.php:132
+#: src/Pro/Abilities/EmailLogs/GetEmailLogAbility.php:133
 msgid "A valid log ID is required."
 msgstr ""
 
-#: src/Pro/Abilities/EmailLogs/GetEmailLogAbility.php:142
+#: src/Pro/Abilities/EmailLogs/GetEmailLogAbility.php:143
+#: src/Pro/Abilities/EmailLogs/ResendEmailsAbility.php:170
 msgid "Email log not found."
 msgstr ""
 
@@ -81,28 +263,112 @@ msgstr ""
 msgid "List logged emails with their summary metadata, filtered by recipient, status, mailer, and date range."
 msgstr ""
 
-#: src/Pro/Abilities/EmailLogs/ListEmailLogsAbility.php:72
+#: src/Pro/Abilities/EmailLogs/ListEmailLogsAbility.php:73
 msgid "Filter by a recipient email address."
 msgstr ""
 
-#: src/Pro/Abilities/EmailLogs/ListEmailLogsAbility.php:76
+#: src/Pro/Abilities/EmailLogs/ListEmailLogsAbility.php:77
 msgid "Search term matched against recipient email addresses."
 msgstr ""
 
-#: src/Pro/Abilities/EmailLogs/ListEmailLogsAbility.php:79
+#: src/Pro/Abilities/EmailLogs/ListEmailLogsAbility.php:80
 msgid "Only include emails sent on or after this date (Y-m-d)."
 msgstr ""
 
-#: src/Pro/Abilities/EmailLogs/ListEmailLogsAbility.php:80
+#: src/Pro/Abilities/EmailLogs/ListEmailLogsAbility.php:81
 msgid "Only include emails sent on or before this date (Y-m-d)."
 msgstr ""
 
-#: src/Pro/Abilities/EmailLogs/ListEmailLogsAbility.php:82
+#: src/Pro/Abilities/EmailLogs/ListEmailLogsAbility.php:83
 msgid "Sort field."
 msgstr ""
 
-#: src/Pro/Abilities/EmailLogs/ListEmailLogsAbility.php:88
+#: src/Pro/Abilities/EmailLogs/ListEmailLogsAbility.php:89
 msgid "Sort direction."
+msgstr ""
+
+#: src/Pro/Abilities/EmailLogs/RecheckDeliveryStatusAbility.php:37
+msgid "Recheck Delivery Status"
+msgstr ""
+
+#: src/Pro/Abilities/EmailLogs/RecheckDeliveryStatusAbility.php:49
+msgid "Recheck the delivery status of logged emails with the mailer. One email is checked now, several are queued."
+msgstr ""
+
+#: src/Pro/Abilities/EmailLogs/RecheckDeliveryStatusAbility.php:77
+msgid "Whether a single email status was confirmed. Always false when queued."
+msgstr ""
+
+#: src/Pro/Abilities/EmailLogs/RecheckDeliveryStatusAbility.php:81
+msgid "Number of emails queued for a recheck."
+msgstr ""
+
+#: src/Pro/Abilities/EmailLogs/ResendEmailsAbility.php:41
+msgid "Resend Emails"
+msgstr ""
+
+#: src/Pro/Abilities/EmailLogs/ResendEmailsAbility.php:53
+msgid "Resend logged emails to their original recipients. One email is sent now, several are queued."
+msgstr ""
+
+#: src/Pro/Abilities/EmailLogs/ResendEmailsAbility.php:68
+msgid "ID of the connection to send through."
+msgstr ""
+
+#: src/Pro/Abilities/EmailLogs/ResendEmailsAbility.php:89
+msgid "Number of emails sent now."
+msgstr ""
+
+#: src/Pro/Abilities/EmailLogs/ResendEmailsAbility.php:93
+msgid "Number of emails queued for sending."
+msgstr ""
+
+#: src/Pro/Abilities/SmartRouting/AddRoutingRuleAbility.php:35
+msgid "Add Routing Rule"
+msgstr ""
+
+#: src/Pro/Abilities/SmartRouting/AddRoutingRuleAbility.php:47
+msgid "Add a Smart Routing rule that sends emails matching one condition through a connection. The rule is appended after existing rules; the first match wins. The result reports whether Smart Routing is enabled, which update-settings can change with smart_routing.enabled."
+msgstr ""
+
+#: src/Pro/Abilities/SmartRouting/AddRoutingRuleAbility.php:63
+msgid "ID of the connection to route through, as returned by list-connections."
+msgstr ""
+
+#: src/Pro/Abilities/SmartRouting/AddRoutingRuleAbility.php:68
+msgid "Email property to test."
+msgstr ""
+
+#: src/Pro/Abilities/SmartRouting/AddRoutingRuleAbility.php:73
+msgid "How the property is compared to the value."
+msgstr ""
+
+#: src/Pro/Abilities/SmartRouting/AddRoutingRuleAbility.php:78
+msgid "Value to compare against."
+msgstr ""
+
+#: src/Pro/Abilities/SmartRouting/ListRoutingRulesAbility.php:36
+msgid "List Routing Rules"
+msgstr ""
+
+#: src/Pro/Abilities/SmartRouting/ListRoutingRulesAbility.php:48
+msgid "List Smart Routing rules in evaluation order; the first matching rule wins. Rules only apply while Smart Routing is enabled: turn it on with update-settings and smart_routing.enabled."
+msgstr ""
+
+#: src/Pro/Abilities/SmartRouting/RemoveRoutingRuleAbility.php:36
+msgid "Remove Routing Rule"
+msgstr ""
+
+#: src/Pro/Abilities/SmartRouting/RemoveRoutingRuleAbility.php:48
+msgid "Permanently remove a Smart Routing rule by its key, as returned by list-routing-rules."
+msgstr ""
+
+#: src/Pro/Abilities/SmartRouting/RemoveRoutingRuleAbility.php:64
+msgid "Rule key, for example route-0."
+msgstr ""
+
+#: src/Pro/Abilities/SmartRouting/RemoveRoutingRuleAbility.php:133
+msgid "No routing rule with this key."
 msgstr ""
 
 #: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:44
@@ -113,385 +379,729 @@ msgstr ""
 msgid "Get aggregate email sending statistics for a period or date range, optionally scoped to a single mailer."
 msgstr ""
 
-#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:72
+#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:73
 msgid "Predefined reporting period. Ignored when a custom date range is supplied."
 msgstr ""
 
-#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:77
+#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:78
 msgid "Custom range start date (Y-m-d). Overrides period."
 msgstr ""
 
-#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:78
+#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:79
 msgid "Custom range end date (Y-m-d). Overrides period."
 msgstr ""
 
-#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:80
+#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:81
 msgid "Optionally scope the statistics to a single mailer slug (e.g. smtp, gmail, sendlayer)."
 msgstr ""
 
-#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:104
+#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:106
 msgid "Count of confirmed-delivered emails. Present only for mailers that support delivery verification."
 msgstr ""
 
-#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:111
+#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:113
 msgid "Percentage of attempted emails that succeeded, computed over delivered plus sent; unsent emails are excluded from the numerator. Waiting and blocked emails are excluded entirely."
 msgstr ""
 
-#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:183
+#: src/Pro/Abilities/Stats/GetEmailStatsAbility.php:185
 msgid "Detailed statistics require the Email Log to be enabled. Totals reflect only currently logged emails."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:109
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:147
+#: src/Pro/Abilities/Tools/SendTestEmailAbility.php:29
+msgid "ID of the connection to send through. The primary connection when omitted."
+msgstr ""
+
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:110
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:148
 #: src/Pro/Emails/Logs/Admin/PrintPreview.php:73
 #: src/Pro/Emails/Logs/Importers/ImporterAbstract.php:96
-#: src/Pro/Emails/Logs/Logs.php:1098
-#: src/Pro/Emails/Logs/Reports/Admin.php:466
-#: src/Pro/Emails/Logs/Resend.php:40
-#: src/Pro/Emails/Logs/Resend.php:97
+#: src/Pro/Emails/Logs/Logs.php:1083
+#: src/Pro/Emails/Logs/Reports/Admin.php:483
+#: src/Pro/Emails/Logs/Resend.php:86
+#: src/Pro/Emails/Logs/Resend.php:145
 #: src/Pro/Emails/Logs/Webhooks/Webhooks.php:376
 #: src/Pro/Emails/Logs/Webhooks/Webhooks.php:423
 msgid "Access rejected."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:113
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:151
-#: src/Pro/Emails/Logs/Logs.php:743
-#: src/Pro/Emails/Logs/Logs.php:807
-#: src/Pro/Emails/Logs/Logs.php:1102
-#: src/Pro/Emails/Logs/Reports/Admin.php:470
-#: src/Pro/Emails/Logs/Resend.php:44
-#: src/Pro/Emails/Logs/Resend.php:101
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:114
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:152
+#: src/Pro/Admin/Pages/DebugEventsTab.php:52
+#: src/Pro/Emails/Logs/Logs.php:728
+#: src/Pro/Emails/Logs/Logs.php:792
+#: src/Pro/Emails/Logs/Logs.php:1087
+#: src/Pro/Emails/Logs/Reports/Admin.php:487
+#: src/Pro/Emails/Logs/Resend.php:90
+#: src/Pro/Emails/Logs/Resend.php:149
 #: src/Pro/Emails/Logs/Webhooks/Webhooks.php:369
 #: src/Pro/Emails/Logs/Webhooks/Webhooks.php:416
-#: src/Pro/Multisite.php:813
+#: src/Pro/Multisite.php:900
 msgid "You don't have the capability to perform this action."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:118
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:156
-#: src/Pro/Emails/Logs/Logs.php:812
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:119
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:157
+#: src/Pro/Emails/Logs/Logs.php:797
 msgid "Required parameters are missing."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:163
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:164
 #: src/Pro/Alerts/Providers/WhatsApp/Provider.php:57
 #: src/Pro/Alerts/Providers/WhatsApp/Provider.php:74
 msgid "Connection not found."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:215
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:216
 msgid "Connection was successfully deleted."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:222
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:223
 msgid "There was an error while processing your request, and connection were not deleted. Please try again."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:229
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:553
-#: src/Pro/Alerts/Admin/SettingsTab.php:515
-#: src/Pro/Emails/Control/Admin/SettingsTab.php:135
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:455
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:413
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:230
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:564
+#: src/Pro/Alerts/Admin/SettingsTab.php:531
+#: src/Pro/Emails/Control/Admin/SettingsTab.php:145
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:464
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:444
 msgid "Settings were successfully saved."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:271
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:272
+#: src/Pro/Admin/Dashboard/Widgets/Connections.php:147
+#: src/Pro/License/Gate.php:372
 msgid "Additional Connections"
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:274
-#: src/Pro/Providers/AmazonSES/Options.php:285
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:275
+#: src/Pro/Admin/Dashboard/Widgets/Connections.php:105
+#: src/Pro/Admin/Dashboard/Widgets/Connections.php:233
+#: src/Pro/Providers/AmazonSES/Options.php:288
 #: src/Pro/SmartRouting/Admin/SettingsTab.php:194
 msgid "Add New"
 msgstr ""
 
 #. translators: %s - Additional Connections documentation page URL.
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:283
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:284
 msgid "Create additional connections to set a backup for your Primary Connection or to configure Smart Routing. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Learn More</a>."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:307
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:309
 msgid "Back to All Connections"
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:332
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:343
 msgid "Saved Connections"
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:370
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:381
 msgid "Last email send via this connection failed."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:395
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:406
 msgid "Get Started"
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:444
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:455
 msgid "<b>Warning!</b> You’re editing your backup mailer."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:457
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:468
 msgid "Connection Nickname"
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:468
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:479
 msgid "Use as Primary Connection"
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:481
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:492
 msgid "Delete Connection"
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:497
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:705
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:508
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:713
 msgid "Something went wrong"
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:499
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:510
 msgid "You are trying to access an additional connection that is no longer available or never existed."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:502
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:513
 msgid "Please use the \"Back to All Connections\" button to return to the list of all available connections."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:518
+#: src/Pro/AdditionalConnections/Admin/SettingsTab.php:529
 msgid "Something goes wrong. Missed connection ID parameter."
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/TestTab.php:90
-#: src/Pro/Emails/Logs/Resend.php:179
+#: src/Pro/AdditionalConnections/Admin/TestTab.php:91
+#: src/Pro/Emails/Logs/Resend.php:230
 msgid "Connection"
 msgstr ""
 
-#: src/Pro/AdditionalConnections/Admin/TestTab.php:106
+#: src/Pro/AdditionalConnections/Admin/TestTab.php:107
 msgid "Choose which connection you'd like to use to send a test email."
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:208
-#: src/Pro/Emails/Logs/Reports/Admin.php:195
-msgid "Confirmed sent emails"
+#: src/Pro/AdditionalConnections/ConnectionsRepository.php:72
+msgid "The connection name cannot be empty."
+msgstr ""
+
+#: src/Pro/AdditionalConnections/ConnectionsRepository.php:156
+msgid "This connection is the Backup Connection. Clear the Backup Connection first."
+msgstr ""
+
+#: src/Pro/AdditionalConnections/ConnectionsRepository.php:166
+msgid "This connection is used by a Smart Routing rule. Remove the rule first."
+msgstr ""
+
+#. translators: %s is the URL of the connection's settings page.
+#: src/Pro/AdditionalConnections/ConnectionsRepository.php:254
+msgid "This connection is not fully set up yet. Finish it here first: %s"
+msgstr ""
+
+#. translators: %s is a connection ID.
+#: src/Pro/AdditionalConnections/ConnectionsRepository.php:293
+#: src/Pro/WPCLI/Commands/BackupConnection.php:39
+msgid "No connection with ID %s."
+msgstr ""
+
+#: src/Pro/AdditionalConnections/ConnectionsRepository.php:313
+#: src/Pro/Alerts/AlertsRepository.php:410
+#: src/Pro/SmartRouting/RoutingRulesRepository.php:187
+msgid "Nothing was stored."
+msgstr ""
+
+#: src/Pro/AdditionalConnections/ConnectionsRepository.php:334
+#: src/Pro/Alerts/AlertsRepository.php:245
+msgid "The connection settings are not valid."
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Ajax.php:47
+msgid "Invalid date range."
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/LogsDisabled.php:59
+msgid "Email Logging Is Disabled"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/LogsDisabled.php:60
+msgid "Enable email logging to keep track of every email your site sends and see the details right here in your dashboard."
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/LogsDisabled.php:62
+#: src/Pro/Admin/DashboardWidget.php:388
+#: src/Pro/SetupChecklist/SetupChecklist.php:238
+msgid "Enable Email Logging"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Page.php:89
+msgid "Reload"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Page.php:90
+msgid "Retry"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Page.php:91
+msgid "Your session has expired. Please reload the page."
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Page.php:92
+msgid "Something went wrong while loading that date range."
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Page.php:130
+msgid "Last 7 Days"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Page.php:131
+msgid "Last 14 Days"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Page.php:132
+msgid "Last 30 Days"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Page.php:133
+#: src/Pro/Emails/Logs/Export/Admin.php:141
+#: src/Pro/Emails/Logs/Reports/Table.php:378
+msgid "Custom Date Range"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/Connections.php:40
+#: src/Pro/Admin/Dashboard/Widgets/Connections.php:112
+msgid "Manage"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/Connections.php:129
+#: src/Pro/Providers/Sendlayer/QuickConnect.php:69
+msgid "Backup"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/Connections.php:177
+msgid "No backup added"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/Connections.php:178
+msgid "Backup helps when primary fails"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/Connections.php:230
+msgid "New Connection"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/Connections.php:231
+msgid "Setup a new mailer connection"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailLog.php:86
+msgid "Keep track of every email sent from your site."
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailLog.php:88
+msgid "View All Email Logs"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailLog.php:224
+#: src/Pro/Emails/Logs/Admin/PrintPreview.php:197
+#: src/Pro/Emails/Logs/Admin/PrintPreview.php:214
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:194
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:209
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:762
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:780
+#: src/Pro/Emails/Logs/Admin/Table.php:410
+#: src/Pro/Emails/Logs/Admin/Table.php:436
+#: src/Pro/Emails/Logs/Admin/Table.php:510
+#: src/Pro/Emails/Logs/Admin/Table.php:536
+#: src/Pro/Emails/Logs/Admin/Table.php:554
+#: src/Pro/Emails/Logs/Admin/Table.php:574
+#: src/Pro/Emails/Logs/Admin/Table.php:603
+#: src/Pro/Emails/Logs/Export/AbstractData.php:173
+#: src/Pro/Emails/Logs/Export/AbstractData.php:193
+msgid "N/A"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailSources.php:151
+msgid "Send this source's email through a mailer of its own with the Smart Routing feature."
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailSources.php:153
+msgid "Set Up Smart Routing"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailSources.php:204
+msgid "Want to manage and silence some non-essential WordPress emails?"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailSources.php:206
+#: src/Pro/SetupChecklist/SetupChecklist.php:309
+msgid "Manage Notifications"
+msgstr ""
+
+#. translators: %1$s - the source name, e.g. "WooCommerce"; %2$s - its share of total email, e.g. "42%".
+#: src/Pro/Admin/Dashboard/Widgets/EmailSources.php:228
+msgid "%1$s sends %2$s of your email"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailSources.php:317
+#: src/Pro/Emails/Logs/Reports/Report.php:447
+msgid "Others"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailsOverview.php:50
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:110
+#: src/Pro/Emails/Logs/Reports/Table.php:67
+msgid "Confirmed"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailsOverview.php:56
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:122
+#: src/Pro/Emails/Logs/Reports/Table.php:68
+msgid "Unconfirmed"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailsOverview.php:62
+#: src/Pro/Admin/Dashboard/Widgets/StatCards.php:35
+#: src/Pro/Emails/Logs/Admin/Table.php:88
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:136
+#: src/Pro/Emails/Logs/Reports/Table.php:71
+#: src/Pro/Providers/AmazonSES/IdentitiesTable.php:148
+msgid "Failed"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailsOverview.php:68
+#: src/Pro/Admin/Dashboard/Widgets/StatCards.php:39
+#: src/Pro/Emails/Logs/Admin/Table.php:224
+#: src/Pro/Emails/Logs/Export/Export.php:172
+msgid "Opened"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailsOverview.php:112
+msgid "See email performance with detailed stats on the Email Reports page"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/EmailsOverview.php:114
+msgid "View all Reports"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/StatCards.php:33
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:84
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:181
+msgid "Total Emails"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/StatCards.php:34
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:357
+#: src/Pro/Emails/Logs/Admin/Table.php:86
+#: src/Pro/Emails/Logs/Admin/Table.php:269
+#: src/Pro/Emails/Logs/Email.php:561
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:98
+#: src/Pro/Emails/Logs/Reports/Table.php:65
+#: src/Pro/Providers/Providers.php:273
+msgid "Sent"
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/Version.php:89
+msgid "An active license is needed to unlock Pro features like email logging, reports, and alerts. It also provides access to plugin updates, security improvements, and our world-class support."
+msgstr ""
+
+#: src/Pro/Admin/Dashboard/Widgets/Version.php:93
+msgid "Your license has expired. Renew to continue receiving updates and new features."
 msgstr ""
 
 #: src/Pro/Admin/DashboardWidget.php:209
 #: src/Pro/Emails/Logs/Reports/Admin.php:196
-msgid "Sent emails"
+msgid "Confirmed sent emails"
 msgstr ""
 
 #: src/Pro/Admin/DashboardWidget.php:210
 #: src/Pro/Emails/Logs/Reports/Admin.php:197
-msgid "Unconfirmed sent emails"
+msgid "Sent emails"
 msgstr ""
 
 #: src/Pro/Admin/DashboardWidget.php:211
 #: src/Pro/Emails/Logs/Reports/Admin.php:198
+msgid "Unconfirmed sent emails"
+msgstr ""
+
+#: src/Pro/Admin/DashboardWidget.php:212
+#: src/Pro/Emails/Logs/Reports/Admin.php:199
 msgid "Failed emails"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:321
+#: src/Pro/Admin/DashboardWidget.php:322
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:264
 msgid "Error icon"
 msgstr ""
 
 #. translators: 1: Number of failed emails, 2: Timespan.
-#: src/Pro/Admin/DashboardWidget.php:329
+#: src/Pro/Admin/DashboardWidget.php:330
 msgid "We detected %1$d failed email in the last %2$d days."
 msgid_plural "We detected %1$d failed emails in the last %2$d days."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s - URL to WP Mail SMTP -> Settings -> Alerts Admin page..
-#: src/Pro/Admin/DashboardWidget.php:341
+#: src/Pro/Admin/DashboardWidget.php:342
 msgid "<a href=\"%s\">Enable Email Alerts</a> and get instant notifications when they fail."
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:362
+#: src/Pro/Admin/DashboardWidget.php:363
 msgid "Dismiss email alert block"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:383
+#: src/Pro/Admin/DashboardWidget.php:384
 msgid "Pattie the WP Mail SMTP mascot"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:384
+#: src/Pro/Admin/DashboardWidget.php:385
 msgid "Enable Email Logs to View Stats"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:385
+#: src/Pro/Admin/DashboardWidget.php:386
 msgid "Automatically keep track of every email sent from your WordPress site and view valuable statistics right here in your dashboard."
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:387
-msgid "Enable Email Logging"
-msgstr ""
-
-#: src/Pro/Admin/DashboardWidget.php:390
-#: src/Pro/Admin/DashboardWidget.php:645
+#: src/Pro/Admin/DashboardWidget.php:391
+#: src/Pro/Admin/DashboardWidget.php:646
 msgid "Learn More"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:417
+#: src/Pro/Admin/DashboardWidget.php:418
 msgid "View Full Log"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:443
+#: src/Pro/Admin/DashboardWidget.php:444
 msgid "Select timespan"
 msgstr ""
 
 #. translators: %d - Number of days.
-#: src/Pro/Admin/DashboardWidget.php:447
+#: src/Pro/Admin/DashboardWidget.php:448
 msgid "Last %d day"
 msgid_plural "Last %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Pro/Admin/DashboardWidget.php:464
-#: src/Pro/Emails/Logs/Reports/Admin.php:193
-#: src/Pro/Emails/Logs/Reports/Admin.php:294
+#: src/Pro/Admin/DashboardWidget.php:465
+#: src/Pro/Emails/Logs/Reports/Admin.php:194
+#: src/Pro/Emails/Logs/Reports/Admin.php:295
 msgid "All Emails"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:465
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:183
+#: src/Pro/Admin/DashboardWidget.php:466
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:196
 msgid "Confirmed Emails"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:466
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:190
+#: src/Pro/Admin/DashboardWidget.php:467
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:203
 msgid "Unconfirmed Emails"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:467
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:198
+#: src/Pro/Admin/DashboardWidget.php:468
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:211
 msgid "Failed Emails"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:472
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:176
+#: src/Pro/Admin/DashboardWidget.php:473
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:189
 msgid "Sent Emails"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:476
+#: src/Pro/Admin/DashboardWidget.php:477
 msgid "Select email type"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:505
+#: src/Pro/Admin/DashboardWidget.php:506
 msgid "Graph Style"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:509
+#: src/Pro/Admin/DashboardWidget.php:510
 msgid "Bar"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:513
+#: src/Pro/Admin/DashboardWidget.php:514
 msgid "Line"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:518
+#: src/Pro/Admin/DashboardWidget.php:519
 msgid "Color Scheme"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:526
+#: src/Pro/Admin/DashboardWidget.php:527
 msgid "WordPress"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:530
+#: src/Pro/Admin/DashboardWidget.php:531
 msgid "Save Changes"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:564
+#: src/Pro/Admin/DashboardWidget.php:565
 msgid "No email logs for selected period."
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:611
+#: src/Pro/Admin/DashboardWidget.php:612
 msgid "Table cell icon"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:639
+#: src/Pro/Admin/DashboardWidget.php:640
 msgid "Recommended Plugin:"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:641
+#: src/Pro/Admin/DashboardWidget.php:642
 msgid "WPForms"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:643
+#: src/Pro/Admin/DashboardWidget.php:644
 msgid "Install"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:648
+#: src/Pro/Admin/DashboardWidget.php:649
 msgid "Dismiss recommended plugin block"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:667
+#: src/Pro/Admin/DashboardWidget.php:668
 msgid "No email logs yet"
 msgstr ""
 
-#: src/Pro/Admin/DashboardWidget.php:668
+#: src/Pro/Admin/DashboardWidget.php:669
 msgid "Please check back tomorrow."
 msgstr ""
 
 #. translators: %d number of total emails sent.
-#: src/Pro/Admin/DashboardWidget.php:1198
+#: src/Pro/Admin/DashboardWidget.php:1199
 msgid "%d total"
 msgstr ""
 
 #. translators: %d number of confirmed emails sent.
-#: src/Pro/Admin/DashboardWidget.php:1205
+#: src/Pro/Admin/DashboardWidget.php:1206
 msgid "%d confirmed"
 msgstr ""
 
 #. translators: %d number of unconfirmed emails sent.
-#: src/Pro/Admin/DashboardWidget.php:1212
+#: src/Pro/Admin/DashboardWidget.php:1213
 msgid "%d unconfirmed"
 msgstr ""
 
 #. translators: %d number of failed email sent attempts.
-#: src/Pro/Admin/DashboardWidget.php:1219
+#: src/Pro/Admin/DashboardWidget.php:1220
 msgid "%d failed"
 msgstr ""
 
 #. translators: %d number of sent emails.
-#: src/Pro/Admin/DashboardWidget.php:1231
+#: src/Pro/Admin/DashboardWidget.php:1232
 msgid "%d sent"
 msgstr ""
 
-#: src/Pro/Admin/Pages/MiscTab.php:27
-msgid "Max emails per minute"
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:122
+msgid "Heads up! Your primary connection failed to send the last test email. Your backup connection sent it successfully"
+msgstr ""
+
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:123
+msgid "Heads up! Your primary connection failed to send the last email. Your backup connection sent it successfully"
+msgstr ""
+
+#. translators: %s: the connection name, bolded.
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:129
+msgid "Heads up! %s failed to send the last test email. Your backup connection sent it successfully"
+msgstr ""
+
+#. translators: %s: the connection name, bolded.
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:133
+msgid "Heads up! %s failed to send the last email. Your backup connection sent it successfully"
+msgstr ""
+
+#. translators: %s: connection name, bolded.
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:141
+msgid "Heads up! The last test email your site attempted to send via %s was unsuccessful"
+msgstr ""
+
+#. translators: %s: the additional connection name, bolded.
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:145
+msgid "Heads up! The last email your site attempted to send via %s was unsuccessful"
+msgstr ""
+
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:222
+msgid "Primary Connection"
+msgstr ""
+
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:231
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:249
+msgid "an additional connection"
+msgstr ""
+
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:270
+msgid "test"
+msgstr ""
+
+#. translators: %s: connection name, bolded.
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:273
+msgid "your backup connection %s"
+msgstr ""
+
+#. translators: %s: connection display name.
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:280
+msgid "%s failed to send the last email. Your backup connection sent it successfully."
+msgstr ""
+
+#. translators: %1$s: literal word "test", bolded. %2$s: connection display name.
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:285
+msgid "The last %1$s email your site attempted to send via %2$s was unsuccessful."
+msgstr ""
+
+#. translators: %s: connection display name.
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:291
+msgid "The last email your site attempted to send via %s was unsuccessful."
+msgstr ""
+
+#. translators: %s - link to the Additional Connection Settings page.
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:299
+msgid "Manage it on the %s page."
+msgstr ""
+
+#: src/Pro/Admin/EmailSendingErrors/EmailSendingErrors.php:303
+msgid "Additional Connection Settings"
+msgstr ""
+
+#: src/Pro/Admin/Pages/DebugEventsTab.php:33
+msgid "Debug Events"
+msgstr ""
+
+#: src/Pro/Admin/Pages/DebugEventsTab.php:36
+msgid "On this page, you can view different plugin debugging events and email sending errors."
 msgstr ""
 
 #: src/Pro/Admin/Pages/MiscTab.php:28
-msgid "Max emails per hour"
+msgid "Max emails per minute"
 msgstr ""
 
 #: src/Pro/Admin/Pages/MiscTab.php:29
-msgid "Max emails per day"
+msgid "Max emails per hour"
 msgstr ""
 
 #: src/Pro/Admin/Pages/MiscTab.php:30
-msgid "Max emails per week"
+msgid "Max emails per day"
 msgstr ""
 
 #: src/Pro/Admin/Pages/MiscTab.php:31
+msgid "Max emails per week"
+msgstr ""
+
+#: src/Pro/Admin/Pages/MiscTab.php:32
 msgid "Max emails per month"
 msgstr ""
 
-#: src/Pro/Admin/Pages/MiscTab.php:38
+#: src/Pro/Admin/Pages/MiscTab.php:39
 msgid "Email Rate Limiting"
 msgstr ""
 
 #. translators: %1$s - Documentation URL.
-#: src/Pro/Admin/Pages/MiscTab.php:56
+#: src/Pro/Admin/Pages/MiscTab.php:57
 msgid "Limit the number of emails this site will send in each time interval (per minute, hour, day, week and month). Emails that will cross those set limits will be queued and sent as soon as your limits allow. <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Learn More</a>"
 msgstr ""
 
+#: src/Pro/Admin/Pages/MiscTab.php:133
+msgid "Log Blocked Emails"
+msgstr ""
+
+#: src/Pro/Admin/Pages/MiscTab.php:140
+msgid "When selected, emails blocked by the \"Do Not Send\" option will be logged in the Email Log."
+msgstr ""
+
+#. translators: %s - Email Log settings url.
+#: src/Pro/Admin/Pages/MiscTab.php:174
+msgid "Please enable <a href=\"%s\">Email Logging</a> first, before this setting can be configured."
+msgstr ""
+
 #. translators: %s: enqueued email count.
-#: src/Pro/Admin/Pages/MiscTab.php:151
+#: src/Pro/Admin/Pages/MiscTab.php:229
 msgid "Currently there is %s email in the queue."
 msgid_plural "Currently there are %s emails in the queue."
 msgstr[0] ""
 msgstr[1] ""
+
+#: src/Pro/Admin/Pages/NetworkSettingsTab.php:43
+msgid "Multisite"
+msgstr ""
+
+#: src/Pro/Admin/Pages/NetworkSettingsTab.php:50
+msgid "Settings control"
+msgstr ""
+
+#: src/Pro/Admin/Pages/NetworkSettingsTab.php:60
+msgid "Make the plugin settings global network-wide"
+msgstr ""
+
+#: src/Pro/Admin/Pages/NetworkSettingsTab.php:66
+msgid "If disabled, each subsite of this multisite will have its own WP Mail SMTP settings page that has to be configured separately."
+msgstr ""
+
+#: src/Pro/Admin/Pages/NetworkSettingsTab.php:68
+msgid "If enabled, these global settings will manage email sending for all subsites of this multisite."
+msgstr ""
 
 #: src/Pro/Admin/Pages/TestTab.php:63
 msgid "Get alerted for failed emails with Alerts"
@@ -501,92 +1111,136 @@ msgstr ""
 msgid "Be the first to know when emails fail, with details to fix fast"
 msgstr ""
 
-#: src/Pro/Admin/Pages/TestTab.php:70
+#: src/Pro/Admin/Pages/TestTab.php:72
 msgid "Never miss an email with Email Logging"
 msgstr ""
 
-#: src/Pro/Admin/Pages/TestTab.php:71
+#: src/Pro/Admin/Pages/TestTab.php:73
 msgid "Keep a record of every email sent from your site for easy tracking"
 msgstr ""
 
-#: src/Pro/Admin/Pages/TestTab.php:85
-#: src/Pro/Admin/Pages/TestTab.php:167
-#: src/Pro/Admin/Pages/TestTab.php:228
+#: src/Pro/Admin/Pages/TestTab.php:89
+#: src/Pro/Admin/Pages/TestTab.php:173
+#: src/Pro/Admin/Pages/TestTab.php:236
 msgid "Test email sent successfully! Check your inbox to confirm delivery."
 msgstr ""
 
-#: src/Pro/Admin/Pages/TestTab.php:89
+#: src/Pro/Admin/Pages/TestTab.php:93
 msgid "Setup these features already available in your WP Mail SMTP Pro plugin to get full value!"
 msgstr ""
 
-#: src/Pro/Admin/Pages/TestTab.php:111
+#: src/Pro/Admin/Pages/TestTab.php:115
 msgid "Complete!"
 msgstr ""
 
-#: src/Pro/Admin/Pages/TestTab.php:119
-#: src/Pro/Admin/Pages/TestTab.php:123
+#: src/Pro/Admin/Pages/TestTab.php:125
+#: src/Pro/Admin/Pages/TestTab.php:129
 msgid "Setup Now"
 msgstr ""
 
-#: src/Pro/Admin/Pages/TestTab.php:171
+#: src/Pro/Admin/Pages/TestTab.php:177
 msgid "Add more power to your site with these tested and trusted WordPress plugins!"
 msgstr ""
 
 #. translators: %s - product name (e.g. WPConsent).
-#: src/Pro/Admin/Pages/TestTab.php:203
+#: src/Pro/Admin/Pages/TestTab.php:211
 msgid "Install %s"
 msgstr ""
 
-#: src/Pro/Admin/Pages/TestTab.php:329
+#: src/Pro/Admin/Pages/TestTab.php:337
 msgid "Setup a Backup Mailer"
 msgstr ""
 
-#: src/Pro/Admin/Pages/TestTab.php:330
+#: src/Pro/Admin/Pages/TestTab.php:338
 msgid "Setup a secondary email provider in case your primary provider fails"
 msgstr ""
 
-#: src/Pro/Admin/Pages/TestTab.php:343
+#: src/Pro/Admin/Pages/TestTab.php:353
 msgid "Get a Free Backup mailer connection"
 msgstr ""
 
-#: src/Pro/Admin/Pages/TestTab.php:344
+#: src/Pro/Admin/Pages/TestTab.php:354
 msgid "Setup SendLayer, our recommended mailer, as a backup for free"
 msgstr ""
 
 #. translators: %1$s - WP Mail SMTP Pro URL; %2$s - WP Mail SMTP Pro purchase link.
-#: src/Pro/Admin/PluginsList.php:329
-msgid "<a href=\"%1$s\">Activate WP Mail SMTP Pro</a> to receive features, updates, and support. Don't have a license? <a target=\"_blank\" href=\"%2$s\" rel=\"noopener noreferrer\">Purchase one now</a>."
+#: src/Pro/Admin/PluginsList.php:285
+msgid "<a href=\"%1$s\">Activate WP Mail SMTP Pro</a> to receive features, updates, and support. Don't have a license key? <a target=\"_blank\" href=\"%2$s\" rel=\"noopener noreferrer\">Sign up today!</a>"
 msgstr ""
 
 #. translators: %1$s - WP Mail SMTP Pro URL; %2$s - WP Mail SMTP Pro purchase link.
-#: src/Pro/Admin/PluginsList.php:341
-msgid "<a href=\"%1$s\">Activate</a> your license to access this update, new features, and support. Don't have a license? <a target=\"_blank\" href=\"%2$s\" rel=\"noopener noreferrer\">Purchase one now</a>."
-msgstr ""
-
-#. translators: %s - WP Mail SMTP Pro renew link.
-#: src/Pro/Admin/PluginsList.php:362
-msgid "<strong style=\"color: #e72f0a\">Your WP Mail SMTP Pro license is expired.</strong> <a target=\"_blank\" href=\"%s\" rel=\"noopener noreferrer\">Renew now</a> to receive new features, updates, and support."
-msgstr ""
-
-#. translators: %1$s - WPMailSMTP.com account area URL; %2$s - WPMailSMTP.com pricing page URL.
-#: src/Pro/Admin/PluginsList.php:388
-msgid "<strong style=\"color: #e72f0a\">Your WP Mail SMTP Pro license has no site activations left.</strong> You can update the list of your sites or upgrade the license in the <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Account area</a>. Or you can <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">purchase a new license key</a>."
+#: src/Pro/Admin/PluginsList.php:297
+msgid "<a href=\"%1$s\">Activate</a> your license to access this update, new features, and support. Don't have a license key? <a target=\"_blank\" href=\"%2$s\" rel=\"noopener noreferrer\">Sign up today!</a>"
 msgstr ""
 
 #. translators: %1$s - WP Mail SMTP Pro Changelog link; %2$s - WP Mail SMTP Pro latest version.
-#: src/Pro/Admin/PluginsList.php:431
+#: src/Pro/Admin/PluginsList.php:316
 msgid "There is a new version of WP Mail SMTP Pro available. <a target=\"_blank\" href=\"%1$s\" rel=\"noopener noreferrer\">View version %2$s details</a>."
 msgstr ""
 
+#: src/Pro/Admin/SetupWizard/ContinueSetupNotice.php:60
+msgid "WP Mail SMTP Pro is active. Continue your setup where you left off."
+msgstr ""
+
+#: src/Pro/Admin/SetupWizard/ContinueSetupNotice.php:62
+msgid "Continue Setup"
+msgstr ""
+
+#: src/Pro/Admin/SetupWizard/Local.php:98
+#: src/Pro/Admin/SetupWizard/RestApi.php:153
+#: src/Pro/Providers/Providers.php:372
+#: src/Pro/Providers/Providers.php:416
+msgid "Please provide a valid email address."
+msgstr ""
+
+#: src/Pro/Admin/SetupWizard/Local.php:100
+#: src/Pro/Admin/SetupWizard/RestApi.php:155
+msgid "Please provide a domain."
+msgstr ""
+
+#: src/Pro/Admin/SetupWizard/Local.php:133
+#: src/Pro/Admin/SetupWizard/RestApi.php:188
+#: src/Pro/License/License.php:173
+#: src/Pro/Providers/Providers.php:325
+msgid "Something went wrong. Please try again later."
+msgstr ""
+
+#: src/Pro/Admin/SetupWizard/Local.php:148
+#: src/Pro/Providers/Providers.php:328
+msgid "You don't have the permission to perform this action."
+msgstr ""
+
+#: src/Pro/Admin/SetupWizard/Local.php:154
+#: src/Pro/Admin/SetupWizard/RestApi.php:205
+#: src/Pro/License/License.php:191
+msgid "Please enter your license key."
+msgstr ""
+
+#: src/Pro/Admin/SetupWizard/Local.php:164
+msgid "License functionality missing!"
+msgstr ""
+
+#: src/Pro/Admin/SetupWizard/RestApi.php:111
+msgid "Please provide the Amazon SES settings to retrieve identities for."
+msgstr ""
+
+#: src/Pro/Admin/SetupWizard/RestApi.php:241
+msgid "There is no license key on this site to verify."
+msgstr ""
+
+#: src/Pro/Admin/SetupWizard/RestApi.php:279
+msgid "There is no license key on this site to remove."
+msgstr ""
+
 #: src/Pro/Alerts/Admin/SettingsTab.php:131
-#: src/Pro/Emails/Logs/Logs.php:490
-#: src/Pro/Providers/Providers.php:247
+#: src/Pro/Emails/Logs/Logs.php:471
+#: src/Pro/Providers/Providers.php:278
 msgid "OK"
 msgstr ""
 
 #: src/Pro/Alerts/Admin/SettingsTab.php:132
-#: src/Pro/Emails/Logs/Logs.php:494
-#: src/Pro/Providers/Providers.php:263
+#: src/Pro/Emails/Logs/Logs.php:475
+#: src/Pro/Providers/Providers.php:294
 msgid "Heads up!"
 msgstr ""
 
@@ -595,6 +1249,7 @@ msgid "Alerts settings have changed. Please save the settings before you can per
 msgstr ""
 
 #: src/Pro/Alerts/Admin/SettingsTab.php:184
+#: src/Pro/License/Gate.php:267
 msgid "Alerts"
 msgstr ""
 
@@ -602,76 +1257,101 @@ msgstr ""
 msgid "Configure at least one of these integrations to receive notifications when email fails to send from your site. Alert notifications will contain the following important data: email subject, email Send To address, the error message, and helpful links to help you fix the issue."
 msgstr ""
 
-#: src/Pro/Alerts/Admin/SettingsTab.php:195
+#: src/Pro/Alerts/Admin/SettingsTab.php:204
 msgid "Notify when"
 msgstr ""
 
-#: src/Pro/Alerts/Admin/SettingsTab.php:205
+#: src/Pro/Alerts/Admin/SettingsTab.php:214
 msgid "The initial email sending request fails"
 msgstr ""
 
-#: src/Pro/Alerts/Admin/SettingsTab.php:213
+#: src/Pro/Alerts/Admin/SettingsTab.php:222
 msgid "This option is always enabled and will notify you about instant email sending failures."
 msgstr ""
 
-#: src/Pro/Alerts/Admin/SettingsTab.php:230
+#: src/Pro/Alerts/Admin/SettingsTab.php:239
 msgid "The deliverability verification process detects a hard bounce"
 msgstr ""
 
-#: src/Pro/Alerts/Admin/SettingsTab.php:237
+#: src/Pro/Alerts/Admin/SettingsTab.php:246
 msgid "Get notified about emails that were successfully sent, but have hard bounced on delivery attempt. A hard bounce is an email that has failed to deliver for permanent reasons, such as the recipient's email address being invalid."
 msgstr ""
 
 #. translators: %s - Alert title.
-#: src/Pro/Alerts/Admin/SettingsTab.php:269
+#: src/Pro/Alerts/Admin/SettingsTab.php:278
 msgid "%s Alerts"
 msgstr ""
 
-#: src/Pro/Alerts/Admin/SettingsTab.php:323
+#: src/Pro/Alerts/Admin/SettingsTab.php:332
 msgid "Alert Tests sent successfully."
 msgstr ""
 
 #. translators: %1$s - Default success notice; %2$d. number of minutes until new email alerts can be sent.
-#: src/Pro/Alerts/Admin/SettingsTab.php:336
+#: src/Pro/Alerts/Admin/SettingsTab.php:345
 msgid "%1$s Any additional email alerts from this site are paused for %2$d minutes."
 msgstr ""
 
 #. translators: %d - number of minutes until new email alerts can be sent.
-#: src/Pro/Alerts/Admin/SettingsTab.php:369
+#: src/Pro/Alerts/Admin/SettingsTab.php:378
 msgid "Any additional email alerts from this site are paused for %d minutes. You can still test other types of alerts."
 msgstr ""
 
 #. translators: %d - number of minutes until new email alerts can be sent.
-#: src/Pro/Alerts/Admin/SettingsTab.php:398
+#: src/Pro/Alerts/Admin/SettingsTab.php:407
 msgid "Any additional push notifications alerts from this site are paused for %d minutes. You can still test other types of alerts."
 msgstr ""
 
-#: src/Pro/Alerts/Admin/SettingsTab.php:433
+#: src/Pro/Alerts/Admin/SettingsTab.php:442
 msgid "Email Log has to be enabled for hard bounce detection to work."
 msgstr ""
 
-#: src/Pro/Alerts/Admin/SettingsTab.php:441
+#: src/Pro/Alerts/Admin/SettingsTab.php:450
 msgid "Please enable Email Log"
 msgstr ""
 
-#: src/Pro/Alerts/Admin/SettingsTab.php:444
+#: src/Pro/Alerts/Admin/SettingsTab.php:453
 msgid "Your Primary Connection mailer doesn't support delivery verification. If you want to enable this option, please switch to a transactional mailer like SendLayer."
 msgstr ""
 
-#: src/Pro/Alerts/Admin/SettingsTab.php:465
+#: src/Pro/Alerts/Admin/SettingsTab.php:481
 msgid "Save Settings"
 msgstr ""
 
-#: src/Pro/Alerts/Admin/SettingsTab.php:468
+#: src/Pro/Alerts/Admin/SettingsTab.php:484
 msgid "Test Alerts"
 msgstr ""
 
-#: src/Pro/Alerts/Alerts.php:352
+#: src/Pro/Alerts/Alerts.php:430
 msgid "WP Mail SMTP Alerts Test"
 msgstr ""
 
-#: src/Pro/Alerts/Alerts.php:353
+#: src/Pro/Alerts/Alerts.php:431
 msgid "This is a test error message triggered from the WP Mail SMTP Alerts settings"
+msgstr ""
+
+#. translators: %1$s is the alert channel that was passed. %2$s is a comma-separated list of channel slugs.
+#: src/Pro/Alerts/AlertsRepository.php:152
+msgid "Unknown alert channel: %1$s (allowed: %2$s)"
+msgstr ""
+
+#. translators: %s is an alert channel slug (e.g. push).
+#: src/Pro/Alerts/AlertsRepository.php:196
+msgid "Connections for the %s alert channel cannot be added here."
+msgstr ""
+
+#. translators: %1$s is an alert channel slug (e.g. email). %2$d is the maximum number of connections.
+#: src/Pro/Alerts/AlertsRepository.php:209
+msgid "The %1$s alert channel allows at most %2$d connections."
+msgstr ""
+
+#. translators: %s is an alert channel slug (e.g. slack).
+#: src/Pro/Alerts/AlertsRepository.php:285
+msgid "The %s alert channel has no connections."
+msgstr ""
+
+#. translators: %1$s is an alert channel slug (e.g. slack). %2$s is the index that was passed.
+#: src/Pro/Alerts/AlertsRepository.php:303
+msgid "No %1$s alert connection at index %2$s."
 msgstr ""
 
 #: src/Pro/Alerts/Providers/CustomWebhook/Handler.php:129
@@ -724,22 +1404,22 @@ msgid "An email failed to be delivered"
 msgstr ""
 
 #. translators: %s - Documentation link.
-#: src/Pro/Alerts/Providers/CustomWebhook/Options.php:33
+#: src/Pro/Alerts/Providers/CustomWebhook/Options.php:34
 msgid "Paste in the webhook URL you’d like to use to receive alerts when email sending fails. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Read our documentation on setting up webhook alerts</a>."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/CustomWebhook/Options.php:56
+#: src/Pro/Alerts/Providers/CustomWebhook/Options.php:58
 msgid "Webhook"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/CustomWebhook/Options.php:58
+#: src/Pro/Alerts/Providers/CustomWebhook/Options.php:60
 msgid "Add Another Webhook URL"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/CustomWebhook/Options.php:109
-#: src/Pro/Alerts/Providers/DiscordWebhook/Options.php:109
-#: src/Pro/Alerts/Providers/SlackWebhook/Options.php:109
-#: src/Pro/Alerts/Providers/TeamsWebhook/Options.php:109
+#: src/Pro/Alerts/Providers/CustomWebhook/Options.php:111
+#: src/Pro/Alerts/Providers/DiscordWebhook/Options.php:111
+#: src/Pro/Alerts/Providers/SlackWebhook/Options.php:111
+#: src/Pro/Alerts/Providers/TeamsWebhook/Options.php:111
 msgid "Webhook URL"
 msgstr ""
 
@@ -788,56 +1468,76 @@ msgstr ""
 msgid "Error Message"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/DiscordWebhook/Handler.php:252
+#. translators: %s - Email Log ID.
+#: src/Pro/Alerts/Providers/DiscordWebhook/Handler.php:216
+#: src/Pro/Alerts/Providers/SlackWebhook/Handler.php:254
+#: src/Pro/Alerts/Providers/TeamsWebhook/Handler.php:237
+msgid "Email Log [#%s]"
+msgstr ""
+
+#. translators: %s - Debug Event ID.
+#: src/Pro/Alerts/Providers/DiscordWebhook/Handler.php:225
+#: src/Pro/Alerts/Providers/SlackWebhook/Handler.php:262
+#: src/Pro/Alerts/Providers/TeamsWebhook/Handler.php:245
+msgid "Debug Event [#%s]"
+msgstr ""
+
+#: src/Pro/Alerts/Providers/DiscordWebhook/Handler.php:244
+#: src/Pro/Alerts/Providers/SlackWebhook/Handler.php:285
+#: src/Pro/Alerts/Providers/TeamsWebhook/Handler.php:261
+msgid "WP Mail SMTP settings"
+msgstr ""
+
+#: src/Pro/Alerts/Providers/DiscordWebhook/Handler.php:255
 msgid "Need more help?"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/DiscordWebhook/Handler.php:253
+#: src/Pro/Alerts/Providers/DiscordWebhook/Handler.php:256
 #: src/Pro/Alerts/Providers/SlackWebhook/Handler.php:307
 #: src/Pro/Alerts/Providers/TeamsWebhook/Handler.php:279
 msgid "Read our troubleshooting guide"
 msgstr ""
 
 #. translators: %s - Documentation link.
-#: src/Pro/Alerts/Providers/DiscordWebhook/Options.php:33
+#: src/Pro/Alerts/Providers/DiscordWebhook/Options.php:34
 msgid "Paste in the Discord webhook URL you'd like to use to receive alerts when email sending fails. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Read our documentation on setting up Discord alerts</a>."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/DiscordWebhook/Options.php:56
+#: src/Pro/Alerts/Providers/DiscordWebhook/Options.php:58
 msgid "Discord"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/DiscordWebhook/Options.php:58
-#: src/Pro/Alerts/Providers/SlackWebhook/Options.php:58
-#: src/Pro/Alerts/Providers/TeamsWebhook/Options.php:58
+#: src/Pro/Alerts/Providers/DiscordWebhook/Options.php:60
+#: src/Pro/Alerts/Providers/SlackWebhook/Options.php:60
+#: src/Pro/Alerts/Providers/TeamsWebhook/Options.php:60
 msgid "Add Another Webhook"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/Email/Handler.php:131
+#: src/Pro/Alerts/Providers/Email/Handler.php:132
 msgid "An Email alert request was sent."
 msgstr ""
 
 #. translators: %s - Documentation link.
-#: src/Pro/Alerts/Providers/Email/Options.php:33
+#: src/Pro/Alerts/Providers/Email/Options.php:35
 msgid "Enter the email addresses (3 max) you’d like to use to receive alerts when email sending fails. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Read our documentation on setting up email alerts</a>."
 msgstr ""
 
 #. translators: %s - Plugin general settings page link.
-#: src/Pro/Alerts/Providers/Email/Options.php:62
-#: src/Pro/Alerts/Providers/Push/Options.php:62
+#: src/Pro/Alerts/Providers/Email/Options.php:65
+#: src/Pro/Alerts/Providers/Push/Options.php:64
 msgid "This integration will not work without a valid WP Mail SMTP license key. <a href=\"%s\">Please verify your license key</a>."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/Email/Options.php:81
+#: src/Pro/Alerts/Providers/Email/Options.php:85
 #: src/Pro/Providers/AmazonSES/IdentitiesTable.php:127
 msgid "Email"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/Email/Options.php:83
+#: src/Pro/Alerts/Providers/Email/Options.php:87
 msgid "Add Another Email Address"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/Email/Options.php:135
+#: src/Pro/Alerts/Providers/Email/Options.php:139
 msgid "Send To"
 msgstr ""
 
@@ -854,23 +1554,23 @@ msgid "Email sending failed"
 msgstr ""
 
 #. translators: %s - Documentation link.
-#: src/Pro/Alerts/Providers/Push/Options.php:33
+#: src/Pro/Alerts/Providers/Push/Options.php:34
 msgid "To receive push notifications on this device, you'll need to allow our plugin to send notifications via this browser. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Read our documentation on setting up Push Notification alerts</a>."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/Push/Options.php:81
+#: src/Pro/Alerts/Providers/Push/Options.php:84
 msgid "Push Notification"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/Push/Options.php:83
+#: src/Pro/Alerts/Providers/Push/Options.php:86
 msgid "Enable Push Notifications on This Device"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/Push/Options.php:151
+#: src/Pro/Alerts/Providers/Push/Options.php:155
 msgid "current"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/Push/Options.php:152
+#: src/Pro/Alerts/Providers/Push/Options.php:156
 msgid "Connection Name"
 msgstr ""
 
@@ -921,23 +1621,6 @@ msgstr ""
 msgid "Error message"
 msgstr ""
 
-#. translators: %s - Email Log ID.
-#: src/Pro/Alerts/Providers/SlackWebhook/Handler.php:254
-#: src/Pro/Alerts/Providers/TeamsWebhook/Handler.php:237
-msgid "Email Log [#%s]"
-msgstr ""
-
-#. translators: %s - Debug Event ID.
-#: src/Pro/Alerts/Providers/SlackWebhook/Handler.php:262
-#: src/Pro/Alerts/Providers/TeamsWebhook/Handler.php:245
-msgid "Debug Event [#%s]"
-msgstr ""
-
-#: src/Pro/Alerts/Providers/SlackWebhook/Handler.php:285
-#: src/Pro/Alerts/Providers/TeamsWebhook/Handler.php:261
-msgid "WP Mail SMTP settings"
-msgstr ""
-
 #. translators: %s - Troubleshooting guide link.
 #: src/Pro/Alerts/Providers/SlackWebhook/Handler.php:298
 #: src/Pro/Alerts/Providers/TeamsWebhook/Handler.php:270
@@ -947,11 +1630,11 @@ msgid ""
 msgstr ""
 
 #. translators: %s - Documentation link.
-#: src/Pro/Alerts/Providers/SlackWebhook/Options.php:33
+#: src/Pro/Alerts/Providers/SlackWebhook/Options.php:34
 msgid "Paste in the Slack webhook URL you’d like to use to receive alerts when email sending fails. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Read our documentation on setting up Slack alerts</a>."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/SlackWebhook/Options.php:56
+#: src/Pro/Alerts/Providers/SlackWebhook/Options.php:58
 msgid "Slack"
 msgstr ""
 
@@ -964,11 +1647,11 @@ msgid "Alert: Microsoft Teams Webhook."
 msgstr ""
 
 #. translators: %s - Documentation link.
-#: src/Pro/Alerts/Providers/TeamsWebhook/Options.php:33
+#: src/Pro/Alerts/Providers/TeamsWebhook/Options.php:34
 msgid "Paste in the Microsoft Teams webhook URL you’d like to use to receive alerts when email sending fails. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Read our documentation on setting up Microsoft Teams alerts</a>."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/TeamsWebhook/Options.php:56
+#: src/Pro/Alerts/Providers/TeamsWebhook/Options.php:58
 msgid "Microsoft Teams"
 msgstr ""
 
@@ -1003,32 +1686,32 @@ msgid "Email Log [#%s]."
 msgstr ""
 
 #. translators: %s - Documentation link.
-#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:33
+#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:34
 msgid "To receive SMS alerts, you’ll need a Twilio account. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Read our documentation</a> to learn how to set up Twilio SMS, then enter your connection details below."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:56
+#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:58
 msgid "SMS via Twilio"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:58
+#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:60
 msgid "Add Another Account"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:118
+#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:120
 msgid "Twilio Account ID"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:147
+#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:149
 msgid "Twilio Auth Token"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:176
+#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:178
 msgid "From Phone Number"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:205
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:232
+#: src/Pro/Alerts/Providers/TwilioSMS/Options.php:207
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:234
 msgid "To Phone Number"
 msgstr ""
 
@@ -1099,91 +1782,92 @@ msgid "WhatsApp template creation failed: %s"
 msgstr ""
 
 #. translators: %1$s - Documentation link.
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:33
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:34
 msgid "Enter your WhatsApp Cloud API credentials to receive alerts when email sending fails. You'll need to create a Meta developer account, set up a WhatsApp Business Platform account, and register the \"wp_mail_smtp_alert\" template in the Meta developer portal. <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Read our documentation on setting up WhatsApp alerts</a>."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:56
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:58
 msgid "WhatsApp"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:58
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:60
 msgid "Add Another Connection"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:115
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:117
 msgid "Access Token"
 msgstr ""
 
 #. translators: %s - URL to Facebook Developers page.
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:142
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:144
 msgid "Your permanent access token with WhatsApp Business Messaging permission. Generate it in the %1$sMeta App Dashboard%2$s under \"User Token Generator\" or \"System User\" section."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:154
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:156
 msgid "WhatsApp Business Account ID"
 msgstr ""
 
 #. translators: %1$s - opening link tag, %2$s - closing link tag.
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:181
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:183
 msgid "Your WhatsApp Business Account ID from the Meta Business Platform. Find it in the %1$sWhatsApp Accounts section%2$s of your Meta Business Manager."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:193
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:195
 msgid "Phone Number ID"
 msgstr ""
 
 #. translators: %1$s - opening link tag, %2$s - closing link tag.
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:220
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:222
 msgid "Your business phone number ID from the WhatsApp Cloud API. This is a numeric value found in the %1$sWhatsApp Manager → API Setup screen%2$s when you click on your business phone number."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:256
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:258
 msgid "The phone number where you want to receive alerts. Should be numeric only without any spaces or special characters (e.g., 12345678901)."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:265
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:267
 msgid "WhatsApp Message Template Status"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:270
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:272
 msgid "To send WhatsApp alerts, a message template must be created. We generate it automatically for you, so you don't need to do anything, but it must be approved by the WhatsApp team before it can be used. This review process can take up to 24–48 hours, though it's usually completed sooner."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:306
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:308
 msgid "Status Check Failed"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:310
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:312
 msgid "The template status check failed. Please try again later."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:322
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:324
 msgid "Approved"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:328
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:330
 msgid "Rejected"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:333
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:335
 msgid "The template has been rejected. Please review the template and resubmit it."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:338
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:340
+#: src/Pro/Providers/AmazonSES/IdentitiesTable.php:147
 msgid "Pending"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:343
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:345
 msgid "The template is pending approval. Please check back later."
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:354
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:356
 msgid "Not Found"
 msgstr ""
 
-#: src/Pro/Alerts/Providers/WhatsApp/Options.php:388
-#: src/Pro/Providers/Providers.php:275
+#: src/Pro/Alerts/Providers/WhatsApp/Options.php:390
+#: src/Pro/Providers/Providers.php:306
 msgid "Recheck Status"
 msgstr ""
 
@@ -1191,26 +1875,28 @@ msgstr ""
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: src/Pro/BackupConnections/Admin/SettingsTab.php:52
-#: src/Pro/BackupConnections/Admin/SettingsTab.php:84
+#: src/Pro/BackupConnections/Admin/SettingsTab.php:65
+#: src/Pro/BackupConnections/Admin/SettingsTab.php:107
+#: src/Pro/Emails/TestEmail.php:89
+#: src/Pro/License/Gate.php:327
 msgid "Backup Connection"
 msgstr ""
 
 #. translators: %s - Backup Connections documentation page URL.
-#: src/Pro/BackupConnections/Admin/SettingsTab.php:57
+#: src/Pro/BackupConnections/Admin/SettingsTab.php:70
 msgid "Don’t worry about losing emails. Add an additional connection, then set it as your Backup Connection. Emails that fail to send with the Primary Connection will be sent via the selected Backup Connection. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Learn More</a>."
 msgstr ""
 
-#: src/Pro/BackupConnections/Admin/SettingsTab.php:91
+#: src/Pro/BackupConnections/Admin/SettingsTab.php:114
 msgid "None"
 msgstr ""
 
 #. translators: %s - Additional connections settings page url.
-#: src/Pro/BackupConnections/Admin/SettingsTab.php:108
+#: src/Pro/BackupConnections/Admin/SettingsTab.php:131
 msgid "Once you add an <a href=\"%s\">additional connection</a>, you can select it here."
 msgstr ""
 
-#: src/Pro/BackupConnections/Admin/SettingsTab.php:125
+#: src/Pro/BackupConnections/Admin/SettingsTab.php:149
 msgid "Choose which connection you’d like to use as your Backup Connection."
 msgstr ""
 
@@ -1260,16 +1946,23 @@ msgstr ""
 msgid "Add New Group"
 msgstr ""
 
-#: src/Pro/Emails/Control/Admin/SettingsTab.php:33
+#: src/Pro/Deprecated/Pro.php:91
+msgid "Auto-updates are not available."
+msgstr ""
+
+#: src/Pro/Emails/Control/Admin/SettingsTab.php:34
+#: src/Pro/License/Gate.php:276
 msgid "Email Controls"
 msgstr ""
 
-#: src/Pro/Emails/Control/Admin/SettingsTab.php:35
+#: src/Pro/Emails/Control/Admin/SettingsTab.php:36
 msgid "WordPress, by default, will send out emails for many events on your site. Using the toggles below, you can decide exactly which emails you'd like enabled."
 msgstr ""
 
 #: src/Pro/Emails/Logs/Admin/ArchivePage.php:43
 #: src/Pro/Emails/Logs/Admin/SettingsTab.php:57
+#: src/Pro/License/Gate.php:263
+#: src/Pro/License/Gate.php:311
 msgid "Email Log"
 msgstr ""
 
@@ -1332,36 +2025,37 @@ msgstr ""
 msgid "between %1$s and %2$s"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/PageAbstract.php:59
+#: src/Pro/Emails/Logs/Admin/PageAbstract.php:60
 msgid "Email Log is Not Enabled"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/PageAbstract.php:62
+#: src/Pro/Emails/Logs/Admin/PageAbstract.php:63
 msgid "Emails sent when logging is disabled are not stored in the database and will not display when enabled. "
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/PageAbstract.php:66
-#: src/Pro/Emails/Logs/Reports/Admin.php:381
+#: src/Pro/Emails/Logs/Admin/PageAbstract.php:67
+#: src/Pro/Emails/Logs/Reports/Admin.php:382
+#: src/Pro/SetupChecklist/SetupChecklist.php:242
 msgid "Enable Email Log"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/PageAbstract.php:102
+#: src/Pro/Emails/Logs/Admin/PageAbstract.php:103
 msgid "Email Logging is Not Installed Correctly"
 msgstr ""
 
 #. translators: %1$s - create missing tables link; %2$s - contact support link.
-#: src/Pro/Emails/Logs/Admin/PageAbstract.php:109
-#: src/Pro/Emails/Logs/Reports/Admin.php:422
+#: src/Pro/Emails/Logs/Admin/PageAbstract.php:112
+#: src/Pro/Emails/Logs/Reports/Admin.php:425
 msgid "WP Mail SMTP is using custom database tables for some of its features. In order to work properly, the custom tables should be created, and it seems they are missing. Please try to <a href=\"%1$s\">create the missing DB tables by clicking on this link</a>. If this issue persists, please <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">contact our support</a> and provide the error message below:"
 msgstr ""
 
 #. translators: %1$s - create missing tables link; %2$s - contact support link.
-#: src/Pro/Emails/Logs/Admin/PageAbstract.php:126
-#: src/Pro/Emails/Logs/Reports/Admin.php:439
+#: src/Pro/Emails/Logs/Admin/PageAbstract.php:137
+#: src/Pro/Emails/Logs/Reports/Admin.php:450
 msgid "WP Mail SMTP is using custom database tables for some of its features. In order to work properly, the custom tables should be created, and it seems they are missing. Please try to <a href=\"%1$s\">create the missing DB tables by clicking on this link</a>. If this issue persists, please <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">contact our support</a>."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/PageAbstract.php:141
+#: src/Pro/Emails/Logs/Admin/PageAbstract.php:158
 msgid "Right now all sent emails are not logged."
 msgstr ""
 
@@ -1379,12 +2073,12 @@ msgid "Compact view"
 msgstr ""
 
 #: src/Pro/Emails/Logs/Admin/PrintPreview.php:152
-#: src/Pro/Providers/Providers.php:253
+#: src/Pro/Providers/Providers.php:284
 msgid "Close"
 msgstr ""
 
 #: src/Pro/Emails/Logs/Admin/PrintPreview.php:153
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:540
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:546
 msgid "Print"
 msgstr ""
 
@@ -1397,24 +2091,6 @@ msgstr ""
 #: src/Pro/Emails/Logs/Admin/SinglePage.php:186
 #: src/Pro/Emails/Logs/Admin/Table.php:216
 msgid "From"
-msgstr ""
-
-#: src/Pro/Emails/Logs/Admin/PrintPreview.php:197
-#: src/Pro/Emails/Logs/Admin/PrintPreview.php:214
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:194
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:209
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:754
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:772
-#: src/Pro/Emails/Logs/Admin/Table.php:409
-#: src/Pro/Emails/Logs/Admin/Table.php:435
-#: src/Pro/Emails/Logs/Admin/Table.php:509
-#: src/Pro/Emails/Logs/Admin/Table.php:535
-#: src/Pro/Emails/Logs/Admin/Table.php:553
-#: src/Pro/Emails/Logs/Admin/Table.php:573
-#: src/Pro/Emails/Logs/Admin/Table.php:602
-#: src/Pro/Emails/Logs/Export/AbstractData.php:173
-#: src/Pro/Emails/Logs/Export/AbstractData.php:193
-msgid "N/A"
 msgstr ""
 
 #: src/Pro/Emails/Logs/Admin/PrintPreview.php:206
@@ -1450,7 +2126,7 @@ msgstr ""
 
 #: src/Pro/Emails/Logs/Admin/PrintPreview.php:273
 #: src/Pro/Emails/Logs/Admin/SinglePage.php:394
-#: src/Pro/Emails/Logs/Admin/Table.php:483
+#: src/Pro/Emails/Logs/Admin/Table.php:484
 msgid "(backup)"
 msgstr ""
 
@@ -1458,170 +2134,170 @@ msgstr ""
 msgid "Print preview email content"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:94
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:103
 msgid "Enable Log"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:110
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:119
 msgid "Keep a record of basic details for all emails sent from your site."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:114
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:123
 msgid "This will allow you to view both general information (date sent, subject, email status) and technical information (all the headers, including TO, CC, BCC) for all sent emails."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:128
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:137
 msgid "Log Email Content"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:144
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:153
 msgid "Keep a record of all content for all emails sent from your site."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:148
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:157
 msgid "Email content may contain personal information, such as plain text passwords. Please carefully consider before enabling this option, as it will store all sent email content to your site’s database."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:150
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:159
 msgid "This option has to be enabled if you want to <strong>resend emails</strong> from our Email Log."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:164
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:173
 msgid "Save Attachments"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:180
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:189
 msgid "Save the sent attachments to the Email Log."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:184
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:193
 msgid "All sent attachments will be saved to your WordPress uploads folder. If your site sends a lot of big unique attachments, this could potentially cause some disk space issue."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:198
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:207
 msgid "Open Email Tracking"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:214
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:223
 msgid "Track when an email is opened."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:218
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:227
 msgid "This will allow you to see which emails were opened by the recipients."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:232
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:241
 msgid "Click Link Tracking"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:248
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:257
 msgid "Track clicked links in emails."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:252
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:261
 msgid "This will allow you to see which links were clicked in the sent emails."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:269
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:278
 msgid "Log Retention Period"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:276
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:285
 msgid "Forever"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:283
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:292
 msgid "Email logs older than the selected period will be permanently deleted from the database."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:348
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:357
 msgid "Webhooks Status"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:353
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:362
 msgid "Subscribed."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:356
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:365
 msgid "Webhooks subscription was created."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:361
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:370
 msgid "If you need to change the values of your constants, click the Unsubscribe button below. After completing your changes, return to this page and click the Subscribe button to re-enable the delivery verification webhooks."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:368
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:377
 msgid "Unsubscribe"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:371
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:380
 msgid "Subscription is broken."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:373
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:382
 msgid "Potential reasons:"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:375
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:384
 msgid "Website domain was changed."
 msgstr ""
 
 #. translators: %s - mailer title.
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:379
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:388
 msgid "Subscription was removed or modified manually in %s account."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:387
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:396
 msgid "Resubscribe"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:390
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:399
 msgid "Failed."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:393
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:402
 msgid "Automatic creation of webhooks subscription for email deliverability status verification has failed."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:397
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:406
 msgid "Please fix the errors below and try to subscribe again."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:402
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:413
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:411
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:422
 msgid "Subscribe"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:405
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:414
 msgid "Unsubscribed."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:408
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:417
 msgid "The subscription was manually removed. If you want to use webhooks for email deliverability status verification, please perform the \"Subscribe\" action."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:470
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:479
 msgid "1 Day"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:471
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:480
 msgid "1 Week"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:472
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:481
 msgid "1 Month"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:473
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:482
 msgid "6 Months"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:474
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:483
 msgid "1 Year"
 msgstr ""
 
 #. translators: %d - days count.
-#: src/Pro/Emails/Logs/Admin/SettingsTab.php:488
+#: src/Pro/Emails/Logs/Admin/SettingsTab.php:497
 msgid "%d Day"
 msgid_plural "%d Days"
 msgstr[0] ""
@@ -1629,7 +2305,7 @@ msgstr[1] ""
 
 #: src/Pro/Emails/Logs/Admin/SinglePage.php:65
 #: src/Pro/Emails/Logs/Admin/SinglePage.php:503
-#: src/Pro/Emails/Logs/Admin/Table.php:312
+#: src/Pro/Emails/Logs/Admin/Table.php:313
 msgid "View Email"
 msgstr ""
 
@@ -1676,16 +2352,6 @@ msgstr ""
 #: src/Pro/Emails/Logs/Admin/Table.php:266
 #: src/Pro/Emails/Logs/Email.php:563
 msgid "Delivered"
-msgstr ""
-
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:357
-#: src/Pro/Emails/Logs/Admin/Table.php:86
-#: src/Pro/Emails/Logs/Admin/Table.php:269
-#: src/Pro/Emails/Logs/Email.php:561
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:85
-#: src/Pro/Emails/Logs/Reports/Table.php:65
-#: src/Pro/Providers/Providers.php:242
-msgid "Sent"
 msgstr ""
 
 #: src/Pro/Emails/Logs/Admin/SinglePage.php:360
@@ -1739,75 +2405,81 @@ msgstr ""
 msgid "Delete Log"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:545
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:551
 msgid "Export (CSV)"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:550
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:556
 msgid "Export (XLSX)"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:555
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:561
 msgid "Export (EML)"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:563
-#: src/Pro/Emails/Logs/Admin/Table.php:636
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:569
+#: src/Pro/Emails/Logs/Admin/Table.php:637
 #: src/Pro/Providers/AmazonSES/Identity.php:220
-#: src/Pro/Providers/Providers.php:243
+#: src/Pro/Providers/Providers.php:274
 msgid "Resend"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:583
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:589
 msgid "Re-check email status"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:599
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:605
 msgid "Actions"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:649
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:657
 #: src/Pro/Emails/Logs/Export/Export.php:133
 msgid "Attachments"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:707
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:715
 msgid "You are trying to access an email log entry that is no longer available or never existed."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:710
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:718
 msgid "Please use the \"Back to Email Log\" button to return to the list of all saved emails."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:758
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:776
-#: src/Pro/Emails/Logs/Admin/Table.php:557
-#: src/Pro/Emails/Logs/Admin/Table.php:577
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:766
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:784
+#: src/Pro/Emails/Logs/Admin/Table.php:558
+#: src/Pro/Emails/Logs/Admin/Table.php:578
 #: src/Pro/Emails/Logs/Export/AbstractData.php:177
 #: src/Pro/Emails/Logs/Export/AbstractData.php:197
-#: src/Pro/Emails/Logs/Logs.php:495
-#: src/Pro/Providers/Providers.php:254
-#: src/Pro/Providers/Providers.php:264
+#: src/Pro/Emails/Logs/Logs.php:476
+#: src/Pro/Providers/AmazonSES/Mailer.php:163
+#: src/Pro/Providers/Gmail/Mailer.php:233
+#: src/Pro/Providers/Outlook/Mailer.php:820
+#: src/Pro/Providers/Outlook/Mailer.php:823
+#: src/Pro/Providers/Providers.php:285
+#: src/Pro/Providers/Providers.php:295
+#: src/Pro/Providers/Zoho/Mailer.php:436
+#: src/Pro/Providers/Zoho/Mailer.php:437
 msgid "Yes"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:759
-#: src/Pro/Emails/Logs/Admin/SinglePage.php:777
-#: src/Pro/Emails/Logs/Admin/Table.php:558
-#: src/Pro/Emails/Logs/Admin/Table.php:578
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:767
+#: src/Pro/Emails/Logs/Admin/SinglePage.php:785
+#: src/Pro/Emails/Logs/Admin/Table.php:559
+#: src/Pro/Emails/Logs/Admin/Table.php:579
 #: src/Pro/Emails/Logs/Export/AbstractData.php:178
 #: src/Pro/Emails/Logs/Export/AbstractData.php:198
+#: src/Pro/Providers/AmazonSES/Mailer.php:163
+#: src/Pro/Providers/Gmail/Mailer.php:233
+#: src/Pro/Providers/Outlook/Mailer.php:820
+#: src/Pro/Providers/Outlook/Mailer.php:823
+#: src/Pro/Providers/Zoho/Mailer.php:436
+#: src/Pro/Providers/Zoho/Mailer.php:437
 msgid "No"
 msgstr ""
 
 #: src/Pro/Emails/Logs/Admin/Table.php:87
 msgid "Awaiting Confirmation"
-msgstr ""
-
-#: src/Pro/Emails/Logs/Admin/Table.php:88
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:123
-#: src/Pro/Emails/Logs/Reports/Table.php:71
-msgid "Failed"
 msgstr ""
 
 #: src/Pro/Emails/Logs/Admin/Table.php:93
@@ -1829,11 +2501,6 @@ msgstr ""
 msgid "BCC"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/Table.php:224
-#: src/Pro/Emails/Logs/Export/Export.php:172
-msgid "Opened"
-msgstr ""
-
 #: src/Pro/Emails/Logs/Admin/Table.php:228
 #: src/Pro/Emails/Logs/Export/Export.php:173
 msgid "Clicked"
@@ -1851,48 +2518,49 @@ msgstr ""
 msgid "View Log"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/Table.php:321
-#: src/Pro/Emails/Logs/Admin/Table.php:635
+#: src/Pro/Emails/Logs/Admin/Table.php:322
+#: src/Pro/Emails/Logs/Admin/Table.php:636
 #: src/Pro/Providers/AmazonSES/Identity.php:229
 msgid "Delete"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/Table.php:637
+#: src/Pro/Emails/Logs/Admin/Table.php:638
 msgid "Re-check status"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/Table.php:912
+#: src/Pro/Emails/Logs/Admin/Table.php:913
 msgid "No emails found."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/Table.php:914
+#: src/Pro/Emails/Logs/Admin/Table.php:915
 msgid "No emails have been logged for now."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/Table.php:949
-#: src/Pro/Emails/Logs/Export/Admin.php:233
+#: src/Pro/Emails/Logs/Admin/Table.php:950
+#: src/Pro/Emails/Logs/Export/Admin.php:242
 #: src/Pro/Emails/Logs/Reports/Table.php:397
+#: templates/pro/dashboard/date-range.php:29
 msgid "Select a date range"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/Table.php:953
+#: src/Pro/Emails/Logs/Admin/Table.php:954
 #: src/Pro/Emails/Logs/Reports/Table.php:401
 msgid "Filter"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/Table.php:965
+#: src/Pro/Emails/Logs/Admin/Table.php:966
 msgid "Delete All Logs"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Admin/Table.php:977
+#: src/Pro/Emails/Logs/Admin/Table.php:978
 msgid "Re-check All Email Statuses"
 msgstr ""
 
-#: src/Pro/Emails/Logs/CanResendEmailTrait.php:41
+#: src/Pro/Emails/Logs/CanResendEmailTrait.php:50
 msgid "Email can't be resent with empty content."
 msgstr ""
 
-#: src/Pro/Emails/Logs/CanResendEmailTrait.php:96
+#: src/Pro/Emails/Logs/CanResendEmailTrait.php:111
 msgid "Email failed to send."
 msgstr ""
 
@@ -1950,38 +2618,34 @@ msgid "Subject & Headers"
 msgstr ""
 
 #: src/Pro/Emails/Logs/Export/Admin.php:112
+#: src/Pro/License/Gate.php:299
 msgid "Export Email Logs"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Export/Admin.php:117
+#: src/Pro/Emails/Logs/Export/Admin.php:126
 msgid "Export Type"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Export/Admin.php:122
+#: src/Pro/Emails/Logs/Export/Admin.php:131
 msgid "Common Information"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Export/Admin.php:127
+#: src/Pro/Emails/Logs/Export/Admin.php:136
 msgid "Additional Information"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Export/Admin.php:132
-#: src/Pro/Emails/Logs/Reports/Table.php:378
-msgid "Custom Date Range"
-msgstr ""
-
-#: src/Pro/Emails/Logs/Export/Admin.php:137
+#: src/Pro/Emails/Logs/Export/Admin.php:146
 msgid "Search"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Export/Admin.php:145
+#: src/Pro/Emails/Logs/Export/Admin.php:154
 msgid "Download Export File"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Export/Admin.php:152
-#: src/Pro/Emails/Logs/Logs.php:496
-#: src/Pro/Providers/Providers.php:252
-#: src/Pro/Providers/Providers.php:266
+#: src/Pro/Emails/Logs/Export/Admin.php:161
+#: src/Pro/Emails/Logs/Logs.php:477
+#: src/Pro/Providers/Providers.php:283
+#: src/Pro/Providers/Providers.php:297
 msgid "Cancel"
 msgstr ""
 
@@ -2035,12 +2699,9 @@ msgstr ""
 msgid "The file was generated partially. Please check below notices."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Export/Export.php:79
-msgid "If the download does not start automatically"
-msgstr ""
-
+#. translators: %1$s - opening link tag, %2$s - closing link tag.
 #: src/Pro/Emails/Logs/Export/Export.php:80
-msgid "click here"
+msgid "If the download does not start automatically, %1$sclick here%2$s."
 msgstr ""
 
 #: src/Pro/Emails/Logs/Export/Export.php:126
@@ -2089,23 +2750,23 @@ msgid "Export in EML (.eml)"
 msgstr ""
 
 #. translators: %s - Error code.
-#: src/Pro/Emails/Logs/Export/File.php:175
+#: src/Pro/Emails/Logs/Export/File.php:176
 msgid "An error occurred when creating a zip file. Error code: %s."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Export/File.php:366
+#: src/Pro/Emails/Logs/Export/File.php:351
 msgid "Your WP site is not using the direct file system method, which is needed for this export."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Export/File.php:380
+#: src/Pro/Emails/Logs/Export/File.php:365
 msgid "Something went wrong while opening the export file for writing."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Export/File.php:395
+#: src/Pro/Emails/Logs/Export/File.php:380
 msgid "Something went wrong while writing to the export file."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Export/Handler.php:250
+#: src/Pro/Emails/Logs/Export/Handler.php:255
 msgid "No Email Logs found. It looks like the Email Logs database table is missing."
 msgstr ""
 
@@ -2145,7 +2806,7 @@ msgstr ""
 msgid "Importing:"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Importers/ImporterTabAbstract.php:199
+#: src/Pro/Emails/Logs/Importers/ImporterTabAbstract.php:200
 msgid "Import"
 msgstr ""
 
@@ -2181,67 +2842,67 @@ msgstr ""
 msgid "We found %d WP Mail Logging email logs available for import to WP Mail SMTP. Do you want to import them?"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:222
+#: src/Pro/Emails/Logs/Logs.php:224
 msgid "Number of log entries per page:"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:489
+#: src/Pro/Emails/Logs/Logs.php:470
 msgid "Are you sure that you want to delete this email log? This action cannot be undone."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:491
-#: src/Pro/Providers/Providers.php:249
+#: src/Pro/Emails/Logs/Logs.php:472
+#: src/Pro/Providers/Providers.php:280
 msgid "Icon"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:492
+#: src/Pro/Emails/Logs/Logs.php:473
 msgid "Are you sure you want to permanently delete all email logs?"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:493
+#: src/Pro/Emails/Logs/Logs.php:474
 msgid "Are you sure you want to re-check the statuses of all pending email logs?"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:497
-#: src/Pro/Providers/Providers.php:250
+#: src/Pro/Emails/Logs/Logs.php:478
+#: src/Pro/Providers/Providers.php:281
 msgid "An error occurred!"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:517
+#: src/Pro/Emails/Logs/Logs.php:498
 msgid "Queuing emails..."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:524
+#: src/Pro/Emails/Logs/Logs.php:505
 msgid "Sending email..."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:525
-#: src/Pro/Emails/Logs/Resend.php:58
+#: src/Pro/Emails/Logs/Logs.php:506
+#: src/Pro/Emails/Logs/Resend.php:104
 msgid "Invalid recipients email addresses."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:864
+#: src/Pro/Emails/Logs/Logs.php:849
 msgid "Email Log entry was successfully deleted."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:871
+#: src/Pro/Emails/Logs/Logs.php:856
 msgid "Email Log entries were successfully deleted."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:878
+#: src/Pro/Emails/Logs/Logs.php:863
 msgid "There was an error while processing your request, and no email log entries were deleted. Please try again."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:1121
+#: src/Pro/Emails/Logs/Logs.php:1106
 msgid "All email log entries were deleted successfully."
 msgstr ""
 
 #. translators: %s - WPDB error message.
-#: src/Pro/Emails/Logs/Logs.php:1126
+#: src/Pro/Emails/Logs/Logs.php:1111
 msgid "There was an issue while trying to delete all email log entries. Error message: %s"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Logs.php:1222
+#: src/Pro/Emails/Logs/Logs.php:1207
 msgid "Email was blocked by the \"Do Not Send\" option."
 msgstr ""
 
@@ -2267,106 +2928,91 @@ msgstr ""
 msgid "Invalid request!"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:194
-#: src/Pro/Emails/Logs/Reports/Admin.php:292
+#: src/Pro/Emails/Logs/Reports/Admin.php:195
+#: src/Pro/Emails/Logs/Reports/Admin.php:293
 msgid "Search Results"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:199
+#: src/Pro/Emails/Logs/Reports/Admin.php:200
 msgid "Opened emails"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:200
+#: src/Pro/Emails/Logs/Reports/Admin.php:201
 msgid "Clicked links"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:234
+#: src/Pro/Emails/Logs/Reports/Admin.php:235
 msgid "Number of items per page:"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:301
+#: src/Pro/Emails/Logs/Reports/Admin.php:302
 msgid "total"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:305
+#: src/Pro/Emails/Logs/Reports/Admin.php:306
 msgid "sent"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:309
+#: src/Pro/Emails/Logs/Reports/Admin.php:310
 msgid "confirmed"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:312
+#: src/Pro/Emails/Logs/Reports/Admin.php:313
 msgid "unconfirmed"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:316
+#: src/Pro/Emails/Logs/Reports/Admin.php:317
 msgid "failed"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:320
+#: src/Pro/Emails/Logs/Reports/Admin.php:321
 msgid "open count"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:325
+#: src/Pro/Emails/Logs/Reports/Admin.php:326
 msgid "click count"
 msgstr ""
 
 #. translators: %1$d - items count; %2$s - search term.
-#: src/Pro/Emails/Logs/Reports/Admin.php:344
+#: src/Pro/Emails/Logs/Reports/Admin.php:345
 msgid "Found <strong>%1$d item</strong> where the subject contains <i>%2$s</i>"
 msgid_plural "Found <strong>%1$d items</strong> where the subject contains <i>%2$s</i>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:374
+#: src/Pro/Emails/Logs/Reports/Admin.php:375
 msgid "Email Log Required"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:377
+#: src/Pro/Emails/Logs/Reports/Admin.php:378
 msgid "Email Reports provide valuable insights by aggregating data from the Email Log, allowing you to measure the success of your emails."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Admin.php:416
+#: src/Pro/Emails/Logs/Reports/Admin.php:417
 msgid "Email Reports are Not Installed Correctly"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:60
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:73
 msgid "Hi there,"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:63
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:76
 msgid "Let’s see how your emails performed in the past week."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:71
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:168
-msgid "Total Emails"
-msgstr ""
-
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:97
-#: src/Pro/Emails/Logs/Reports/Table.php:67
-msgid "Confirmed"
-msgstr ""
-
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:109
-#: src/Pro/Emails/Logs/Reports/Table.php:68
-msgid "Unconfirmed"
-msgstr ""
-
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:140
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:153
 msgid "Last Week’s Top Emails"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:145
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:158
 msgid "View All Emails"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:206
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:219
 msgid "Opened Emails"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:219
+#: src/Pro/Emails/Logs/Reports/Emails/Summary.php:232
 msgid "Clicked Links"
 msgstr ""
 
@@ -2402,44 +3048,44 @@ msgstr ""
 msgid "Last 30 days"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Resend.php:50
+#: src/Pro/Emails/Logs/Resend.php:96
 msgid "Email ID must be specified."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Resend.php:56
+#: src/Pro/Emails/Logs/Resend.php:102
 msgid "Email recipients must be specified."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Resend.php:67
+#: src/Pro/Emails/Logs/Resend.php:113
 msgid "Invalid email ID."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Resend.php:73
+#: src/Pro/Emails/Logs/Resend.php:121
 msgid "Email was successfully sent!"
 msgstr ""
 
 #. translators: %s - Error message.
-#: src/Pro/Emails/Logs/Resend.php:78
+#: src/Pro/Emails/Logs/Resend.php:126
 msgid "Email sending error. <br>%s"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Resend.php:107
+#: src/Pro/Emails/Logs/Resend.php:155
 msgid "Email ID's must be specified."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Resend.php:114
+#: src/Pro/Emails/Logs/Resend.php:164
 msgid "Emails were added to the send queue. If these selected emails have their email content, they will be resent shortly."
 msgstr ""
 
-#: src/Pro/Emails/Logs/Resend.php:163
+#: src/Pro/Emails/Logs/Resend.php:214
 msgid "Are you sure you want to resend selected emails?"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Resend.php:165
+#: src/Pro/Emails/Logs/Resend.php:216
 msgid "Are you sure you want to resend this email?"
 msgstr ""
 
-#: src/Pro/Emails/Logs/Resend.php:172
+#: src/Pro/Emails/Logs/Resend.php:223
 msgid "Email recipients (separate with a comma)"
 msgstr ""
 
@@ -2494,296 +3140,431 @@ msgstr ""
 msgid "Seems that the REST API on your website is disabled. For correct work of email deliverability status verification via webhooks, REST API must be enabled. Please enable your REST API or whitelist \"/wp-mail-smtp/v1\" endpoint. The REST API request failed due to an error: %1$s (%2$s)."
 msgstr ""
 
-#: src/Pro/License/License.php:164
-#: src/Pro/Pro.php:1185
-#: src/Pro/Providers/Providers.php:290
-msgid "Something went wrong. Please try again later."
+#: src/Pro/Emails/TestEmail.php:93
+msgid "Email Alerts"
 msgstr ""
 
-#: src/Pro/License/License.php:246
-msgid "Renew License"
+#: src/Pro/Emails/TestEmail.php:97
+msgid "Weekly Email Summary"
 msgstr ""
 
-#: src/Pro/License/License.php:252
-msgid "Verify Key"
+#: src/Pro/Emails/TestEmail.php:101
+msgid "Dashboard Widget"
 msgstr ""
 
-#: src/Pro/License/License.php:256
-msgid "Remove Key"
+#: src/Pro/Emails/TestEmail.php:122
+msgid "Take advantage of powerful features"
 msgstr ""
 
-#. translators: %1$s - WP Mail SMTP account dashboard url; %2$s - pricing page url.
-#: src/Pro/License/License.php:269
-msgid "Your license key can be found in your <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">WP Mail SMTP Account Dashboard</a>. Don't have a license?  <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">Sign up today!</a>"
+#. translators: %s - WP Mail SMTP settings page URL.
+#: src/Pro/Emails/TestEmail.php:132
+msgid "These powerful features are available in your WP Mail SMTP Pro <a href=\"%s\">settings</a>."
 msgstr ""
 
-#. translators: $s - license type.
-#: src/Pro/License/License.php:284
-msgid "Your license key level is %s."
+#: src/Pro/Emails/TestEmail.php:192
+msgid "SendLayer Icon"
 msgstr ""
 
-#: src/Pro/License/License.php:289
-#: src/Pro/License/License.php:306
-#: src/Pro/License/License.php:362
-msgid "If your license has been upgraded or is incorrect, then please <a href=\"#\" id=\"wp-mail-smtp-setting-license-key-refresh\">force a refresh</a>."
+#: src/Pro/Emails/TestEmail.php:196
+msgid "Tired of Missing or Delayed Emails?"
 msgstr ""
 
-#: src/Pro/License/License.php:299
-msgid "<b>Your license has expired.</b> An active license is needed to access some of the Pro features, plugin updates (including security improvements), and our world class support!"
+#. translators: %1$s - opening link tag, %2$s - closing link tag.
+#: src/Pro/Emails/TestEmail.php:203
+msgid "%1$sTry SendLayer%2$s, a reliable email provider that’s powerful and easy to use. Send your first 200 emails for free!"
 msgstr ""
 
-#: src/Pro/License/License.php:316
-msgid "<b>Your license key has been disabled.</b> Please use a different key to continue receiving automatic updates."
+#: src/Pro/License/Gate.php:139
+#: src/Pro/License/Gate.php:439
+#: src/Pro/License/License.php:1668
+msgid "Learn more"
 msgstr ""
 
-#: src/Pro/License/License.php:323
-msgid "<b>Your license key is invalid.</b> The key no longer exists or the user associated with the key has been deleted. Please use a different key to continue receiving automatic updates."
+#: src/Pro/License/Gate.php:146
+#: src/Pro/License/License.php:709
+msgid "License Key"
 msgstr ""
 
-#. translators: %1$s - WPMailSMTP.com account area URL; %2$s - WPMailSMTP.com pricing page URL.
-#: src/Pro/License/License.php:331
-msgid "<b>Sorry, but this license has no site activations left.</b> You can update the list of your sites or upgrade the license in the <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Account area</a>. Or you can <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">purchase a new license key</a>."
+#: src/Pro/License/Gate.php:196
+#: src/Pro/License/Gate.php:550
+msgid "Need Help?"
 msgstr ""
 
-#: src/Pro/License/License.php:462
-msgid "There was an error connecting to the remote key API. Please try again later."
+#: src/Pro/License/Gate.php:271
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:191
+msgid "Smart Routing"
 msgstr ""
 
-#: src/Pro/License/License.php:483
+#: src/Pro/License/Gate.php:315
+msgid "Email Reports"
+msgstr ""
+
+#: src/Pro/License/Gate.php:460
+msgid "Please enter and activate your license key to activate this feature."
+msgstr ""
+
+#: src/Pro/License/Gate.php:461
+msgid "Please renew and activate your license key to activate this feature."
+msgstr ""
+
+#: src/Pro/License/Gate.php:462
+msgid "Please update the list of your sites or upgrade your license to activate this feature."
+msgstr ""
+
+#: src/Pro/License/Gate.php:463
+#: src/Pro/License/Gate.php:464
+msgid "Please use a different license key to activate this feature."
+msgstr ""
+
+#: src/Pro/License/Gate.php:489
+msgid "Please enter and activate your license key to make edits to this mailer."
+msgstr ""
+
+#: src/Pro/License/Gate.php:490
+msgid "Please renew and activate your license key to make edits to this mailer."
+msgstr ""
+
+#: src/Pro/License/Gate.php:491
+msgid "Please update the list of your sites or upgrade your license to make edits to this mailer."
+msgstr ""
+
+#: src/Pro/License/Gate.php:492
+#: src/Pro/License/Gate.php:493
+msgid "Please use a different license key to make edits to this mailer."
+msgstr ""
+
+#. translators: %s - the Pro feature the license unlocks.
+#: src/Pro/License/Gate.php:520
+msgid "Paste your license key below to verify your purchase and get access to %s and all WP Mail SMTP Pro features with automatic updates."
+msgstr ""
+
+#. translators: %s - the Pro feature the license unlocks.
+#: src/Pro/License/Gate.php:526
+msgid "An active license is needed to access %s, plugin updates (including security improvements), and our world class support!"
+msgstr ""
+
+#. translators: %1$s - opening link tag; %2$s - closing link tag.
+#: src/Pro/License/License.php:221
+msgid "If your license has been renewed or upgraded, then please force a %1$sstatus refresh%2$s."
+msgstr ""
+
+#. translators: %s - pricing page link.
+#: src/Pro/License/License.php:241
+msgid "Don't have a license key? %s"
+msgstr ""
+
+#: src/Pro/License/License.php:248
+#: src/Pro/License/License.php:271
+msgid "Sign up today!"
+msgstr ""
+
+#. translators: %s - pricing page link.
+#: src/Pro/License/License.php:264
+msgid "Don't have another license key? %s"
+msgstr ""
+
+#. translators: %s - license renewal link.
+#: src/Pro/License/License.php:287
+msgid "Don't have a renewed license key yet? %s."
+msgstr ""
+
+#: src/Pro/License/License.php:294
+msgid "Renew Your Plan"
+msgstr ""
+
+#. translators: %s - WP Mail SMTP account dashboard link.
+#: src/Pro/License/License.php:312
+msgid "Your license key can be found in your %s."
+msgstr ""
+
+#: src/Pro/License/License.php:319
+#: src/Pro/License/License.php:588
+msgid "WP Mail SMTP Account Dashboard"
+msgstr ""
+
+#: src/Pro/License/License.php:342
+msgid "Enter and activate your license key"
+msgstr ""
+
+#: src/Pro/License/License.php:343
+msgid "Your license has expired."
+msgstr ""
+
+#: src/Pro/License/License.php:344
+msgid "Your license has no site activations left."
+msgstr ""
+
+#: src/Pro/License/License.php:345
+msgid "Your license has been disabled."
+msgstr ""
+
+#: src/Pro/License/License.php:346
+msgid "Your license is invalid."
+msgstr ""
+
+#. translators: %1$s - WPMailSMTP.com account area URL; %2$s - WP Mail SMTP upgrade page URL.
+#: src/Pro/License/License.php:366
+#: src/Pro/License/License.php:771
+msgid "You can update the list of your sites or upgrade the license in the <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wpms-license-key-field__link\">Account area</a>. Or you can <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wpms-license-key-field__link\">purchase a new license key</a>."
+msgstr ""
+
+#: src/Pro/License/License.php:395
+#: src/Pro/License/License.php:756
+msgid "The license key no longer exists or the user associated with it has been deleted."
+msgstr ""
+
+#. translators: %s - WPMailSMTP.com account licenses URL.
+#: src/Pro/License/License.php:412
+msgid "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wpms-license-key-field__link\">Please use a different license key</a> to use WP Mail SMTP Pro features and enable automatic updates."
+msgstr ""
+
+#. translators: %s - WPMailSMTP.com license renewal URL.
+#: src/Pro/License/License.php:449
+msgid "<a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wpms-license-key-field__link\">Please renew and activate your license key</a> to use WP Mail SMTP Pro features and enable automatic updates."
+msgstr ""
+
+#: src/Pro/License/License.php:485
 msgid "Congratulations! This site is now receiving automatic updates."
 msgstr ""
 
-#: src/Pro/License/License.php:582
-#: src/Pro/License/License.php:733
-#: src/Pro/License/License.php:1015
+#: src/Pro/License/License.php:497
+msgid "Your license key has been refreshed successfully."
+msgstr ""
+
+#: src/Pro/License/License.php:509
+msgid "Your license key has been removed from this site."
+msgstr ""
+
+#: src/Pro/License/License.php:521
 msgid "There was an error connecting to the remote server. Please try again later."
 msgstr ""
 
-#: src/Pro/License/License.php:610
-#: src/Pro/License/License.php:857
-msgid "Your license key for WP Mail SMTP Pro is invalid. The key no longer exists or the user associated with the key has been deleted. Please use a different key to continue receiving automatic updates."
+#. translators: %1$s - opening link tag; %2$s - closing link tag.
+#: src/Pro/License/License.php:593
+msgid "Already renewed or upgraded? %1$sForce a status refresh%2$s."
 msgstr ""
 
-#: src/Pro/License/License.php:623
-msgid "Your license key for WP Mail SMTP Pro has expired. Please renew your license key on WPMailSMTP.com to continue receiving automatic updates."
+#. translators: %s - WP Mail SMTP account dashboard link.
+#: src/Pro/License/License.php:603
+msgid "You can find one in your %s."
 msgstr ""
 
-#: src/Pro/License/License.php:636
-#: src/Pro/License/License.php:848
-msgid "Your license key for WP Mail SMTP Pro has been disabled. Please use a different key to continue receiving automatic updates."
+#. translators: %1$s - WPMailSMTP.com account area URL; %2$s - WP Mail SMTP upgrade page URL.
+#: src/Pro/License/License.php:634
+msgid "Update your site list or upgrade your license in the <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wpms-license-key-field__link\">Account area</a>, or <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"wpms-license-key-field__link\">purchase a new license key</a>."
 msgstr ""
 
-#. translators: %1$s - WPMailSMTP.com account area URL; %2$s - WPMailSMTP.com pricing page URL.
-#: src/Pro/License/License.php:652
-msgid "Sorry, but this license has no site activations left. You can update the list of your sites or upgrade the license in the <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Account area</a>. Or you can <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">purchase a new license key</a>."
+#: src/Pro/License/License.php:657
+msgid "Please use a different license key."
 msgstr ""
 
-#: src/Pro/License/License.php:695
-msgid "Your key has been refreshed successfully."
+#: src/Pro/License/License.php:660
+msgid "The license key or its user no longer exists."
 msgstr ""
 
-#: src/Pro/License/License.php:755
-msgid "You have deactivated the key from this site successfully."
+#: src/Pro/License/License.php:711
+msgid "Paste your license key here"
+msgstr ""
+
+#: src/Pro/License/License.php:718
+msgid "Verify Key"
+msgstr ""
+
+#: src/Pro/License/License.php:718
+#: src/Pro/Providers/AmazonSES/Options.php:327
+msgid "Verify"
+msgstr ""
+
+#: src/Pro/License/License.php:724
+msgid "Remove Key"
+msgstr ""
+
+#. translators: $s - license type.
+#: src/Pro/License/License.php:742
+msgid "Your license level is %s."
+msgstr ""
+
+#: src/Pro/License/License.php:753
+msgid "Please use a different license key to use WP Mail SMTP Pro features and enable automatic updates."
+msgstr ""
+
+#. translators: %s - site URL.
+#: src/Pro/License/License.php:952
+msgid "License activated on %s"
+msgstr ""
+
+#. translators: %s - site URL.
+#: src/Pro/License/License.php:1136
+msgid "License refreshed on %s"
+msgstr ""
+
+#: src/Pro/License/License.php:1199
+msgid "The license key has been removed from this site. The licensing server could not be reached to release it, so this site may still count towards your license activations."
+msgstr ""
+
+#. translators: %s - site URL.
+#: src/Pro/License/License.php:1300
+msgid "License site URL changed to %s"
 msgstr ""
 
 #. translators: %s - plugin settings page URL.
-#: src/Pro/License/License.php:804
-#: src/Pro/License/License.php:999
-msgid "Please <a href=\"%s\">enter and activate</a> your license key for WP Mail SMTP Pro to enable automatic updates."
+#: src/Pro/License/License.php:1389
+#: src/Pro/License/License.php:1517
+msgid "Please <a href=\"%s\" class=\"wpms-license-key-field__link\">enter and activate</a> your license key to use WP Mail SMTP Pro features and enable automatic updates."
 msgstr ""
 
-#. translators: %s - WPMailSMTP.com login page URL.
-#: src/Pro/License/License.php:827
-#: src/Pro/License/License.php:1023
-msgid "Your license key for WP Mail SMTP Pro has expired. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Please click here to renew your license key and continue receiving automatic updates.</a>"
-msgstr ""
-
-#. translators: %1$s - WPMailSMTP.com account area URL; %2$s - WPMailSMTP.com pricing page URL.
-#: src/Pro/License/License.php:870
-msgid "<b>Your WP Mail SMTP Pro license has no site activations left.</b> You can update the list of your sites or upgrade the license in the <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Account area</a>. Or you can <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">purchase a new license key</a>."
-msgstr ""
-
-#. translators: %s - plugin settings page URL.
-#: src/Pro/License/License.php:1041
-msgid "Your license key for WP Mail SMTP Pro has been disabled. Please <a href=\"%s\">enter and activate</a> a different key for WP Mail SMTP Pro to continue receiving automatic updates."
-msgstr ""
-
-#. translators: %s - plugin settings page URL.
-#: src/Pro/License/License.php:1057
-msgid "Your license key for WP Mail SMTP Pro is invalid. Please <a href=\"%s\">enter and activate</a> a different key for WP Mail SMTP Pro to continue receiving automatic updates."
-msgstr ""
-
-#. translators: %1$s - WPMailSMTP.com account area URL; %2$s - WPMailSMTP.com pricing page URL.
-#: src/Pro/License/License.php:1073
-msgid "Your WP Mail SMTP Pro license has no site activations left. You can update the list of your sites or upgrade the license in the <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Account area</a>. Or you can <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">purchase a new license key</a>."
-msgstr ""
-
-#: src/Pro/License/License.php:1105
+#: src/Pro/License/License.php:1547
 msgid "Your WP Mail SMTP Pro license is active and valid."
 msgstr ""
 
-#: src/Pro/MailCatcherTrait.php:93
+#: src/Pro/License/License.php:1644
+msgid "You're almost all set up with WP Mail SMTP Pro!"
+msgstr ""
+
+#: src/Pro/License/License.php:1662
+msgid "Enter your license key to unlock Pro features and automatic updates."
+msgstr ""
+
+#: src/Pro/License/License.php:1664
+msgid "Your license key is in your WP Mail SMTP Account Dashboard."
+msgstr ""
+
+#: src/Pro/License/License.php:1666
+msgid "An active license is needed to access Pro features, plugin updates (including security improvements), and our world class support!"
+msgstr ""
+
+#: src/Pro/License/License.php:1729
+msgid "Renew License"
+msgstr ""
+
+#: src/Pro/License/License.php:1730
+msgid "Manage License"
+msgstr ""
+
+#: src/Pro/License/License.php:1739
+msgid "Activate License"
+msgstr ""
+
+#. translators: %s - package URL host.
+#: src/Pro/License/Updater.php:194
+msgid "Plugin update rejected: package URL host \"%s\" failed validation."
+msgstr ""
+
+#: src/Pro/MailCatcherTrait.php:108
 msgid "Primary connection"
 msgstr ""
 
-#: src/Pro/MailCatcherTrait.php:96
+#: src/Pro/MailCatcherTrait.php:111
 msgid "Backup connection"
 msgstr ""
 
-#: src/Pro/Multisite.php:236
+#: src/Pro/Multisite.php:255
 msgid "The results could not be loaded."
 msgstr ""
 
-#: src/Pro/Multisite.php:237
+#: src/Pro/Multisite.php:256
 msgid "Loading more results..."
 msgstr ""
 
-#: src/Pro/Multisite.php:238
+#: src/Pro/Multisite.php:257
 msgid "No results found."
 msgstr ""
 
-#: src/Pro/Multisite.php:239
+#: src/Pro/Multisite.php:258
 msgid "Searching..."
 msgstr ""
 
-#: src/Pro/Multisite.php:274
-msgid "Multisite"
-msgstr ""
-
-#: src/Pro/Multisite.php:281
-msgid "Settings control"
-msgstr ""
-
-#: src/Pro/Multisite.php:289
-msgid "Make the plugin settings global network-wide"
-msgstr ""
-
-#: src/Pro/Multisite.php:293
-msgid "If disabled, each subsite of this multisite will have its own WP Mail SMTP settings page that has to be configured separately."
-msgstr ""
-
-#: src/Pro/Multisite.php:295
-msgid "If enabled, these global settings will manage email sending for all subsites of this multisite."
-msgstr ""
-
 #. Translators: %s - Network admin email address.
-#: src/Pro/Multisite.php:413
+#: src/Pro/Multisite.php:389
 msgid "Sorry, you are not allowed to access the WP Mail SMTP settings for individual network subsite. The network-wide setting is enabled, so the plugin settings are only accessible in the network admin dashboard. Please contact your network admin: %s."
 msgstr ""
 
-#: src/Pro/Multisite.php:684
+#: src/Pro/Multisite.php:771
 msgid "Site"
 msgstr ""
 
-#: src/Pro/Multisite.php:924
+#: src/Pro/Multisite.php:1010
 msgid "<strong>Heads up!</strong> The last email your site attempted to send was unsuccessful."
 msgstr ""
 
-#: src/Pro/Multisite.php:934
+#: src/Pro/Multisite.php:1020
 msgid "Clear these errors"
 msgstr ""
 
-#: src/Pro/Pro.php:661
+#: src/Pro/Pro.php:739
 msgid "Go to WP Mail SMTP Settings page"
 msgstr ""
 
-#: src/Pro/Pro.php:662
+#: src/Pro/Pro.php:740
 msgid "Settings"
 msgstr ""
 
-#: src/Pro/Pro.php:670
+#: src/Pro/Pro.php:748
 msgid "Go to WPMailSMTP.com support page"
 msgstr ""
 
-#: src/Pro/Pro.php:671
+#: src/Pro/Pro.php:749
 msgid "Support"
 msgstr ""
 
-#: src/Pro/Pro.php:678
+#: src/Pro/Pro.php:756
 msgid "Go to WPMailSMTP.com documentation page"
 msgstr ""
 
-#: src/Pro/Pro.php:679
+#: src/Pro/Pro.php:757
 msgid "Docs"
 msgstr ""
 
-#: src/Pro/Pro.php:776
+#: src/Pro/Pro.php:854
 msgid "There was an error while processing the authentication request. The connection was not found. Please try again."
 msgstr ""
 
-#: src/Pro/Pro.php:784
+#: src/Pro/Pro.php:862
 msgid "There was an error while processing the authentication request. The authorization code is missing. Please try again."
 msgstr ""
 
-#: src/Pro/Pro.php:792
+#: src/Pro/Pro.php:870
 msgid "There was an error while processing the authentication request. The nonce is invalid. Please try again."
 msgstr ""
 
-#: src/Pro/Pro.php:799
+#: src/Pro/Pro.php:877
 msgid "There was an error while processing the authentication request. Please recheck your Client ID and Client Secret and try again."
 msgstr ""
 
-#: src/Pro/Pro.php:806
+#: src/Pro/Pro.php:884
 msgid "There was an error while processing the authentication request. Please make sure that you have Client ID and Client Secret both valid and saved."
 msgstr ""
 
 #. translators: %s - error code, returned by Zoho API.
-#: src/Pro/Pro.php:814
+#: src/Pro/Pro.php:892
 msgid "There was an error while processing the authentication request: %s. Please try again."
 msgstr ""
 
-#: src/Pro/Pro.php:821
+#: src/Pro/Pro.php:899
 msgid "There was an error while processing the authentication request. Please recheck your Region, Client ID and Client Secret and try again."
 msgstr ""
 
-#: src/Pro/Pro.php:829
+#: src/Pro/Pro.php:907
 msgid "There was an error while processing the authentication request."
 msgstr ""
 
-#: src/Pro/Pro.php:838
+#: src/Pro/Pro.php:916
 msgid "You have successfully linked the current site with your Microsoft API project. Now you can start sending emails through Outlook."
 msgstr ""
 
-#: src/Pro/Pro.php:845
+#: src/Pro/Pro.php:923
 msgid "You have successfully linked the current site with your Zoho Mail API project. Now you can start sending emails through Zoho Mail."
 msgstr ""
 
-#: src/Pro/Pro.php:852
+#: src/Pro/Pro.php:930
 msgid "You have successfully connected your site with your Gmail account. This site will now send emails via your Gmail account."
 msgstr ""
 
-#: src/Pro/Pro.php:859
+#: src/Pro/Pro.php:937
 msgid "You have successfully connected your site with your Outlook account. This site will now send emails via your Outlook account."
 msgstr ""
 
-#: src/Pro/Pro.php:889
-msgid "Auto-updates are not available."
-msgstr ""
-
-#: src/Pro/Pro.php:1150
-#: src/Pro/Providers/Providers.php:337
-#: src/Pro/Providers/Providers.php:380
-msgid "Please provide a valid email address."
-msgstr ""
-
-#: src/Pro/Pro.php:1152
-msgid "Please provide a domain."
-msgstr ""
-
-#: src/Pro/Pro.php:1233
-#: src/Pro/Providers/Providers.php:293
-msgid "You don't have the permission to perform this action."
-msgstr ""
-
-#: src/Pro/Pro.php:1239
-msgid "Please enter a valid license key!"
-msgstr ""
-
-#: src/Pro/Pro.php:1249
-msgid "License functionality missing!"
-msgstr ""
-
-#: src/Pro/Pro.php:1312
+#: src/Pro/Pro.php:1073
 msgid "Inactive &mdash; You are already using WP Mail SMTP Pro"
 msgstr ""
 
@@ -2799,92 +3580,92 @@ msgstr ""
 msgid "Invalid response for credentials generation."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:162
+#: src/Pro/Providers/AmazonSES/Auth.php:212
 msgid "US East (N. Virginia)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:163
+#: src/Pro/Providers/AmazonSES/Auth.php:213
 msgid "US East (Ohio)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:164
+#: src/Pro/Providers/AmazonSES/Auth.php:214
 msgid "US West (N. California)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:165
+#: src/Pro/Providers/AmazonSES/Auth.php:215
 msgid "US West (Oregon)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:166
+#: src/Pro/Providers/AmazonSES/Auth.php:216
 msgid "EU (Ireland)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:167
+#: src/Pro/Providers/AmazonSES/Auth.php:217
 msgid "EU (London)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:168
+#: src/Pro/Providers/AmazonSES/Auth.php:218
 msgid "EU (Paris)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:169
+#: src/Pro/Providers/AmazonSES/Auth.php:219
 msgid "EU (Frankfurt)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:170
+#: src/Pro/Providers/AmazonSES/Auth.php:220
 msgid "EU (Stockholm)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:171
+#: src/Pro/Providers/AmazonSES/Auth.php:221
 msgid "EU (Milan)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:172
+#: src/Pro/Providers/AmazonSES/Auth.php:222
 msgid "Asia Pacific (Mumbai)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:173
+#: src/Pro/Providers/AmazonSES/Auth.php:223
 msgid "Asia Pacific (Tokyo)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:174
+#: src/Pro/Providers/AmazonSES/Auth.php:224
 msgid "Asia Pacific (Seoul)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:175
+#: src/Pro/Providers/AmazonSES/Auth.php:225
 msgid "Asia Pacific (Osaka)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:176
+#: src/Pro/Providers/AmazonSES/Auth.php:226
 msgid "Asia Pacific (Singapore)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:177
+#: src/Pro/Providers/AmazonSES/Auth.php:227
 msgid "Asia Pacific (Sydney)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:178
+#: src/Pro/Providers/AmazonSES/Auth.php:228
 msgid "Africa (Cape Town)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:179
+#: src/Pro/Providers/AmazonSES/Auth.php:229
 msgid "Canada (Central)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:180
+#: src/Pro/Providers/AmazonSES/Auth.php:230
 msgid "Middle East (Bahrain)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:181
+#: src/Pro/Providers/AmazonSES/Auth.php:231
 msgid "South America (São Paulo)"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Auth.php:182
+#: src/Pro/Providers/AmazonSES/Auth.php:232
 msgid "GovCloud (US-West)"
 msgstr ""
 
 #. translators: %s - domain name.
-#: src/Pro/Providers/AmazonSES/Auth.php:505
+#: src/Pro/Providers/AmazonSES/Auth.php:584
 msgid "It looks like DKIM is not enabled for this domain. Please visit AWS SES console and enable DKIM for %s."
 msgstr ""
 
@@ -2904,7 +3685,19 @@ msgstr ""
 msgid "Domain"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/IdentitiesTable.php:264
+#: src/Pro/Providers/AmazonSES/IdentitiesTable.php:146
+msgid "Success"
+msgstr ""
+
+#: src/Pro/Providers/AmazonSES/IdentitiesTable.php:149
+msgid "Temporary Failure"
+msgstr ""
+
+#: src/Pro/Providers/AmazonSES/IdentitiesTable.php:150
+msgid "Not Started"
+msgstr ""
+
+#: src/Pro/Providers/AmazonSES/IdentitiesTable.php:233
 msgid "No registered SES identities found."
 msgstr ""
 
@@ -2937,6 +3730,10 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr ""
 
+#: src/Pro/Providers/AmazonSES/Mailer.php:163
+msgid "Access Key ID/Secret:"
+msgstr ""
+
 #: src/Pro/Providers/AmazonSES/Options.php:38
 msgid "Amazon SES"
 msgstr ""
@@ -2950,142 +3747,146 @@ msgstr ""
 msgid "To get started, read our <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Amazon SES documentation</a>."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:57
+#: src/Pro/Providers/AmazonSES/Options.php:58
 msgid "The Amazon SES mailer will be a good choice for technically advanced users who already have experience working with Amazon's web services.<br><br>If you aren't sure whether this mailer sounds like the right fit for your site, then we recommend considering one of our other mailer options."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:104
+#: src/Pro/Providers/AmazonSES/Options.php:105
 msgid "Access Key ID"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:121
+#: src/Pro/Providers/AmazonSES/Options.php:122
 msgid "Secret Access Key"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:140
+#: src/Pro/Providers/AmazonSES/Options.php:141
 msgid "Remove Secret Access Key"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:153
+#: src/Pro/Providers/AmazonSES/Options.php:156
 msgid "Closest Region"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:172
+#: src/Pro/Providers/AmazonSES/Options.php:175
 msgid "--- Select region ---"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:179
+#: src/Pro/Providers/AmazonSES/Options.php:182
 msgid "The closest Amazon SES region to your website was preselected."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:181
+#: src/Pro/Providers/AmazonSES/Options.php:184
 msgid "Please select the Amazon SES API region which is the closest to where your website is hosted."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:183
+#: src/Pro/Providers/AmazonSES/Options.php:186
 msgid "This can help to decrease network latency between your site and Amazon SES, which will speed up email sending."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:186
+#: src/Pro/Providers/AmazonSES/Options.php:189
 msgid "To access this section, please click the Save Settings button."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:196
+#: src/Pro/Providers/AmazonSES/Options.php:199
 msgid "SES Identities"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:270
+#: src/Pro/Providers/AmazonSES/Options.php:273
 msgid "Here are the domains and email addresses that have been verified and can be used as the From Email address."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:276
+#: src/Pro/Providers/AmazonSES/Options.php:279
 msgid "No registered domains or emails."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:277
+#: src/Pro/Providers/AmazonSES/Options.php:280
 msgid "You will not be able to send emails until you verify at least one domain or email address."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:283
+#: src/Pro/Providers/AmazonSES/Options.php:286
 msgid "Add new SES identity"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:308
+#: src/Pro/Providers/AmazonSES/Options.php:311
 msgid "Enter the domain name to verify it on Amazon SES and generate the required DNS CNAME records."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:311
+#: src/Pro/Providers/AmazonSES/Options.php:314
 msgid "Enter a valid email address. A verification email will be sent to the email address you entered."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:315
+#: src/Pro/Providers/AmazonSES/Options.php:318
 msgid "Verify Domain"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:317
+#: src/Pro/Providers/AmazonSES/Options.php:320
 msgid "Verify Email Address"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:320
+#: src/Pro/Providers/AmazonSES/Options.php:323
 msgid "Please enter a domain"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:321
+#: src/Pro/Providers/AmazonSES/Options.php:324
 msgid "Please enter a valid email address"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:324
-msgid "Verify"
-msgstr ""
-
-#: src/Pro/Providers/AmazonSES/Options.php:342
+#: src/Pro/Providers/AmazonSES/Options.php:345
 msgid "Verify SES identity"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:354
+#: src/Pro/Providers/AmazonSES/Options.php:357
 msgid "To access this section, please add an Access Key ID and Secret Access Key, select the Closest Region, then click the Save Settings button."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:445
+#: src/Pro/Providers/AmazonSES/Options.php:448
 msgid "Add the following CNAME records to your domain's DNS settings:"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:451
+#: src/Pro/Providers/AmazonSES/Options.php:454
 msgid "Name"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:454
+#: src/Pro/Providers/AmazonSES/Options.php:457
 msgid "Value"
 msgstr ""
 
+#: src/Pro/Providers/AmazonSES/Options.php:467
+msgid "Copy record name to clipboard"
+msgstr ""
+
+#: src/Pro/Providers/AmazonSES/Options.php:474
+msgid "Copy record value to clipboard"
+msgstr ""
+
 #. translators: %s - URL to Amazon SES documentation.
-#: src/Pro/Providers/AmazonSES/Options.php:480
+#: src/Pro/Providers/AmazonSES/Options.php:485
 msgid "For information on how to add CNAME DNS records, <br><a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">please refer to the Amazon SES documentation</a>."
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:519
+#: src/Pro/Providers/AmazonSES/Options.php:525
 msgid "Please add this TXT record to your domain's DNS settings:"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:521
+#: src/Pro/Providers/AmazonSES/Options.php:527
 msgid "Name:"
 msgstr ""
 
-#: src/Pro/Providers/AmazonSES/Options.php:526
+#: src/Pro/Providers/AmazonSES/Options.php:532
 msgid "Value:"
 msgstr ""
 
 #. translators: %s - URL to Amazon SES documentation.
-#: src/Pro/Providers/AmazonSES/Options.php:533
+#: src/Pro/Providers/AmazonSES/Options.php:539
 msgid "For information on how to add TXT DNS records, please <br><a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">refer to the Amazon SES documentation</a>."
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Auth.php:145
+#: src/Pro/Providers/Gmail/Auth.php:144
 msgid "Google authorization error. Missing required arguments."
 msgstr ""
 
 #. Translators: %1$s the error code passed from Google.
-#: src/Pro/Providers/Gmail/Auth.php:186
+#: src/Pro/Providers/Gmail/Auth.php:185
 msgid "Google authorization error. %1$s"
 msgstr ""
 
@@ -3105,6 +3906,10 @@ msgstr ""
 msgid "The email message ID is missing."
 msgstr ""
 
+#: src/Pro/Providers/Gmail/Mailer.php:233
+msgid "Key/Token:"
+msgstr ""
+
 #: src/Pro/Providers/Gmail/Options.php:38
 msgid "Google / Gmail"
 msgstr ""
@@ -3114,98 +3919,98 @@ msgstr ""
 msgid "Our Gmail mailer works with any Gmail or Google Workspace account via the Google API. You can send WordPress emails from your main email address or a Gmail alias, and it's more secure than connecting to Gmail using SMTP credentials. We now have a One-Click Setup, which simply asks you to authorize your Google account to use our app and takes care of everything for you. Alternatively, you can connect manually, which involves several steps that are more technical than other mailer options, so we created a detailed guide to walk you through the process.<br><br>To get started, read our <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Gmail documentation</a>."
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:55
+#: src/Pro/Providers/Gmail/Options.php:56
 msgid "The Gmail mailer works well for sites that send low numbers of emails. However, Gmail's API has rate limitations and a number of additional restrictions that can lead to challenges during setup.<br><br>If you expect to send a high volume of emails, or if you find that your web host is not compatible with the Gmail API restrictions, then we recommend considering a different mailer option."
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:94
+#: src/Pro/Providers/Gmail/Options.php:95
 #: src/Pro/Providers/Outlook/OneClick/Options.php:79
 msgid "One-Click Setup"
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:108
+#: src/Pro/Providers/Gmail/Options.php:109
 msgid "Provides a quick and easy way to connect to Google that doesn't require creating your own app."
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:130
+#: src/Pro/Providers/Gmail/Options.php:131
 #: src/Pro/Providers/Outlook/OneClick/Options.php:115
-#: src/Pro/Providers/Outlook/Options.php:159
-#: src/Pro/Providers/Zoho/Options.php:197
+#: src/Pro/Providers/Outlook/Options.php:161
+#: src/Pro/Providers/Zoho/Options.php:196
 msgid "Authorization"
 msgstr ""
 
 #. translators: %1$s - WPMailSMTP.com renew URL.
-#: src/Pro/Providers/Gmail/Options.php:156
+#: src/Pro/Providers/Gmail/Options.php:157
 #: src/Pro/Providers/Outlook/OneClick/Options.php:141
 msgid "One-Click Setup requires an active license. <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Renew your license</a> and reconnect your authorization."
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:178
-#: src/Pro/Providers/Outlook/OneClick/Options.php:163
+#: src/Pro/Providers/Gmail/Options.php:180
+#: src/Pro/Providers/Outlook/OneClick/Options.php:164
 msgid "One-Click Setup requires an active license. You can renew your license above to proceed with this One-Click Setup."
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:184
-#: src/Pro/Providers/Outlook/OneClick/Options.php:169
+#: src/Pro/Providers/Gmail/Options.php:186
+#: src/Pro/Providers/Outlook/OneClick/Options.php:170
 msgid "One-Click Setup requires an active license. Verify your license above to proceed with this One-Click Setup."
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:188
-#: src/Pro/Providers/Outlook/OneClick/Options.php:173
+#: src/Pro/Providers/Gmail/Options.php:190
+#: src/Pro/Providers/Outlook/OneClick/Options.php:174
 msgid "One-Click Setup requires an active license. You can verify your license above to proceed with this One-Click Setup."
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:215
+#: src/Pro/Providers/Gmail/Options.php:217
 msgid "Sign in with Google"
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:221
-#: src/Pro/Providers/Outlook/OneClick/Options.php:206
+#: src/Pro/Providers/Gmail/Options.php:223
+#: src/Pro/Providers/Outlook/OneClick/Options.php:207
 msgid "Reconnect"
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:224
-#: src/Pro/Providers/Gmail/Options.php:246
-#: src/Pro/Providers/Outlook/OneClick/Options.php:209
-#: src/Pro/Providers/Outlook/OneClick/Options.php:231
-#: src/Pro/Providers/Outlook/Options.php:196
-#: src/Pro/Providers/Zoho/Options.php:234
+#: src/Pro/Providers/Gmail/Options.php:226
+#: src/Pro/Providers/Gmail/Options.php:248
+#: src/Pro/Providers/Outlook/OneClick/Options.php:210
+#: src/Pro/Providers/Outlook/OneClick/Options.php:232
+#: src/Pro/Providers/Outlook/Options.php:198
+#: src/Pro/Providers/Zoho/Options.php:233
 msgid "Remove OAuth Connection"
 msgstr ""
 
 #. translators: %1$s - email address, as received from Google API.
-#: src/Pro/Providers/Gmail/Options.php:233
-#: src/Pro/Providers/Gmail/Options.php:255
+#: src/Pro/Providers/Gmail/Options.php:235
+#: src/Pro/Providers/Gmail/Options.php:257
 msgid "Connected as %1$s"
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:241
+#: src/Pro/Providers/Gmail/Options.php:243
 msgid "Your Google account connection has expired. Please reconnect your account."
 msgstr ""
 
 #. translators: %s - URL to Google Gmail alias documentation page.
-#: src/Pro/Providers/Gmail/Options.php:266
+#: src/Pro/Providers/Gmail/Options.php:268
 msgid "If you want to use a different From Email address you can set up a Google email alias. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Follow these instructions</a> and then select the From Email at the top of this page."
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:280
-#: src/Pro/Providers/Outlook/OneClick/Options.php:248
-#: src/Pro/Providers/Outlook/Options.php:212
+#: src/Pro/Providers/Gmail/Options.php:283
+#: src/Pro/Providers/Outlook/OneClick/Options.php:249
+#: src/Pro/Providers/Outlook/Options.php:214
 msgid "You can also send emails with different From Email addresses, by disabling the Force From Email setting and using registered aliases throughout your WordPress site as the From Email addresses."
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:283
+#: src/Pro/Providers/Gmail/Options.php:286
 msgid "Removing the OAuth connection will give you an ability to redo the OAuth connection or link to another Google account."
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Options.php:288
-#: src/Pro/Providers/Outlook/OneClick/Options.php:256
+#: src/Pro/Providers/Gmail/Options.php:291
+#: src/Pro/Providers/Outlook/OneClick/Options.php:257
 msgid "You need to save settings before you can proceed."
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Provider.php:214
-#: src/Pro/Providers/Gmail/Provider.php:244
-#: src/Pro/Providers/Gmail/Provider.php:265
+#: src/Pro/Providers/Gmail/Provider.php:232
+#: src/Pro/Providers/Gmail/Provider.php:262
+#: src/Pro/Providers/Gmail/Provider.php:283
 #: src/Pro/Providers/Outlook/Provider.php:227
 #: src/Pro/Providers/Outlook/Provider.php:257
 #: src/Pro/Providers/Outlook/Provider.php:278
@@ -3213,26 +4018,26 @@ msgid "Action Required!"
 msgstr ""
 
 #. translators: %1$s - WPMailSMTP.com renew URL.
-#: src/Pro/Providers/Gmail/Provider.php:218
+#: src/Pro/Providers/Gmail/Provider.php:236
 msgid "One-Click Setup for Google Mailer requires an active license. Emails are currently not being sent. <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Renew your license</a> and reconnect your authorization."
 msgstr ""
 
 #. translators: %1$s - URL to plugin settings page.
-#: src/Pro/Providers/Gmail/Provider.php:248
+#: src/Pro/Providers/Gmail/Provider.php:266
 msgid "One-Click Setup for Google Mailer requires an active license. Emails are currently not being sent. <a href=\"%1$s\">Verify your license</a> and reconnect your authorization."
 msgstr ""
 
 #. translators: %1$s - URL to plugin settings page.
-#: src/Pro/Providers/Gmail/Provider.php:269
+#: src/Pro/Providers/Gmail/Provider.php:287
 msgid "Your Google account connection has expired. Please <a href=\"%1$s\">reconnect</a> your authorization."
 msgstr ""
 
 #. translators: %1$s is an argument name.
-#: src/Pro/Providers/Gmail/Provider.php:304
+#: src/Pro/Providers/Gmail/Provider.php:322
 msgid "The %1$s authenticate parameter is missing"
 msgstr ""
 
-#: src/Pro/Providers/Gmail/Provider.php:321
+#: src/Pro/Providers/Gmail/Provider.php:339
 msgid "Invalid one time token sent"
 msgstr ""
 
@@ -3280,7 +4085,7 @@ msgstr ""
 msgid "Authorization code is missing."
 msgstr ""
 
-#: src/Pro/Providers/Outlook/Mailer.php:634
+#: src/Pro/Providers/Outlook/Mailer.php:635
 msgid "An email request was sent to the Microsoft Graph API."
 msgstr ""
 
@@ -3288,8 +4093,17 @@ msgstr ""
 msgid "Outlook attachment upload failed."
 msgstr ""
 
-#: src/Pro/Providers/Outlook/Mailer.php:747
+#: src/Pro/Providers/Outlook/Mailer.php:776
 msgid "Note: this issue could also be caused by hitting the total message size limit. If you are using big attachments, please remove the existing Outlook mailer OAuth connection in WP Mail SMTP settings and connect it again. We recently added support for bigger attachments, but the oAuth re-connection is required."
+msgstr ""
+
+#: src/Pro/Providers/Outlook/Mailer.php:820
+msgid "App ID/Pass:"
+msgstr ""
+
+#: src/Pro/Providers/Outlook/Mailer.php:823
+#: src/Pro/Providers/Zoho/Mailer.php:437
+msgid "Tokens:"
 msgstr ""
 
 #. translators: %1$s - exception message.
@@ -3310,25 +4124,25 @@ msgstr ""
 msgid "Provides a quick and easy way to connect to Microsoft that doesn't require creating your own app."
 msgstr ""
 
-#: src/Pro/Providers/Outlook/OneClick/Options.php:200
+#: src/Pro/Providers/Outlook/OneClick/Options.php:201
 msgid "Sign in with Microsoft"
 msgstr ""
 
 #. translators: %s - Display name and email, as received from Microsoft API.
 #. translators: %s - Display name and email, as received from oAuth provider.
-#: src/Pro/Providers/Outlook/OneClick/Options.php:218
-#: src/Pro/Providers/Outlook/OneClick/Options.php:240
-#: src/Pro/Providers/Outlook/Options.php:205
-#: src/Pro/Providers/Zoho/Options.php:243
+#: src/Pro/Providers/Outlook/OneClick/Options.php:219
+#: src/Pro/Providers/Outlook/OneClick/Options.php:241
+#: src/Pro/Providers/Outlook/Options.php:207
+#: src/Pro/Providers/Zoho/Options.php:242
 msgid "Connected as %s"
 msgstr ""
 
-#: src/Pro/Providers/Outlook/OneClick/Options.php:226
+#: src/Pro/Providers/Outlook/OneClick/Options.php:227
 msgid "Your Microsoft account connection has expired. Please reconnect your account."
 msgstr ""
 
-#: src/Pro/Providers/Outlook/OneClick/Options.php:251
-#: src/Pro/Providers/Outlook/Options.php:215
+#: src/Pro/Providers/Outlook/OneClick/Options.php:252
+#: src/Pro/Providers/Outlook/Options.php:217
 msgid "Removing the OAuth connection will give you an ability to redo the OAuth connection or link to another Microsoft account."
 msgstr ""
 
@@ -3341,46 +4155,48 @@ msgstr ""
 msgid "The Microsoft 365 / Outlook mailer is a great choice if you already use Microsoft's email services (Outlook, Office 365, Microsoft 365, or Hotmail). Due to the fairly complex manual Microsoft App configuration, we recommend the One-Click Setup, which will get you up and running in just a few seconds.<br><br>To get started, read our <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Microsoft 365 / Outlook documentation</a>."
 msgstr ""
 
-#: src/Pro/Providers/Outlook/Options.php:90
+#: src/Pro/Providers/Outlook/Options.php:91
 msgid "Application ID"
 msgstr ""
 
-#: src/Pro/Providers/Outlook/Options.php:105
+#: src/Pro/Providers/Outlook/Options.php:106
 msgid "Application Password"
 msgstr ""
 
-#: src/Pro/Providers/Outlook/Options.php:123
+#: src/Pro/Providers/Outlook/Options.php:124
 msgid "Remove Application Password"
 msgstr ""
 
-#: src/Pro/Providers/Outlook/Options.php:135
-#: src/Pro/Providers/Zoho/Options.php:173
+#: src/Pro/Providers/Outlook/Options.php:136
+#: src/Pro/Providers/Zoho/Options.php:171
 msgid "Redirect URI"
 msgstr ""
 
-#: src/Pro/Providers/Outlook/Options.php:143
-#: src/Pro/Providers/Zoho/Options.php:181
+#: src/Pro/Providers/Outlook/Options.php:144
+#: src/Pro/Providers/Outlook/Options.php:147
+#: src/Pro/Providers/Zoho/Options.php:179
+#: src/Pro/Providers/Zoho/Options.php:182
 msgid "Copy URL to clipboard"
 msgstr ""
 
-#: src/Pro/Providers/Outlook/Options.php:148
+#: src/Pro/Providers/Outlook/Options.php:150
 msgid "This is the page on your site that you will be redirected to after you have authenticated with Microsoft."
 msgstr ""
 
-#: src/Pro/Providers/Outlook/Options.php:150
+#: src/Pro/Providers/Outlook/Options.php:152
 msgid "You need to copy this URL into \"Authentication > Redirect URIs\" web field for your application on Microsoft Azure site for your project there."
 msgstr ""
 
-#: src/Pro/Providers/Outlook/Options.php:187
+#: src/Pro/Providers/Outlook/Options.php:189
 msgid "Allow plugin to send emails using your Microsoft account"
 msgstr ""
 
-#: src/Pro/Providers/Outlook/Options.php:190
-#: src/Pro/Providers/Zoho/Options.php:228
+#: src/Pro/Providers/Outlook/Options.php:192
+#: src/Pro/Providers/Zoho/Options.php:227
 msgid "Click the button above to confirm authorization."
 msgstr ""
 
-#: src/Pro/Providers/Outlook/Options.php:223
+#: src/Pro/Providers/Outlook/Options.php:225
 msgid "To access this section, please add an Application ID and Application Password, then click the Save Settings button."
 msgstr ""
 
@@ -3399,154 +4215,512 @@ msgstr ""
 msgid "Your Microsoft account connection has expired. Please <a href=\"%1$s\">reconnect</a> your authorization."
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:240
+#: src/Pro/Providers/Providers.php:271
 msgid "Sending..."
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:241
+#: src/Pro/Providers/Providers.php:272
 msgid "Loading..."
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:244
+#: src/Pro/Providers/Providers.php:275
 msgid "Are you sure you want to delete this email address? You will need to add and verify it again if you want to use it in the future."
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:245
+#: src/Pro/Providers/Providers.php:276
 msgid "Something went wrong, please reload the page and try again."
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:246
+#: src/Pro/Providers/Providers.php:277
 msgid "Please make sure that the email address is valid."
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:251
+#: src/Pro/Providers/Providers.php:282
 msgid "Resend failed!"
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:255
+#: src/Pro/Providers/Providers.php:286
 msgid "Done"
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:256
+#: src/Pro/Providers/Providers.php:287
 msgid "Are you sure you want to delete this domain? You will need to add and verify it again if you want to use it in the future."
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:257
+#: src/Pro/Providers/Providers.php:288
 msgid "Add verified domain"
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:258
+#: src/Pro/Providers/Providers.php:289
 msgid "The AWS SES identities could not load because of an error."
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:265
+#: src/Pro/Providers/Providers.php:296
 msgid "Yes, Delete"
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:267
+#: src/Pro/Providers/Providers.php:298
 msgid "You're about to delete a connection. Are you sure you want to proceed?"
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:268
+#: src/Pro/Providers/Providers.php:299
 msgid "You're about to delete your Backup Connection. Are you sure you want to proceed?"
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:269
+#: src/Pro/Providers/Providers.php:300
 msgid "You're about to delete a connection that is used in Smart Routing. Are you sure you want to proceed? You will need to reconfigure your Smart Routing rules."
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:270
+#: src/Pro/Providers/Providers.php:301
 msgid "Are you sure you want to use this additional connection as your new primary connection? Your existing primary connection will be moved to the additional connections list."
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:273
+#: src/Pro/Providers/Providers.php:304
 msgid "Rechecking..."
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:274
+#: src/Pro/Providers/Providers.php:305
 msgid "Error rechecking status"
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:339
-#: src/Pro/Providers/Providers.php:382
-#: src/Pro/Providers/Providers.php:419
+#: src/Pro/Providers/Providers.php:309
+msgid "The record has been copied to your clipboard."
+msgstr ""
+
+#: src/Pro/Providers/Providers.php:374
+#: src/Pro/Providers/Providers.php:418
+#: src/Pro/Providers/Providers.php:455
 msgid "Please provide a domain name."
 msgstr ""
 
 #. translators: %s - email address.
-#: src/Pro/Providers/Providers.php:351
+#: src/Pro/Providers/Providers.php:387
 msgid "Please check inbox of <code>%s</code> address for a verification email."
 msgstr ""
 
 #. translators: %s - actual email address.
-#: src/Pro/Providers/Providers.php:393
+#: src/Pro/Providers/Providers.php:429
 msgid "Email address <code>%s</code> was successfully deleted."
 msgstr ""
 
 #. translators: %s - actual domain name.
-#: src/Pro/Providers/Providers.php:395
+#: src/Pro/Providers/Providers.php:431
 msgid "Domain <code>%s</code> was successfully deleted."
 msgstr ""
 
-#: src/Pro/Providers/Providers.php:474
+#: src/Pro/Providers/Providers.php:510
 msgid "The additional connection has been successfully switched to the primary connection."
+msgstr ""
+
+#: src/Pro/Providers/Sendlayer/QuickConnect.php:133
+msgid "SendLayer is now set up as your Backup Connection. Emails that fail to send with your primary connection will be sent via SendLayer."
 msgstr ""
 
 #: src/Pro/Providers/Zoho/Mailer.php:367
 msgid "An email request was sent to the Zoho Mail API."
 msgstr ""
 
-#: src/Pro/Providers/Zoho/Options.php:56
+#: src/Pro/Providers/Zoho/Mailer.php:435
+msgid "Domain:"
+msgstr ""
+
+#: src/Pro/Providers/Zoho/Mailer.php:436
+msgid "Client ID/Secret:"
+msgstr ""
+
+#: src/Pro/Providers/Zoho/Options.php:46
 msgid "Zoho Mail"
 msgstr ""
 
 #. translators: %1$s - URL to Zoho Mail page, %2$s - URL to Zoho Mail documentation page on WP Mail SMTP.
-#: src/Pro/Providers/Zoho/Options.php:59
+#: src/Pro/Providers/Zoho/Options.php:51
 msgid "<a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Zoho Mail</a> allows you to create secure email accounts for your business without providing your credit card details. It's easy to connect to Zoho Mail using its API. This allows you to send WordPress emails from your Zoho Mail address.<br><br>To get started, read our <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">Zoho Mail documentation</a>."
 msgstr ""
 
-#: src/Pro/Providers/Zoho/Options.php:107
+#: src/Pro/Providers/Zoho/Options.php:105
 msgid "Region"
 msgstr ""
 
-#: src/Pro/Providers/Zoho/Options.php:119
+#: src/Pro/Providers/Zoho/Options.php:117
 msgid "The data center location used by your Zoho account"
 msgstr ""
 
-#: src/Pro/Providers/Zoho/Options.php:128
+#: src/Pro/Providers/Zoho/Options.php:126
 msgid "Client ID"
 msgstr ""
 
-#: src/Pro/Providers/Zoho/Options.php:143
+#: src/Pro/Providers/Zoho/Options.php:141
 msgid "Client Secret"
 msgstr ""
 
-#: src/Pro/Providers/Zoho/Options.php:161
+#: src/Pro/Providers/Zoho/Options.php:159
 msgid "Remove Client Secret"
 msgstr ""
 
-#: src/Pro/Providers/Zoho/Options.php:186
+#: src/Pro/Providers/Zoho/Options.php:185
 msgid "This is the page on your site that you will be redirected to after you have authenticated with Zoho Mail."
 msgstr ""
 
-#: src/Pro/Providers/Zoho/Options.php:188
+#: src/Pro/Providers/Zoho/Options.php:187
 msgid "You need to copy this URL into \"Client Details > Authorized Redirect URIs\" web field for your application on Zoho Developer Console."
 msgstr ""
 
-#: src/Pro/Providers/Zoho/Options.php:225
+#: src/Pro/Providers/Zoho/Options.php:224
 msgid "Allow plugin to send emails using your Zoho Mail account"
 msgstr ""
 
-#: src/Pro/Providers/Zoho/Options.php:250
+#: src/Pro/Providers/Zoho/Options.php:249
 msgid "Removing the OAuth connection will give you the ability to redo the OAuth connection or link to another Zoho Mail account."
 msgstr ""
 
-#: src/Pro/Providers/Zoho/Options.php:258
+#: src/Pro/Providers/Zoho/Options.php:257
 msgid "To access this section, please add a Domain, Client ID and Client Secret, then click the Save Settings button."
+msgstr ""
+
+#: src/Pro/Providers/Zoho/Options.php:322
+msgid "United States (US)"
+msgstr ""
+
+#: src/Pro/Providers/Zoho/Options.php:323
+msgid "Europe (EU)"
+msgstr ""
+
+#: src/Pro/Providers/Zoho/Options.php:324
+msgid "India (IN)"
+msgstr ""
+
+#: src/Pro/Providers/Zoho/Options.php:325
+msgid "China (CN)"
+msgstr ""
+
+#: src/Pro/Providers/Zoho/Options.php:326
+msgid "Australia (AU)"
+msgstr ""
+
+#: src/Pro/Providers/Zoho/Options.php:327
+msgid "Japan (JP)"
+msgstr ""
+
+#: src/Pro/Providers/Zoho/Options.php:328
+msgid "Canada (CA)"
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:82
+msgid "AWS access key ID."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:90
+msgid "AWS secret access key."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:96
+msgid "AWS region (e.g. us-east-1)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:114
+msgid "Enable email logging."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:119
+msgid "Store full email content (subject + body) in each log entry. Required to resend emails."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:124
+msgid "Save sent attachments to the uploads folder alongside each log entry."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:129
+msgid "Track when recipients open logged emails."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:134
+msgid "Track when recipients click links in logged emails."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:140
+msgid "Email log retention in seconds (e.g. 86400 = 1 day, 604800 = 1 week; empty/0 = forever)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:161
+msgid "Send emails via a background queue instead of inline with the page request."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:179
+msgid "Enable per-interval rate limiting on outgoing email."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:184
+msgid "Maximum emails per minute (empty/0 = unlimited)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:189
+msgid "Maximum emails per hour (empty/0 = unlimited)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:194
+msgid "Maximum emails per day (empty/0 = unlimited)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:199
+msgid "Maximum emails per week (empty/0 = unlimited)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:204
+msgid "Maximum emails per month (empty/0 = unlimited)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:226
+msgid "Suppress the WP \"comment awaiting moderation\" email."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:232
+msgid "Suppress the WP \"comment published\" email to the post author."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:240
+msgid "Suppress the \"site admin email change attempted\" email."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:246
+msgid "Suppress the \"site admin email changed\" notice to the old address."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:252
+msgid "Suppress the \"network admin email change attempted\" email (multisite)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:258
+msgid "Suppress the \"network admin email changed\" notice (multisite)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:266
+msgid "Suppress the \"password reset requested\" email."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:272
+msgid "Suppress the \"password was reset\" admin notification."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:278
+msgid "Suppress the \"password changed\" email to the user."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:284
+msgid "Suppress the \"user requested email change\" confirmation email."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:290
+msgid "Suppress the \"user email changed\" notification."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:298
+msgid "Suppress the \"user confirmed data export/erasure request\" admin email."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:304
+msgid "Suppress the \"admin erased your personal data\" email to the requester."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:310
+msgid "Suppress the \"your data export is ready\" email to the requester (blocks export delivery)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:318
+msgid "Suppress background auto-update result emails for plugins."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:324
+msgid "Suppress background auto-update result emails for themes."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:330
+msgid "Suppress background auto-update result emails for WP core."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:336
+msgid "Suppress the full auto-update log email (development builds only)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:344
+msgid "Suppress the \"new user registered\" email to the site admin."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:350
+msgid "Suppress the \"your account was created\" email to the new user."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:356
+msgid "Suppress the \"you were invited to a site\" email (multisite)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:362
+msgid "Suppress the \"new user account created\" email to the network admin (multisite)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:368
+msgid "Suppress the \"your account was added/activated\" email to the user (multisite)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:376
+msgid "Suppress the \"user registered for a new site\" email to the site admin (multisite)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:382
+msgid "Suppress the \"site activated/added\" email to the network admin (multisite)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:388
+msgid "Suppress the \"site activated/added\" email to the site admin (multisite)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:432
+msgid "Raise alerts when a logged email hard-bounces (requires email logging and a mailer that reports bounces)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:453
+msgid "Enable email alerts."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:460
+msgid "Recipient address for failure alerts (primary connection)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:481
+msgid "Enable Slack alerts."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:489
+msgid "Slack incoming-webhook URL (primary connection)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:510
+msgid "Enable Discord alerts."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:518
+msgid "Discord incoming-webhook URL (primary connection)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:539
+msgid "Enable Microsoft Teams alerts."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:547
+msgid "Microsoft Teams incoming-webhook URL (primary connection)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:568
+msgid "Enable custom webhook alerts."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:576
+msgid "Custom webhook URL (primary connection)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:597
+msgid "Enable Twilio SMS alerts."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:604
+msgid "Twilio Account SID (primary connection)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:612
+msgid "Twilio Auth Token (primary connection)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:619
+msgid "Twilio sending phone number in E.164 format (primary connection)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:626
+msgid "Recipient phone number in E.164 format (primary connection)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:647
+msgid "Enable WhatsApp alerts."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:655
+msgid "WhatsApp Cloud API permanent access token (primary connection)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:662
+msgid "WhatsApp Business Account ID (primary connection)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:669
+msgid "WhatsApp business phone-number ID (primary connection)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:676
+msgid "Recipient phone number, digits only, no spaces or symbols (primary connection)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:697
+msgid "Enable browser push-notification alerts (subscriptions are added per-device from the admin UI)."
+msgstr ""
+
+#: src/Pro/Settings/Registry.php:715
+msgid "Enable Smart Routing."
+msgstr ""
+
+#: src/Pro/SetupChecklist/SetupChecklist.php:50
+msgid "Get the Most Out of WP Mail SMTP Pro"
+msgstr ""
+
+#: src/Pro/SetupChecklist/SetupChecklist.php:239
+msgid "Keep a record of every email your site sends and spot failures at a glance."
+msgstr ""
+
+#: src/Pro/SetupChecklist/SetupChecklist.php:252
+msgid "Set Up a Backup Mailer"
+msgstr ""
+
+#: src/Pro/SetupChecklist/SetupChecklist.php:253
+msgid "Set a backup mailer that automatically takes over if your primary mailer fails."
+msgstr ""
+
+#: src/Pro/SetupChecklist/SetupChecklist.php:257
+#: src/Pro/SetupChecklist/SetupChecklist.php:277
+msgid "Set Up Backup Mailer"
+msgstr ""
+
+#: src/Pro/SetupChecklist/SetupChecklist.php:268
+msgid "Get a Free Backup Mailer Connection"
+msgstr ""
+
+#. translators: %s: SendLayer, linked to its website.
+#: src/Pro/SetupChecklist/SetupChecklist.php:271
+msgid "Set up our recommended mailer, %s as a backup mailer that automatically takes over if your primary mailer fails."
+msgstr ""
+
+#: src/Pro/SetupChecklist/SetupChecklist.php:291
+msgid "Set Up Email Alerts"
+msgstr ""
+
+#: src/Pro/SetupChecklist/SetupChecklist.php:292
+msgid "Get notified via email or Slack the moment an email fails to send, so nothing slips through."
+msgstr ""
+
+#: src/Pro/SetupChecklist/SetupChecklist.php:295
+msgid "Set Up Alerts"
+msgstr ""
+
+#: src/Pro/SetupChecklist/SetupChecklist.php:305
+msgid "Manage WordPress Notifications"
+msgstr ""
+
+#: src/Pro/SetupChecklist/SetupChecklist.php:306
+msgid "Choose which emails WordPress sends and silence the ones you don't need."
 msgstr ""
 
 #: src/Pro/SiteHealth.php:55
 msgid "Is WP Mail SMTP Pro license active and valid?"
+msgstr ""
+
+#: src/Pro/SiteHealth.php:60
+msgid "Is wpmailsmtp.com reachable?"
 msgstr ""
 
 #: src/Pro/SiteHealth.php:91
@@ -3566,7 +4740,7 @@ msgid "View license setting"
 msgstr ""
 
 #: src/Pro/SiteHealth.php:145
-msgid "WP Mail SMTP Pro license is invalid"
+msgid "WP Mail SMTP Pro license needs attention"
 msgstr ""
 
 #: src/Pro/SiteHealth.php:167
@@ -3610,64 +4784,69 @@ msgstr ""
 msgid "Initiator"
 msgstr ""
 
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:191
-msgid "Smart Routing"
-msgstr ""
-
 #. translators: %s - Smart Routing documentation page URL.
 #: src/Pro/SmartRouting/Admin/SettingsTab.php:202
 msgid "Send emails from different additional connections based on your configured conditions. Emails that do not match any of the conditions below will be sent via your Primary Connection. <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Learn More</a>."
 msgstr ""
 
 #. translators: %s - Additional connections settings page url.
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:231
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:243
 msgid "You need to configure at least one <a href=\"%s\">additional connection</a> before you can use Smart Routing."
 msgstr ""
 
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:254
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:275
 msgid "Enable Smart Routing"
 msgstr ""
 
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:272
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:293
 msgid "Light bulb icon"
 msgstr ""
 
 #. translators: %s - Primary Connection settings page URL.
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:278
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:300
 msgid "Friendly reminder, your <u><b><a href=\"%s\">Primary Connection</a></b></u> will be used for all emails that do not match the conditions above."
 msgstr ""
 
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:313
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:344
 msgid "Send with"
 msgstr ""
 
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:315
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:346
 msgid "if the following conditions are met..."
 msgstr ""
 
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:320
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:351
 msgid "Arrow Up"
 msgstr ""
 
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:323
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:354
 msgid "Arrow Down"
 msgstr ""
 
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:338
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:369
 msgid "These conditions will not be met because the connection no longer exists. Please select another connection."
 msgstr ""
 
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:379
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:410
 msgid "-- Select a Connection --"
 msgstr ""
 
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:432
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:463
 msgid "WP Core"
 msgstr ""
 
 #. translators: %s - theme name.
-#: src/Pro/SmartRouting/Admin/SettingsTab.php:439
+#: src/Pro/SmartRouting/Admin/SettingsTab.php:470
 msgid "Theme (%s)"
+msgstr ""
+
+#: src/Pro/SmartRouting/RoutingRulesRepository.php:59
+msgid "Use a valid property and operator."
+msgstr ""
+
+#. translators: %s is a routing rule key (e.g. route-0).
+#: src/Pro/SmartRouting/RoutingRulesRepository.php:117
+msgid "No routing rule %s."
 msgstr ""
 
 #. translators: %d - The number of tries.
@@ -3675,246 +4854,70 @@ msgstr ""
 msgid "The email sent status verification timed-out after %d tries. No information on email status (delivered/failed) was provided by the mailer API."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:58
-msgid "Enable email logging."
+#. translators: %s is an alert channel slug (e.g. push).
+#: src/Pro/WPCLI/Commands/Alert.php:59
+msgid "Connections for the %s alert channel cannot be added from the command line."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:63
-msgid "Store full email content (subject + body) in each log entry. Required to resend emails."
+#. translators: %1$s is an alert channel slug (e.g. slack). %2$d is the new connection's index.
+#: src/Pro/WPCLI/Commands/Alert.php:79
+msgid "Added %1$s alert connection %2$d."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:68
-msgid "Save sent attachments to the uploads folder alongside each log entry."
+#. translators: %1$s is an alert channel slug (e.g. slack). %2$s is the removed index.
+#: src/Pro/WPCLI/Commands/Alert.php:122
+msgid "Removed %1$s alert connection %2$s."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:73
-msgid "Track when recipients open logged emails."
+#: src/Pro/WPCLI/Commands/Alert.php:253
+msgid "The --index flag needs a value."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:78
-msgid "Track when recipients click links in logged emails."
+#. translators: %s is a connection ID.
+#: src/Pro/WPCLI/Commands/BackupConnection.php:50
+msgid "Backup Connection set to %s."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:84
-msgid "Email log retention in seconds (e.g. 86400 = 1 day, 604800 = 1 week; empty/0 = forever)."
+#: src/Pro/WPCLI/Commands/BackupConnection.php:67
+msgid "Backup Connection cleared."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:105
-msgid "Send emails via a background queue instead of inline with the page request."
+#. translators: %s is the new connection ID.
+#: src/Pro/WPCLI/Commands/Connection.php:78
+msgid "Added connection %s."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:123
-msgid "Enable per-interval rate limiting on outgoing email."
+#: src/Pro/WPCLI/Commands/Connection.php:106
+msgid "This connection is the Backup Connection. Run `wp wp-mail-smtp backup-connection clear` first."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:128
-msgid "Maximum emails per minute (empty/0 = unlimited)."
+#. translators: %s is a connection ID.
+#: src/Pro/WPCLI/Commands/Connection.php:114
+msgid "Removed connection %s."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:133
-msgid "Maximum emails per hour (empty/0 = unlimited)."
+#: src/Pro/WPCLI/Commands/SmartRouting.php:75
+msgid "Pass exactly one --property and one --operator value."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:138
-msgid "Maximum emails per day (empty/0 = unlimited)."
+#. translators: %s is a routing rule key (e.g. route-0).
+#: src/Pro/WPCLI/Commands/SmartRouting.php:86
+msgid "Added routing rule %s."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:143
-msgid "Maximum emails per week (empty/0 = unlimited)."
+#: src/Pro/WPCLI/Commands/SmartRouting.php:92
+msgid "Smart Routing is disabled. Enable it with `wp wp-mail-smtp option set smart_routing.enabled 1`."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:148
-msgid "Maximum emails per month (empty/0 = unlimited)."
+#. translators: %s is a routing rule key (e.g. route-0).
+#: src/Pro/WPCLI/Commands/SmartRouting.php:119
+msgid "Removed routing rule %s."
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:170
-msgid "Suppress the WP \"comment awaiting moderation\" email."
+#: templates/pro/dashboard/date-range.php:18
+msgid "Date range"
 msgstr ""
 
-#: src/Pro/WPCLI/Options/Registry.php:176
-msgid "Suppress the WP \"comment published\" email to the post author."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:184
-msgid "Suppress the \"site admin email change attempted\" email."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:190
-msgid "Suppress the \"site admin email changed\" notice to the old address."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:196
-msgid "Suppress the \"network admin email change attempted\" email (multisite)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:202
-msgid "Suppress the \"network admin email changed\" notice (multisite)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:210
-msgid "Suppress the \"password reset requested\" email."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:216
-msgid "Suppress the \"password was reset\" admin notification."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:222
-msgid "Suppress the \"password changed\" email to the user."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:228
-msgid "Suppress the \"user requested email change\" confirmation email."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:234
-msgid "Suppress the \"user email changed\" notification."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:242
-msgid "Suppress the \"user confirmed data export/erasure request\" admin email."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:248
-msgid "Suppress the \"admin erased your personal data\" email to the requester."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:254
-msgid "Suppress the \"your data export is ready\" email to the requester (blocks export delivery)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:262
-msgid "Suppress background auto-update result emails for plugins."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:268
-msgid "Suppress background auto-update result emails for themes."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:274
-msgid "Suppress background auto-update result emails for WP core."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:280
-msgid "Suppress the full auto-update log email (development builds only)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:288
-msgid "Suppress the \"new user registered\" email to the site admin."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:294
-msgid "Suppress the \"your account was created\" email to the new user."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:300
-msgid "Suppress the \"you were invited to a site\" email (multisite)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:306
-msgid "Suppress the \"new user account created\" email to the network admin (multisite)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:312
-msgid "Suppress the \"your account was added/activated\" email to the user (multisite)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:320
-msgid "Suppress the \"user registered for a new site\" email to the site admin (multisite)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:326
-msgid "Suppress the \"site activated/added\" email to the network admin (multisite)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:332
-msgid "Suppress the \"site activated/added\" email to the site admin (multisite)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:376
-msgid "Raise alerts when a logged email hard-bounces (requires email logging and a mailer that reports bounces)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:397
-msgid "Enable email alerts."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:404
-msgid "Recipient address for failure alerts (primary connection)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:425
-msgid "Enable Slack alerts."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:433
-msgid "Slack incoming-webhook URL (primary connection)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:454
-msgid "Enable Discord alerts."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:462
-msgid "Discord incoming-webhook URL (primary connection)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:483
-msgid "Enable Microsoft Teams alerts."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:491
-msgid "Microsoft Teams incoming-webhook URL (primary connection)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:512
-msgid "Enable custom webhook alerts."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:520
-msgid "Custom webhook URL (primary connection)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:541
-msgid "Enable Twilio SMS alerts."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:548
-msgid "Twilio Account SID (primary connection)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:556
-msgid "Twilio Auth Token (primary connection)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:563
-msgid "Twilio sending phone number in E.164 format (primary connection)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:570
-msgid "Recipient phone number in E.164 format (primary connection)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:591
-msgid "Enable WhatsApp alerts."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:599
-msgid "WhatsApp Cloud API permanent access token (primary connection)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:606
-msgid "WhatsApp Business Account ID (primary connection)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:613
-msgid "WhatsApp business phone-number ID (primary connection)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:620
-msgid "Recipient phone number, digits only, no spaces or symbols (primary connection)."
-msgstr ""
-
-#: src/Pro/WPCLI/Options/Registry.php:641
-msgid "Enable browser push-notification alerts (subscriptions are added per-device from the admin UI)."
+#: templates/pro/dashboard/date-range.php:26
+msgid "Custom date range"
 msgstr ""

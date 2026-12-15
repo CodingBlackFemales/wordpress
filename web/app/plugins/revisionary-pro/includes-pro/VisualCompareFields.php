@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 /**
  * Builds the Pro-only custom-field payload for Visual Compare.
@@ -27,7 +28,7 @@ class RevisionaryVisualCompareFields {
 			: new WP_Error('vpc_invalid_revision');
 		if (is_wp_error($authorized)
 		|| (int) $authorized['current_post']->ID !== (int) $current_post->ID
-		|| !current_user_can('read_post', $current_post->ID)
+		|| !rvy_can_read_post($current_post->ID)
 		) {
 			return $payload;
 		}
@@ -68,7 +69,7 @@ class RevisionaryVisualCompareFields {
 			$post_parent_id = wp_is_post_revision($post)
 				?: (rvy_in_revision_workflow($post) ? rvy_post_id($post) : 0);
 			if ((int) $post_parent_id !== (int) $current_post->ID
-			|| !current_user_can('read_post', $post->ID)
+			|| !\PublishPress\Visual_Post_Compare::can_access_comparison_post($post, $authorized['revision'])
 			) {
 				continue;
 			}
@@ -1013,8 +1014,14 @@ class RevisionaryVisualCompareFields {
     }
 
     private static function mapDepth($value, $callback, $depth) {
+        // Builder metadata can contain stdClass instances (for example, a
+        // SiteOrigin widget's serialized settings). Normalize objects before
+        // descending so an object-valued field never reaches a string cast.
+        if (is_object($value)) {
+            $value = get_object_vars($value);
+        }
         if (!is_array($value)) {
-            return is_scalar($value) || null === $value ? $callback($value) : (string) $value;
+            return is_scalar($value) || null === $value ? $callback($value) : '[' . ucfirst(gettype($value)) . ']';
         }
         if ($depth >= 3) {
             return '[Array]';

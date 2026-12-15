@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\FileAccess;
 
+\defined('ABSPATH') || exit;
+
 /**
  * PP_Analyst class
  *
@@ -12,11 +14,14 @@ namespace PublishPress\Permissions\FileAccess;
 
 class Analyst
 {
-    public static function identifyProtectedAttachments()
+    public static function identifyProtectedAttachments(array $attachment_ids = [])
     {
         global $wpdb;
 
         // note: currently, if a post type or taxonomy applies include exceptions, all posts will have their attachments protected
+
+        require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/AttachmentFiles.php');
+        AttachmentFiles::checkBudget();
 
         $pp = presspermit();
 
@@ -28,6 +33,8 @@ class Analyst
         // phpcs Note: Direct query on plugin, posts, terms tables for periodic indexing of posts that are read-restricted
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+
+        AttachmentFiles::checkBudget();
 
         // per-post 'exclude' exceptions
         $exc_posts = apply_filters(
@@ -42,6 +49,8 @@ class Analyst
                 . " AND ( e.for_item_type = 'attachment' OR i.item_id IN ( SELECT post_parent FROM $wpdb->posts WHERE post_type = 'attachment' AND post_parent > 0 ) )"
             )
         );
+
+        AttachmentFiles::checkBudget();
 
         // per-post 'include' exceptions (To simplify rule generation queries, handle include exceptions by treating all posts of related type as protected.  userCanReadFile() will clear up any false positives.)
         $inc_posts = apply_filters(
@@ -61,6 +70,8 @@ class Analyst
 
         $taxonomies_csv = implode("','", array_map('sanitize_key', $pp_enabled_taxonomies));
 
+        AttachmentFiles::checkBudget();
+
         // per-term 'include' exceptions
         $exc_taxonomies = $wpdb->get_results(
             "SELECT DISTINCT e.via_item_type, e.for_item_type FROM $wpdb->ppc_exceptions AS e"
@@ -75,12 +86,14 @@ class Analyst
         if ($exc_taxonomies) {
             $exc_taxonomies_by_type = [];
             foreach ($exc_taxonomies as $row) {  // for_item_type is post type, via_item_type is taxonomy
+                AttachmentFiles::checkBudget();
                 $exc_taxonomies_by_type[$row->for_item_type][$row->via_item_type] = true;
             }
 
             if (!empty($exc_taxonomies_by_type[''])) {
                 // get all related post types for each taxonomy that has universal include exceptions
                 foreach (array_keys($exc_taxonomies_by_type['']) as $taxonomy) {
+                    AttachmentFiles::checkBudget();
                     $tx_obj = get_taxonomy($taxonomy);
                     $exc_types = array_merge($exc_types, array_intersect((array)$tx_obj->object_type, $pp_enabled_types));
                 }
@@ -94,6 +107,8 @@ class Analyst
         }
 
         $exc_types = apply_filters('presspermit_file_access_protected_types', $exc_types);
+
+        AttachmentFiles::checkBudget();
 
         // per-term 'exclude' exceptions
         $exc_terms = $wpdb->get_results(
@@ -113,6 +128,7 @@ class Analyst
 
             $exc_terms_by_type = [];
             foreach ($exc_terms as $row) {
+                AttachmentFiles::checkBudget();
                 $exc_terms_by_type[$row->for_item_type][$row->item_id] = true;
             }
 
@@ -138,6 +154,7 @@ class Analyst
             }
 
             foreach (array_keys($exc_terms_by_type) as $for_type) {
+                AttachmentFiles::checkBudget();
                 if ($exc_terms_by_type[$for_type] = array_diff_key($exc_terms_by_type[$for_type], $universal_terms)) {
                     $exc_terms_csv = implode("','", array_map('intval', array_keys($exc_terms_by_type[$for_type])));
 
@@ -160,6 +177,8 @@ class Analyst
             $exc_posts = apply_filters('presspermit_file_access_term_blocked_posts', $exc_posts);
         }
 
+        AttachmentFiles::checkBudget();
+
         if ($exc_types) {
             $exc_types_csv = implode("','", array_map('sanitize_key', array_unique($exc_types)));
         } else {
@@ -180,6 +199,8 @@ class Analyst
                 ['draft', 'pending', 'future', 'trash']
             ))
         );
+
+        AttachmentFiles::checkBudget();
 
         // Special Case: per-file 'additional' exceptions for wp_all metagroup.  These will override implicit privacy (based on parent post) as long as no corresponding per-post exclude exceptions are directly set for the file.
         $all_group = $pp->groups()->getMetagroup('wp_role', 'wp_all');
@@ -225,21 +246,26 @@ class Analyst
 
         // phpcs Note: query clauses constructed and sanitized above
 
+        AttachmentFiles::checkBudget();
+
+        $attachment_scope = $attachment_ids
+            ? ' AND ID IN (' . implode(',', array_map('intval', $attachment_ids)) . ')'
+            : '';
+
         // ==== account for parent post permissions ====
         $results = apply_filters(
             'presspermit_file_access_all_protected_posts',
-            $wpdb->get_results(
+            self::selectProtectedAttachmentRows(
                 "SELECT ID, guid, post_mime_type FROM $wpdb->posts"
-                . " WHERE post_type = 'attachment' $exclude_mime_types $include_mime_types" // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                . " WHERE post_type = 'attachment' $exclude_mime_types $include_mime_types $attachment_scope" // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                 . " AND ID NOT IN ('$public_id_csv')"                                       // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                 . " AND ( post_parent IN ( SELECT $wpdb->posts.ID FROM $wpdb->posts"
                 . " WHERE $wpdb->posts.post_status IN ('$status_csv')"                      // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                 . " OR post_type IN ('$exc_types_csv') OR ID IN ('$exc_posts_csv') ) )"     // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                . " ORDER BY ID DESC", 
-            
-                OBJECT_K
             )
         );
+
+        AttachmentFiles::checkBudget();
 
         // ==== account for direct file exceptions ====
         if ($pp->getOption('unattached_files_private') && $pp->getOption('attached_files_private'))
@@ -255,54 +281,98 @@ class Analyst
 
         if ($_results = apply_filters(
             'presspermit_file_access_directly_protected_attachments',
-            $wpdb->get_results(
+            self::selectProtectedAttachmentRows(
                 "SELECT ID, guid, post_mime_type FROM $wpdb->posts"
-                . " WHERE post_type = 'attachment' $exclude_mime_types $include_mime_types"  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                . " WHERE post_type = 'attachment' $exclude_mime_types $include_mime_types $attachment_scope"  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                 . " AND ID NOT IN ('$public_id_csv')"                                       // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                 . " AND ( ID IN ( SELECT $wpdb->posts.ID FROM $wpdb->posts"
                 . " WHERE $wpdb->posts.post_status IN ('$status_csv')"                      // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                 . " OR post_type IN ('$exc_types_csv')"                                     // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                 . " OR ID IN ('$exc_posts_csv') ) $attachment_clause )"                     // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                . " ORDER BY ID DESC", OBJECT_K)
             )
-        ) {    
+        )) {
             $results = $results + $_results;
+        }
+
+        AttachmentFiles::checkBudget();
+
+        if ($attachment_ids) {
+            $results = array_intersect_key((array) $results, array_fill_keys($attachment_ids, true));
         }
 
         if ($results) {
             $uploads_ok = (($uploads = wp_upload_dir()) && false === $uploads['error']);
 
             if ($uploads_ok) {
-                $id_csv = implode("','", array_map('intval', array_keys($results)));
+                foreach (array_chunk(array_keys($results), 100) as $ids) {
+                    AttachmentFiles::checkBudget();
+                    $id_csv = implode("','", array_map('intval', $ids));
 
-                $attached_file_meta = $wpdb->get_results(
-                    "SELECT post_id, meta_value FROM $wpdb->postmeta "
-                    . "WHERE meta_key = '_wp_attached_file' AND post_id IN ('$id_csv')"     // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                );
+                    $attached_file_meta = $wpdb->get_results(
+                        "SELECT post_id, meta_value FROM $wpdb->postmeta "
+                        . "WHERE meta_key = '_wp_attached_file' AND post_id IN ('$id_csv')"     // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                    );
 
-                // now replace guid with _wp_attached_file postmeta, if stored and valid 
-                foreach ($attached_file_meta AS $row) {
-                    $filename = $row->meta_value;
-
-					// For rewrite rules login, don't use "-scaled" as the base filename
-                    if (strpos($filename, '-scaled.') && !empty($results[$row->post_id]) && !strpos($results[$row->post_id]->guid, '-scaled.')) {
-                        continue;
+                    AttachmentFiles::checkBudget();
+                    if ($wpdb->last_error) {
+                        throw new FileRuleBuildLimit('Unable to read protected attachment metadata. Existing file rules were not replaced.');
                     }
 
-                    if (false === strpos($filename, $uploads['baseurl'])) {
-                        $filename = trailingslashit($uploads['baseurl']) . $row->meta_value;
-                    }
+                    // now replace guid with _wp_attached_file postmeta, if stored and valid 
+                    foreach ($attached_file_meta AS $row) {
+                        AttachmentFiles::checkBudget();
+                        $filename = $row->meta_value;
 
-                    if (file_exists(str_replace($uploads['baseurl'], $uploads['basedir'], $filename))) {
-                        $results[$row->post_id]->guid = $filename;
+                        // For rewrite rules login, don't use "-scaled" as the base filename
+                        if (strpos($filename, '-scaled.') && !empty($results[$row->post_id]) && !strpos($results[$row->post_id]->guid, '-scaled.')) {
+                            continue;
+                        }
+
+                        if (false === strpos($filename, $uploads['baseurl'])) {
+                            $filename = trailingslashit($uploads['baseurl']) . $row->meta_value;
+                        }
+
+                        if (file_exists(str_replace($uploads['baseurl'], $uploads['basedir'], $filename))) {
+                            $results[$row->post_id]->guid = $filename;
+                        }
                     }
                 }
             }
         }
 
+        AttachmentFiles::checkBudget();
         return $results;
     }
     
+    /**
+     * Read bounded pages while preserving the ID order and keyed results used by the filters.
+     */
+    private static function selectProtectedAttachmentRows($query)
+    {
+        global $wpdb;
+
+        $rows = [];
+        $cursor = '';
+        do {
+            AttachmentFiles::checkBudget();
+            // The base query uses sanitized clauses and the cursor is an integer from the previous page.
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            $batch = $wpdb->get_results($query . $cursor . ' ORDER BY ID DESC LIMIT 100', OBJECT_K);
+            if ($wpdb->last_error || !is_array($batch)) {
+                throw new FileRuleBuildLimit('Unable to identify protected attachments. Existing file rules were not replaced.');
+            }
+
+            AttachmentFiles::checkBudget();
+            foreach ($batch as $id => $row) {
+                $rows[$id] = $row;
+            }
+            $cursor = ' AND ID < ' . (int) array_key_last($batch);
+        } while (count($batch) === 100);
+
+        AttachmentFiles::checkBudget();
+        return $rows;
+    }
+
     public static function exceptionsAffectAttachments($eitem)
     {
         if (('post' == $eitem['for_item_source']) && ('read' == $eitem['operation']) && ('additional' != $eitem['mod_type'])) {

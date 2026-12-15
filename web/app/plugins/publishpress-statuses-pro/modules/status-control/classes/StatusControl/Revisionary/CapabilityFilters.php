@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses\StatusControl\Revisionary;
 
+\defined('ABSPATH') || exit;
+
 class CapabilityFilters 
 {
     function __construct() {

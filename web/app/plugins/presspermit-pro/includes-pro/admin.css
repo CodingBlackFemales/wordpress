@@ -5,3 +5,20 @@
 #pp-permissions-wrapper div.pp-options-wrapper {
     flex-basis: 100% !important;
 }
+
+#pp-install div.pp-key-wrap {
+    width: 100%;
+    white-space: normal;
+}
+
+#pp-install .publishpress-license-screen {
+    width: 100%;
+    max-width: none;
+}
+
+/* The License tab uses Activate and Reset. Save Changes stays on the other tabs. */
+#pp-permissions-wrapper:has(#pp-settings-tab-install[aria-selected="true"]) span.submit.pp-submit input[name="presspermit_submit"],
+#pp-permissions-wrapper:has(li.nav-tab-active #pp-settings-tab-install) span.submit.pp-submit input[name="presspermit_submit"],
+#pp-permissions-wrapper:has(#pp-install[aria-hidden="false"]) span.submit.pp-submit input[name="presspermit_submit"] {
+    display: none !important;
+}

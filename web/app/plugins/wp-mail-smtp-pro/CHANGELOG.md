@@ -2,6 +2,109 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.11.0] - 2026-12-09
+
+### Added:
+- AI assistants connected through the WordPress Abilities API can now send test emails, resend and delete logged emails, and change settings, connections, Smart Routing and alerts.
+- New WP-CLI commands to add, remove and list Additional Connections, Smart Routing rules and extra alert connections, and to set or clear the Backup Connection.
+- New Site Health check that warns when the WP Mail SMTP uploads directory is not writable.
+- New `wp_mail_smtp_pro_mailcatcher_skip_backup_connection` filter to skip sending via the backup connection when the primary connection fails.
+- Support for email addresses with internationalized domain names (IDN), such as info@münchen.de.
+
+### Changed:
+- Improved site performance by no longer checking the plugin's background tasks on every front-end page load.
+- The Dashboard Widget no longer runs an extra database query on every admin dashboard load.
+- Improved screen reader accessibility on the plugin admin pages and in the Setup Wizard.
+- Email click tracking now saves the links of an email with fewer database queries, which speeds up sending emails with many links.
+- Updated Action Scheduler library to 4.2.0.
+
+### Fixed:
+- With the SMTP2GO, Mailgun, Elastic Email and Resend mailers, a sender, recipient or Reply-To name containing a double quote, comma or dot could produce a malformed address.
+- With Optimize Email Sending enabled, a queued email could get stuck and never be sent when background tasks were briefly unavailable.
+- With Optimize Email Sending enabled, the Brevo mailer sent queued emails without their attachments.
+- With Optimize Email Sending enabled, an email resent from the Email Log was sent through the Primary Connection instead of the selected one.
+- The Outlook mailer sent emails larger than 4 MB without their attachment, and logged them as sent, when the attachment upload failed.
+- With Mailgun or Brevo, a failed email could be logged with the Message-ID of the email sent before it, and then marked as Delivered by that email's webhook.
+- With Mailjet, bounced and blocked emails were reported with an unknown error code.
+- The From Name could not be translated with WPML, so emails in other languages kept the default-language From Name.
+- A fatal error occurred when sending an email with attachments while Email Log attachment saving was enabled and the uploads directory was not writable.
+- A fatal error could occur when another plugin replaced the WordPress mailer, and emails could bypass WP Mail SMTP in that case. The Email Test page now reports such a conflict.
+- A fatal error could occur when two background task runners cleaned up the same finished email task at the same time.
+- An open or click tracking link with an unknown event type caused a fatal error.
+- The Email Test page and the Setup Wizard showed no error when a test email failed before WP Mail SMTP could send it.
+- When the domain check service was temporarily unavailable, the Email Test page showed a false deliverability warning with an empty error box and logged PHP warnings.
+- On servers with OpenSSL 1.1, the SMTP connection check showed "unexpected response" instead of pointing to an encryption or certificate problem.
+- Automatic updates of WP Mail SMTP Pro did not run, because the update was only detected when an administrator visited the Plugins or Updates screen.
+- Database updates after a plugin update did not run on sites where another plugin marks every request as a cron request.
+- On multisite with network-wide settings, a changed Email Log or Debug Events retention period applied only to the main site, and subsites kept deleting entries on the old schedule even after switching to Forever.
+- On multisite with network-wide settings, subsites could create a new encryption key on every request, which could break open and click tracking links.
+- Enabling Save Attachments for Email Logs failed with a database error on MySQL servers that require every table to have a primary key.
+- Some valid email addresses, such as long auto-generated ones, were rejected or skipped when sending emails.
+- On sites using an SQLite database, such as WordPress Studio and Playground, the Dashboard Widget and Email Reports charts did not group emails by day.
+- The notice shown after connecting Gmail, Outlook or Zoho came back on page refresh after being dismissed.
+- Clicking SendLayer Quick Connect right after selecting the SendLayer mailer showed a "Leave site?" browser prompt.
+- Exporting emails in EML format logged PHP warnings for emails without a charset, such as ones imported from WP Mail Logging.
+- On Windows servers with an `open_basedir` restriction, the Upgrade to Pro menu item caused PHP warnings.
+- PHP 8.5 and 8.6 showed deprecation notices from email logging, the email queue, Backup Connection and the bundled Guzzle and AWS SDK libraries.
+
+## [4.10.5] - 2026-11-24
+
+### Changed:
+- Improved input sanitization and output escaping across admin screens.
+
+## [4.10.4] - 2026-11-11
+
+### Changed:
+- Improved the Setup Wizard.
+- Updated the upgrade flow from WP Mail SMTP Lite to Pro.
+
+## [4.10.3] - 2026-10-20
+
+### Changed:
+- Improved the Setup Wizard steps.
+
+## [4.10.2] - 2026-10-08
+
+### Changed:
+- Setup Wizard now returns to the Dashboard page instead of Settings when it is finished or closed.
+- Improved translations across the admin area and the emails the plugin sends.
+
+### Fixed:
+- A "Class not found" fatal error could occur right after updating the plugin on sites with PHP OPcache enabled.
+
+## [4.10.1] - 2026-10-07
+
+### Changed:
+- Improved security and privacy across the plugin, including temporary file storage and requests to external services.
+
+### Fixed:
+- Some Setup Wizard labels and the Lite install date in Site Health could not be translated.
+- The Posts, Pages and post editor screens failed with a fatal error on hosts without the PHP intl extension when another plugin, such as All in One SEO, used the intl IDN functions while the Gmail mailer was in use.
+- SMTP2GO webhooks showed "Subscription is broken" after a successful subscribe, and subscribing again failed.
+
+## [4.10.0] - 2026-09-29
+
+### Added:
+- New Dashboard page, now the default screen for WP Mail SMTP, with email statistics, a setup overview, connection status, and recommended next steps.
+- Setup Checklist: a new page that guides you through connecting a mailer, sending a test email, and the rest of your email setup, with progress tracked automatically.
+- Email Detective: a new tab on the Tools page that sends a test email through your primary connection and emails you a free deliverability report covering authentication, blocklists, and spam filter scoring.
+- Setup Wizard now verifies your mailer settings with your email provider before saving them, and guides you through each mailer's required settings as numbered steps.
+
+### Changed:
+- Setup Wizard's email test now reports the exact sending error with the fix steps for it, names the setting at fault where it can be identified, and shows the domain checker results.
+- Pro features now need an active license key before their settings can be edited. Email sending and anything already configured keep working, and every gated screen shows where to enter or renew your key.
+- Updated Action Scheduler library to 4.1.0.
+
+### Fixed:
+- The plugin could not be activated on some sites and failed with a fatal error when its stored activation dates were saved in an unexpected format.
+- Email Reports failed with a fatal error when the page was opened with a malformed custom date range.
+- A database error was logged and the Dashboard widget's email error alert never appeared on sites whose MySQL server treats double quotes as identifiers (ANSI_QUOTES mode).
+- Queued emails stopped being sent, with no notice, when Action Scheduler reported its setup as incomplete.
+- The Setup Wizard's test email did not send while the "Do Not Send" option was enabled.
+- The Pro update notice reappeared after the plugin had already been updated.
+- PHP deprecation notices were logged when exporting email logs to CSV on PHP 8.4 and newer.
+- Hardened permission checks and request handling across several admin features to address potential security issues.
+
 ## [4.9.0] - 2026-06-24
 
 ### Added:

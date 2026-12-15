@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat;
 
+\defined('ABSPATH') || exit;
+
 class BBPress {
     function __construct() {
         require_once(PRESSPERMIT_COMPAT_CLASSPATH . '/BBPress/Hooks.php');

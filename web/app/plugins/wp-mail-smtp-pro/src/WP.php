@@ -3,6 +3,8 @@
 namespace WPMailSMTP;
 
 use WPMailSMTP\Admin\DebugEvents\DebugEvents;
+use WPMailSMTP\Deprecated\WP as DeprecatedMethods;
+use WPMailSMTP\Helpers\EmailAddress;
 use WPMailSMTP\Helpers\Helpers;
 
 /**
@@ -11,6 +13,8 @@ use WPMailSMTP\Helpers\Helpers;
  * @since 1.0.0
  */
 class WP {
+
+	use DeprecatedMethods;
 
 	/**
 	 * The "queue" of notices.
@@ -80,6 +84,22 @@ class WP {
 		}
 
 		return ( defined( 'DOING_AJAX' ) && DOING_AJAX );
+	}
+
+	/**
+	 * True if WP is serving a REST API request.
+	 *
+	 * @since 4.10.0
+	 *
+	 * @return bool
+	 */
+	public static function is_doing_rest_request() {
+
+		if ( function_exists( 'wp_is_serving_rest_request' ) ) {
+			return wp_is_serving_rest_request();
+		}
+
+		return ( defined( 'REST_REQUEST' ) && REST_REQUEST );
 	}
 
 	/**
@@ -232,7 +252,7 @@ class WP {
 			wp_enqueue_script(
 				'wp-mail-smtp-admin-notices',
 				wp_mail_smtp()->assets_url . '/js/smtp-admin-notices' . self::asset_min() . '.js',
-				[ 'jquery' ],
+				[ 'jquery', 'wp-a11y' ],
 				WPMS_PLUGIN_VER,
 				true
 			);
@@ -242,6 +262,10 @@ class WP {
 				'wp_mail_smtp_admin_notices',
 				[
 					'nonce' => wp_create_nonce( 'wp-mail-smtp-admin' ),
+					// Plain text for wp.a11y.speak(), which writes textContent: HTML entities would be read aloud.
+					'a11y'  => [
+						'copied' => __( 'The error code has been copied to your clipboard.', 'wp-mail-smtp' ),
+					],
 				]
 			);
 		}
@@ -273,8 +297,8 @@ class WP {
 	}
 
 	/**
-	 * Get the postfix for assets files - ".min" or empty.
-	 * ".min" if in production mode.
+	 * Get the postfix for JS asset files - ".min" or empty, ".min" in production mode.
+	 * Unminified CSS is not shipped, so stylesheet URLs point at ".min.css" directly.
 	 *
 	 * @since 1.0.0
 	 *
@@ -415,22 +439,74 @@ class WP {
 	}
 
 	/**
-	 * Check if the global plugin option in a multisite should be used.
-	 * If the global plugin option "multisite" is set and true.
+	 * Whether this request is being served for the network admin.
 	 *
-	 * @since 2.2.0
+	 * @since 4.10.0
 	 *
 	 * @return bool
 	 */
-	public static function use_global_plugin_settings() {
+	public static function is_network_admin_scope() {
 
 		if ( ! is_multisite() ) {
 			return false;
 		}
 
-		$main_site_options = get_blog_option( get_main_site_id(), Options::META_KEY, [] );
+		if ( is_network_admin() ) {
+			return true;
+		}
 
-		return ! empty( $main_site_options['general']['network_wide'] );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Names the admin the request came from; every caller verifies its own nonce.
+		return self::is_doing_self_ajax() && ! empty( $_REQUEST['network_admin'] );
+	}
+
+	/**
+	 * Whether the site is a local installation.
+	 *
+	 * @since 4.10.0
+	 *
+	 * @return bool
+	 */
+	public static function is_local_environment() {
+
+		$is_local_environment = false;
+
+		if ( function_exists( 'wp_get_environment_type' ) ) {
+			$is_local_environment = in_array(
+				wp_get_environment_type(),
+				[
+					'local',
+					'development',
+				],
+				true
+			);
+		}
+
+		// Matched on the host's trailing label rather than anywhere in the URL, so a
+		// public name that merely contains one of these does not read as local.
+		$host = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+
+		foreach ( [ '.local', '.localhost', '.test' ] as $suffix ) {
+			if ( substr( $host, - strlen( $suffix ) ) === $suffix ) {
+				$is_local_environment = true;
+			}
+		}
+
+		$server_address = isset( $_SERVER['SERVER_ADDR'] )
+			? sanitize_text_field( wp_unslash( $_SERVER['SERVER_ADDR'] ) )
+			: '';
+
+		if ( in_array( $server_address, [ '127.0.0.1', '::1', '0.0.0.0' ], true ) ) {
+			$is_local_environment = true;
+		}
+
+		/**
+		 * Whether the site is a local installation.
+		 *
+		 * @since 4.10.0
+		 *
+		 * @param bool $is_local_environment Whether the environment is local.
+		 */
+		return (bool) apply_filters( 'wp_mail_smtp_wp_is_local_environment', $is_local_environment );
 	}
 
 	/**
@@ -561,6 +637,33 @@ class WP {
 	public static function get_email_domain( $email ) {
 
 		return substr( strrchr( $email, '@' ), 1 );
+	}
+
+	/**
+	 * Whether the value is a valid email address.
+	 *
+	 * The single email validity check used across the plugin. Internationalized domains
+	 * are accepted.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @param mixed $email Email address.
+	 *
+	 * @return bool
+	 */
+	public static function is_email( $email ) {
+
+		$is_valid = is_string( $email ) && (bool) is_email( EmailAddress::punyencode_email( $email ) );
+
+		/**
+		 * Filters whether the email address is valid.
+		 *
+		 * @since 4.11.0
+		 *
+		 * @param bool  $is_valid Whether the email address is valid.
+		 * @param mixed $email    Email address.
+		 */
+		return (bool) apply_filters( 'wp_mail_smtp_wp_is_email', $is_valid, $email );
 	}
 
 	/**
@@ -718,7 +821,7 @@ class WP {
 
 		if ( ! empty( $result[1] ) ) {
 			if ( ! function_exists( 'get_plugins' ) ) {
-				include ABSPATH . '/wp-admin/includes/plugin.php';
+				require_once ABSPATH . 'wp-admin/includes/plugin.php';
 			}
 
 			$all_plugins = empty( $check_mu_plugin ) ? get_plugins() : get_mu_plugins();
@@ -915,8 +1018,26 @@ class WP {
 	}
 
 	/**
-	 * Get the current site URL,
-	 * or the network URL if using network-wide settings.
+	 * The site whose URL identifies this install, null for the current site.
+	 *
+	 * @since 4.10.5
+	 *
+	 * @return int|null
+	 */
+	public static function get_site_url_blog_id() {
+
+		/**
+		 * Filters the site whose URL identifies this install.
+		 *
+		 * @since 4.10.5
+		 *
+		 * @param int|null $blog_id Site ID, null for the current site.
+		 */
+		return apply_filters( 'wp_mail_smtp_wp_get_site_url_blog_id', null );
+	}
+
+	/**
+	 * Get the URL of the site that identifies this install: the current site, unless filtered.
 	 *
 	 * @since 4.4.0
 	 *
@@ -924,11 +1045,7 @@ class WP {
 	 */
 	public static function get_site_url() {
 
-		$site_id = null;
-
-		if ( self::use_global_plugin_settings() ) {
-			$site_id = get_main_site_id();
-		}
+		$site_id = self::get_site_url_blog_id();
 
 		/**
 		 * Whether to return the unfiltered site URL.

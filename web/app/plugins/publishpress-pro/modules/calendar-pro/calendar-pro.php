@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package PublishPress
  * @author  PublishPress
@@ -28,6 +29,8 @@
  * along with PublishPress.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+require_once dirname(__DIR__) . '/includes/class-update-post-authorization.php';
+
 if (!class_exists('PP_Calendar_Pro')) {
     /**
      * class PP_Calendar_Pro
@@ -35,8 +38,9 @@ if (!class_exists('PP_Calendar_Pro')) {
     #[\AllowDynamicProperties]
     class PP_Calendar_Pro extends PP_Module
     {
+        use PP_Pro_Update_Post_Guard;
 
-        const SETTINGS_SLUG = 'pp-calendar-pro-settings';
+        public const SETTINGS_SLUG = 'pp-calendar-pro-settings';
 
         public $module_name = 'calendar_pro';
 
@@ -69,7 +73,7 @@ if (!class_exists('PP_Calendar_Pro')) {
             // Apply a filter to the default options
             $args['default_options'] = apply_filters(
                 'pp_calendar_pro_default_options',
-                $args['default_options']
+                $args['default_options'],
             );
 
             $this->module = PublishPress()->register_module($this->module_name, $args);
@@ -93,53 +97,54 @@ if (!class_exists('PP_Calendar_Pro')) {
          *
          * @since 0.7
          */
-        public function install()
-        {
-        }
+        public function install() {}
 
         /**
          * Upgrade our data in case we need to
          *
          * @since 0.7
          */
-        public function upgrade($previous_version)
-        {
-        }
+        public function upgrade($previous_version) {}
 
         /**
          * Enqueue scripts and stylesheets for the admin pages.
          */
         public function enqueueAdminScripts()
         {
-            if (isset($_GET['page']) && $_GET['page'] === 'pp-calendar') {
+            if (isset($_GET['page']) && $_GET['page'] === 'pp-calendar') { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page check to choose admin assets.
                 wp_enqueue_style(
                     'publishpress-calendar-pro',
                     PUBLISHPRESS_PRO_PLUGIN_URL . 'modules/calendar-pro/assets/css/calendar-pro.css',
                     [],
-                    PUBLISHPRESS_PRO_VERSION
+                    PUBLISHPRESS_PRO_VERSION,
                 );
 
                 add_thickbox();
             }
         }
 
-        public function updatePost() {
+        public function updatePost()
+        {
             global $publishpress;
-    
+
             $response['status']  = 'error';
             $response['content'] = esc_html__('An error occured', 'publishpress-pro');
 
-            if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field($_POST['nonce']), 'publishpress-calendar-get-data')) {
+            if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'publishpress-calendar-get-data')) {
                 $response['content'] = esc_html__('Error validating nonce. Please reload this page and try again.', 'publishpress-pro');
             } elseif (empty($_POST['post_id'])) {
                 $response['content'] = esc_html__('Invalid form request.', 'publishpress-pro');
             } else {
                 $post_id            = (int) $_POST['post_id'];
-                $post_title         = sanitize_text_field($_POST['post_title']);
-                $post_date          = sanitize_text_field($_POST['post_date']);
-                $post_author        = (is_array($_POST['post_author'])) ? array_map('sanitize_text_field', $_POST['post_author']) : sanitize_text_field($_POST['post_author']);
-                $post_status        = sanitize_text_field($_POST['post_status']);
-                $post_taxonomies    = map_deep($_POST['post_taxonomies'], 'sanitize_text_field');
+                $post_title         = isset($_POST['post_title']) ? sanitize_text_field(wp_unslash($_POST['post_title'])) : '';
+                $post_date          = isset($_POST['post_date']) ? sanitize_text_field(wp_unslash($_POST['post_date'])) : '';
+                $post_author        = isset($_POST['post_author']) ? map_deep(wp_unslash($_POST['post_author']), 'sanitize_text_field') : '';
+                $post_status        = isset($_POST['post_status']) ? sanitize_text_field(wp_unslash($_POST['post_status'])) : '';
+                $post_taxonomies    = PP_Pro_Update_Post_Authorization::normalize_taxonomies(
+                    (isset($_POST['post_taxonomies']) && is_array($_POST['post_taxonomies']))
+                        ? map_deep($_POST['post_taxonomies'], 'sanitize_text_field')
+                        : [],
+                );
 
                 $post_data          = get_post($post_id);
 
@@ -149,33 +154,31 @@ if (!class_exists('PP_Calendar_Pro')) {
                     $response['content'] = esc_html__('You do not have permission to edit this post.', 'publishpress-pro');
                 } else {
                     $post_type_object = get_post_type_object($post_data->post_type);
-                    if (empty($post_type_object->cap->edit_posts) || !current_user_can($post_type_object->cap->edit_posts)) {
+                    $can_edit_posts = $post_type_object
+                        && ! empty($post_type_object->cap->edit_posts)
+                        && current_user_can($post_type_object->cap->edit_posts);
+                    $update_auth = $can_edit_posts
+                        ? $this->pro_update_post_authorization($post_data, $post_status, $post_author, $post_taxonomies)
+                        : ['error' => null, 'author_id' => 0];
+
+                    if (! $can_edit_posts) {
                         $response['content'] = esc_html__('You do not have permission to edit this post.', 'publishpress-pro');
+                    } elseif ($update_auth['error'] !== null) {
+                        $response['content'] = esc_html($update_auth['error']);
                     } else {
                         // there seems to be a bug with the date time picker
                         $post_date = str_replace('H:i:s ', '', $post_date);
-                        $post_date = date('Y-m-d H:i:s', strtotime($post_date));
-
-                        if (! is_array($post_author)) {
-                            $post_author = [$post_author];
-                        }
-
-                        $real_author = false;
-                        foreach ($post_author as $author_id) {
-                            if ($author_id > 0) {
-                                $real_author = $author_id;
-                            }
-                        }
+                        $post_date = gmdate('Y-m-d H:i:s', strtotime($post_date));
 
                         $post_args = [
                             'ID'          => $post_id,
                             'post_status' => $post_status,
-                            'post_title'  => $post_title,
+                            'post_title'  => wp_slash($post_title),
                             'post_date'  => $post_date,
-                            'post_date_gmt'  => get_gmt_from_date($post_date)
+                            'post_date_gmt'  => get_gmt_from_date($post_date),
                         ];
-                        if ($real_author) {
-                            $post_args['post_author'] = $real_author;
+                        if (! empty($update_auth['author_id'])) {
+                            $post_args['post_author'] = (int) $update_auth['author_id'];
                         }
                         // update post
                         wp_update_post($post_args);
@@ -207,10 +210,10 @@ if (!class_exists('PP_Calendar_Pro')) {
                         $post_author = get_userdata($post_data->post_author);
                         $author_name = is_object($post_author) ? $post_author->display_name : '';
                         $author_name = apply_filters('the_author', $author_name);
-        
+
                         $author_name = apply_filters('publishpress_content_overview_author_column', $author_name, $post_data);
-                        
-                        $response['author_markup']  = $this->get_author_markup($post_data,true);
+
+                        $response['author_markup']  = $this->get_author_markup($post_data, true);
                         $response['author_name']    = $author_name;
                         $response['date_markup']    = $this->get_date_markup($post_data);
                         $response['taxonomy_terms'] = $taxonomy_terms;
@@ -219,21 +222,22 @@ if (!class_exists('PP_Calendar_Pro')) {
                         $response['content'] = esc_html__('Changes saved!', 'publishpress-pro');
                     }
                 }
-    
+
             }
-            
+
             wp_send_json($response);
         }
 
         /**
          * Filter Content Calendar data to include pro datas
-         * 
+         *
          * @param array $datas
-         * 
+         *
          * @return array $datas
          */
-        public function filterContentBoardData($datas) {
-            
+        public function filterContentBoardData($datas)
+        {
+
             // add checklists
             if (defined('PPCH_VERSION')) {
                 $CheckListlegacyPlugin  = PublishPress\Checklists\Core\Factory::getLegacyPlugin();
@@ -242,9 +246,9 @@ if (!class_exists('PP_Calendar_Pro')) {
                 foreach ($postTypeSlugs as $postTypeSlug) {
                     $ppch_args = [
                         'post_type' => $postTypeSlug,
-                        'posts_per_page' => 1
+                        'posts_per_page' => 1,
                     ];
-                
+
                     $ppch_posts = get_posts($ppch_args);
                     if (!empty($ppch_posts)) {
                         $post_requirements = apply_filters('publishpress_checklists_requirement_list', [], $ppch_posts[0]);
@@ -253,14 +257,14 @@ if (!class_exists('PP_Calendar_Pro')) {
                         }
                     }
                 }
-                
+
                 $checklists_items = [];
                 if (!empty($ppch_requirements)) {
                     foreach ($ppch_requirements as $ppch_requirement_key => $ppch_requirement_option) {
                         $checklists_items['ppch_co_checklist_' . $ppch_requirement_key] = $ppch_requirement_option['label'];
                     }
                 }
-            
+
                 $datas['checklists'] = $checklists_items;
             }
 
@@ -280,30 +284,31 @@ if (!class_exists('PP_Calendar_Pro')) {
                     $prefix . '_yoast_wpseo_opengraph-image' => esc_html__('Facebook Image', 'publishpress-pro'),
                     $prefix . '_yoast_wpseo_twitter-title' => esc_html__('Twitter Title', 'publishpress-pro'),
                     $prefix . '_yoast_wpseo_twitter-description' => esc_html__('Twitter Description', 'publishpress-pro'),
-                    $prefix . '_yoast_wpseo_twitter-image' => esc_html__('Twitter Image', 'publishpress-pro')
+                    $prefix . '_yoast_wpseo_twitter-image' => esc_html__('Twitter Image', 'publishpress-pro'),
                 ];
             }
-            
+
             return $datas;
         }
 
 
         /**
          * Filter Content Calendar filter form
-         * 
+         *
          * @param array $filters
          * @param array $content_calendar_datas
-         * 
+         *
          * @return array $filters
          */
-        public function filterContentBoardFilterForm($filters, $content_calendar_datas) {
+        public function filterContentBoardFilterForm($filters, $content_calendar_datas)
+        {
 
             // checklists filter
             if (isset($content_calendar_datas['checklists'])) {
                 $filters['checklists'] = [
                     'title'     => esc_html__('PublishPress Checklists', 'publishpress-pro'),
                     'message'   => esc_html__('You do not have any checklists requirement enabled.', 'publishpress-pro'),
-                    'filters'   => $content_calendar_datas['checklists']
+                    'filters'   => $content_calendar_datas['checklists'],
                 ];
             }
 
@@ -314,7 +319,7 @@ if (!class_exists('PP_Calendar_Pro')) {
                     'filters'   => [
                         'ppch_co_yoast_seo__yoast_wpseo_linkdex' => esc_html__('SEO Scores', 'publishpress-pro'),
                         'ppch_co_yoast_seo__yoast_wpseo_content_score' => esc_html__('Readability', 'publishpress-pro'),
-                    ]
+                    ],
                 ];
             }
 

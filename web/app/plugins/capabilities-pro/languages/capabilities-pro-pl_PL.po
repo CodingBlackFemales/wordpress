@@ -12,10 +12,11 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-19T15:36:12+00:00\n"
-"PO-Revision-Date: 2026-10-14 11:02+0000\n"
+"PO-Revision-Date: 2026-11-27 08:52+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: capabilities-pro\n"
-"|| n%100>=20) ? 1 : 2;\n"
+"&& (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
+"|| n%100>=20) ? 1: 2;\n"
 "Language: pl_PL\n"
 "&& (n % 100 < 10 || n % 100 >= 20) ? 1: 2);\n"
 "(n%100<10 || n%100>=20) ? 1: 2);\n"
@@ -390,7 +391,7 @@ msgstr "Zapisz edycję"
 #: includes-pro/features/admin-features-block-url.php:358
 #: includes-pro/features/admin-features-css-hide.php:278
 #: includes-pro/features/admin-features-css-hide.php:377
-#: includes-pro/features/admin-menus/admin-menus-pro.php:26
+#: includes-pro/features/admin-menus/admin-menus-pro.php:31
 #: includes-pro/features/config/custom-config.php:179
 #: includes-pro/features/config/custom-config.php:248
 msgid "An error occured!"
@@ -561,15 +562,15 @@ msgstr "URL docelowy"
 msgid "URL wildcard"
 msgstr "URL z użyciem znaków wieloznacznych"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:31
+#: includes-pro/features/admin-menus/admin-menus-pro.php:36
 msgid "Security check failed"
 msgstr "Sprawdzenie bezpieczeństwa nie powiodło się"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:33
+#: includes-pro/features/admin-menus/admin-menus-pro.php:38
 msgid "Permission denied"
 msgstr "Odmowa dostępu"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:76
+#: includes-pro/features/admin-menus/admin-menus-pro.php:81
 msgid "New menu added successfully. Reloading page..."
 msgstr "Nowe menu dodane pomyślnie. Przeładowywanie strony..."
 
@@ -812,14 +813,9 @@ msgstr[2] ""
 "For updates and priority support, <a href=\"%s\">please renew</a>."
 msgstr[0] ""
 "Twój klucz licencyjny PublishPress wygaśnie za %d dzień. Aby uzyskać "
-"aktualizacje i priorytetowe wsparcie, <a href=\\\"%s\\\">proszę odnowić</a>."
+"aktualizacje i priorytetowe wsparcie, <a href=\"%s\">proszę odnowić</a>."
 msgstr[1] ""
-"Twój klucz licencyjny PublishPress (dla aktualizacji wtyczki) wygaśnie za "
-"%d dni. Aby uzyskać aktualizacje i priorytetowe wsparcie, <a "
-"href=\\\"%s\\\">proszę odnowić</a>."
 msgstr[2] ""
-"Your PublishPress license key (for plugin updates) will expire in %d days. "
-"For updates and priority support, <a href=\"%s\">please renew</a>."
 
 #: includes-pro/settings-ui.php:331
 msgid "Key Expired"

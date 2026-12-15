@@ -5,9 +5,11 @@
     const prefix = 'revisionary-builder-compare';
     const SELECT = 'visual-post-compare:builder-select';
     let selectedDetails = null;
-    const sharedContentAttributes = new Set(['title', 'text', 'description_text', 'title_text', 'tab_title', 'tab_content']);
+    const sharedContentAttributes = new Set(['title', 'text', 'description', 'description_text', 'title_text', 'heading', 'caption', 'label', 'content', 'html', 'innerHTML', 'value', 'raw', 'rendered', 'body', 'tab_title', 'tab_content']);
+    const canvasContentPath = (path) => path.split('.').some((part) => /^(?:content|text|description|title|heading|caption|label|html|inner_?html|value|raw|rendered|body|tab_title|tab_content)$/i.test(part));
     const elementContentAttributes = {
         'text-editor': new Set(['editor']),
+        wp_widget_custom_html: new Set(['content']),
         alert: new Set(['alert_title', 'alert_description']),
         container: new Set(['content']),
         counter: new Set(['starting_number', 'ending_number']),
@@ -19,20 +21,25 @@
     const css = `
 html,body{margin:0;min-height:100%;}body{padding:18px 28px 18px 18px;box-sizing:border-box;}
 *,*:before,*:after{box-sizing:border-box;}[data-rvy-status]{position:relative;cursor:pointer;}
-[data-rvy-status="added"]{outline:3px solid #008a20;outline-offset:-3px;}
-[data-rvy-status="removed"]{outline:3px solid #cc1818;outline-offset:-3px;opacity:.4;}
-[data-rvy-status="modified"]{outline:3px solid #9a7000;outline-offset:-3px;}
+[data-rvy-status="added"]{outline:none;box-shadow:inset 0 0 0 3px #008a20;}
+[data-rvy-status="removed"]{outline:none;box-shadow:inset 0 0 0 3px #cc1818;opacity:.4;}
+[data-rvy-status="modified"]{padding:3px;outline:none;box-shadow:inset 0 0 0 3px #9a7000;}
+[data-rvy-status][data-rvy-nested-border]{outline:none;box-shadow:none;}
 ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointer;}del.rvy-text{background:#f8d5d5;color:inherit;cursor:pointer;}
 .rvy-image{position:relative;display:inline-block;max-width:100%;}.rvy-image img{max-width:100%;}
-.rvy-image .rvy-old-image{display:none;opacity:.4;}.rvy-image.rvy-show-old .rvy-old-image{display:block;}
-.rvy-image.rvy-show-old .rvy-new-image{display:none;}.rvy-image:after{content:'↶';position:absolute;right:4px;bottom:4px;background:#fff;border-radius:50%;color:#9a7000;padding:2px 6px;}
+/* Keep the current image in flow: swapping differently sized images must not
+   resize the hover target or move neighboring content under the pointer. */
+.rvy-image .rvy-old-image{display:none!important;opacity:.4;pointer-events:none!important;}
+.rvy-image.rvy-show-old .rvy-old-image{position:absolute!important;inset:0!important;display:block!important;box-sizing:border-box!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;object-fit:contain!important;transform:none!important;}
+.rvy-image.rvy-show-old .rvy-new-image{opacity:0!important;}.rvy-image:after{content:'↶';position:absolute;right:4px;bottom:4px;background:#fff;border-radius:50%;color:#9a7000;padding:2px 6px;}
 #rvy-builder-tooltip{position:fixed;z-index:2147483647;background:#000c0c;color:#fff;padding:16px;min-width:200px;max-width:min(340px,calc(100vw - 24px));border:1px solid #d5d5d5;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,.1),0 0 56px rgba(0,0,0,.08);font:normal 13px/1.5 sans-serif;text-align:center;white-space:pre-line;}
 #rvy-builder-tooltip:after{content:"";position:absolute;top:100%;left:var(--rvy-tooltip-arrow,50%);width:12px;height:12px;background:#000c0c;transform:translate(-50%,-50%) rotate(45deg);border-right:1px solid #d5d5d5;border-bottom:1px solid #d5d5d5;}
 #rvy-builder-tooltip[data-placement="bottom"]:after{top:0;transform:translate(-50%,-50%) rotate(225deg);}
 #rvy-builder-markers{position:fixed;top:0;bottom:0;right:0;width:15px;z-index:2147483646;background:#f0f0f0;}
 #rvy-builder-markers button{position:absolute;left:2px;width:11px;min-height:5px;border:0;padding:0;cursor:pointer;}
 .rvy-no-changes{background:beige;padding:6px 10px;font:14px sans-serif;}
-.elementor-tab-content,.fl-accordion-content,.et_pb_toggle_content{display:block!important;}
+
+
 `;
 
     function canonical(value) {
@@ -52,7 +59,7 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
             if (canonical(a) === canonical(b)) return;
             const aObject = a && typeof a === 'object';
             const bObject = b && typeof b === 'object';
-            if ((aObject || bObject) && (!path || Array.isArray(a) || Array.isArray(b) || containsContentAttribute(a) || containsContentAttribute(b))) {
+            if (aObject || bObject) {
                 const aKeys = aObject ? Object.keys(a) : [];
                 const bKeys = bObject ? Object.keys(b) : [];
                 [...new Set([...aKeys, ...bKeys])].forEach((key) => walk(a?.[key], b?.[key], path ? path + '.' + key : key));
@@ -156,6 +163,7 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
     function decorateText(current, previous) {
         const currentTexts = textNodes(current);
         const previousTexts = textNodes(previous);
+        let marked = false;
         // Preserve native inline markup. Align equal text first, then pair only
         // remaining adjacent text leaves; unmatched leaves are explicit changes.
         const used = new Set();
@@ -178,6 +186,7 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
                     const mark = node.ownerDocument.createElement(part.type === 'added' ? 'ins' : 'del');
                     mark.className = 'rvy-text';
                     mark.textContent = part.value;
+                    marked = true;
                     fragment.appendChild(mark);
                 }
             });
@@ -192,7 +201,9 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
             const anchor = following >= 0 ? currentTexts.find((text) => text.textContent === previousTexts[index + 1 + following].textContent && current.contains(text)) : null;
             if (anchor) anchor.parentNode.insertBefore(mark, anchor);
             else current.appendChild(mark);
+            marked = true;
         });
+        return marked;
     }
 
     function decorateImages(current, previous) {
@@ -287,7 +298,20 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
         };
         const attributeRows = (currentValues, previousValues, type = '') => attributes(currentValues, previousValues, type).filter((row) => !(now.ignoredAttributes || old.ignoredAttributes || []).includes(row.label));
         const normalizeVisibleText = (value) => {
-            if (value === undefined || value === null || typeof value === 'object') return '';
+            if (value === undefined || value === null) return '';
+            if (Array.isArray(value)) return value.map(normalizeVisibleText).filter(Boolean).join(' ');
+            if (typeof value === 'object') {
+                const contentKeys = /^(?:content|text|description|title|heading|caption|label|html|inner_?html|value|raw|rendered|body|tab_title|tab_content)$/i;
+                return [...new Set(Object.entries(value).filter(([key]) => contentKeys.test(key)).map(([, nested]) => normalizeVisibleText(nested)).filter(Boolean))].join(' ');
+            }
+            if (typeof value !== 'string') return '';
+            const trimmed = value.trim();
+            if (/^[\[{]/.test(trimmed)) {
+                try {
+                    const parsed = JSON.parse(trimmed);
+                    if (parsed && typeof parsed === 'object') return normalizeVisibleText(parsed);
+                } catch (error) { /* Treat non-JSON content as rendered HTML/text below. */ }
+            }
             const holder = doc.createElement('div');
             holder.innerHTML = String(value);
             const walker = doc.createTreeWalker(holder, 4);
@@ -319,15 +343,26 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
                     return false;
                 }
                 const key = row.label.split('.').pop();
-                const contentField = sharedContentAttributes.has(key) || (elementContentAttributes[details.type] || new Set()).has(key);
-                if (!contentField) return true;
+                if (details.type === 'wp_widget_custom_html' && key === 'content') {
+                    // Keep one source row, including markup-only changes; do
+                    // not append a second rendered-text Content row below.
+                    duplicateContent = true;
+                    row.label = __('Content', 'revisionary-pro');
+                    return true;
+                }
                 const currentText = normalizeVisibleText(row.current);
                 const previousText = normalizeVisibleText(row.previous);
                 const duplicatesCanvas = (!currentText || matchesCanvasText(row.current, currentNode))
                     && (!previousText || matchesCanvasText(row.previous, previousNode))
                     && (currentText || previousText);
-                if (duplicatesCanvas) duplicateContent = true;
-                return !duplicatesCanvas;
+                // Block plugins do not share attribute names for block text.
+                // Suppress any attribute whose value is already rendered on
+                // the comparison canvas, including nested rich-text payloads.
+                if (duplicatesCanvas) {
+                    duplicateContent = true;
+                    return false;
+                }
+                return true;
             });
             return { rows: filtered, duplicateContent };
         };
@@ -392,7 +427,11 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
             // Container text and images are rendered by its child content.
             // Keep the detailed inline/image markers, but don't outline the
             // aggregate parent for changes already represented below it.
-            if (changedText && !isContainer && !(now.ignoredAttributes || []).includes('Content') && !duplicateContent) {
+            const markedText = changedText && !isContainer && decorateText(node, prior);
+            if (markedText && typedDetails.type === 'text-editor') {
+                rows = rows.filter((row) => row.label !== 'editor');
+            }
+            if (changedText && !markedText && !isContainer && !(now.ignoredAttributes || []).includes('Content') && !duplicateContent) {
                 rows.push({ label: __('Content', 'revisionary-pro'), previous: ownText(prior), current: ownText(node), canvasContent: true });
             }
             const imageValues = (element) => ownNodes(element, 'img').map((image) => ['src', 'srcset', 'alt', 'title', 'width', 'height'].map((key) => image.getAttribute(key)));
@@ -419,7 +458,7 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
                 return;
             }
             mark(node, 'modified', info(now, id), rows);
-            decorateText(node, prior);
+            if (!changedText || isContainer) decorateText(node, prior);
             decorateImages(node, prior);
 
         });
@@ -456,6 +495,13 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
             const rows = attributeRows({}, details.attributes, typedDetails.type);
             mark(removed, 'removed', details, suppressDuplicateContentRows(rows, typedDetails, doc.createElement('div'), removed).rows);
         });
+        // Keep change metadata and selection for aggregate containers, but
+        // outline only the nearest changed container in a nested branch.
+        changes.forEach(({ node }) => {
+            if (node.hasAttribute('data-rvy-status') && node.querySelector('[data-rvy-status]')) {
+                node.setAttribute('data-rvy-nested-border', 'suppressed');
+            }
+        });
         return { root, changes, current };
     }
 
@@ -463,17 +509,17 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
         const lines = [captions[change.status] + ' ' + change.label];
         const count = (selector) => change.node.querySelectorAll(selector).length;
         if ('modified' !== change.status) {
-            if (change.node.textContent.trim()) lines.push('• ' + (change.status === 'added' ? __('Add text', 'revisionary') : __('Remove text', 'revisionary')));
+            if (change.node.textContent.trim()) lines.push('• ' + (change.status === 'added' ? __('Add text', 'revisionary-pro') : __('Remove text', 'revisionary-pro')));
             const images = count('img') + (change.node.matches('img') ? 1 : 0);
-            if (images) lines.push('• ' + (change.status === 'added' ? __('Add image', 'revisionary') : __('Remove image', 'revisionary')) + ': ' + images);
+            if (images) lines.push('• ' + (change.status === 'added' ? __('Add image', 'revisionary-pro') : __('Remove image', 'revisionary-pro')) + ': ' + images);
             return lines.join('\n');
         }
         [
-            ['ins.rvy-text', __('Add text', 'revisionary')],
-            ['del.rvy-text', __('Remove text', 'revisionary')],
-            ['[data-rvy-image-change="added"]', __('Add image', 'revisionary')],
-            ['[data-rvy-image-change="removed"]', __('Remove image', 'revisionary')],
-            ['[data-rvy-image-change="modified"]', __('Modify image', 'revisionary')],
+            ['ins.rvy-text', __('Add text', 'revisionary-pro')],
+            ['del.rvy-text', __('Remove text', 'revisionary-pro')],
+            ['[data-rvy-image-change="added"]', __('Add image', 'revisionary-pro')],
+            ['[data-rvy-image-change="removed"]', __('Remove image', 'revisionary-pro')],
+            ['[data-rvy-image-change="modified"]', __('Modify image', 'revisionary-pro')],
         ].forEach(([selector, label]) => {
             const total = count(selector) + (change.node.matches(selector) ? 1 : 0);
             if (total) lines.push('• ' + label + ': ' + total);
@@ -532,6 +578,8 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
                 if (!active) return;
                 if (!iframe.contentDocument || !iframe.contentDocument.body) { setPreviewError(__('The frontend builder preview could not be accessed.', 'revisionary-pro')); return; }
             const doc = iframe.contentDocument;
+            // Retain the window: detaching the iframe can clear doc.defaultView before effect cleanup.
+            const previewWindow = doc.defaultView;
             const shell = now.frontendUrl && doc.getElementById('rvy-builder-preview-root');
             if (now.frontendUrl && (!shell || shell.getAttribute('data-rvy-snapshot') !== String(context.displayedPost.id))) {
                 setPreviewError(__('The frontend builder preview could not be loaded. Reload the comparison to retry.', 'revisionary-pro'));
@@ -547,7 +595,7 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
             [...new Set([...(old?.styles || []), ...(now.styles || [])])].forEach((url) => {
                 const link = doc.createElement('link'); link.rel = 'stylesheet'; link.href = url; doc.head.appendChild(link);
             });
-            const style = doc.createElement('style'); style.textContent = (old?.inline_styles || '') + '\n' + (old?.css || '') + '\n' + (now.inline_styles || '') + '\n' + now.css + '\n' + css; doc.head.appendChild(style);
+            const style = doc.createElement('style'); style.textContent = (old?.inline_styles || '') + '\n' + (old?.css || '') + '\n' + (now.inline_styles || '') + '\n' + now.css + '\n' + css + (now.javascript ? '' : '\n.elementor-tab-content,.fl-accordion-content,.et_pb_toggle_content{display:block!important;}'); doc.head.appendChild(style);
             if (!now.frontendUrl) doc.body.className = now.body_class || '';
             const pageScripts = now.javascript ? Array.from(doc.querySelectorAll('script[data-rvy-script]')).filter((script) => !script.rvyActivated) : [];
             if (now.javascript && now.scripts) {
@@ -561,6 +609,13 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
                 while (branch.parentElement && branch !== doc.body) {
                     const parent = branch.parentElement;
                     Array.from(parent.children).forEach((sibling) => { if (sibling !== branch) sibling.remove(); });
+                    // Theme page headers are removed above. Their surrounding
+                    // groups must not leave page-header spacing in the canvas.
+                    // Keep horizontal padding and width constraints for blocks.
+                    if (builder.name === 'gutenberg' && parent !== doc.body) {
+                        parent.style.setProperty('margin-block-start', '0', 'important');
+                        parent.style.setProperty('padding-block-start', '0', 'important');
+                    }
                     branch = parent;
                 }
             }
@@ -571,13 +626,13 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
             if (shell) shell.replaceChildren(result.root);
             else doc.body.appendChild(result.root);
             if (showChanges && !result.changes.length) {
-                const notice = doc.createElement('p'); notice.className = 'rvy-no-changes'; notice.textContent = __('No changes detected.', 'revisionary'); doc.body.prepend(notice);
+                const notice = doc.createElement('p'); notice.className = 'rvy-no-changes'; notice.textContent = __('No changes detected.', 'revisionary-pro'); doc.body.prepend(notice);
             }
             const tooltip = doc.createElement('div'); tooltip.id = 'rvy-builder-tooltip'; tooltip.hidden = true; doc.body.appendChild(tooltip);
             let locked = false;
             let activeTooltipChange = null;
             let activeTooltipLocked = false;
-            const captions = { added: __('Add', 'revisionary'), removed: __('Remove', 'revisionary'), modified: __('Modify', 'revisionary') };
+            const captions = { added: __('Add', 'revisionary-pro'), removed: __('Remove', 'revisionary-pro'), modified: __('Modify', 'revisionary-pro') };
             const caption = (change) => captions[change.status] + ' ' + change.label;
             const show = (change, lock) => {
                 if (!change) return;
@@ -640,7 +695,7 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
             styleObserver.observe(doc.head, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['media'] });
             window.addEventListener('resize', updateMarkers);
             doc.addEventListener('scroll', repositionTooltip, true);
-            doc.defaultView.addEventListener('scroll', repositionTooltip, true);
+            previewWindow?.addEventListener('scroll', repositionTooltip, true);
             doc.addEventListener('load', updateMarkers, true);
             updateMarkers();
             doc.addEventListener('click', (event) => {
@@ -666,6 +721,26 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
                     const jquery = doc.defaultView?.jQuery;
                     if (!heldReady && typeof jquery?.holdReady === 'function') { jquery.holdReady(true); heldReady = jquery; }
                 };
+                // Avada's generated bundles and inline initialization require
+                // jQuery even when the extracted preview omitted its head script.
+                if (builder === 'avada' && !doc.defaultView?.jQuery) {
+                    const core = pageScripts.find((node) => /\/jquery(?:\.min)?\.js(?:[?#]|$)/.test(node.src || ''))
+                        || document.querySelector('script#jquery-core-js');
+                    if (core?.src) {
+                        const dependency = doc.createElement('script');
+                        dependency.src = core.src;
+                        dependency.async = false;
+                        const loaded = await new Promise((resolve) => {
+                            dependency.onload = () => resolve(!!doc.defaultView?.jQuery);
+                            dependency.onerror = () => resolve(false);
+                            doc.body.appendChild(dependency);
+                        });
+                        if (!loaded) return;
+                        const index = pageScripts.indexOf(core);
+                        if (index !== -1) pageScripts.splice(index, 1);
+                    }
+                    if (!doc.defaultView?.jQuery) return;
+                }
                 holdReady();
                 try {
                     let moduleIndex = 0;
@@ -712,7 +787,7 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
                 }
             };
             runScripts();
-            dispose = () => { observer.disconnect(); styleObserver.disconnect(); window.removeEventListener('resize', updateMarkers); doc.removeEventListener('scroll', repositionTooltip, true); doc.defaultView.removeEventListener('scroll', repositionTooltip, true); doc.removeEventListener('load', updateMarkers, true); };
+            dispose = () => { observer.disconnect(); styleObserver.disconnect(); window.removeEventListener('resize', updateMarkers); doc.removeEventListener('scroll', repositionTooltip, true); previewWindow?.removeEventListener('scroll', repositionTooltip, true); doc.removeEventListener('load', updateMarkers, true); };
             };
             if (now.frontendUrl) {
                 iframe.addEventListener('load', initialize);
@@ -740,12 +815,19 @@ ins.rvy-text{background:#c5efcb;color:inherit;text-decoration:none;cursor:pointe
             return () => window.removeEventListener(SELECT, handler);
         }, [comparison.revision.id]);
         if (!selected) return el('p', null, __('Select a builder change to view its attributes.', 'revisionary-pro'));
-        if (selected.status === 'unchanged') return el('div', { className: 'visual-post-compare-revision__block-details' }, el('strong', null, selected.label), el('h2', { className: 'visual-post-compare-revision__no-attribute-changes' }, __('No attribute changes', 'revisionary')));
+        if (selected.status === 'unchanged') return el('div', { className: 'visual-post-compare-revision__block-details' }, el('strong', null, selected.label), el('h2', { className: 'visual-post-compare-revision__no-attribute-changes' }, __('No attribute changes', 'revisionary-pro')));
         return el('div', { className: 'visual-post-compare-revision__block-details' },
             el('strong', null, selected.label),
-            selected.status === 'modified' && selected.caption ? el('div', { className: 'visual-post-compare-revision__block-details-caption' }, selected.caption) : null,
+            selected.status === 'modified' && selected.caption ? (() => {
+                const lines = selected.caption.split(/\r?\n/).map((line) => line.trim().replace(/^•\s*/, '')).filter(Boolean);
+                return el('div', {
+                    id: 'visual-post-compare-revision__block-details-caption',
+                    className: 'visual-post-compare-revision__block-details-caption',
+                }, el('div', { className: 'visual-post-compare-revision__block-details-caption-heading' }, lines[0]),
+                lines.length > 1 ? el('ul', null, ...lines.slice(1).map((line, index) => el('li', { key: index }, line))) : null);
+            })() : null,
             selected.attributes.length ? el('div', { className: 'visual-post-compare-revision__changed-attributes' },
-                el('h2', null, selected.status === 'modified' ? __('Changed attributes', 'revisionary') : __('Attributes', 'revisionary')),
+                el('h2', null, selected.status === 'modified' ? __('Changed attributes', 'revisionary-pro') : __('Attributes', 'revisionary-pro')),
                 ...selected.attributes.map((row, index) => window.RevisionaryCompareAttributes.renderRow(row.label, row.current, row.previous, selected.status === 'unchanged', index)).filter(Boolean)
             ) : null);
     }

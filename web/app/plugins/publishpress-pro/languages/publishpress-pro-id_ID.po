@@ -12,23 +12,23 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-10T09:46:29+00:00\n"
-"PO-Revision-Date: 2026-10-02 19:10+0000\n"
+"PO-Revision-Date: 2026-12-10 22:40+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: publishpress-pro\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "Language: id-ID\n"
 
-#: publishpress-pro.php, fuzzy
+#: publishpress-pro.php:4
 #. Plugin Name of the plugin
 msgid "PublishPress Planner Pro"
 msgstr "PublishPress Planner Pro"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:5
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:6
 #. Description of the plugin
 msgid ""
 "PublishPress Planner helps you plan and publish content inside WordPress. "
@@ -38,21 +38,21 @@ msgstr ""
 "dalam WordPress. Fitur termasuk kalender konten, papan kanban, dan "
 "pemberitahuan."
 
-#: publishpress-pro.php
+#: publishpress-pro.php:8
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:9
 #. Author URI of the plugin
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
 
-#: checkup.php:42
+#: checkup.php:41
 msgid "Warning"
 msgstr "Peringatan"
 
-#: checkup.php:56
+#: checkup.php:52
 msgid ""
 "Please, deactivate and remove PublishPress Slack before using PublishPress "
 "Pro."
@@ -60,7 +60,7 @@ msgstr ""
 "Silakan, nonaktifkan dan hapus PublishPress Slack sebelum menggunakan "
 "PublishPress Pro."
 
-#: checkup.php:64
+#: checkup.php:60
 msgid ""
 "Please, deactivate and remove PublishPress Reminders before using "
 "PublishPress Pro."
@@ -68,7 +68,7 @@ msgstr ""
 "Silakan, nonaktifkan dan hapus PublishPress Reminders sebelum menggunakan "
 "PublishPress Pro."
 
-#: checkup.php:77
+#: checkup.php:73
 msgid ""
 "It seems like you have multiple PublishPress Pro running. Please, "
 "deactivate and remove one of them."
@@ -76,190 +76,219 @@ msgstr ""
 "Sepertinya Anda memiliki beberapa PublishPress Pro yang berjalan. Silakan, "
 "nonaktifkan dan hapus salah satunya."
 
-#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:27
-#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:82
+#: core/Mcp/Extension.php:23
+msgid "Test the configured Planner Slack connection"
+msgstr "Uji koneksi Slack Planner yang dikonfigurasi"
+
+#: core/Mcp/Extension.php:24
+msgid ""
+"Send the native synthetic test message to Planner's configured Slack "
+"destination. No arbitrary destination or message is accepted. Requires "
+"active Slack and manage_options. dry_run checks configuration without "
+"sending."
+msgstr ""
+"Kirim pesan uji sintetis bawaan ke tujuan Slack yang dikonfigurasi untuk "
+"Planner. Tujuan atau pesan sembarang tidak diterima. Memerlukan Slack aktif "
+"dan manage_options. dry_run memeriksa konfigurasi tanpa mengirim."
+
+#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:28
+#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:83
 msgid "Network Administrator"
 msgstr "Administrator Jaringan"
 
-#: modules/calendar-pro/calendar-pro.php:56
+#: modules/calendar-pro/calendar-pro.php:60
 msgid "Content Calendar Pro"
 msgstr "Kalender Konten Pro"
 
-#: modules/calendar-pro/calendar-pro.php:130
-#: modules/content-board-pro/content-board-pro.php:139
-#: modules/content-overview-pro/content-overview-pro.php:139
+#: modules/calendar-pro/calendar-pro.php:131
+#: modules/content-board-pro/content-board-pro.php:141
+#: modules/content-overview-pro/content-overview-pro.php:141
 msgid "An error occured"
 msgstr "Terjadi kesalahan"
 
-#: modules/calendar-pro/calendar-pro.php:133
-#: modules/content-board-pro/content-board-pro.php:143
-#: modules/content-overview-pro/content-overview-pro.php:143
+#: modules/calendar-pro/calendar-pro.php:134
+#: modules/content-board-pro/content-board-pro.php:145
+#: modules/content-overview-pro/content-overview-pro.php:145
 msgid "Error validating nonce. Please reload this page and try again."
 msgstr "Kesalahan memvalidasi nonce. Silakan muat ulang halaman ini dan coba lagi."
 
-#: modules/calendar-pro/calendar-pro.php:135
-#: modules/content-board-pro/content-board-pro.php:145
-#: modules/content-overview-pro/content-overview-pro.php:145
+#: modules/calendar-pro/calendar-pro.php:136
+#: modules/content-board-pro/content-board-pro.php:147
+#: modules/content-overview-pro/content-overview-pro.php:147
 msgid "Invalid form request."
 msgstr "Permintaan formulir tidak valid."
 
-#: modules/calendar-pro/calendar-pro.php:147
-#: modules/content-board-pro/content-board-pro.php:157
-#: modules/content-overview-pro/content-overview-pro.php:157
+#: modules/calendar-pro/calendar-pro.php:152
+#: modules/content-board-pro/content-board-pro.php:163
+#: modules/content-overview-pro/content-overview-pro.php:163
 msgid "Error fetching post data."
 msgstr "Kesalahan mengambil data pos."
 
-#: modules/calendar-pro/calendar-pro.php:149
-#: modules/calendar-pro/calendar-pro.php:153
-#: modules/content-board-pro/content-board-pro.php:159
-#: modules/content-board-pro/content-board-pro.php:163
-#: modules/content-overview-pro/content-overview-pro.php:159
-#: modules/content-overview-pro/content-overview-pro.php:163
+#: modules/calendar-pro/calendar-pro.php:154
+#: modules/calendar-pro/calendar-pro.php:165
+#: modules/content-board-pro/content-board-pro.php:165
+#: modules/content-board-pro/content-board-pro.php:176
+#: modules/content-overview-pro/content-overview-pro.php:165
+#: modules/content-overview-pro/content-overview-pro.php:176
 msgid "You do not have permission to edit this post."
 msgstr "Anda tidak memiliki izin untuk mengedit pos ini."
 
-#: modules/calendar-pro/calendar-pro.php:219
-#: modules/content-board-pro/content-board-pro.php:227
-#: modules/content-overview-pro/content-overview-pro.php:228
+#: modules/calendar-pro/calendar-pro.php:222
+#: modules/content-board-pro/content-board-pro.php:231
+#: modules/content-overview-pro/content-overview-pro.php:232
 msgid "Changes saved!"
 msgstr "Perubahan disimpan!"
 
-#: modules/calendar-pro/calendar-pro.php:271
-#: modules/content-board-pro/content-board-pro.php:279
-#: modules/content-overview-pro/content-overview-pro.php:280
+#: modules/calendar-pro/calendar-pro.php:275
+#: modules/content-board-pro/content-board-pro.php:284
+#: modules/content-overview-pro/content-overview-pro.php:285
 msgid "SEO score"
 msgstr "Skor SEO"
 
-#: modules/calendar-pro/calendar-pro.php:272
-#: modules/calendar-pro/calendar-pro.php:316
-#: modules/content-board-pro/content-board-pro.php:280
-#: modules/content-board-pro/content-board-pro.php:354
-#: modules/content-overview-pro/content-overview-pro.php:281
-#: modules/content-overview-pro/content-overview-pro.php:355
+#: modules/calendar-pro/calendar-pro.php:276
+#: modules/calendar-pro/calendar-pro.php:321
+#: modules/content-board-pro/content-board-pro.php:285
+#: modules/content-board-pro/content-board-pro.php:361
+#: modules/content-overview-pro/content-overview-pro.php:286
+#: modules/content-overview-pro/content-overview-pro.php:362
 msgid "Readability"
 msgstr "Keterbacaan"
 
-#: modules/calendar-pro/calendar-pro.php:273
-#: modules/content-board-pro/content-board-pro.php:281
-#: modules/content-overview-pro/content-overview-pro.php:282
+#: modules/calendar-pro/calendar-pro.php:277
+#: modules/content-board-pro/content-board-pro.php:286
+#: modules/content-overview-pro/content-overview-pro.php:287
 msgid "SEO Title"
 msgstr "Judul SEO"
 
-#: modules/calendar-pro/calendar-pro.php:274
-#: modules/content-board-pro/content-board-pro.php:282
-#: modules/content-overview-pro/content-overview-pro.php:283
+#: modules/calendar-pro/calendar-pro.php:278
+#: modules/content-board-pro/content-board-pro.php:287
+#: modules/content-overview-pro/content-overview-pro.php:288
 msgid "Meta Description"
 msgstr "Deskripsi Meta"
 
-#: modules/calendar-pro/calendar-pro.php:275
-#: modules/content-board-pro/content-board-pro.php:283
-#: modules/content-overview-pro/content-overview-pro.php:284
+#: modules/calendar-pro/calendar-pro.php:279
+#: modules/content-board-pro/content-board-pro.php:288
+#: modules/content-overview-pro/content-overview-pro.php:289
 msgid "Focus Keywords"
 msgstr "Kata Kunci Fokus"
 
-#: modules/calendar-pro/calendar-pro.php:276
-#: modules/content-board-pro/content-board-pro.php:284
-#: modules/content-overview-pro/content-overview-pro.php:285
+#: modules/calendar-pro/calendar-pro.php:280
+#: modules/content-board-pro/content-board-pro.php:289
+#: modules/content-overview-pro/content-overview-pro.php:290
 msgid "Outgoing internal links"
 msgstr "Tautan internal keluar"
 
-#: modules/calendar-pro/calendar-pro.php:277
-#: modules/content-board-pro/content-board-pro.php:285
-#: modules/content-overview-pro/content-overview-pro.php:286
+#: modules/calendar-pro/calendar-pro.php:281
+#: modules/content-board-pro/content-board-pro.php:290
+#: modules/content-overview-pro/content-overview-pro.php:291
 msgid "Received internal links"
 msgstr "Tautan internal diterima"
 
-#: modules/calendar-pro/calendar-pro.php:278
-#: modules/content-board-pro/content-board-pro.php:286
-#: modules/content-overview-pro/content-overview-pro.php:287
+#: modules/calendar-pro/calendar-pro.php:282
+#: modules/content-board-pro/content-board-pro.php:291
+#: modules/content-overview-pro/content-overview-pro.php:292
 msgid "Facebook Title"
 msgstr "Judul Facebook"
 
-#: modules/calendar-pro/calendar-pro.php:279
-#: modules/content-board-pro/content-board-pro.php:287
-#: modules/content-overview-pro/content-overview-pro.php:288
+#: modules/calendar-pro/calendar-pro.php:283
+#: modules/content-board-pro/content-board-pro.php:292
+#: modules/content-overview-pro/content-overview-pro.php:293
 msgid "Facebook Description"
 msgstr "Deskripsi Facebook"
 
-#: modules/calendar-pro/calendar-pro.php:280
-#: modules/content-board-pro/content-board-pro.php:288
-#: modules/content-overview-pro/content-overview-pro.php:289
+#: modules/calendar-pro/calendar-pro.php:284
+#: modules/content-board-pro/content-board-pro.php:293
+#: modules/content-overview-pro/content-overview-pro.php:294
 msgid "Facebook Image"
 msgstr "Gambar Facebook"
 
-#: modules/calendar-pro/calendar-pro.php:281
-#: modules/content-board-pro/content-board-pro.php:289
-#: modules/content-overview-pro/content-overview-pro.php:290
+#: modules/calendar-pro/calendar-pro.php:285
+#: modules/content-board-pro/content-board-pro.php:294
+#: modules/content-overview-pro/content-overview-pro.php:295
 msgid "Twitter Title"
 msgstr "Judul Twitter"
 
-#: modules/calendar-pro/calendar-pro.php:282
-#: modules/content-board-pro/content-board-pro.php:290
-#: modules/content-overview-pro/content-overview-pro.php:291
+#: modules/calendar-pro/calendar-pro.php:286
+#: modules/content-board-pro/content-board-pro.php:295
+#: modules/content-overview-pro/content-overview-pro.php:296
 msgid "Twitter Description"
 msgstr "Deskripsi Twitter"
 
-#: modules/calendar-pro/calendar-pro.php:283
-#: modules/content-board-pro/content-board-pro.php:291
-#: modules/content-overview-pro/content-overview-pro.php:292
+#: modules/calendar-pro/calendar-pro.php:287
+#: modules/content-board-pro/content-board-pro.php:296
+#: modules/content-overview-pro/content-overview-pro.php:297
 msgid "Twitter Image"
 msgstr "Gambar Twitter"
 
-#: modules/calendar-pro/calendar-pro.php:304
-#: modules/content-board-pro/content-board-pro.php:311
-#: modules/content-board-pro/content-board-pro.php:342
-#: modules/content-overview-pro/content-overview-pro.php:312
-#: modules/content-overview-pro/content-overview-pro.php:343
+#: modules/calendar-pro/calendar-pro.php:309
+#: modules/content-board-pro/content-board-pro.php:317
+#: modules/content-board-pro/content-board-pro.php:349
+#: modules/content-overview-pro/content-overview-pro.php:318
+#: modules/content-overview-pro/content-overview-pro.php:350
 msgid "PublishPress Checklists"
 msgstr "Daftar Periksa PublishPress"
 
-#: modules/calendar-pro/calendar-pro.php:305
-#: modules/content-board-pro/content-board-pro.php:312
-#: modules/content-board-pro/content-board-pro.php:343
-#: modules/content-overview-pro/content-overview-pro.php:313
-#: modules/content-overview-pro/content-overview-pro.php:344
+#: modules/calendar-pro/calendar-pro.php:310
+#: modules/content-board-pro/content-board-pro.php:318
+#: modules/content-board-pro/content-board-pro.php:350
+#: modules/content-overview-pro/content-overview-pro.php:319
+#: modules/content-overview-pro/content-overview-pro.php:351
 msgid "You do not have any checklists requirement enabled."
 msgstr "Anda tidak memiliki persyaratan daftar periksa yang diaktifkan."
 
-#: modules/calendar-pro/calendar-pro.php:313
-#: modules/content-board-pro/content-board-pro.php:320
-#: modules/content-board-pro/content-board-pro.php:351
-#: modules/content-overview-pro/content-overview-pro.php:321
-#: modules/content-overview-pro/content-overview-pro.php:352, fuzzy
+#: modules/calendar-pro/calendar-pro.php:318
+#: modules/content-board-pro/content-board-pro.php:326
+#: modules/content-board-pro/content-board-pro.php:358
+#: modules/content-overview-pro/content-overview-pro.php:327
+#: modules/content-overview-pro/content-overview-pro.php:359, fuzzy
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: modules/calendar-pro/calendar-pro.php:315
-#: modules/content-board-pro/content-board-pro.php:353
-#: modules/content-overview-pro/content-overview-pro.php:354
+#: modules/calendar-pro/calendar-pro.php:320
+#: modules/content-board-pro/content-board-pro.php:360
+#: modules/content-overview-pro/content-overview-pro.php:361
 msgid "SEO Scores"
 msgstr "Skor SEO"
 
-#: modules/content-board-pro/content-board-pro.php:55, fuzzy
+#: modules/content-board-pro/content-board-pro.php:60, fuzzy
 msgid "Content Board Pro"
 msgstr "Content Board Pro"
 
-#: modules/content-overview-pro/content-overview-pro.php:55
+#: modules/content-overview-pro/content-overview-pro.php:60
 msgid "Content Overview Pro"
 msgstr "Ikhtisar Konten Pro"
 
-#: modules/elementor/elementor.php:54
+#: modules/elementor/elementor.php:55
 msgid "Elementor Integration"
 msgstr "Integrasi Elementor"
+
+#: modules/includes/class-update-post-authorization.php:249
+msgid "You do not have permission to move post to selected post status."
+msgstr ""
+"Anda tidak memiliki izin untuk memindahkan postingan ke status postingan "
+"yang dipilih."
+
+#: modules/includes/class-update-post-authorization.php:250
+msgid "You do not have permission to change the author of this post."
+msgstr "Anda tidak memiliki izin untuk mengubah penulis postingan ini."
+
+#: modules/includes/class-update-post-authorization.php:251
+msgid "You do not have permission to assign these terms."
+msgstr "Anda tidak memiliki izin untuk menetapkan istilah ini."
 
 #: modules/notifynetworkadmin/notifynetworkadmin.php:58
 msgid "Notify Network Admin"
 msgstr "Beri tahu Admin Jaringan"
 
-#: modules/prosettings/prosettings.php:102
+#: modules/prosettings/prosettings.php:106
 msgid "License"
 msgstr "Lisensi"
 
-#: modules/prosettings/prosettings.php:185
+#: modules/prosettings/prosettings.php:175
 msgid "License key:"
 msgstr "Kunci lisensi:"
 
-#: modules/prosettings/prosettings.php:193
+#: modules/prosettings/prosettings.php:183
 msgid "Display PublishPress branding in the admin:"
 msgstr "Tampilkan merek PublishPress di admin:"
 
@@ -267,68 +296,68 @@ msgstr "Tampilkan merek PublishPress di admin:"
 msgid "After the content is published"
 msgstr "Setelah konten diterbitkan"
 
-#: modules/reminders/core/Workflow/Step/Event/BeforePublishing.php:30
+#: modules/reminders/core/Workflow/Step/Event/BeforePublishing.php:31
 msgid "Before the selected publish date"
 msgstr "Sebelum tanggal penerbitan yang dipilih"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:76
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:78
 msgid "Amount"
 msgstr "Jumlah"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:77
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:79
 msgid "Unit of time"
 msgstr "Satuan waktu"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:78
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:80
 msgid "Hours"
 msgstr "Jam"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:79
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:81
 msgid "Days"
 msgstr "Hari"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:80
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:82
 msgid "Weeks"
 msgstr "Minggu"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:81
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:83
 msgid "Months"
 msgstr "Bulan"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:82
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:84
 msgid "For content in this status"
 msgstr "Untuk konten dalam status ini"
 
-#: modules/reminders/reminders.php:54
+#: modules/reminders/reminders.php:55
 msgid "Reminders"
 msgstr "Pengingat"
 
-#: modules/reminders/reminders.php:197
+#: modules/reminders/reminders.php:200
 msgid "Interval to look for scheduled posts:"
 msgstr "Interval untuk mencari pos yang dijadwalkan:"
 
-#: modules/reminders/reminders.php:221
+#: modules/reminders/reminders.php:224
 msgid "Not scheduled"
 msgstr "Tidak terjadwal"
 
-#: modules/reminders/reminders.php:227
+#: modules/reminders/reminders.php:230
 msgid "now"
 msgstr "sekarang"
 
-#: modules/reminders/reminders.php:230
+#: modules/reminders/reminders.php:233
 #, php-format
 msgid "%s seconds"
 msgstr "%s detik"
 
-#: modules/reminders/reminders.php:241
+#: modules/reminders/reminders.php:244
 msgid "Never"
 msgstr "Tidak pernah"
 
-#: modules/reminders/reminders.php:249
+#: modules/reminders/reminders.php:251
 msgid "Next run"
 msgstr "Jalankan berikutnya"
 
-#: modules/reminders/reminders.php:251
+#: modules/reminders/reminders.php:253
 msgid ""
 "How often should we check for scheduled posts? This enables PublishPress to "
 "process notifications for scheduled content."
@@ -336,52 +365,52 @@ msgstr ""
 "Seberapa sering kita harus memeriksa pos yang dijadwalkan? Ini memungkinkan "
 "PublishPress untuk memproses pemberitahuan untuk konten yang dijadwalkan."
 
-#: modules/reminders/reminders.php:253
+#: modules/reminders/reminders.php:257
 msgid "Click here for more information."
 msgstr "Klik di sini untuk informasi lebih lanjut."
 
-#: modules/reminders/reminders.php:304
+#: modules/reminders/reminders.php:312
 msgid "Every 10 minutes"
 msgstr "Setiap 10 menit"
 
-#: modules/reminders/reminders.php:305
+#: modules/reminders/reminders.php:313
 msgid "Every 15 minutes"
 msgstr "Setiap 15 menit"
 
-#: modules/reminders/reminders.php:306
+#: modules/reminders/reminders.php:314
 msgid "Every 20 minutes"
 msgstr "Setiap 20 menit"
 
-#: modules/reminders/reminders.php:307
+#: modules/reminders/reminders.php:315
 msgid "Every 30 minutes"
 msgstr "Setiap 30 menit"
 
-#: modules/reminders/reminders.php:308
+#: modules/reminders/reminders.php:316
 msgid "Every 45 minutes"
 msgstr "Setiap 45 menit"
 
-#: modules/revision-integration/revision-integration.php:56
+#: modules/revision-integration/revision-integration.php:55
 msgid "PublishPress Revision Integration"
 msgstr "Integrasi PublishPress Revisi"
 
-#: modules/revision-integration/revision-integration.php:184
-#: modules/revision-integration/revision-integration.php:351
-#: modules/revision-integration/revision-integration.php:357
+#: modules/revision-integration/revision-integration.php:181
+#: modules/revision-integration/revision-integration.php:350
+#: modules/revision-integration/revision-integration.php:356
 #: modules/revision-integration/revision-integration.php:376
-#: modules/revision-integration/revision-integration.php:431
-#: modules/revision-integration/revision-integration.php:437
+#: modules/revision-integration/revision-integration.php:433
+#: modules/revision-integration/revision-integration.php:439
 msgid "Revision Status"
 msgstr "Status Revisi"
 
-#: modules/revision-integration/revision-integration.php:188
+#: modules/revision-integration/revision-integration.php:185
 msgid "All statuses"
 msgstr "Semua status"
 
-#: modules/revision-integration/revision-integration.php:276, fuzzy
+#: modules/revision-integration/revision-integration.php:274, fuzzy
 msgid "[Rev]"
 msgstr "[Rev]"
 
-#: modules/revision-integration/revision-integration.php:301
+#: modules/revision-integration/revision-integration.php:299
 msgid "Show Revisions"
 msgstr "Tampilkan Revisi"
 
@@ -390,11 +419,27 @@ msgstr "Tampilkan Revisi"
 msgid "Slack"
 msgstr "Slack"
 
-#: modules/slack/library/Workflow/Step/Channel/Slack.php:188
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:202
+msgid "You cannot change this notification preference."
+msgstr "Anda tidak dapat mengubah preferensi notifikasi ini."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:209
+msgid ""
+"Enter a Slack channel, a Slack user, an email address, or leave the field "
+"blank."
+msgstr ""
+"Masukkan kanal Slack, pengguna Slack, alamat email, atau biarkan kolom "
+"kosong."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:215
+msgid "Preference saving could not be confirmed."
+msgstr "Penyimpanan preferensi tidak dapat dikonfirmasi."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:245
 msgid "Slack channel:"
 msgstr "saluran Slack:"
 
-#: modules/slack/library/Workflow/Step/Channel/Slack.php:189
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:246
 msgid ""
 "Slack channel in which notification will be sent to. For example #general, "
 "@username, or user@email.com"
@@ -549,30 +594,39 @@ msgstr ""
 "Silakan, pergi ke PublishPress > Pengaturan > Slack dan sambungkan kembali "
 "ke Slack"
 
-#: modules/slack/slack.php:879
+#: modules/slack/slack.php:880
 msgid "Slack OAuth token not found on PublishPress. Please, reconnect to Slack"
 msgstr ""
 "Token OAuth Slack tidak ditemukan di PublishPress. Silakan, sambungkan "
 "kembali ke Slack"
 
-#: modules/slack/slack.php:955
-#: modules/slack/slack.php:1005
-#: modules/slack/slack.php:1025
+#: modules/slack/slack.php:908
+msgid "The Slack notification body is empty or invalid."
+msgstr "Isi notifikasi Slack kosong atau tidak valid."
+
+#: modules/slack/slack.php:911
+msgid "The Slack notification exceeds the 50-block message limit."
+msgstr "Notifikasi Slack melebihi batas pesan 50 blok."
+
+#: modules/slack/slack.php:965
+#: modules/slack/slack.php:983
+#: modules/slack/slack.php:1001
+#: modules/slack/slack.php:1021
 msgid "Access denied"
 msgstr "Akses ditolak"
 
-#: modules/slack/slack.php:964
-msgid "Invalid OAuth token"
-msgstr "Token OAuth tidak valid"
+#: modules/slack/slack.php:968
+msgid "Connect Slack in Planner settings first."
+msgstr "Hubungkan Slack di pengaturan Planner terlebih dahulu."
 
-#: modules/slack/slack.php:969
+#: modules/slack/slack.php:973
 msgid "Hey, congrats! Everything looks good on PublishPress Pro's Slack settings."
 msgstr "Hei, selamat! Semuanya terlihat baik pada pengaturan Slack PublishPress Pro."
 
-#: modules/slack/slack.php:981
-msgid "Error from Slack: "
-msgstr "Kesalahan dari Slack: "
+#: modules/slack/slack.php:974
+msgid "Slack did not confirm delivery. Check the native connection settings."
+msgstr "Slack tidak mengonfirmasi pengiriman. Periksa pengaturan koneksi bawaan."
 
-#: modules/slack/slack.php:1089
+#: modules/slack/slack.php:1085
 msgid "Error from PublshPress.com: "
 msgstr "Kesalahan dari PublshPress.com: "

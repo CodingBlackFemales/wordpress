@@ -12,11 +12,11 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-02T18:54:49+00:00\n"
-"PO-Revision-Date: 2026-10-01 19:50+0000\n"
+"PO-Revision-Date: 2026-10-30 16:19+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: presspermit-pro\n"
-"Language: yor\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"Language: yor\n"
 
 #: presspermit-pro.php:4
 #. Plugin Name of the plugin
@@ -47,7 +47,7 @@ msgstr "PublishPress"
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
 
-#: includes-pro/admin-load.php:93
+#: includes-pro/admin-load.php:95
 #, php-format
 msgid ""
 "Should pages with privacy status \"premium\" require set_pages_premium and "
@@ -59,7 +59,7 @@ msgstr ""
 "edit_premium_pages awọn agbara? Ti o ba jẹ bẹ, o le %1$syan ipa Ẹlẹda "
 "Oju-iwe pato si ipo%2$s tabi %3$sfi awọn agbara kun taara si ipa%4$s."
 
-#: includes-pro/admin-load.php:121
+#: includes-pro/admin-load.php:123
 #, php-format
 msgid ""
 "Note: Workflow sequence and branching for pre-publication is configured "
@@ -68,12 +68,12 @@ msgstr ""
 "Akiyesi: Ilana iṣẹ ati ṣiṣan fun iṣaaju-publikẹṣan ni a ti ṣeto %son iboju "
 "oriṣiriṣi%s"
 
-#: includes-pro/admin-load.php:136
+#: includes-pro/admin-load.php:138
 #, php-format
 msgid "Additional settings provided by the %s module."
 msgstr "Awọn eto afikun ti a pese nipasẹ %s module."
 
-#: includes-pro/admin-load.php:140
+#: includes-pro/admin-load.php:142
 msgid ""
 "Note: If you deactive, re-entry of the license key will be required for "
 "re-activation."
@@ -81,7 +81,7 @@ msgstr ""
 "Akiyesi: Ti o ba mu silẹ, iwọ yoo nilo lati tun wọle si bọtini iwe-aṣẹ fun "
 "atunṣe-ṣiṣe."
 
-#: includes-pro/admin-load.php:145
+#: includes-pro/admin-load.php:147
 msgid ""
 "If enabled, custom group membership is applied network-wide (though role "
 "assignments are still site-specific)."
@@ -89,15 +89,15 @@ msgstr ""
 "Ti o ba mu ṣiṣẹ, awọn ọmọ ẹgbẹ ẹgbẹ aṣa ni a lo jakejado nẹtiwọki "
 "(biotilejepe awọn atunto ipa ṣi wa ni pato aaye)."
 
-#: includes-pro/admin-load.php:148
+#: includes-pro/admin-load.php:150
 msgid "Can create network-wide permission groups"
 msgstr "Le ṣẹda awọn ẹgbẹ aṣẹ jakejado nẹtiwọki"
 
-#: includes-pro/admin-load.php:151
+#: includes-pro/admin-load.php:153
 msgid "If group editing is allowed, can also modify network group membership"
 msgstr "Ti a ba gba ṣiṣatunkọ ẹgbẹ laaye, le tun satunkọ awọn ọmọ ẹgbẹ nẹtiwọki"
 
-#: includes-pro/admin-load.php:156
+#: includes-pro/admin-load.php:158
 msgid ""
 "This feature will control direct URL access to files in /uploads/ folder. "
 "By default, files are blocked if they are attached to a post which the user "
@@ -107,7 +107,7 @@ msgstr ""
 "Ni aiyipada, awọn faili ni a dènà ti wọn ba so mọ ifiweranṣẹ ti olumulo ko "
 "le wo."
 
-#: includes-pro/admin-load.php:159
+#: includes-pro/admin-load.php:161
 #, php-format
 msgid ""
 "File Access on multisite installations will require the following rules to "
@@ -118,19 +118,19 @@ msgstr ""
 "wa ni fi kun loke awọn ofin ms-files.php ti o wa ni %1$smain .htaccess "
 "file%2$s:"
 
-#: includes-pro/admin-load.php:162
+#: includes-pro/admin-load.php:164
 msgid "But your .htaccess is missing or not writeable!"
 msgstr "Ṣugbọn .htaccess rẹ padanu tabi ko le kọ!"
 
-#: includes-pro/admin-load.php:165
+#: includes-pro/admin-load.php:167
 msgid ".htaccess needs to be updated to include these rules."
 msgstr "A nilo lati ṣe imudojuiwọn .htaccess lati ni awọn ofin wọnyi."
 
-#: includes-pro/admin-load.php:168
+#: includes-pro/admin-load.php:170
 msgid ".htaccess file has all required rules."
 msgstr "Faili .htaccess ni gbogbo awọn ofin ti a beere."
 
-#: includes-pro/admin-load.php:171
+#: includes-pro/admin-load.php:173
 msgid ""
 "These rules will not be inserted automatically.  You are responsible for "
 "editing .htaccess and later removing the rules if the functionality is no "
@@ -139,7 +139,7 @@ msgstr ""
 "Awọn ofin wọnyi kii yoo wa ni fi kun laifọwọyi. Iwọ ni iduro fun ṣiṣatunkọ "
 ".htaccess ati nigbamii yiyọ awọn ofin ti iṣẹ naa ko ba jẹ dandan mọ."
 
-#: includes-pro/admin-load.php:174
+#: includes-pro/admin-load.php:176
 #, php-format
 msgid ""
 "Note that an additional rule will need to be added with each new site. "
@@ -149,7 +149,7 @@ msgstr ""
 "Akiyesi pe ofin afikun kan yoo nilo lati wa ni fi kun pẹlu ọkọọkan aaye "
 "tuntun. %1$sLati yọkuro ibeere yii, ṣe iwadi \"WordPress yọ ms-files\".%2$s"
 
-#: includes-pro/admin-load.php:177
+#: includes-pro/admin-load.php:179
 msgid ""
 "You will need to manually restore the .htacces file to default contents if "
 "anything goes wrong. Proceed?"
@@ -157,23 +157,23 @@ msgstr ""
 "Iwọ yoo nilo lati tun fa .htaccess pada si awọn akoonu aiyipada ti "
 "ohunkohun ba lọ ni aṣiṣe. Ṣe o fẹ tẹsiwaju?"
 
-#: includes-pro/admin-load.php:180
+#: includes-pro/admin-load.php:182
 msgid "Update .htaccess now"
 msgstr "Ṣatunkọ .htaccess bayii"
 
-#: includes-pro/admin-load.php:183
+#: includes-pro/admin-load.php:185
 msgid "only for sites with protected files"
 msgstr "nkan fun awọn aaye pẹlu awọn faili ti a daabobo"
 
-#: includes-pro/admin-load.php:186
+#: includes-pro/admin-load.php:188
 msgid "for all sites"
 msgstr "fun gbogbo awọn aaye"
 
-#: includes-pro/admin-load.php:189
+#: includes-pro/admin-load.php:191
 msgid "NONE: remove Permissions rules"
 msgstr "KO SI: yọ awọn ofin Awọn anfani"
 
-#: includes-pro/admin-load.php:192
+#: includes-pro/admin-load.php:194
 msgid ""
 "Since the plugin is not network-activated, you will need to modify the "
 ".htaccess file manually, inserting a RewriteRule as shown above for each "
@@ -183,7 +183,7 @@ msgstr ""
 "atunṣe faili .htaccess ni ọwọ, fi RewriteRule kan si gẹgẹ bi a ti fihan "
 "loke fun gbogbo aaye ti o nilo iyanju faili."
 
-#: includes-pro/admin-load.php:195
+#: includes-pro/admin-load.php:197
 msgid ""
 "This extends the File Access feature to files that are not attached to any "
 "post. This will not apply to user who have the edit_private_files or "
@@ -193,7 +193,7 @@ msgstr ""
 "Eyi kii yoo kan si awọn olumulo ti o ni agbara edit_private_files tabi "
 "pp_list_all_files."
 
-#: includes-pro/admin-load.php:198
+#: includes-pro/admin-load.php:200
 msgid ""
 "Make attached files unreadable to users who do not have the "
 "edit_private_files or pp_list_all_files capability."
@@ -201,7 +201,7 @@ msgstr ""
 "Ṣe awọn faili ti a so mọ ko le ka fun awọn olumulo ti ko ni agbara "
 "edit_private_files tabi pp_list_all_files."
 
-#: includes-pro/admin-load.php:201
+#: includes-pro/admin-load.php:203
 msgid ""
 "Improve Media Library performance by disabling file filtering for "
 "thumbnails (size specified in Settings > Media)."
@@ -209,7 +209,7 @@ msgstr ""
 "Mu iṣẹ Media Library dara pọ nipa didi iyanju faili fun awọn thumbnail "
 "(iwọn ti a ṣalaye ninu Eto > Media)."
 
-#: includes-pro/admin-load.php:204
+#: includes-pro/admin-load.php:206
 msgid ""
 "On some sites, an additional redirect is required to correctly deliver "
 "protected files. Leave this disabled for better performance if possible."
@@ -218,7 +218,7 @@ msgstr ""
 "daabobo ranṣẹ ni deede. Fi eyi silẹ ni pipa fun iṣẹ ṣiṣe ti o dara julọ ti "
 "o ba ṣeeṣe."
 
-#: includes-pro/admin-load.php:207
+#: includes-pro/admin-load.php:209
 #, php-format
 msgid ""
 "The File Access feature uses an %1$s.htaccess%2$s file located at "
@@ -231,7 +231,7 @@ msgstr ""
 "bọtini ti o wa ni isalẹ yoo ṣe imudojuiwọn awọn bọtini URL (ni wiwọle aaye "
 "atẹle) ti o daabobo awọn faili."
 
-#: includes-pro/admin-load.php:210
+#: includes-pro/admin-load.php:212
 #, php-format
 msgid ""
 "The File Access feature uses an %1$s.htaccess%2$s file located at "
@@ -243,7 +243,7 @@ msgstr ""
 "bọtini ti o wa ni isalẹ yoo ṣe imudojuiwọn awọn bọtini URL ti o daabobo "
 "awọn faili."
 
-#: includes-pro/admin-load.php:213
+#: includes-pro/admin-load.php:215
 msgid ""
 "Best practice is to access the above url periodically (using your own cron "
 "service) to prevent long-term bookmarking of protected files."
@@ -251,7 +251,7 @@ msgstr ""
 "Iṣe ti o dara julọ ni lati wọle si URL loke ni igbakọọkan (nipa lilo iṣẹ "
 "cron ti ara rẹ) lati ṣe idiwọ itẹka igba pipẹ ti awọn faili ti a daabobo."
 
-#: includes-pro/admin-load.php:216
+#: includes-pro/admin-load.php:218
 msgid ""
 "Supply a custom key which will enable a support url to regenerate file "
 "access keys.  Then execute the url regularly (using your own cron service) "
@@ -261,7 +261,7 @@ msgstr ""
 "faili. Lẹhinna ṣe ṣiṣe URL naa ni igbagbogbo (nipa lilo iṣẹ cron ti ara rẹ) "
 "lati ṣe idiwọ itẹka igba pipẹ ti awọn faili ti a daabobo."
 
-#: includes-pro/admin-load.php:219
+#: includes-pro/admin-load.php:221
 msgid ""
 "File Access can also protect files uploaded by FTP or other manual file "
 "copy, but does not detect them automatically. Click the button below to "
@@ -271,19 +271,19 @@ msgstr ""
 "ilana ẹda faili miiran, ṣugbọn ko ṣe awari wọn laifọwọyi. Tẹ bọtini ti o wa "
 "ni isalẹ lati ṣe iwadii folda awọn uploads rẹ fun awọn faili lati daabobo."
 
-#: includes-pro/admin-load.php:223
+#: includes-pro/admin-load.php:225
 msgid "Invalid file filtering key argument."
 msgstr "Ibeere bọtini iyanju faili ti ko tọ."
 
-#: includes-pro/admin-load.php:226
+#: includes-pro/admin-load.php:228
 msgid "Please configure File Access options!"
 msgstr "Jọwọ ṣe atunto awọn aṣayan Iwọle Faili!"
 
-#: includes-pro/admin-load.php:229
+#: includes-pro/admin-load.php:231
 msgid "The wp-content folder cannot be relocated outside the main WordPress folder."
 msgstr "Folda wp-content ko le gbe si ita folda akọkọ ti WordPress."
 
-#: includes-pro/admin-load.php:238
+#: includes-pro/admin-load.php:240
 #, php-format
 msgid ""
 "Files linked in post content must be in %1$s (or a subfolder of it). If you "
@@ -294,7 +294,7 @@ msgstr ""
 "kekere rẹ). Ti o ba gbe awọn faili, ronu nipa lilo afikun %2$s wiwa ati "
 "rọpo%3$s lati ṣe imudojuiwọn awọn URLs wọnyẹn."
 
-#: includes-pro/admin-load.php:241
+#: includes-pro/admin-load.php:243
 msgid ""
 "File Access can also protect files uploaded by FTP or other manual "
 "processes, but does not detect them automatically. This utility can find "
@@ -304,7 +304,7 @@ msgstr ""
 "ilana ọwọ miiran, ṣugbọn ko ṣe awari wọn laifọwọyi. Ẹrọ yii le wa ati "
 "daabobo eyikeyi awọn faili ti a gbe soke."
 
-#: includes-pro/admin-load.php:244
+#: includes-pro/admin-load.php:246
 msgid ""
 "To run this utility by cron task or other direct request, use the following "
 "URL:"
@@ -312,7 +312,7 @@ msgstr ""
 "Lati ṣiṣẹ ẹrọ yii nipasẹ iṣẹ cron tabi ibeere taara miiran, lo URL atẹle "
 "yii:"
 
-#: includes-pro/admin-load.php:247
+#: includes-pro/admin-load.php:249
 msgid ""
 "To run this utility by direct URL, set a file filtering regen key on "
 "Permissions Settings"
@@ -320,7 +320,7 @@ msgstr ""
 "Lati ṣiṣẹ́ àṣẹ yìí pẹ̀lú URL taara, ṣètò bọtini àtúnṣe àtẹ̀jáde fáìlì lórí "
 "Àwọn Eto Ìmúrasílẹ̀"
 
-#: includes-pro/admin-load.php:250
+#: includes-pro/admin-load.php:252
 msgid ""
 "Note: Direct access to uploaded file attachments cannot be filtered because "
 "your WP_CONTENT_DIR is not in the WordPress branch."
@@ -328,48 +328,48 @@ msgstr ""
 "Àkíyèsí: Àwọn iraye taara sí àwọn fáìlì àfihàn tí a gbe soke kò le ṣe "
 "àfihàn nitori WP_CONTENT_DIR rẹ kò wà nínú ẹka WordPress."
 
-#: includes-pro/admin-load.php:253
+#: includes-pro/admin-load.php:255
 msgid "The operation was terminated due to an invalid configuration."
 msgstr "Ìṣe náà ti parí nitori àtúnṣe tí kò tọ́."
 
-#: includes-pro/admin-load.php:256
+#: includes-pro/admin-load.php:258
 #, php-format
 msgid "Checking %s posts / pages..."
 msgstr "N ṣàkíyèsí %s ìwé / ìtàn..."
 
-#: includes-pro/admin-load.php:259
+#: includes-pro/admin-load.php:261
 #, php-format
 msgid "%1$s skipping unfilterable file in %2$s \"%3$s\":%4$s %5$s"
 msgstr "%1$s ń fo fáìlì tí kò le ṣe àfihàn nínú %2$s \"%3$s\":%4$s %5$s"
 
-#: includes-pro/admin-load.php:262
+#: includes-pro/admin-load.php:264
 #, php-format
 msgid "%1$s skipping missing file in %2$s \"%3$s\":%4$s %5$s"
 msgstr "%1$s ń fo fáìlì tí kò sí nínú %2$s \"%3$s\":%4$s %5$s"
 
-#: includes-pro/admin-load.php:265
-#: includes-pro/admin-load.php:268
+#: includes-pro/admin-load.php:267
+#: includes-pro/admin-load.php:270
 #, php-format
 msgid "%1$sNew attachment in %2$s \"%3$s\":%4$s %5$s"
 msgstr "%1$sÀfihàn tuntun nínú %2$s \"%3$s\":%4$s %5$s"
 
-#: includes-pro/admin-load.php:271
+#: includes-pro/admin-load.php:273
 #, php-format
 msgid "%s linked uploads were found in your post / page content."
 msgstr "%s àwọn àtẹ̀jáde tí a so pọ̀ ni a rí nínú akoonu ìwé / ìtàn rẹ."
 
-#: includes-pro/admin-load.php:274
+#: includes-pro/admin-load.php:276
 #, php-format
 msgid "%s attachment records were added to the database."
 msgstr "%s àwọn àkọọlẹ àfihàn ni a fi kun ìkànsí."
 
-#: includes-pro/admin-load.php:277
+#: includes-pro/admin-load.php:279
 msgid "All linked uploads are already registered as attachments."
 msgstr ""
 "Gbogbo àwọn àtẹ̀jáde ti a so pọ̀ ti wa ni ìforúkọsílẹ̀ gẹ́gẹ́ bí àwọn "
 "àfihàn."
 
-#: includes-pro/admin-load.php:282
+#: includes-pro/admin-load.php:284
 msgid ""
 "Statuses enabled here are available as Visibility options for post "
 "publishing. Affected posts become inaccessable without a corresponding "
@@ -379,7 +379,7 @@ msgstr ""
 "ìtẹ̀jáde ìwé. Àwọn ìwé tí ó ní ipa di aláìraye láìsí àtúnṣe ipo kan tó bá a "
 "mu."
 
-#: includes-pro/admin-load.php:285
+#: includes-pro/admin-load.php:287
 msgid ""
 "Statuses enabled here are available in the editor as additional steps "
 "between Draft and Published."
@@ -387,13 +387,13 @@ msgstr ""
 "Àwọn ipo tí a ti mu ṣiṣẹ́ níbí wà nínú olootu gẹ́gẹ́ bí àwọn ìgbésẹ̀ àfikún "
 "láàrín Iwe àkọ́kọ́ àti Iwe tí a tẹ̀jáde."
 
-#: includes-pro/admin-load.php:288
+#: includes-pro/admin-load.php:290
 msgid ""
 "Statuses alter your content's accessibility by imposing additional "
 "capability requirements."
 msgstr "Àwọn ipo yí yí padà iraye si akoonu rẹ nípa fifi àwọn ìbéèrè agbara àfikún."
 
-#: includes-pro/admin-load.php:291
+#: includes-pro/admin-load.php:293
 #, php-format
 msgid ""
 "Enable Custom Capabilities by toggling the link below status name. If "
@@ -404,7 +404,7 @@ msgstr ""
 "a bá mu ṣiṣẹ́, awọn ti kii ṣe Ọlọ́jà yoo nilo ipa %ssupplemental role%s tó "
 "bá àtúnṣe àwọn ìwé ti ipo yẹn."
 
-#: includes-pro/admin-load.php:294
+#: includes-pro/admin-load.php:296
 #, php-format
 msgid ""
 "For post edit by a user who cannot publish, %sworkflow is configured%s to "
@@ -414,7 +414,7 @@ msgstr ""
 "Fun àtúnṣe ìwé nipasẹ olumulo tí kò le tẹ̀jáde, %sworkflow ti ṣètò%s láti "
 "jẹ́ kí bọtini Tẹ̀jáde mu ìwé náà pọ si ipo iṣẹ́ ti o tẹle ti a gba laaye."
 
-#: includes-pro/admin-load.php:297
+#: includes-pro/admin-load.php:299
 #, php-format
 msgid ""
 "For post edit by a user who cannot publish, %sworkflow is configured%s to "
@@ -424,7 +424,7 @@ msgstr ""
 "Fun àtúnṣe ìwé nipasẹ olumulo tí kò le tẹ̀jáde, %sworkflow ti ṣètò%s láti "
 "jẹ́ kí bọtini Tẹ̀jáde mu ìwé náà pọ si ipo iṣẹ́ ti o ga julọ ti a gba laaye."
 
-#: includes-pro/admin-load.php:300
+#: includes-pro/admin-load.php:302
 msgid ""
 "For post edit by a user who cannot publish, the Publish button will "
 "escalate the post to the highest-order status permitted to the user."
@@ -432,12 +432,12 @@ msgstr ""
 "Fun àtúnṣe ìwé nipasẹ olumulo tí kò le tẹ̀jáde, bọtini Tẹ̀jáde yoo mu ìwé "
 "náà pọ si ipo ti o ga julọ ti a gba laaye fun olumulo naa."
 
-#: includes-pro/admin-load.php:303
+#: includes-pro/admin-load.php:305
 #, php-format
 msgid "Please enable the PublishPress %sStatuses feature%s."
 msgstr "Jọwọ mu ẹya %sStatuses ti PublishPress%s ṣiṣẹ́."
 
-#: includes-pro/admin-load.php:306
+#: includes-pro/admin-load.php:308
 #, php-format
 msgid ""
 "Note that the Post Type itself will also need to have %sPermissions%s "
@@ -446,27 +446,27 @@ msgstr ""
 "Ṣe àkíyèsí pé irú Ìwé náà náà yoo nilo láti ni %sPermissions%s ti a mu "
 "ṣiṣẹ́."
 
-#: includes-pro/admin-load.php:314
+#: includes-pro/admin-load.php:316
 msgid ""
 "To disable custom visibility statuses, first re-assign posts to a different "
 "status."
 msgstr "Lati pa awọn ipo ìfarahàn aṣa, kọ́kọ́ tún pin àwọn ìwé sí ipo míràn."
 
-#: includes-pro/admin-load.php:317
+#: includes-pro/admin-load.php:319
 msgid ""
 "Note, this only applies if the role definition includes the pp_moderate_any "
 "capability"
 msgstr "Ṣe akiyesi, eyi kan wulo ti itumọ ipa ba pẹlu agbara pp_moderate_any"
 
-#: includes-pro/admin-load.php:320
+#: includes-pro/admin-load.php:322
 msgid "Create or edit custom Privacy or Workflow statuses."
 msgstr "Ṣẹda tabi ṣatunkọ aṣa Awọn ipo Asiri tabi Iṣakoso."
 
-#: includes-pro/admin-load.php:323
+#: includes-pro/admin-load.php:325
 msgid "Create or edit custom Privacy statuses."
 msgstr "Ṣẹda tabi ṣatunkọ aṣa Awọn ipo Asiri."
 
-#: includes-pro/admin-load.php:326
+#: includes-pro/admin-load.php:328
 msgid ""
 "Extra Roles created as a type-specific copy of this role will enable "
 "assignment of specified custom statuses."
@@ -474,7 +474,7 @@ msgstr ""
 "Awọn ipa afikun ti a ṣẹda gẹgẹ bi ẹda pato ti ipa yii yoo gba laaye ipamọ "
 "awọn ipo aṣa ti a ṣalaye."
 
-#: includes-pro/admin-load.php:329
+#: includes-pro/admin-load.php:331
 msgid ""
 "Editors do not need status-specific editing capabilities for workflow posts "
 "(Assigned, In Progress, Approved)."
@@ -482,7 +482,7 @@ msgstr ""
 "Awọn olootu ko nilo awọn agbara ṣiṣatunkọ pato ipo fun awọn ifiweranṣẹ "
 "iṣakoso (Ti a yàn, Ni Ilọsiwaju, Ti fọwọsi)."
 
-#: includes-pro/admin-load.php:332
+#: includes-pro/admin-load.php:334
 msgid ""
 "If enabled, non-Editors will need to be granted editing access via the "
 "\"Permissions\" screen."
@@ -490,7 +490,7 @@ msgstr ""
 "Ti a ba mu ṣiṣẹ, awọn ti kii ṣe olootu yoo nilo lati fun ni iraye si "
 "ṣiṣatunkọ nipasẹ iboju \"Awọn igbanilaaye\"."
 
-#: includes-pro/admin-load.php:335
+#: includes-pro/admin-load.php:337
 msgid ""
 "If enabled, a Visibility Status dropdown will appear in Quick Edit for easy "
 "status assignment."
@@ -498,7 +498,7 @@ msgstr ""
 "Ti a ba mu ṣiṣẹ, ipo Ifihan dropdown yoo farahan ni Ṣatunkọ Yara fun irọrun "
 "ipamọ ipo."
 
-#: includes-pro/admin-load.php:338
+#: includes-pro/admin-load.php:340
 msgid ""
 "If enabled, this will add Visibility Statuses support to the PublishPress "
 "Status plugin."
@@ -506,31 +506,31 @@ msgstr ""
 "Ti a ba mu ṣiṣẹ, eyi yoo fi atilẹyin Awọn ipo Ifihan kun si plugin Ipo "
 "PublishPress."
 
-#: includes-pro/admin-load.php:343
+#: includes-pro/admin-load.php:345
 msgid "Post property or meta field to match with user field"
 msgstr "Iwa ifiweranṣẹ tabi aaye meta lati ba aaye olumulo mu"
 
-#: includes-pro/admin-load.php:346
+#: includes-pro/admin-load.php:348
 msgid "User property or meta field to match with post field"
 msgstr "Iwa olumulo tabi aaye meta lati ba aaye ifiweranṣẹ mu"
 
-#: includes-pro/admin-load.php:349
+#: includes-pro/admin-load.php:351
 msgid "User meta field to match with post field"
 msgstr "Aaye meta olumulo lati ba aaye ifiweranṣẹ mu"
 
-#: includes-pro/admin-load.php:352
+#: includes-pro/admin-load.php:354
 msgid "User role to include in synchronization"
 msgstr "Ipa olumulo lati fi kun ni isopọpọ"
 
-#: includes-pro/admin-load.php:355
+#: includes-pro/admin-load.php:357
 msgid "Parent id for created posts"
 msgstr "Idimuu obi fun awọn ifiweranṣẹ ti a ṣẹda"
 
-#: includes-pro/admin-load.php:358
+#: includes-pro/admin-load.php:360
 msgid "Choose post field from suggested meta key names"
 msgstr "Yan aaye ifiweranṣẹ lati awọn orukọ bọtini meta ti a ṣe iṣeduro"
 
-#: includes-pro/admin-load.php:361
+#: includes-pro/admin-load.php:363
 msgid ""
 "When a new user of specified role is added, create or designate a post for "
 "them."
@@ -538,19 +538,19 @@ msgstr ""
 "Nigbati olumulo tuntun ti ipa ti a sọ tẹlẹ ba ti fi kun, ṣẹda tabi yan "
 "ifiweranṣẹ fun wọn."
 
-#: includes-pro/admin-load.php:364
+#: includes-pro/admin-load.php:366
 msgid "Create or designate a post for existing users."
 msgstr "Ṣẹda tabi yan ifiweranṣẹ fun awọn olumulo ti o wa tẹlẹ."
 
-#: includes-pro/admin-load.php:367
+#: includes-pro/admin-load.php:369
 msgid "This post type is not hierarchical"
 msgstr "Iru ifiweranṣẹ yii kii ṣe ilana"
 
-#: includes-pro/admin-load.php:370
+#: includes-pro/admin-load.php:372
 msgid "Automatically create a post for each user in selected roles."
 msgstr "Ṣẹda ifiweranṣẹ laifọwọyi fun ọkọọkan awọn olumulo ni awọn ipa ti a yan."
 
-#: includes-pro/admin-load.php:373
+#: includes-pro/admin-load.php:375
 #, php-format
 msgid ""
 "Hint: If %s have custom fields (like email address), create one to assist "
@@ -559,18 +559,18 @@ msgstr ""
 "Ikilo: Ti %s ba ni awọn aaye aṣa (gẹgẹ bi adirẹsi imeeli), ṣẹda ọkan lati "
 "ṣe iranlọwọ fun awari orukọ aaye."
 
-#: includes-pro/admin-load.php:376
+#: includes-pro/admin-load.php:378
 msgid "Enable each user to edit their own User Posts."
 msgstr "Gba gbogbo olumulo laaye lati ṣatunkọ Awọn Ifiweranṣẹ olumulo tiwọn."
 
-#: includes-pro/admin-load.php:380
+#: includes-pro/admin-load.php:382
 #, php-format
 msgid ""
 "Settings for replacing unreadable content with teaser text, provided by the "
 "%s module."
 msgstr "Ẹ̀tọ́ fun rọ́pò akoonu tí kò le ka pẹ̀lú ìtẹ́sí ọrọ, tí %s module fúnni."
 
-#: includes-pro/admin-load.php:383
+#: includes-pro/admin-load.php:385
 msgid ""
 "Settings on this tab do not apply because teaser filtering is disabled for "
 "all post types."
@@ -578,7 +578,7 @@ msgstr ""
 "Ẹ̀tọ́ lori taabu yìí kò wulo nítorí ìfọ́kànsí ìtẹ́sí ti wa ni pa fun gbogbo "
 "irú ìsọ́sẹ̀."
 
-#: includes-pro/admin-load.php:386
+#: includes-pro/admin-load.php:388
 msgid ""
 "Since some browsers will cache feeds without regard to user login, block "
 "RSS content even for qualified users."
@@ -586,7 +586,7 @@ msgstr ""
 "Nítorí pé díẹ̀ nínú àwọn aṣàwákiri yóò fi feeds pamọ́ láìka iroyin olumulo, "
 "dènà akoonu RSS àti fún àwọn olumulo tó yẹ."
 
-#: includes-pro/admin-load.php:389
+#: includes-pro/admin-load.php:391
 msgid ""
 "This feature controls what users will see when trying to view content they "
 "are blocked from accessing."
@@ -594,7 +594,7 @@ msgstr ""
 "Àmúyẹ yìí n ṣakoso ohun tí àwọn olumulo yóò rí nígbà tí wọn bá ń gbìmọ̀ "
 "láti wo akoonu tí wọ́n dènà láti wọlé."
 
-#: includes-pro/admin-load.php:392
+#: includes-pro/admin-load.php:394
 msgid ""
 "These settings adjust which views, link types and visibility statuses the "
 "teaser is applied to."
@@ -602,7 +602,7 @@ msgstr ""
 "Àwọn ẹ̀tọ́ yìí n ṣe àtúnṣe àwọn àwòrán, irú ìjápọ̀ àti ipo ìfarahàn tí "
 "ìtẹ́sí náà fi hàn."
 
-#: includes-pro/admin-load.php:401
+#: includes-pro/admin-load.php:403
 msgid ""
 "You can override Teaser settings within the Nav Menu by hiding links to "
 "unreadable posts that are associated with the terms you select below."
@@ -610,7 +610,7 @@ msgstr ""
 "O lè kọ́ ẹ̀tọ́ ìtẹ́sí nínú Àkójọpọ̀ Ìtẹ́sí nípa fífi ìjápọ̀ sílẹ̀ sí àwọn "
 "ìsọ́sẹ̀ tí kò le ka tí ó bá jẹ́ pẹ̀lú àwọn ọrọ tí o yan ní isalẹ."
 
-#: includes-pro/admin-load.php:404
+#: includes-pro/admin-load.php:406
 msgid ""
 "Keep unreadable content hidden in the blogroll and link lists, but show the "
 "teaser on direct access attempts."
@@ -618,7 +618,7 @@ msgstr ""
 "Pa akoonu tí kò le ka sílẹ̀ nínú blogroll àti àkójọpọ̀ ìjápọ̀, ṣùgbọ́n fi "
 "ìtẹ́sí hàn nígbà ìgbìmọ̀ taara."
 
-#: includes-pro/admin-load.php:407
+#: includes-pro/admin-load.php:409
 msgid ""
 "Hide unreadable private posts, but show a teaser for posts which are "
 "unreadable due to regular Privacy or Role Restrictions."
@@ -626,7 +626,7 @@ msgstr ""
 "Pa àwọn ìsọ́sẹ̀ ikọ̀kọ́ tí kò le ka sílẹ̀, ṣùgbọ́n fi ìtẹ́sí hàn fún àwọn "
 "ìsọ́sẹ̀ tí kò le ka nítorí ìdènà ìpamọ́ tàbí ipa."
 
-#: includes-pro/admin-load.php:410
+#: includes-pro/admin-load.php:412
 msgid ""
 "If anyone tries to view a post they don't have access to, redirect to "
 "another post instead of displaying a teaser."
@@ -634,7 +634,7 @@ msgstr ""
 "Tí ẹnikẹ́ni bá ń gbìmọ̀ láti wo ìsọ́sẹ̀ tí wọn kò ní wọlé sí, túbọ̀ tọ́ka "
 "sí ìsọ́sẹ̀ míràn dipo fífi ìtẹ́sí hàn."
 
-#: includes-pro/admin-load.php:413
+#: includes-pro/admin-load.php:415
 msgid ""
 "Replace post content or excerpt with custom text, possibly including an "
 "inline login form. You can also add text before or after the post title and "
@@ -643,7 +643,7 @@ msgstr ""
 "Rọ́pò akoonu ìsọ́sẹ̀ tàbí àkótán pẹ̀lú ọrọ àdáni, bóyá pẹ̀lú fọọ́mù ìwọlé "
 "tààrà. O tún lè fi ọrọ kún ṣáájú tàbí lẹ́yìn akọlé ìsọ́sẹ̀ àti àkótán."
 
-#: includes-pro/admin-load.php:416
+#: includes-pro/admin-load.php:418
 msgid ""
 "Unreadable items of these comma-separated types will have nav menu item "
 "hidden."
@@ -651,15 +651,15 @@ msgstr ""
 "Àwọn ohun tí kò le ka ti irú yìí tó pin sí ẹ̀ka pẹ́lú àtọka, yóò ní "
 "àkójọpọ̀ ohun tí a pa sílẹ̀."
 
-#: includes-pro/admin-load.php:420
+#: includes-pro/admin-load.php:422
 msgid "Visibility Circle membership does not limit viewing access."
 msgstr "Ìfarahàn Circle membership kò dènà ìwòye wọlé."
 
-#: includes-pro/admin-load.php:423
+#: includes-pro/admin-load.php:425
 msgid "Editorial Circle membership does not limit editing access."
 msgstr "Ìfarahàn Editorial Circle membership kò dènà ìtúnṣe wọlé."
 
-#: includes-pro/admin-load.php:435
+#: includes-pro/admin-load.php:437
 msgid ""
 "When searching for users via Permissions ajax, return return only users "
 "registered to current site"
@@ -667,7 +667,7 @@ msgstr ""
 "Nígbà tí o bá ń wá àwọn olumulo nípasẹ̀ Permissions ajax, dáhùn pẹ̀lú àwọn "
 "olumulo tó forúkọsílẹ̀ sí ọ̀nà yìí."
 
-#: includes-pro/admin-load.php:438
+#: includes-pro/admin-load.php:440
 msgid ""
 "If user is a super admin or has 'pp_manage_network_members' capability, "
 "user searches via Permissions ajax return users from all sites"
@@ -676,7 +676,7 @@ msgstr ""
 "àwárí olumulo nípasẹ̀ Permissions ajax yóò dáhùn pẹ̀lú àwọn olumulo láti "
 "gbogbo ọ̀nà."
 
-#: includes-pro/admin-load.php:446
+#: includes-pro/admin-load.php:448
 msgid ""
 "Count users as a member of a BuddyPress Permissions Group only if they are "
 "a moderator of the BP group"
@@ -684,7 +684,7 @@ msgstr ""
 "Ka àwọn olumulo gẹ́gẹ́ bí ọmọ ẹgbẹ́ BuddyPress Permissions Group nígbà tí "
 "wọn bá jẹ́ olùdarí ẹgbẹ́ BP."
 
-#: includes-pro/admin-load.php:449
+#: includes-pro/admin-load.php:451
 msgid ""
 "Count users as a member of a BuddyPress Permissions Group only if they are "
 "an administrator of the BP group"
@@ -692,7 +692,7 @@ msgstr ""
 "Ka àwọn olumulo gẹ́gẹ́ bí ọmọ ẹgbẹ́ BuddyPress Permissions Group nígbà tí "
 "wọn bá jẹ́ alákóso ẹgbẹ́ BP."
 
-#: includes-pro/admin-load.php:457
+#: includes-pro/admin-load.php:459
 msgid ""
 "CMS Page Tree View plugin: hide 'add' links (for all hierarchical post "
 "types) based on user's association permissions"
@@ -700,7 +700,7 @@ msgstr ""
 "CMS Page Tree View plugin: pa àwọn ìjápọ̀ 'fi kún' sílẹ̀ (fun gbogbo irú "
 "ìsọ́sẹ̀ àtẹ̀yìnwá) da lori ìmúlò olumulo."
 
-#: includes-pro/admin-load.php:460
+#: includes-pro/admin-load.php:462
 msgid ""
 "CMS Page Tree View plugin: hide 'add' links (for pages) based on user's "
 "page association permissions"
@@ -708,7 +708,7 @@ msgstr ""
 "CMS Page Tree View plugin: pa àwọn ìjápọ̀ 'fi kún' sílẹ̀ (fun àwọn oju-iwe) "
 "da lori ìmúlò oju-iwe olumulo."
 
-#: includes-pro/admin-load.php:463
+#: includes-pro/admin-load.php:465
 msgid ""
 "CMS Page Tree View plugin: hide 'add' links (for specified hierarchical "
 "post type) based on user's association permissions"
@@ -716,23 +716,23 @@ msgstr ""
 "CMS Page Tree View plugin: pa àwọn ìjápọ̀ 'fi kún' sílẹ̀ (fun irú ìsọ́sẹ̀ "
 "àtẹ̀yìnwá tó jẹ́ àfihàn) da lori ìmúlò olumulo."
 
-#: includes-pro/admin-load.php:470
+#: includes-pro/admin-load.php:472
 msgid "Prevent Permission from filtering the Nested Pages listing at all"
 msgstr "Dènà Ẹ̀tọ́ láti yà àwọn Ìtòlẹ́yìn Àṣẹ àtàwọn ojúewé àtúnṣe kankan"
 
-#: includes-pro/admin-load.php:473
+#: includes-pro/admin-load.php:475
 msgid "Force Permissions to filter the Nested Pages listing"
 msgstr "Force Ẹ̀tọ́ láti yà àwọn Ìtòlẹ́yìn Àṣẹ"
 
-#: includes-pro/admin-load.php:476
+#: includes-pro/admin-load.php:478
 msgid "Comma-separated list of roles that are allowed to Quick Edit nested pages"
 msgstr "Àtòjọ àwọn ipa tí a jẹ́wọ́ láti Ṣàtúnṣe Kíkọ́ àtúnse"
 
-#: includes-pro/admin-load.php:479
+#: includes-pro/admin-load.php:481
 msgid "Comma-separated list of roles that are allowed to use the Context Menu"
 msgstr "Àtòjọ àwọn ipa tí a jẹ́wọ́ láti lo Àtòjọ Akọ́kọ́"
 
-#: includes-pro/admin-load.php:482
+#: includes-pro/admin-load.php:484
 msgid ""
 "Never allow unfiltered users to use the Context Menu, even if they have "
 "pp_force_quick_edit capability"
@@ -740,7 +740,7 @@ msgstr ""
 "Má ṣe jẹ́ kí àwọn olumulo tí kò ní àfihàn lo Àtòjọ Akọ́kọ́, bí ó tilẹ̀ jẹ́ "
 "pé wọn ní agbára pp_force_quick_edit"
 
-#: includes-pro/admin-load.php:485
+#: includes-pro/admin-load.php:487
 msgid ""
 "Disable Add Child link unless user is unfiltered (Administrator or has "
 "pp_nested_pages_unfiltered capability)"
@@ -748,76 +748,76 @@ msgstr ""
 "Dènà ìjápọ̀ Fikun-un Ọmọ àkọ́kọ́, ayafi ti olumulo bá jẹ́ ẹni tí kò ní "
 "àfihàn (Alákóso tàbí ní agbára pp_nested_pages_unfiltered)"
 
-#: includes-pro/admin-load.php:488
+#: includes-pro/admin-load.php:490
 msgid "Disable Add Child Page link unless user is unfiltered"
 msgstr "Dènà ìjápọ̀ Fikun-un Ojúewé Ọmọ, ayafi ti olumulo bá jẹ́ ẹni tí kò ní àfihàn"
 
-#: includes-pro/admin-load.php:491
+#: includes-pro/admin-load.php:493
 msgid "Disable Insert Page Before link unless user is unfiltered"
 msgstr ""
 "Dènà ìjápọ̀ Fikun-un Ojúewé Kíkọ́ kí wọn tó, ayafi ti olumulo bá jẹ́ ẹni tí "
 "kò ní àfihàn"
 
-#: includes-pro/admin-load.php:494
+#: includes-pro/admin-load.php:496
 msgid "Disable Insert Page After link unless user is unfiltered"
 msgstr ""
 "Dènà ìjápọ̀ Fikun-un Ojúewé Kíkọ́ lẹ́yìn, ayafi ti olumulo bá jẹ́ ẹni tí kò "
 "ní àfihàn"
 
-#: includes-pro/admin-load.php:497
+#: includes-pro/admin-load.php:499
 msgid "Disable Push to Top link unless user is unfiltered"
 msgstr "Dènà ìjápọ̀ Dárúkọ sí Giga, ayafi ti olumulo bá jẹ́ ẹni tí kò ní àfihàn"
 
-#: includes-pro/admin-load.php:500
+#: includes-pro/admin-load.php:502
 msgid "Disable Push to Bottom link unless user is unfiltered"
 msgstr "Dènà ìjápọ̀ Dárúkọ sí Iṣalẹ̀, ayafi ti olumulo bá jẹ́ ẹni tí kò ní àfihàn"
 
-#: includes-pro/admin-load.php:503
+#: includes-pro/admin-load.php:505
 msgid "Disable Clone link unless user is unfiltered"
 msgstr "Dènà ìjápọ̀ Clone, ayafi ti olumulo bá jẹ́ ẹni tí kò ní àfihàn"
 
-#: includes-pro/SettingsTabInstall.php:21
+#: includes-pro/SettingsTabInstall.php:23
 msgid "License"
 msgstr "Ìwé àṣẹ"
 
-#: includes-pro/SettingsTabInstall.php:28
-#: includes-pro/SettingsTabInstall.php:128
+#: includes-pro/SettingsTabInstall.php:30
+#: includes-pro/SettingsTabInstall.php:130
 msgid "License Key"
 msgstr "Bọtini Ìwé àṣẹ"
 
-#: includes-pro/SettingsTabInstall.php:29
+#: includes-pro/SettingsTabInstall.php:31
 msgid "Version"
 msgstr "Ẹ̀dá"
 
-#: includes-pro/SettingsTabInstall.php:41
-#: includes-pro/SettingsTabInstall.php:42
+#: includes-pro/SettingsTabInstall.php:43
+#: includes-pro/SettingsTabInstall.php:44
 msgid "settings"
 msgstr "àwọn iṣètò"
 
-#: includes-pro/SettingsTabInstall.php:121
+#: includes-pro/SettingsTabInstall.php:123
 msgid "Key Expired"
 msgstr "Bọtini ti kọja àkókò"
 
-#: includes-pro/SettingsTabInstall.php:124
-#: includes-pro/SettingsTabInstall.php:136
-#: includes-pro/SettingsTabInstall.php:348
+#: includes-pro/SettingsTabInstall.php:126
+#: includes-pro/SettingsTabInstall.php:138
+#: includes-pro/SettingsTabInstall.php:350
 msgid "Deactivate Key"
 msgstr "Dènà Bọtini"
 
-#: includes-pro/SettingsTabInstall.php:127
+#: includes-pro/SettingsTabInstall.php:129
 msgid "Key Activated"
 msgstr "Bọtini ti ṣiṣẹ́"
 
-#: includes-pro/SettingsTabInstall.php:131
+#: includes-pro/SettingsTabInstall.php:133
 msgid "(please enter publishpress.com key)"
 msgstr "(jọwọ tẹ bọtini publishpress.com)"
 
-#: includes-pro/SettingsTabInstall.php:135
-#: includes-pro/SettingsTabInstall.php:347
+#: includes-pro/SettingsTabInstall.php:137
+#: includes-pro/SettingsTabInstall.php:349
 msgid "Activate Key"
 msgstr "Ṣí Bọtini"
 
-#: includes-pro/SettingsTabInstall.php:146
+#: includes-pro/SettingsTabInstall.php:148
 msgid ""
 "Note: Renewal does not require deactivation. If you do deactivate, re-entry "
 "of the license key will be required."
@@ -825,8 +825,8 @@ msgstr ""
 "Akoko: Atunṣe ko nilo iṣakoso. Ti o ba ṣe iṣakoso, atunṣe titẹsi ti bọtini "
 "iwe-aṣẹ yoo jẹ dandan."
 
-#: includes-pro/SettingsTabInstall.php:178
-#: includes-pro/SettingsTabInstall.php:214
+#: includes-pro/SettingsTabInstall.php:180
+#: includes-pro/SettingsTabInstall.php:216
 #, php-format
 msgid ""
 "Your license key has expired. For continued priority support, %1$splease "
@@ -835,7 +835,7 @@ msgstr ""
 "Bọtini iwe-aṣẹ rẹ ti pari. Fun atilẹyin pataki ti o tẹsiwaju, %1$sjọwọ "
 "tunṣe%2$s."
 
-#: includes-pro/SettingsTabInstall.php:185
+#: includes-pro/SettingsTabInstall.php:187
 #, php-format
 msgid ""
 "Your license key will expire today. For updates and priority support, "
@@ -844,7 +844,7 @@ msgstr ""
 "Bọtini iwe-aṣẹ rẹ yoo pari loni. Fun awọn imudojuiwọn ati atilẹyin pataki, "
 "%1$sjọwọ tunṣe%2$s."
 
-#: includes-pro/SettingsTabInstall.php:191
+#: includes-pro/SettingsTabInstall.php:193
 #, php-format
 msgid ""
 "Your license key (for plugin updates) will expire in %1$d day(s). For "
@@ -853,7 +853,7 @@ msgstr ""
 "Bọtini iwe-aṣẹ rẹ (fun awọn imudojuiwọn plugin) yoo pari ni %1$d ọjọ(ọjọ). "
 "Fun awọn imudojuiwọn ati atilẹyin pataki, %2$sjọwọ tunṣe%3$s."
 
-#: includes-pro/SettingsTabInstall.php:199
+#: includes-pro/SettingsTabInstall.php:201
 #, php-format
 msgid ""
 "For updates to Permissions Pro, activate your %1$sPublishPress license "
@@ -862,111 +862,111 @@ msgstr ""
 "Fun awọn imudojuiwọn si Permissions Pro, mu bọtini %1$sPublishPress iwe-aṣẹ "
 "rẹ%2$s ṣiṣẹ."
 
-#: includes-pro/SettingsTabInstall.php:208
+#: includes-pro/SettingsTabInstall.php:210
 msgid "reload module info"
 msgstr "tun ṣe alaye modulu"
 
-#: includes-pro/SettingsTabInstall.php:258
-#: includes-pro/SettingsTabInstall.php:266
+#: includes-pro/SettingsTabInstall.php:260
+#: includes-pro/SettingsTabInstall.php:268
 #, php-format
 msgid "Permissions Pro Version: %1$s %2$s"
 msgstr "Aṣẹ Pro Version: %1$s %2$s"
 
-#: includes-pro/SettingsTabInstall.php:262
+#: includes-pro/SettingsTabInstall.php:264
 #, php-format
 msgid "view %s&nbsp;details"
 msgstr "wo %s&nbsp; alaye"
 
-#: includes-pro/SettingsTabInstall.php:276
+#: includes-pro/SettingsTabInstall.php:278
 msgid "update check / install"
 msgstr "ṣe imudojuiwọn / fi sori ẹrọ"
 
-#: includes-pro/SettingsTabInstall.php:280
+#: includes-pro/SettingsTabInstall.php:282
 #, php-format
 msgid "Database Schema Version: %s"
 msgstr "Iru Database Schema: %s"
 
-#: includes-pro/SettingsTabInstall.php:291
+#: includes-pro/SettingsTabInstall.php:293
 msgid "Installation History"
 msgstr "Itan Fi sori ẹrọ"
 
-#: includes-pro/SettingsTabInstall.php:313
+#: includes-pro/SettingsTabInstall.php:315
 #, php-format
 msgid "%s (previous install)"
 msgstr "%s (fi sori ẹrọ ti tẹlẹ)"
 
-#: includes-pro/SettingsTabInstall.php:330
+#: includes-pro/SettingsTabInstall.php:332
 #, php-format
 msgid "WordPress Version: %s"
 msgstr "Iru WordPress: %s"
 
-#: includes-pro/SettingsTabInstall.php:334
+#: includes-pro/SettingsTabInstall.php:336
 #, php-format
 msgid "PHP Version: %s"
 msgstr "Iru PHP: %s"
 
-#: includes-pro/SettingsTabInstall.php:349
+#: includes-pro/SettingsTabInstall.php:351
 msgid "The request could not be processed due to a connection failure."
 msgstr "Ibéèrè naa kò lè ṣe xử lý nitori ikuna asopọ."
 
-#: includes-pro/SettingsTabInstall.php:350
+#: includes-pro/SettingsTabInstall.php:352
 msgid "Please enter the license key shown on your order receipt."
 msgstr "Jọwọ tẹ bọtini iwe-aṣẹ ti o han lori iwe-ẹri aṣẹ rẹ."
 
-#: includes-pro/SettingsTabInstall.php:351
+#: includes-pro/SettingsTabInstall.php:353
 msgid "An unidentified error occurred."
 msgstr "Aṣiṣe kan ti ko ni idanimọ ṣẹlẹ."
 
-#: includes-pro/SettingsTabInstall.php:353
+#: includes-pro/SettingsTabInstall.php:355
 msgid "The key has been deactivated."
 msgstr "Bọtini naa ti wa ni pipade."
 
-#: includes-pro/SettingsTabInstall.php:354
+#: includes-pro/SettingsTabInstall.php:356
 msgid "The key has been activated."
 msgstr "Bọtini naa ti wa ni mu ṣiṣẹ."
 
-#: includes-pro/SettingsTabInstall.php:355
+#: includes-pro/SettingsTabInstall.php:357
 msgid "The key has expired."
 msgstr "Bọtini naa ti pari."
 
-#: includes-pro/SettingsTabInstall.php:356
+#: includes-pro/SettingsTabInstall.php:358
 msgid "The key is invalid."
 msgstr "Bọtini naa ko wulo."
 
-#: includes-pro/SettingsTabInstall.php:357
+#: includes-pro/SettingsTabInstall.php:359
 msgid "The key could not be activated. Please retry."
 msgstr "Bọtini naa kò lè mu ṣiṣẹ. Jọwọ tun gbiyanju."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:19
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:21
 msgid "Circle Membership"
 msgstr "Ijọba Circle"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:21
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:23
 msgid "Viewing"
 msgstr "Wiwo"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:21
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:23
 msgid "Editing"
 msgstr "Ṣatunkọ"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:27
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:29
 #, php-format
 msgid "%s is limited to circle authors only, for these post types:"
 msgstr "%s ni a fi silẹ fun awọn onkọwe circle nikan, fun awọn iru ifiweranṣẹ wọnyi:"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:47
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:49
 msgid "Circle Activation"
 msgstr "Iṣiṣẹ Circle"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:57
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:59
 msgid "Visibility Circle"
 msgstr "Iwọn Wo Circle"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:57
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:59
 msgid "Editorial Circle"
 msgstr "Iwọn Iwe-ẹkọ Circle"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:75
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:77
 msgid ""
 "Users in this group will only be able to view posts that were authored by "
 "other users in this group."
@@ -974,7 +974,7 @@ msgstr ""
 "Awọn olumulo ninu ẹgbẹ yii nikan ni yoo ni anfani lati wo awọn ifiweranṣẹ "
 "ti a kọ nipasẹ awọn olumulo miiran ninu ẹgbẹ yii."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:76
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:78
 msgid ""
 "Users in this group will only be able to edit posts that were authored by "
 "other users in this group."
@@ -982,30 +982,30 @@ msgstr ""
 "Awọn olumulo ninu ẹgbẹ yii nikan ni yoo ni anfani lati satunkọ awọn "
 "ifiweranṣẹ ti a kọ nipasẹ awọn olumulo miiran ninu ẹgbẹ yii."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:78
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:80
 msgid "Normal capability requirements will also be enforced."
 msgstr "Awọn ibeere agbara deede yoo tun ni ipa."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:82
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:84
 #, php-format
 msgid "This group is a %s"
 msgstr "Ẹgbẹ yii jẹ %s"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:95
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:97
 #, php-format
 msgid "Circles cannot be enforced on roles with %s capabilities."
 msgstr "A ko le fi awọn iyika mulẹ lori awọn ipa pẹlu %s awọn agbara."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:104
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:106
 #, php-format
 msgid "%s%s restrictions%s do not apply to this role. %s"
 msgstr "%s%s awọn ihamọ%s ko wulo fun ipa yii. %s"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:135
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:137
 msgid "Apply limitation for post types:"
 msgstr "Lo ihamọ fun awọn iru ifiweranṣẹ:"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:213
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:215
 #, php-format
 msgid ""
 "Users may be excused from Circle restrictions by adding the %1$s or %2$s "
@@ -1014,71 +1014,71 @@ msgstr ""
 "Awọn olumulo le gba aṣẹ lati awọn ihamọ Circle nipa fifi %1$s tabi %2$s "
 "agbara si ipa wọn."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:14
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:16
 msgid "Circle Type"
 msgstr "Iru Circle"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:47
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:49
 msgid "Visibility"
 msgstr "Ihan"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:55
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:57
 msgid "Editorial"
 msgstr "Iwe iroyin"
 
-#: modules/presspermit-circles/classes/Permissions/CirclesHooksAdmin.php:54
+#: modules/presspermit-circles/classes/Permissions/CirclesHooksAdmin.php:56
 msgid "Access Circle restrictions apply to revisions"
 msgstr "Awọn ihamọ iraye si Circle wulo fun awọn atunṣe"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:39
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:41
 msgid "Create Topics in"
 msgstr "Ṣẹda Awọn akọle ni"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:40
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:42
 msgid "Topic Creation"
 msgstr "Ṣẹda Akọle"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:41
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:43
 msgid "Create Topic"
 msgstr "Ṣẹda Akọle"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:46
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:48
 msgid "Submit Replies in"
 msgstr "Fi Awọn esi silẹ ni"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:47
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:49
 msgid "Reply Submission"
 msgstr "Fifisilẹ Esi"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:48
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:50
 msgid "Submit Reply"
 msgstr "Fi Esi silẹ"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/GroupsListTable.php:298
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/GroupsListTable.php:300
 msgid "Show more details"
 msgstr "Fihan alaye diẹ sii"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/Hooks.php:37
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/Hooks.php:39
 msgid "BuddyPress Group"
 msgstr "Ẹgbẹ BuddyPress"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:160
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:162
 msgid "BP Permission Group"
 msgstr "Ẹgbẹ Aṣẹ BP"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:161
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:163
 msgid "BP Permission Groups"
 msgstr "Awọn Ẹgbẹ Aṣẹ BP"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:174
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:176
 msgid "Manage"
 msgstr "Ṣakoso"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:185
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:187
 msgid "BuddyPress Groups"
 msgstr "Awọn ẹgbẹ BuddyPress"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:112
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:114
 msgid ""
 "Page creation was blocked because you are not allowed to select that parent "
 "page."
@@ -1086,102 +1086,102 @@ msgstr ""
 "Ìdàgbàsókè àkópọ̀ ti di àfiyèsí nítorí pé a kò gba ọ laaye láti yan "
 "ìtòsọ́nà yẹn."
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:113
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:115
 msgid "Back to Dashboard"
 msgstr "Padà sí Ibi ìṣàkóso"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:115
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:117
 msgid "Permission Denied"
 msgstr "Ìfọwọ́lé Kò Gba"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:117
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:119
 msgid "You are not allowed to select that parent page."
 msgstr "A kò gba ọ laaye láti yan ìtòsọ́nà yẹn."
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:19
+#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:21
 msgid "Network Groups"
 msgstr "Awọn ẹgbẹ Nẹ́tìwọ́kì"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:19
+#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:21
 msgid "Network Group"
 msgstr "Ẹgbẹ Nẹ́tìwọ́kì"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:46
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:48
 msgid "Teaser text"
 msgstr "Àkọsílẹ̀ àfihàn"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:54
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:56
 msgid "Network"
 msgstr "Nẹ́tìwọ́kì"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:64
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:66
 msgid "Groups"
 msgstr "Awọn ẹgbẹ"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:73
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:75
 msgid "Forum Teaser"
 msgstr "Àkọsílẹ̀ àfihàn Forum"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:88
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:90
 msgid "Network-wide groups"
 msgstr "Awọn ẹgbẹ gbogbo Nẹ́tìwọ́kì"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:92
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:94
 msgid "Teaser Topics"
 msgstr "Àwọn Kókó àfihàn"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:93
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:95
 msgid "Hide Topic / Reply Author Link"
 msgstr "Pa Kókó / Ẹlẹ́da Ìbáṣepọ̀ Kọ́ńkú"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:126
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:128
 msgid "Compatibility Pack"
 msgstr "Àkópọ̀ Iṣọkan"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:184
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:186
 #, php-format
 msgid "Topic Teaser Text (%s):"
 msgstr "Àkọsílẹ̀ Kókó àfihàn (%s):"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:185
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:187
 #, php-format
 msgid "Reply Teaser Text (%s):"
 msgstr "Àkọsílẹ̀ Ìbáṣepọ̀ àfihàn (%s):"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:189
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:191
 msgid "First Reply"
 msgstr "Ìbáṣepọ̀ Kíní"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:190
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:192
 msgid "Other Replies"
 msgstr "Àwọn Ìbáṣepọ̀ Míràn"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:207
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:209
 msgid "Not Logged In"
 msgstr "Kò Wà Nínú"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:207
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:209
 msgid "Logged In Users"
 msgstr "Awọn olumulo Ti o Wọle"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:240
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:242
 #, php-format
 msgid "Insert a login form by using %s[login_form]%s shortcode."
 msgstr "Fi fọọmu wọle kan sinu nipa lilo %s[login_form]%s shortcode."
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:284
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:286
 msgid "Hide Topics and Replies"
 msgstr "Tọju Awọn Koko-ọrọ ati Awọn Idahun"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:285
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:287
 msgid "Tease Topics and Replies"
 msgstr "Fa Awọn Koko-ọrọ ati Awọn Idahun"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:286
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:288
 msgid "Show Topics, Tease Replies"
 msgstr "Fihan Awọn Koko-ọrọ, Fa Awọn Idahun"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:320
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:322
 msgid ""
 "The single forum teaser may be customized by "
 "STYLESHEETPATH/press-permit/teaser-content-forum.php"
@@ -1189,52 +1189,52 @@ msgstr ""
 "Teaser forum kan le jẹ adani nipasẹ "
 "STYLESHEETPATH/press-permit/teaser-content-forum.php"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:237
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:241
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:239
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:243
 msgid "[This topic requires additional permissions or membership.]"
 msgstr "[Koko-ọrọ yii nilo awọn igbanilaaye afikun tabi ọmọ ẹgbẹ.]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:238
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:242, fuzzy
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:240
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:244, fuzzy
 msgid "[...]"
 msgstr "[...]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:239
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:241
 msgid "[This topic requires site login.]"
 msgstr "[Koko-ọrọ yii nilo wọle si aaye.]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:240
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:244
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:242
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:246
 msgid "[login required]"
 msgstr "[wọle yẹ]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:243
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:245
 msgid "[This reply requires site login.]"
 msgstr "[Idahun yii nilo wọle si aaye.]"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:31
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:38
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:33
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:40
 msgid "File Access"
 msgstr "Iwọle Faili"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:50
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:286
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:52
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:288
 msgid "File Access Reset Key:"
 msgstr "Bọtini Atunṣe Iwọle Faili:"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:51
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:53
 msgid "Small Thumbnails Unfiltered"
 msgstr "Awọn Thumbnail Kekere Ti a Ko Filter"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:52
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:54
 msgid "Make Unattached Files Private"
 msgstr "Ṣe Awọn Faili Ti a Ko So pọ Di Ikọkọ"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:53
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:55
 msgid "Make Attached Files Private"
 msgstr "Ṣe Awọn Faili Ti a So pọ Di Ikọkọ"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:86
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:88
 #, php-format
 msgid ""
 "%1$sNote%2$s: Direct access to uploaded file attachments cannot be filtered "
@@ -1243,7 +1243,7 @@ msgstr ""
 "%1$sAkíyèsi%2$s: Iwọle taara si awọn asomọ faili ti a gbe sori ẹrọ ko le jẹ "
 "filti nitori mod_rewrite ko ni mu ṣiṣẹ lori olupin rẹ."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:92
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:94
 #, php-format
 msgid ""
 "%1$sNote%2$s: Direct access to uploaded file attachments will not be "
@@ -1252,7 +1252,7 @@ msgstr ""
 "%1$sAkíyèsi%2$s: Iwọle taara si awọn asomọ faili ti a gbe sori ẹrọ kii yoo "
 "jẹ filti nitori ọna UPLOADS ti ko ni boṣewa rẹ."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:100
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:102
 #, php-format
 msgid ""
 "%1$sNote%2$s: Direct access to uploaded file attachments cannot be filtered "
@@ -1261,45 +1261,45 @@ msgstr ""
 "%1$sAkíyèsi%2$s: Iwọle taara si awọn asomọ faili ti a gbe sori ẹrọ ko le jẹ "
 "filti nitori pe awọn permalinks WordPress ti ṣeto si aiyipada."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:160
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:162
 msgid "show required rules"
 msgstr "fihan awọn ofin to nilo"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:292
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:294
 msgid "Copy"
 msgstr "Daakọ"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:303
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:305
 msgid "Copied!"
 msgstr "Ti daakọ!"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:353
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:355
 msgid "Regenerate Access File"
 msgstr "Tun ṣe faili wiwọle"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:365
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:80
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:367
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:82
 msgid "Attachments Utility"
 msgstr "Iṣẹ afikun"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:375
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:377
 #, php-format
 msgid "For Nginx integration, see %spublishpress.com documentation%s."
 msgstr "Fun isopọ Nginx, wo %spublishpress.com iwe-ẹkọ%s."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:83
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:85
 msgid "Back to Permissions Settings"
 msgstr "Padà si Eto Aṣẹ"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:88
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:90
 msgid "File Access for Files Uploaded via FTP"
 msgstr "Wiwọle faili fun awọn faili ti a gbe silẹ nipasẹ FTP"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:95
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:97
 msgid "Find Files Uploaded via FTP"
 msgstr "Wa awọn faili ti a gbe silẹ nipasẹ FTP"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:104
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:106
 msgid ""
 "The network attachment scan has been queued and will continue in the "
 "background via WP-Cron."
@@ -1307,15 +1307,15 @@ msgstr ""
 "Ibi ti a ti n ṣayẹwo asopọ nẹtiwọọki ti wa ni aṣẹ ati pe yoo tẹsiwaju ni "
 "abẹlẹ nipasẹ WP-Cron."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:106
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:108
 msgid "A network attachment scan is already in progress or could not be scheduled."
 msgstr "A ti n ṣayẹwo asopọ nẹtiwọọki tẹlẹ tabi ko le ṣe eto."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:116
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:118
 msgid "Site Configuration Requirements"
 msgstr "Awọn ibeere isọdi aaye"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:118
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:120
 msgid ""
 "For proper access control of direct file URLs, your site must meet these "
 "requirements:"
@@ -1323,46 +1323,46 @@ msgstr ""
 "Fun iṣakoso wiwọle to tọ ti awọn URL faili taara, aaye rẹ gbọdọ pade awọn "
 "ibeere wọnyi:"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:150
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:152
 msgid "Automated Processing"
 msgstr "Iṣakoso adaṣe"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:166
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:168
 msgid "Utility Endpoint URL:"
 msgstr "URL ipari iṣẹ:"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:168
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:170
 msgid "Copy URL"
 msgstr "Daakọ URL"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:173
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:175
 msgid "Go to Settings"
 msgstr "Lọ si Eto"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:270
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:272
 msgid "RUNNING"
 msgstr "NṢIṢE"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:445
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:447
 msgid "Operation complete"
 msgstr "Iṣe ti pari"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:471
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:473
 msgid "Scan Again"
 msgstr "Ṣayẹwo lẹẹkansi"
 
-#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:178
-#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:184
+#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:180
+#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:186
 #, fuzzy, php-format
 msgid "%1$s (%2$s - %3$s)"
 msgstr "%1$s (%2$s - %3$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncHooksAdmin.php:169
+#: modules/presspermit-sync/classes/Permissions/SyncHooksAdmin.php:171
 #, php-format
 msgid "Role selection is required for %s. Please select at least one role."
 msgstr "Yiyan ipa jẹ dandan fun %s. Jọwọ yan ipa kan least."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/Helper.php:61
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/Helper.php:63
 #, php-format
 msgid ""
 "You seem to be using a Team / Staff plugin. To synchronize posts to users "
@@ -1373,162 +1373,162 @@ msgstr ""
 "olumulo ki o fun wọn ni aṣẹ ṣiṣatunkọ, lọ si %1$sAṣẹ > Eto > Ṣepọ awọn "
 "ifiweranṣẹ%2$s"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:33
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:35
 msgid "User Posts"
 msgstr "Àwọn Ọrọ Ìṣàkóso"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:41
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:43
 msgid "Synchronize Posts"
 msgstr "Ṣe Àtúnṣe Àwọn Ọrọ Ìṣàkóso"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:54
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:112
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:56
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:114
 msgid "Create Posts for Users"
 msgstr "Ṣẹda Àwọn Ọrọ Ìṣàkóso fún Àwọn Olumulo"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:55
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:130
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:57
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:132
 msgid "Grant Author Permissions"
 msgstr "Fúnni ni Àṣẹ Onkọwe"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:56
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:58
 msgid "Post Types"
 msgstr "Iru Ọrọ Ìṣàkóso"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:57
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:59
 msgid "Match Post Field"
 msgstr "Ba Aaye Ọrọ Ìṣàkóso mu"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:58
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:60
 msgid "Match User Field"
 msgstr "Ba Aaye Olumulo mu"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:59
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:61
 msgid "User Role"
 msgstr "Ìpò Olumulo"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:60
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:62
 msgid "Parent Post"
 msgstr "Ìkọ̀kọ́ Ọrọ Ìṣàkóso"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:61
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:430
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:63
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:432
 msgid "Quantity"
 msgstr "Iye"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:62
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:64
 msgid "Post Status"
 msgstr "Ipo Ọrọ Ìṣàkóso"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:368
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:370
 msgid "Post Title"
 msgstr "Àkọlé Ọrọ Ìṣàkóso"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:369
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:371
 msgid "Post slug"
 msgstr "Ọrọ Ìṣàkóso slug"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:373
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:375
 msgid "User Display Name"
 msgstr "Orúkọ Ifihan Olumulo"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:374
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:376
 msgid "User email"
 msgstr "Imeeli Olumulo"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:375
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:377
 msgid "User login"
 msgstr "Ìwọlé Olumulo"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:376
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:378
 msgid "User nicename"
 msgstr "Orúkọ Aláwọsánmọ̀ Olumulo"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:401
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:403
 msgid "User Posts Created:"
 msgstr "Àwọn Ọrọ Ìṣàkóso Olumulo Ti Ṣẹda:"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:414
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:416
 msgid "Post Type"
 msgstr "Iru Ọrọ Ìṣàkóso"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:415
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:417
 msgid "Select where posts will be created for users."
 msgstr "Yan ibikibi ti a ti ṣẹda awọn ọrọ ìṣàkóso fún àwọn olumulo."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:418
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:420
 msgid "New Users"
 msgstr "Awọn olumulo Tuntun"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:419
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:421
 msgid "Create posts for new users."
 msgstr "Ṣẹda awọn ifiweranṣẹ fun awọn olumulo tuntun."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:422
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:424
 msgid "Current Users"
 msgstr "Awọn olumulo lọwọlọwọ"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:423
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:425
 msgid "Create posts for existing users."
 msgstr "Ṣẹda awọn ifiweranṣẹ fun awọn olumulo to wa tẹlẹ."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:426
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:428
 msgid "Role"
 msgstr "Iṣẹ"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:427
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:429
 msgid "Create posts for users in these roles."
 msgstr "Ṣẹda awọn ifiweranṣẹ fun awọn olumulo ni awọn iṣẹ wọnyi."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:431
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:433
 msgid "Set the number of posts to create for each user."
 msgstr "Ṣeto nọmba awọn ifiweranṣẹ lati ṣẹda fun ọkọọkan olumulo."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:434
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:436
 msgid "Status"
 msgstr "Ipo"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:435
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:437
 msgid "Set the status for created posts."
 msgstr "Ṣeto ipo fun awọn ifiweranṣẹ ti a ṣẹda."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:443
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:445
 msgid "No post types are enabled for user pages."
 msgstr "Ko si iru ifiweranṣẹ ti a mu ṣiṣẹ fun awọn oju-iwe olumulo."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:445
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:447
 msgid "Go to Permissions Settings"
 msgstr "Lọ si Eto Aṣẹ"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:487
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:489
 msgid "Click to expand/collapse advanced settings"
 msgstr "Tẹ lati faagun/pa awọn eto to ti ni ilọsiwaju"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:533
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:535
 msgid "(All Roles)"
 msgstr "(Gbogbo Awọn Iṣẹ)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:569
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:571
 msgid "Published"
 msgstr "Ti a tẹjade"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:570
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:572
 msgid "Draft"
 msgstr "Iwe afọwọkọ"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:571
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:573
 msgid "Pending Review"
 msgstr "N duro de Atunwo"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:572
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:574
 msgid "Private"
 msgstr "Ikọkọ"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:589
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:591
 msgid "Avoid Creating Duplicates"
 msgstr "Yago fun Ṣẹda Awọn ẹda"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:590
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:592
 msgid ""
 "This setting can prevent the creation of duplicate posts for a user. If the "
 "selected fields are a match, a new post will not be created."
@@ -1536,42 +1536,42 @@ msgstr ""
 "Eto yii le kọlu aṣelọpọ awọn ifiweranṣẹ ẹda fun olumulo kan. Ti awọn aaye "
 "ti a yan baamu, ifiweranṣẹ tuntun ko ni ṣẹda."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:595
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:597
 msgid "Post Match Field"
 msgstr "Aaye Ba ifiweranṣẹ"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:596
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:598
 msgid "Choose which post field to match with users."
 msgstr "Yan eyi ti a fi aaye ṣe lati ba awọn olumulo mu."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:636
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:683
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:638
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:685
 msgid "(other)"
 msgstr "(miran)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:648
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:692
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:650
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:694
 msgid "select..."
 msgstr "yan..."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:649
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:693
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:651
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:695
 msgid "cancel"
 msgstr "fagilee"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:657
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:659
 msgid "User Match Field"
 msgstr "Ibi Iṣeduro Olumulo"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:658
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:660
 msgid "Select which user field to match with posts."
 msgstr "Yan eyi ti aaye olumulo lati ba awọn ifiweranṣẹ mu."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:701
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:703
 msgid "Available Template Parameters"
 msgstr "Awọn Paramita Awoṣe Ti o wa"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:704
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:706
 msgid ""
 "You can use these placeholders in the User Match Field to create custom "
 "templates:"
@@ -1579,96 +1579,96 @@ msgstr ""
 "O le lo awọn aaye ibi ipamọ wọnyi ni Ibi Iṣeduro Olumulo lati ṣẹda awọn "
 "awoṣe aṣa:"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:717
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:719
 msgid "Examples:"
 msgstr "Àpẹẹrẹ:"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:731
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:733
 msgid "Additional Field"
 msgstr "Ibi afikun"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:732
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:734
 msgid "Additional configuration options for post creation."
 msgstr "Awọn aṣayan iṣeto afikun fun ṣẹda ifiweranṣẹ."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:737
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:739
 msgid "Parent Post ID"
 msgstr "ID Ifiweranṣẹ Iya"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:738
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:740
 msgid "Specify the Post ID of a parent post for hierarchical post types."
 msgstr ""
 "Ṣalaye ID Ifiweranṣẹ ti ifiweranṣẹ iya fun awọn iru ifiweranṣẹ ti o ni "
 "ipele."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:749
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:751
 msgid "Enter parent post ID (0 for no parent)"
 msgstr "Tẹ ID ifiweranṣẹ iya (0 fun ko si iya)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:895
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:897
 msgid "Validation Errors in User Posts Settings:"
 msgstr "Awọn Aṣiṣe Ijẹpada ni Eto Awọn Ifiweranṣẹ Olumulo:"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:903
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:905
 msgid "Please fix these errors and try again."
 msgstr "Jọwọ ṣatunṣe awọn aṣiṣe wọnyi ki o tun gbiyanju."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:156
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:158
 #, php-format
 msgid "%s: Skipping because no roles are selected"
 msgstr "%s: Fagilee nitori ko si awọn ipa ti a yan"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:190
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:192
 #, php-format
 msgid "%s: Enabled PressPermit filtering (Core > Filtered Post Types)"
 msgstr "%s: Ti muu ṣiṣẹ ifiwewe PressPermit (Core > Awọn Iru Ifiweranṣẹ Ti a Filter)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:208
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:210
 #, php-format
 msgid "%1$s: Assigned extra %2$s Author role to %3$s role"
 msgstr "%1$s: Ti yan ipa %2$s ti o pọ si fun ipa %3$s"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:356
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:358
 #, php-format
 msgid "Ambiguous %1$s match (%2$s)"
 msgstr "Ibi %1$s ti ko ye (%2$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:386
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:388
 #, php-format
 msgid "Ambiguous user match for %1$s (%2$s, post id %3$s"
 msgstr "Ipadabọ olumulo ti ko ye fun %1$s (%2$s, id ifiweranṣẹ %3$s"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:411
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:413
 #, php-format
 msgid "Ambiguous user match for %1$s (%2$s, $post id %3$s)"
 msgstr "Ipadabọ olumulo ti ko ye fun %1$s (%2$s, id ifiweranṣẹ $post %3$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:560
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:584
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:562
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:586
 #, php-format
 msgid "Ambiguous user match for %1$s (%2$s)"
 msgstr "Ipadabọ olumulo ti ko ye fun %1$s (%2$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:620
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:622
 #, php-format
 msgid "%1$s: %2$s posts created."
 msgstr "%1$s: %2$s awọn ifiweranṣẹ ti a ṣẹda."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:626
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:628
 #, php-format
 msgid "%1$s: %2$s posts updated."
 msgstr "%1$s: %2$s awọn ifiweranṣẹ ti a ṣe imudojuiwọn."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:642
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:644
 msgid "All Roles"
 msgstr "Gbogbo Awọn ipa"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:646
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:648
 #, php-format
 msgid "%1$s: Done for %2$s."
 msgstr "%1$s: Ti pari fun %2$s."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:648
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:650
 #, php-format
 msgid "%s: Done."
 msgstr "%s: Ti pari."

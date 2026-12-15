@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 require_once( ABSPATH . 'wp-admin/includes/class-wp-posts-list-table.php' );
 
 class Revisionary_Deletion_List_Table extends WP_Posts_List_Table {
@@ -110,10 +112,10 @@ class Revisionary_Deletion_List_Table extends WP_Posts_List_Table {
 	function rvy_pending_list_register_columns( $columns ) {
 		$arr = [
 			'cb' => '<input type="checkbox" />', 
-			'title' => __('Post', 'revisionary'), 
-			'post_type' => esc_html__('Post Type', 'revisionary'), 
-			'author' => __('Requested By', 'revisionary'),
-			'date' => __('Request Date', 'revisionary'),
+			'title' => __('Post', 'revisionary-pro'), 
+			'post_type' => esc_html__('Post Type', 'revisionary-pro'), 
+			'author' => __('Requested By', 'revisionary-pro'),
+			'date' => __('Request Date', 'revisionary-pro'),
 		];
 
 		return $arr;
@@ -350,7 +352,7 @@ class Revisionary_Deletion_List_Table extends WP_Posts_List_Table {
 		if ( $time_diff > 0 && $time_diff < DAY_IN_SECONDS ) {
 			$h_time = sprintf( esc_html__( '%s ago' ), human_time_diff( $time ) );
 		} else {
-			$h_time = gmdate( esc_html__( 'Y/m/d g:i a', 'revisionary' ), strtotime($date_str) );
+			$h_time = gmdate( esc_html__( 'Y/m/d g:i a', 'revisionary-pro' ), strtotime($date_str) );
 			$h_time = str_replace( ' am', '&nbsp;am', $h_time );
 			$h_time = str_replace( ' pm', '&nbsp;pm', $h_time );
 			$h_time = str_replace( ' ', '<br />', $h_time );
@@ -411,7 +413,7 @@ class Revisionary_Deletion_List_Table extends WP_Posts_List_Table {
 					'<a href="%1$s" rel="bookmark" title="%2$s" aria-label="%2$s">%3$s</a>',
 					get_permalink( $post->ID ),
 					/* translators: %s: post title */
-					esc_attr( esc_html__( 'View published post', 'revisionary' ) ),
+					esc_attr( esc_html__( 'View published post', 'revisionary-pro' ) ),
 					esc_html__( 'View' )
 				);
 			} else {
@@ -419,7 +421,7 @@ class Revisionary_Deletion_List_Table extends WP_Posts_List_Table {
 					'<a href="%1$s" rel="bookmark" title="%2$s" aria-label="%2$s">%3$s</a>',
 					get_preview_post_link( $post->ID ),
 					/* translators: %s: post title */
-					esc_attr( esc_html__( 'View published post', 'revisionary' ) ),
+					esc_attr( esc_html__( 'View published post', 'revisionary-pro' ) ),
 					esc_html_x( 'Preview', 'verb' )
 				);
 			}

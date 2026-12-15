@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\SyncPosts;
 
+\defined('ABSPATH') || exit;
+
 /**
  * UserSync class
  *
@@ -118,6 +120,71 @@ class UserSync
         }
     }
 
+    public static function selectUsers($post_type, $user_field, array $roles, $sync_user_id = 0, $new_user_role = '', $limit = 0)
+    {
+            // Build user search args for multiple roles
+            $has_any_role = in_array('(any)', $roles);
+            $specific_roles = array_diff($roles, ['(any)', '']);
+
+            $user_search_args = [];
+
+            if (!$has_any_role && !empty($specific_roles) && !$new_user_role) {
+                // Use role__in for multiple specific roles
+                if (count($specific_roles) > 1) {
+                    $user_search_args['role__in'] = $specific_roles;
+                } else {
+                    $user_search_args['role'] = $specific_roles[0];
+                }
+            }
+
+            $user_search_args['fields'] = ['ID', 'user_login', 'user_email', 'user_nicename', 'display_name'];
+
+            if ($sync_user_id) {
+                $user_search_args['search'] = $sync_user_id;
+                $user_search_args['search_columns'] = ['ID'];
+            }
+            if ($limit) {
+                $user_search_args['number'] = min(1001, max(1, (int) $limit));
+            }
+            $user_query = new \WP_User_Query($user_search_args);
+
+            $users = apply_filters(
+                'presspermit_sync_posts_to_users_user_results',
+                $user_query->get_results(),
+                $post_type,
+                $user_field,
+                $roles // Pass the roles array instead of single role
+            );
+
+        return ['users' => $users, 'query_args' => $user_search_args];
+    }
+
+    /** Native match rows, shared with bounded non-form clients. */
+    public static function selectPosts($post_type, $post_field, $limit = 0)
+    {
+        global $wpdb;
+        $params = [$post_type];
+        if (in_array($post_field, ['post_title', 'post_name'], true)) {
+            $column = 'post_title' === $post_field ? 'post_title' : 'post_name';
+            $sql = "SELECT ID, post_author, post_title, $column AS meta_value FROM $wpdb->posts WHERE post_type = %s AND post_status != 'trash'";
+        } else {
+            $sql = "SELECT p.ID, p.post_author, p.post_title, pm.meta_value FROM $wpdb->posts AS p"
+                . " INNER JOIN $wpdb->postmeta AS pm ON p.ID = pm.post_id"
+                . " WHERE p.post_type = %s AND p.post_status != 'trash' AND pm.meta_key = %s";
+            $params[] = $post_field;
+        }
+        $sql .= ' ORDER BY ID';
+        if ($limit) {
+            $sql .= ' LIMIT %d';
+            $params[] = min(1001, max(1, (int) $limit));
+        }
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Column is selected from two fixed identifiers above.
+        $rows = $wpdb->get_results($wpdb->prepare($sql, $params));
+        if ($wpdb->last_error) {
+            throw new \RuntimeException('Native synchronization match rows are unavailable.');
+        }
+        return $rows;
+    }
     function syncPostsToUsers($args = [])
     {
         global $wpdb;
@@ -222,37 +289,11 @@ class UserSync
                 }
             }
 
-            // Build user search args for multiple roles
-            $has_any_role = in_array('(any)', $roles);
+            $has_any_role = in_array('(any)', $roles, true);
             $specific_roles = array_diff($roles, ['(any)', '']);
-            
-            $user_search_args = [];
-            
-            if (!$has_any_role && !empty($specific_roles) && !$new_user_role) {
-                // Use role__in for multiple specific roles
-                if (count($specific_roles) > 1) {
-                    $user_search_args['role__in'] = $specific_roles;
-                } else {
-                    $user_search_args['role'] = $specific_roles[0];
-                }
-            }
-
-            $user_search_args['fields'] = ['ID', 'user_login', 'user_email', 'user_nicename', 'display_name'];
-
-            if ($sync_user_id) {
-                $user_search_args['search'] = $sync_user_id;
-                $user_search_args['search_columns'] = ['ID'];
-            }
-            $user_query = new \WP_User_Query($user_search_args);
-
-            $users = apply_filters(
-                'presspermit_sync_posts_to_users_user_results', 
-                $user_query->get_results(), 
-                $post_type, 
-                $user_field, 
-                $roles // Pass the roles array instead of single role
-            );
-
+            $selected = $args['selection'][$post_type] ?? self::selectUsers($post_type, $user_field, $roles, $sync_user_id, $new_user_role);
+            $users = $selected['users'];
+            $user_search_args = $selected['query_args'];
             $users_display_name = [];
             $users_nicename = [];
             foreach ($users as $u) {
@@ -273,19 +314,13 @@ class UserSync
             && !in_array($user_field, ['ID', 'user_login', 'user_email', 'user_nicename', 'display_name'], true)
             ) {
                 // User field is a custom meta field
-                $user_id_csv = implode(',', array_map('intval', array_keys($users_nicename)));
-
-                // phpcs Note: Direct query of users table on plugin admin operation
-
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-                $results = $wpdb->get_results(
-                    $wpdb->prepare(
-                        "SELECT user_id, meta_value FROM $wpdb->usermeta"
-                        . " WHERE user_id IN ('$user_id_csv') AND meta_key = %s",  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                        $user_field
-                    )
-                );
-
+                $user_ids = array_map('intval', array_keys($users_nicename));
+                $placeholders = implode(',', array_fill(0, count($user_ids), '%d'));
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The IN list contains typed placeholders only.
+                $results = $wpdb->get_results($wpdb->prepare(
+                    "SELECT user_id, meta_value FROM $wpdb->usermeta WHERE user_id IN ($placeholders) AND meta_key = %s",          // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                    array_merge($user_ids, [$user_field])
+                ));
                 foreach ($results as $row) {
                     // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
                     $users_by_field[$row->meta_value] = $row->user_id;
@@ -301,35 +336,7 @@ class UserSync
                 }
             }
 
-            if (in_array($post_field, ['post_title', 'post_name'], true)) {
-                // $post_field is a column in posts table, but alias it as meta_value for results processing 
-
-                // phpcs Note: Direct query of users table on plugin admin operation
-
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-                $posts = $wpdb->get_results(
-                    $wpdb->prepare(
-                        "SELECT ID, post_author, post_title, post_title, post_name as meta_value FROM $wpdb->posts 
-                        WHERE post_type = '%s' AND post_status != 'trash'",
-
-                        $post_type
-                    )
-                );
-            } else {
-                // phpcs Note: Direct query of users table on plugin admin operation
-
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-                $posts = $wpdb->get_results(
-                    $wpdb->prepare(
-                        "SELECT p.ID, p.post_author, p.post_title, pm.meta_value FROM $wpdb->posts AS p
-                        LEFT JOIN $wpdb->postmeta AS pm ON p.ID = pm.post_id 
-                        WHERE post_type = '%s' AND post_status != 'trash' AND pm.meta_key = '%s'",
-
-                        $post_type, 
-                        $post_field
-                    )
-                );
-            }
+            $posts = $args['selection'][$post_type]['posts'] ?? self::selectPosts($post_type, $post_field);
 
             $posts_by_field = [];
             $posts_title = [];
@@ -468,7 +475,16 @@ class UserSync
                         }
                     }
 
-                    wp_update_post(['ID' => $post_id, 'post_author' => $users_by_field[$field_value]]);
+                    if (!empty($args['before_write']) && is_callable($args['before_write'])) {
+                        call_user_func($args['before_write'], ['ID' => $post_id], (int) $users_by_field[$field_value]);
+                    }
+                    $updated = wp_update_post(['ID' => $post_id, 'post_author' => $users_by_field[$field_value]], true);
+                    if (is_wp_error($updated) || !$updated) {
+                        if (!empty($args['before_write'])) {
+                            throw new \RuntimeException('Native synchronization update failed.');
+                        }
+                        continue;
+                    }
                     
                     do_action('presspermit_sync_posts_to_users_updated_post', $post_id, $users_by_field[$field_value]);
                     $update_count++;
@@ -546,6 +562,12 @@ class UserSync
 
                     if (empty($post_arr)) continue;
 
+                    // Quantity suffixes are part of the native match value on later runs.
+                    if ($quantity > 1 && in_array($post_field, ['post_title', 'post_name'], true)
+                        && isset($posts_by_field[$post_arr[$post_field]])) {
+                        continue;
+                    }
+
                     // make sure we don't sync on a non-unique user match
                     if ('display_name' == $user_field) {
                         foreach (array_keys($unmatched_users) as $display_name) {
@@ -600,7 +622,17 @@ class UserSync
                         }
                     }
 
-                    if ($post_id = wp_insert_post($post_arr)) {
+                    if (!empty($args['before_write']) && is_callable($args['before_write'])) {
+                        call_user_func($args['before_write'], $post_arr, (int) $user_id);
+                    }
+                    $post_id = wp_insert_post($post_arr, true);
+                    if (is_wp_error($post_id) || !$post_id) {
+                        if (!empty($args['before_write'])) {
+                            throw new \RuntimeException('Native synchronization insert failed.');
+                        }
+                        continue;
+                    }
+                    if ($post_id) {
                         if (!in_array($post_field, ['post_title', 'post_name'])) {
                         	add_post_meta($post_id, $post_field, $field_value);
                         }

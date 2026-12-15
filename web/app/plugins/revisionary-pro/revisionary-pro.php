@@ -5,11 +5,11 @@
  * Description: Maintain published content with teamwork and precision using the Revisions model to submit, approve and schedule changes.
  * Author: PublishPress
  * Author URI: https://publishpress.com
- * Version: 4.2.0
+ * Version: 4.4.0
  * Text Domain: revisionary
  * Domain Path: /languages/
  * Min WP Version: 5.5
- * Requires PHP: 7.2.5
+ * Requires PHP: 8.2
  * 
  * Copyright (c) 2026 PublishPress
  *
@@ -34,17 +34,17 @@
  *
  **/
 
+defined('ABSPATH') || exit;
+
 // Temporary usage within this module only; avoids multiple instances of version string
 global $pp_revisions_version;
 
-$pp_revisions_version = '4.2.0';
-
-if (!defined('ABSPATH')) exit; // Exit if accessed directly
+$pp_revisions_version = '4.4.0';
 
 global $wp_version;
 
 $min_wp_version = '5.5';
-$min_php_version = '7.2.5';
+$min_php_version = '8.2';
 
 $invalid_php_version = version_compare(phpversion(), $min_php_version, '<');
 $invalid_wp_version = version_compare($wp_version, $min_wp_version, '<');
@@ -138,6 +138,11 @@ if (!defined('REVISIONARY_PRO_FILE')) {
 		require_once REVISIONS_PRO_INTERNAL_VENDORPATH . '/autoload.php';
 	}
 
+	$licenseScreenInclude = REVISIONS_PRO_INTERNAL_VENDORPATH . '/publishpress/wordpress-license-screen/src/include.php';
+	if (is_file($licenseScreenInclude) && is_readable($licenseScreenInclude)) {
+		require_once $licenseScreenInclude;
+	}
+
 	// negative priority to precede any default WP action handlers
     add_action(
         'plugins_loaded',
@@ -149,7 +154,7 @@ if (!defined('REVISIONARY_PRO_FILE')) {
 
 			global $pp_revisions_version;
 
-			define('PUBLISHPRESS_REVISIONS_PRO_VERSION', '4.2.0');
+            define('PUBLISHPRESS_REVISIONS_PRO_VERSION', '4.4.0');
 			define('REVISIONARY_EDD_ITEM_ID', 40280);
 
 			if (!function_exists('rvy_init')) {
@@ -170,6 +175,7 @@ if (!defined('REVISIONARY_PRO_FILE')) {
 			}
 
 			require_once(__DIR__ . '/lib/vendor/publishpress/publishpress-revisions/revisionary.php');
+            require_once __DIR__ . '/includes-pro/Mcp.php';
         }
         , -10
     );
@@ -220,23 +226,23 @@ if (!defined('REVISIONARY_PRO_FILE')) {
 
 			if (!function_exists('revisionary')) {
 				require_once(__DIR__ . '/lib/vendor/publishpress/publishpress-revisions/functions.php');
+			}
 
-				if (function_exists('pp_revisions_plugin_updated')) {
-					pp_revisions_plugin_updated($pp_revisions_version, ['is_pro' => true]);
+			if (function_exists('pp_revisions_plugin_updated')) {
+				pp_revisions_plugin_updated($pp_revisions_version, ['is_pro' => true]);
+			}
+
+			if (function_exists('pp_revisions_plugin_activation')) {
+				pp_revisions_plugin_activation();
+				do_action('revisionary_pro_activate');
+				update_option('revisionary_pro_activate', true);
+				if (class_exists('RevisionaryBeaverBuilderAccess')) {
+					RevisionaryBeaverBuilderAccess::on_activation();
 				}
 
-				if (function_exists('pp_revisions_plugin_activation')) {
-					pp_revisions_plugin_activation();
-					do_action('revisionary_pro_activate');
-					update_option('revisionary_pro_activate', true);
-					if (class_exists('RevisionaryBeaverBuilderAccess')) {
-						RevisionaryBeaverBuilderAccess::on_activation();
-					}
-
-					if (!get_option('revisionary_activation_done')) {
-						update_option('revisionary_activation_done', true);
-						update_option('revisionary_activation', true);
-					}
+				if (!get_option('revisionary_activation_done')) {
+					update_option('revisionary_activation_done', true);
+					update_option('revisionary_activation', true);
 				}
 			}
 		}

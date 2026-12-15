@@ -261,6 +261,8 @@ class Common {
 			'mailersend',
 			'mandrill',
 			'resend',
+			'mailgun',
+			'sendinblue',
 		];
 
 		if ( in_array( $this->mailer->get_mailer_name(), $custom_id_mailers, true ) ) {

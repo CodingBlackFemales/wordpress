@@ -37,15 +37,11 @@ function showAdminNoticeAndLogError($message)
         add_action(
             'admin_notices',
             function () use ($message) {
-                $msg = sprintf(
-                    '<strong>%s:</strong> %s',
-                    esc_html__('Warning', 'publishpress-pro'),
-                    esc_html($message)
-                );
-
-                echo "<div class='notice notice-error is-dismissible' style='color:black'><p>" . $msg . '</p></div>';
+                echo "<div class='notice notice-error is-dismissible' style='color:black'><p><strong>"
+                    . esc_html__('Warning', 'publishpress-pro') . ':</strong> '
+                    . esc_html($message) . '</p></div>';
             },
-            5
+            5,
         );
     }
 }
@@ -53,7 +49,7 @@ function showAdminNoticeAndLogError($message)
 add_action('publishpress_planner_pro_loaded', function () {
     if (deprecatedSlackAddonIsRunning()) {
         showAdminNoticeAndLogError(
-            __('Please, deactivate and remove PublishPress Slack before using PublishPress Pro.', 'publishpress-pro')
+            __('Please, deactivate and remove PublishPress Slack before using PublishPress Pro.', 'publishpress-pro'),
         );
 
         do_action(PUBLISHPRESS_PRO_ACTION_HALT);
@@ -63,8 +59,8 @@ add_action('publishpress_planner_pro_loaded', function () {
         showAdminNoticeAndLogError(
             __(
                 'Please, deactivate and remove PublishPress Reminders before using PublishPress Pro.',
-                'publishpress-pro'
-            )
+                'publishpress-pro',
+            ),
         );
 
         do_action(PUBLISHPRESS_PRO_ACTION_HALT);
@@ -76,8 +72,8 @@ if (proPluginIsRunning()) {
     showAdminNoticeAndLogError(
         __(
             'It seems like you have multiple PublishPress Pro running. Please, deactivate and remove one of them.',
-            'publishpress-pro'
-        )
+            'publishpress-pro',
+        ),
     );
 
     do_action(PUBLISHPRESS_PRO_ACTION_HALT);

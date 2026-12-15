@@ -4,6 +4,8 @@ namespace PublishPress;
 
 use PublishPress\Permissions\Factory;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Main PressPermit class for plugin initialization and configuration routing
  * 
@@ -68,7 +70,7 @@ class Permissions
         }
 
         if (!empty($this->sanitizing_post_id)) {
-            $post_id = $this->sanitizing_post_id;
+            return (int) $this->sanitizing_post_id;
         }
 
         return 0;
@@ -164,7 +166,7 @@ class Permissions
         if ($arr_url) {
             $path = isset($arr_url['path']) ? $arr_url['path'] : '';
 
-            if (0 === strpos(esc_url_raw($_SERVER['REQUEST_URI']), $path . '/wp-json/oembed/')) {
+            if (0 === strpos(esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])), $path . '/wp-json/oembed/')) {
                 return true;
             }
         }
@@ -187,11 +189,11 @@ class Permissions
         if ($arr_url) {
             $path = isset($arr_url['path']) ? $arr_url['path'] : '';
 
-            if (0 === strpos(esc_url_raw($_SERVER['REQUEST_URI']), $path . '/wp-json/oembed/')) {
+            if (0 === strpos(esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])), $path . '/wp-json/oembed/')) {
                 return false;
             }
 
-            if (0 === strpos(esc_url_raw($_SERVER['REQUEST_URI']), $path . '/wp-json/')) {
+            if (0 === strpos(esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])), $path . '/wp-json/')) {
                 return true;
             }
         }
@@ -203,7 +205,7 @@ class Permissions
     {
         // Image Source Control plugin compat
         if (defined('ISCVERSION') || defined('PRESSPERMIT_LIMIT_ASYNC_UPLOAD_FILTERING')) {
-            if (is_admin() && isset($_SERVER['SCRIPT_NAME']) && strpos(sanitize_text_field($_SERVER['SCRIPT_NAME']), 'async-upload.php') && !PWP::empty_POST('attachment_id') && PWP::is_POST('fetch', 3)) {
+            if (is_admin() && isset($_SERVER['SCRIPT_NAME']) && strpos(sanitize_text_field(wp_unslash($_SERVER['SCRIPT_NAME'])), 'async-upload.php') && !PWP::empty_POST('attachment_id') && PWP::is_POST('fetch', 3)) {
                 if ($att = get_post(PWP::POST_int('attachment_id'))) {
                     global $current_user;
                     if ($att->post_author == $current_user->ID && ! defined('PP_UPLOADS_FORCE_FILTERING')) {
@@ -217,15 +219,8 @@ class Permissions
             return;
         }
 
-        // Divi Page Builder editor init
-        if (
-            !defined('PRESSPERMIT_DISABLE_DIVI_CLEARANCE') && !PWP::empty_REQUEST('et_fb') && !PWP::empty_REQUEST('et_bfb')
-            && 0 === strpos(esc_url_raw($_SERVER['REQUEST_URI']), '/?page_id')
-            && !is_admin() && !defined('DOING_AJAX') && PWP::empty_REQUEST('action')
-            && PWP::empty_REQUEST('post') && PWP::empty_REQUEST('post_id') && PWP::empty_REQUEST('post_ID') && PWP::empty_REQUEST('p')
-        ) {
-            return true;
-        }
+        // Builder query flags are not authorization. Keep permission hooks loaded
+        // for frontend editor requests as well as ordinary frontend requests.
     }
 
     private function load($args = [])
@@ -253,6 +248,7 @@ class Permissions
             'beta_updates' => false,        // todo: EDD integration, or eliminate
             'admin_hide_uneditable_posts' => 1,
             'post_blockage_priority' => 1,
+            'own_posts_ignore_term_edit_restrictions' => 0,
             'media_search_results' => 1,
             'term_counts_unfiltered' => 0,
             'advanced_options' => 0,
@@ -430,6 +426,33 @@ class Permissions
         return in_array($slug, $this->getAvailableModules());
     }
 
+    /** Rebuild native role registrations after changing Role Usage. */
+    public function updateRoleUsage(array $usage)
+    {
+        $this->updateOption('role_usage', $usage);
+        $this->refreshOptions();
+        do_action('presspermit_registrations');
+        do_action('presspermit_roles_defined');
+        do_action('presspermit_trigger_cache_flush');
+        $this->refreshOptions();
+    }
+
+    /** Persist reviewed module switches using the native lifecycle hooks. */
+    public function updateModules(array $deactivated)
+    {
+        $previous = (array) $this->getOption('deactivated_modules');
+        $deactivated = array_diff_key($deactivated, array_fill_keys($this->getRequiredModules(), true));
+        foreach (array_diff_key($deactivated, $previous) as $module => $value) {
+            do_action($module . '_deactivate');
+        }
+        foreach (array_diff_key($previous, $deactivated) as $module => $value) {
+            if ('presspermit-file-access' === $module) {
+                update_option('presspermit_file_access_deactivate', 1);
+            }
+        }
+        $this->updateOption('deactivated_modules', $deactivated);
+    }
+
     public function getDeactivatedModules()
     {
         $modules = (array) $this->getOption('deactivated_modules');
@@ -550,6 +573,10 @@ class Permissions
             // give content administrators (users with pp_administer_content capability in WP role) all PP-defined caps and type-specific post caps
             $user->allcaps = apply_filters('presspermit_administrator_caps', array_merge($user->allcaps, $this->cap_defs->all_type_caps));
         } else {
+            $denied_caps = array_filter($user->allcaps, static function ($grant) {
+                return !$grant;
+            });
+
             if (!$user->ID) {
                 $user->allcaps = array_merge($user->allcaps, array_fill_keys($this->role_defs->anon_user_caps, true));
             } else {
@@ -591,7 +618,13 @@ class Permissions
                 // merge in caps from supplemental direct role assignments
                 foreach (array_keys($user->site_roles) as $role_name) {
                     if (isset($wp_roles->role_objects[$role_name])) {
-                        $user->allcaps = array_merge($user->allcaps, $wp_roles->role_objects[$role_name]->capabilities);
+                        $role_caps = $wp_roles->role_objects[$role_name]->capabilities;
+                        foreach ($role_caps as $cap => $grant) {
+                            if (!$grant) {
+                                $denied_caps[$cap] = false;
+                            }
+                        }
+                        $user->allcaps = array_merge($user->allcaps, $role_caps);
                     } elseif (!strpos($role_name, ':')) {
                         $caps = apply_filters('presspermit_role_caps', [], $role_name);
                         $user->allcaps = array_merge($user->allcaps, array_fill_keys($caps, true));
@@ -647,9 +680,9 @@ class Permissions
                 }
             }
 
-            // merge in caps from typecast WP role assignments (and also clear false-valued allcaps entries)
+            // Apply explicit denials last so supplemental grants cannot override them.
             $this->capCaster();
-            $user->allcaps = array_filter(array_merge(array_diff($user->allcaps, [false, 0]), $this->cap_caster->getUserTypecastCaps($user)));
+            $user->allcaps = array_merge($user->allcaps, $this->cap_caster->getUserTypecastCaps($user), $denied_caps);
         }
     }
 
@@ -820,6 +853,11 @@ class Permissions
         $this->site_options["presspermit_$option_basename"] = $option_val;
         update_option("presspermit_$option_basename", $option_val);
 
+        // A manually enabled priority must not be disabled by legacy migration defaults.
+        if ('post_blockage_priority' === $option_basename && !empty($option_val)) {
+            delete_option('presspermit_legacy_exception_handling');
+        }
+
         do_action('presspermit_update_option', $option_basename, $option_val, $args);
     }
 
@@ -862,14 +900,8 @@ class Permissions
 
     public function fltPluginCompatUnfilteredContent($unfiltered)
     {
-        // Public Post Preview: Preserve compat by dropping all Permissions filtering, unless integration is enabled through Pro plugin
-        if (
-            !PWP::empty_REQUEST('_ppp') && !is_admin() && PWP::empty_POST() && class_exists('DS_Public_Post_Preview') && !defined('PRESSPERMIT_DISABLE_PPP_PASSTHROUGH')
-            && (!defined('PRESSPERMIT_PRO_VERSION') || !presspermit()->moduleActive('compatibility'))
-        ) {
-            $unfiltered = true;
-        }
-
+        // A preview token cannot grant global access to unrelated content.
+        // Object-scoped preview handling belongs to the preview integration.
         return $unfiltered;
     }
 
@@ -1684,3 +1716,4 @@ class Permissions
         return $integrations;
     }
 }
+

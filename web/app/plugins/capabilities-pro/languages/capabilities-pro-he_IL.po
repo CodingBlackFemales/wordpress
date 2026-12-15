@@ -12,10 +12,11 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-19T15:36:12+00:00\n"
-"PO-Revision-Date: 2026-10-14 11:01+0000\n"
+"PO-Revision-Date: 2026-11-27 08:52+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: capabilities-pro\n"
-"n % 10 == 0) ? 2 : 3));\n"
+"% 10 == 0) ? 2 : 3)));\n"
+"n % 10 == 0) ? 2: 3));\n"
 "Language: he_IL\n"
 "% 10 == 0) ? 2: 3)));\n"
 "Plural-Forms: nplurals=4; plural=(n == 1 ? 0 : (n == 2 ? 1 : ((n > 10 && n % 10 == 0) ? 2 : 3)));\n"
@@ -375,7 +376,7 @@ msgstr "שמור עריכה"
 #: includes-pro/features/admin-features-block-url.php:358
 #: includes-pro/features/admin-features-css-hide.php:278
 #: includes-pro/features/admin-features-css-hide.php:377
-#: includes-pro/features/admin-menus/admin-menus-pro.php:26
+#: includes-pro/features/admin-menus/admin-menus-pro.php:31
 #: includes-pro/features/config/custom-config.php:179
 #: includes-pro/features/config/custom-config.php:248
 msgid "An error occured!"
@@ -540,15 +541,15 @@ msgstr "כתובת URL יעד"
 msgid "URL wildcard"
 msgstr "כתובת URL Wildcard"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:31
+#: includes-pro/features/admin-menus/admin-menus-pro.php:36
 msgid "Security check failed"
 msgstr "בדיקת אבטחה נכשלה"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:33
+#: includes-pro/features/admin-menus/admin-menus-pro.php:38
 msgid "Permission denied"
 msgstr "הרשאה נדחתה"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:76
+#: includes-pro/features/admin-menus/admin-menus-pro.php:81
 msgid "New menu added successfully. Reloading page..."
 msgstr "תפריט חדש נוסף בהצלחה. טוען מחדש את הדף..."
 
@@ -777,11 +778,11 @@ msgstr[3] ""
 "Your PublishPress license key (for plugin updates) will expire in %d days. "
 "For updates and priority support, <a href=\"%s\">please renew</a>."
 msgstr[0] ""
-"מפתח הרישוי של PublishPress שלך יפוג בעוד %d יום. עבור עדכונים ותמיכה "
-"בעדיפות, <a href=\"%s\">אנא חידשו</a>."
+"מפתח הרישיון של PublishPress יפוג בעוד %d יום. לקבלת עדכונים ותמיכה "
+"בעדיפות, <a href=\"%s\">יש לחדש את הרישיון</a>."
 msgstr[1] ""
-"מפתח הרישוי של PublishPress שלך (לעדכוני תוסף) יפוג בעוד %d ימים. עבור "
-"עדכונים ותמיכה בעדיפות, <a href=\"%s\">אנא חידשו</a>."
+"מפתח הרישיון של PublishPress (לעדכוני תוספים) יפוג בעוד %d ימים. לקבלת "
+"עדכונים ותמיכה בעדיפות, <a href=\"%s\">יש לחדש את הרישיון</a>."
 
 #: includes-pro/settings-ui.php:331
 msgid "Key Expired"

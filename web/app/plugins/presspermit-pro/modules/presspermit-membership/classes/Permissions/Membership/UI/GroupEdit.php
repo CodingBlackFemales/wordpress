@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Membership\UI;
 
+\defined('ABSPATH') || exit;
+
 class GroupEdit
 {
     private $isTableClosed = false;

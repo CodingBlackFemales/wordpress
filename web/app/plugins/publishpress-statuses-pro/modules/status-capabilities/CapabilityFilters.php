@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\StatusCapabilities;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Additional metacap mapping for PP-defined conditions
  *

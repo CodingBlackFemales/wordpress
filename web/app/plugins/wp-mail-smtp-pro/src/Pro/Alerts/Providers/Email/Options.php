@@ -2,7 +2,9 @@
 
 namespace WPMailSMTP\Pro\Alerts\Providers\Email;
 
+use WPMailSMTP\Helpers\EmailAddress;
 use WPMailSMTP\Pro\Alerts\AbstractOptions;
+use WPMailSMTP\Helpers\UI;
 
 /**
  * Class Options. Email API settings.
@@ -30,7 +32,7 @@ class Options extends AbstractOptions {
 		$description = wp_kses(
 			sprintf(
 				/* translators: %s - Documentation link. */
-				__( 'Enter the email addresses (3 max) you’d like to use to receive alerts when email sending fails. <a href="%s" target="_blank" rel="noopener noreferrer">Read our documentation on setting up email alerts</a>.', 'wp-mail-smtp-pro' ),
+				UI::add_link_attributes( __( 'Enter the email addresses (3 max) you’d like to use to receive alerts when email sending fails. <a href="%s" target="_blank" rel="noopener noreferrer">Read our documentation on setting up email alerts</a>.', 'wp-mail-smtp-pro' ), [ '%s' => 'open_doc' ] ),
 				esc_url(
 					wp_mail_smtp()->get_utm_url(
 						'https://wpmailsmtp.com/docs/setting-up-email-alerts/#email',
@@ -44,6 +46,7 @@ class Options extends AbstractOptions {
 			[
 				'a' => [
 					'href'   => [],
+					'data-control' => [],
 					'rel'    => [],
 					'target' => [],
 				],
@@ -59,12 +62,13 @@ class Options extends AbstractOptions {
 					echo wp_kses(
 						sprintf(
 							/* translators: %s - Plugin general settings page link. */
-							__( 'This integration will not work without a valid WP Mail SMTP license key. <a href="%s">Please verify your license key</a>.', 'wp-mail-smtp-pro' ),
+							UI::add_link_attributes( __( 'This integration will not work without a valid WP Mail SMTP license key. <a href="%s">Please verify your license key</a>.', 'wp-mail-smtp-pro' ), [ '%s' => 'activate_license' ] ),
 							esc_url( wp_mail_smtp()->get_admin()->get_admin_page_url() )
 						),
 						[
 							'a' => [
-								'href' => [],
+								'href'         => [],
+								'data-control' => [],
 							],
 						]
 					);
@@ -124,7 +128,7 @@ class Options extends AbstractOptions {
 		$slug  = $this->get_slug();
 		$group = $this->get_group();
 
-		$send_to = isset( $connection['send_to'] ) ? $connection['send_to'] : '';
+		$send_to = isset( $connection['send_to'] ) ? EmailAddress::punydecode_email( $connection['send_to'] ) : '';
 
 		ob_start();
 		?>

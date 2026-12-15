@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPressPro
  * @author      PublishPress <help@publishpress.com>
@@ -17,7 +18,7 @@ use WPPF2\WP\TranslatorInterface;
 
 class PluginInitializer implements PluginInitializerInterface
 {
-    const FREE_PLUGIN_NAME = 'publishpress';
+    public const FREE_PLUGIN_NAME = 'publishpress';
 
     /**
      * @var HooksHandlerInterface
@@ -40,7 +41,7 @@ class PluginInitializer implements PluginInitializerInterface
     public function __construct(
         HooksHandlerInterface $hooksHandler,
         TranslatorInterface $translator,
-        $modulesDirPath
+        $modulesDirPath,
     ) {
         $this->hooksHandler   = $hooksHandler;
         $this->translator     = $translator;

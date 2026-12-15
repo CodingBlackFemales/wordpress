@@ -4,7 +4,7 @@ namespace PublishPress\Permissions\UI\Dashboard;
 
 // menu icons by Jonas Rask: https://www.jonasraskdesign.com/
 
-if (!defined('ABSPATH')) exit; // Exit if accessed directly
+\defined('ABSPATH') || exit;
 
 define('PRESSPERMIT_URLPATH', plugins_url('', PRESSPERMIT_FILE));
 
@@ -101,21 +101,26 @@ class DashboardFilters
         wp_enqueue_style('presspermit', PRESSPERMIT_URLPATH . '/common/css/presspermit.css', [], PRESSPERMIT_VERSION);
 
         if ($pp_plugin_page || (!PWP::empty_REQUEST('page') && PWP::REQUEST_key_match('page', 'pp-capabilities'))) {
-            wp_enqueue_style('presspermit-plugin-pages', PRESSPERMIT_URLPATH . '/common/css/plugin-pages.css', [], PRESSPERMIT_VERSION);
+            wp_enqueue_style(
+                'presspermit-plugin-pages',
+                PRESSPERMIT_URLPATH . '/common/css/plugin-pages.css',
+                [],
+                defined('PRESSPERMIT_PRO_VERSION') ? PRESSPERMIT_PRO_VERSION : PRESSPERMIT_VERSION
+            );
             wp_enqueue_style('presspermit-admin-common', PRESSPERMIT_URLPATH . '/common/css/pressshack-admin.css', [], PRESSPERMIT_VERSION);
         }
 
         if (in_array($pagenow, ['user-edit.php', 'user-new.php', 'profile.php'])) {
-            wp_enqueue_style('presspermit-edit-permissions', PRESSPERMIT_URLPATH . '/common/css/edit-permissions.css', [], PRESSPERMIT_VERSION);
+            wp_enqueue_style('presspermit-edit-permissions', PRESSPERMIT_URLPATH . '/common/css/edit-permissions.css', [], defined('PRESSPERMIT_PRO_VERSION') ? PRESSPERMIT_PRO_VERSION : PRESSPERMIT_VERSION);
             wp_enqueue_style('presspermit-groups-checklist', PRESSPERMIT_URLPATH . '/common/css/groups-checklist.css', [], PRESSPERMIT_VERSION);
        
         } elseif (in_array($pp_plugin_page, ['presspermit-edit-permissions', 'presspermit-group-new'], true)) {
-            wp_enqueue_style('presspermit-edit-permissions', PRESSPERMIT_URLPATH . '/common/css/edit-permissions.css', [], PRESSPERMIT_VERSION);
+            wp_enqueue_style('presspermit-edit-permissions', PRESSPERMIT_URLPATH . '/common/css/edit-permissions.css', [], defined('PRESSPERMIT_PRO_VERSION') ? PRESSPERMIT_PRO_VERSION : PRESSPERMIT_VERSION);
             wp_enqueue_style('presspermit-groups-checklist', PRESSPERMIT_URLPATH . '/common/css/groups-checklist.css', [], PRESSPERMIT_VERSION);
         } 
         
         if (('presspermit-settings' == $pp_plugin_page) || (('plugin-install.php' == $pagenow)
-            && isset($_SERVER['HTTP_REFERER']) && strpos(esc_url_raw($_SERVER['HTTP_REFERER']), 'presspermit-settings'))
+            && isset($_SERVER['HTTP_REFERER']) && strpos(esc_url_raw(wp_unslash($_SERVER['HTTP_REFERER'])), 'presspermit-settings'))
         ) {
             wp_enqueue_style('presspermit-settings', PRESSPERMIT_URLPATH . '/common/css/settings.css', [], PRESSPERMIT_VERSION);
         }

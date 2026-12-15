@@ -188,14 +188,23 @@ class SettingsTab extends AlertsTab {
 				</div>
 			</div>
 
+			<?php
+			/**
+			 * Fires after a page's section heading, before its settings.
+			 *
+			 * @since 4.10.0
+			 */
+			do_action( 'wp_mail_smtp_admin_pages_after_section_heading' ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
+			?>
+
 			<!-- Alert Events -->
-			<div id="wp-mail-smtp-setting-row-alert_event_types" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
+			<div id="wp-mail-smtp-setting-row-alert_event_types" data-section="alert_events" class="wp-mail-smtp-setting-row wp-mail-smtp-clear">
 				<div class="wp-mail-smtp-setting-label">
-					<label for="wp-mail-smtp-setting-debug_event_types">
+					<label id="wp-mail-smtp-setting-alert_event_types-label">
 						<?php esc_html_e( 'Notify when', 'wp-mail-smtp-pro' ); ?>
 					</label>
 				</div>
-				<div class="wp-mail-smtp-setting-field">
+				<div class="wp-mail-smtp-setting-field" role="group" aria-labelledby="wp-mail-smtp-setting-alert_event_types-label">
 					<?php
 					UI::toggle(
 						[
@@ -245,7 +254,7 @@ class SettingsTab extends AlertsTab {
 				$connections = (array) $options->get( $option->get_group(), 'connections' );
 				?>
 
-				<div id="wp-mail-smtp-setting-row-alerts-<?php echo esc_attr( $option->get_slug() ); ?>" class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-alert">
+				<div id="wp-mail-smtp-setting-row-alerts-<?php echo esc_attr( $option->get_slug() ); ?>" data-section="alert_channel" data-prop-channel="<?php echo esc_attr( $option->get_slug() ); ?>" class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-alert">
 					<div class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-content section-heading">
 						<div class="wp-mail-smtp-setting-field">
 							<h3><?php echo esc_html( $option->get_title() ); ?></h3>
@@ -429,7 +438,7 @@ class SettingsTab extends AlertsTab {
 
 		if ( ! $logs_enabled ) {
 			$message = sprintf(
-				'%1$s <a href="%2$s">%3$s</a>.',
+				'%1$s <a data-control="enable_email_log" href="%2$s">%3$s</a>.',
 				esc_html__( 'Email Log has to be enabled for hard bounce detection to work.', 'wp-mail-smtp-pro' ),
 				esc_url(
 					add_query_arg(
@@ -443,10 +452,17 @@ class SettingsTab extends AlertsTab {
 		} else {
 			$message = esc_html__( 'Your Primary Connection mailer doesn\'t support delivery verification. If you want to enable this option, please switch to a transactional mailer like SendLayer.', 'wp-mail-smtp-pro' );
 		}
+
+		$allowed_html = [
+			'a' => [
+				'href'         => [],
+				'data-control' => [],
+			],
+		];
 		?>
 		<div class="notice inline notice-inline wp-mail-smtp-notice notice-warning">
 			<p>
-				<?php echo wp_kses( $message, [ 'a' => [ 'href' => [] ] ] ); ?>
+				<?php echo wp_kses( $message, $allowed_html ); ?>
 			</p>
 		</div>
 		<?php
@@ -464,7 +480,7 @@ class SettingsTab extends AlertsTab {
 			<button type="submit" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-orange">
 				<?php esc_html_e( 'Save Settings', 'wp-mail-smtp-pro' ); ?>
 			</button>
-			<button type="button" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-light-grey" id="js-wp-mail-smtp-btn-test-alerts" disabled>
+			<button type="button" data-control="send_test_alert" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-light-grey" id="js-wp-mail-smtp-btn-test-alerts" disabled>
 				<?php esc_html_e( 'Test Alerts', 'wp-mail-smtp-pro' ); ?>
 			</button>
 		</p>

@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 return [
     'rank_math' => [

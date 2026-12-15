@@ -4,6 +4,10 @@ namespace WPMailSMTP\Admin\DebugEvents;
 
 use WPMailSMTP\Helpers\Helpers;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! class_exists( 'WP_List_Table', false ) ) {
 	require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
 }
@@ -186,7 +190,7 @@ class Table extends \WP_List_Table {
 	public function column_event( $item ) {
 
 		return '<strong>' .
-			'<a href="#" data-event-id="' . esc_attr( $item->get_id() ) . '"' .
+			'<a href="#" data-control="view_debug_event" data-event-id="' . esc_attr( $item->get_id() ) . '"' .
 			' class="js-wp-mail-smtp-debug-event-preview row-title event-preview" title="' . esc_attr( $item->get_title() ) . '">' .
 				esc_html( $item->get_title() ) .
 			'</a>' .
@@ -397,7 +401,7 @@ class Table extends \WP_List_Table {
 		$total_items = ( new EventsCollection( $params ) )->get_count();
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( ! empty( $_REQUEST['orderby'] ) && in_array( $_REQUEST['orderby'], [ 'event', 'type', 'content', 'initiator', 'created_at' ], true ) ) {
+		if ( ! empty( $_REQUEST['orderby'] ) && in_array( sanitize_key( wp_unslash( $_REQUEST['orderby'] ) ), [ 'event', 'type', 'content', 'initiator', 'created_at' ], true ) ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$params['orderby'] = sanitize_key( $_REQUEST['orderby'] );
 		}
@@ -443,7 +447,7 @@ class Table extends \WP_List_Table {
 		$search = ! empty( $_REQUEST['search'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['search'] ) ) : '';
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( ! empty( $_REQUEST['orderby'] ) && in_array( $_REQUEST['orderby'], [ 'event', 'type', 'content', 'initiator', 'created_at' ], true ) ) {
+		if ( ! empty( $_REQUEST['orderby'] ) && in_array( sanitize_key( wp_unslash( $_REQUEST['orderby'] ) ), [ 'event', 'type', 'content', 'initiator', 'created_at' ], true ) ) {
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$order_by = sanitize_text_field( wp_unslash( $_REQUEST['orderby'] ) );
 			echo '<input type="hidden" name="orderby" value="' . esc_attr( $order_by ) . '" />';
@@ -561,7 +565,7 @@ class Table extends \WP_List_Table {
 		if ( current_user_can( wp_mail_smtp()->get_capability_manage_options() ) ) {
 			wp_nonce_field( 'wp_mail_smtp_debug_events', 'wp-mail-smtp-debug-events-nonce', false );
 			printf(
-				'<button id="wp-mail-smtp-delete-all-debug-events-button" type="button" class="button">%s</button>',
+				'<button id="wp-mail-smtp-delete-all-debug-events-button" type="button" class="button" data-control="delete_all_debug_events">%s</button>',
 				esc_html__( 'Delete All Events', 'wp-mail-smtp' )
 			);
 		}

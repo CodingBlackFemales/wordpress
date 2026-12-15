@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package PublishPress
  * @author  PublishPress
@@ -34,7 +35,7 @@ if (!class_exists('PP_Elementor')) {
      */
     class PP_Elementor extends PP_Module
     {
-        const SETTINGS_SLUG = 'pp-elementor-settings';
+        public const SETTINGS_SLUG = 'pp-elementor-settings';
 
         public $module_name = 'elementor';
 
@@ -67,7 +68,7 @@ if (!class_exists('PP_Elementor')) {
             // Apply a filter to the default options
             $args['default_options'] = apply_filters(
                 'pp_elementor_default_options',
-                $args['default_options']
+                $args['default_options'],
             );
 
             $this->module = PublishPress()->register_module($this->module_name, $args);
@@ -89,8 +90,8 @@ if (!class_exists('PP_Elementor')) {
             if ($item === 'elementor_edit_link') {
                 $custom = esc_url(
                     htmlspecialchars_decode(
-                        admin_url('post.php?post=' . $post->ID . '&action=elementor')
-                    )
+                        admin_url('post.php?post=' . $post->ID . '&action=elementor'),
+                    ),
                 );
             }
 

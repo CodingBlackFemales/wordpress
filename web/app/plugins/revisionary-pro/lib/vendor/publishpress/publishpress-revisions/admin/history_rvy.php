@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 class RevisionaryHistory
 {
     private $published_post_ids = [];
@@ -251,7 +253,7 @@ class RevisionaryHistory
                     }
                 }
 
-                if ((!current_user_can('read_post', $revision->ID) && !current_user_can('edit_post', $revision->ID))) {
+                if (!rvy_can_read_revision_and_parent($revision->ID)) {
                     return;
                 }
 
@@ -403,6 +405,10 @@ class RevisionaryHistory
         	$rvy_revisions = wp_get_post_revisions($post_id);
 		} else {
 			$rvy_revisions = $this->queryRevisions($post);
+            if (!isset($rvy_revisions[$revision->ID])) {
+                $rvy_revisions[$revision->ID] = $revision;
+                ksort($rvy_revisions, SORT_NUMERIC);
+            }
 		}
         
 		$revisions = $this->prepare_revisions_for_js( $post, $revision_id, $from, $rvy_revisions );
@@ -486,10 +492,10 @@ class RevisionaryHistory
             }
 
             $rvy_revisions = array_filter($rvy_revisions, function($rev) {
-                return current_user_can('read_post', $rev->ID) || current_user_can('edit_post', $rev->ID);
+                return rvy_can_read_revision_and_parent($rev->ID);
             });
 
-            if (!current_user_can('edit_post', $revision_id) && !current_user_can('read_post', $revision_id)) {
+            if (!rvy_can_read_revision_and_parent($revision_id)) {
                 return;
             }
 
@@ -688,6 +694,17 @@ class RevisionaryHistory
 
     // port of core wp_get_revision_ui_diff() to allow comparison of pending, future revisions (published post ID stored in comment_count instead of post_parent)
     public function getRevisionUIDiff($post, $compare_from, $compare_to) {
+        $anchor = get_post($post);
+        if (!$anchor || !rvy_can_read_post($anchor->ID)) { return []; }
+        foreach ([$compare_from, $compare_to] as $candidate) {
+            if (!$candidate) { continue; } // Core uses zero for the empty first revision.
+            $item = get_post($candidate);
+            if (!$item || !rvy_can_read_post($item->ID)) { return []; }
+            $parent = wp_is_post_revision($item);
+            if (!$parent && rvy_in_revision_workflow($item)) { $parent = rvy_post_id($item->ID); }
+            if ((int) $item->ID !== (int) $anchor->ID && (int) $parent !== (int) $anchor->ID) { return []; }
+        }
+
         if ( ! $post ) {
             return false;
         }
@@ -954,6 +971,10 @@ class RevisionaryHistory
             }
         }
 
+        if ($author_diff = rvy_revision_author_diff($compare_from, $compare_to)) {
+            $return[] = $author_diff;
+        }
+
         // === Add select postmeta fields
         if ($compare_from) {
             $from_meta = get_post_meta($compare_from->ID);
@@ -1156,6 +1177,7 @@ class RevisionaryHistory
         $type_obj = get_post_type_object($post->post_type);
 
         $can_restore = current_user_can('edit_post', $post->ID);
+        $public_preview = rvy_revision_has_public_preview($post);
 
         $current_id  = false;
 
@@ -1164,7 +1186,7 @@ class RevisionaryHistory
         $is_administrator = is_content_administrator_rvy();
 
         foreach ( $revisions as $k => $revision ) {
-            if (!$is_administrator && !current_user_can('edit_post', $revision->ID) && !current_user_can('read_post', $revision->ID)) {
+            if (!rvy_can_read_revision_and_parent($revision->ID)) {
                 unset($revisions[$k]);
                 continue;
             }
@@ -1269,6 +1291,17 @@ class RevisionaryHistory
             // Just track single post_author for revision.  Changes to Authors taxonomy will be applied to published post.
             $author_key = $this->loadAuthorInfo($revision, $use_multiple_authors, compact('show_avatars'));
 
+            $submit_url = '';
+            if (!$current && !$restore_link && !$public_preview
+                && 'trash' !== $revision->post_status && 'draft-revision' === rvy_in_revision_workflow($revision)
+                && ($is_administrator || current_user_can('set_revision_pending-revision', $revision->ID))) {
+                $submit_url = add_query_arg(
+                    '_wpnonce',
+                    wp_create_nonce("submit-post_{$post->ID}|{$revision->ID}"),
+                    rvy_admin_url("admin.php?page=rvy-revisions&revision={$revision->ID}&action=submit")
+                );
+            }
+
             $revisions_data = [
                 'id'         => $revision->ID,
                 'title'      => get_the_title( $revision->ID ),
@@ -1280,6 +1313,7 @@ class RevisionaryHistory
                 'current'    => $current,
                 'restoreUrl' => $restore_link,
                 'editUrl'    => $edit_url,
+                'submitUrl'  => $submit_url,
             ];
 
             /**
@@ -1390,6 +1424,7 @@ class RevisionaryHistory
             $post_id = (isset($_REQUEST['to'])) ? (int) $_REQUEST['to'] : 0;            //phpcs:ignore WordPress.Security.NonceVerification.Recommended
         }
 
+        $type_obj = null;
         if ($post_type = get_post_field('post_type', $post_id)) {
             $type_obj = get_post_type_object($post_type);
         }
@@ -1460,6 +1495,42 @@ class RevisionaryHistory
                 }
             }
             var RvyEditButtonInterval = setInterval(RvyEditButton, 250);
+
+            <?php if (!rvy_revision_has_public_preview($post_id)) : ?>
+            function updateSubmitButton() {
+                var target = $('#diff-title-to').closest('.diff-title');
+                var settings = window._wpRevisionsSettings;
+                if (!target.length || !settings) {
+                    return;
+                }
+
+                var params = new URLSearchParams(window.location.search);
+                var selectedId = Number(params.get('to') || params.get('revision')) || Number(settings.to);
+                var selected = settings.revisionData.find(function(revision) {
+                    return Number(revision.id) === selectedId;
+                });
+                var button = target.children('.rvy-compare-submit');
+
+                if (selected && selected.submitUrl) {
+                    if (!button.length) {
+                        button = $('<a>', {
+                            'class': 'rvy-compare-submit button button-primary button-compact',
+                            text: <?php echo wp_json_encode(__('Submit', 'revisionary'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>
+                        }).appendTo(target);
+                    }
+                    button.attr('href', selected.submitUrl);
+                } else {
+                    button.remove();
+                }
+            }
+
+            var compare = document.querySelector('.revisions') || document.querySelector('#wpbody-content');
+            if (compare) {
+                new MutationObserver(updateSubmitButton).observe(compare, {childList: true, subtree: true});
+            }
+            $(window).on('popstate', updateSubmitButton);
+            updateSubmitButton();
+            <?php endif; ?>
         });
         /* ]]> */
         </script>
@@ -1500,7 +1571,7 @@ class RevisionaryHistory
         $is_autosave = wp_is_post_autosave($post);
 
         // An autosave preview is displayed as a Past Revision and can't be restored from there, so offer the WordPress restore action instead
-        $show_preview_link = !$is_autosave && (rvy_get_option('revision_preview_links') || is_content_administrator_rvy());
+        $show_preview_link = rvy_revision_has_public_preview($post) && !$is_autosave && (rvy_get_option('revision_preview_links') || is_content_administrator_rvy());
 
         $restore_url = ($is_autosave && current_user_can('edit_post', $post->post_parent))
         ? wp_nonce_url(add_query_arg(['revision' => $post->ID, 'action' => 'restore'], admin_url('revision.php')), "restore-post_{$post->ID}")

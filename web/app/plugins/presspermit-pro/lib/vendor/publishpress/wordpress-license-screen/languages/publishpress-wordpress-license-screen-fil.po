@@ -1,0 +1,123 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 15:39+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"|| n % 10 == 6 || n % 10 == 9);\n"
+"Language: fil\n"
+"Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 || n % 10 == 6 || n % 10 == 9);\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "Pamahalaan ang mga lisensya sa Hub"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Activate PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"I-activate ang PublishPress Hub para pamahalaan ang mga lisensya at "
+"i-update ang iyong mga Pro plugin. Patuloy na gagana ang license key na ito "
+"sa plugin na ito."
+
+#: src/HubInstaller.php:152
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"I-install ang PublishPress Hub para pamahalaan ang mga lisensya at i-update "
+"ang iyong mga Pro plugin. Patuloy na gagana ang license key na ito sa "
+"plugin na ito."
+
+#: src/HubInstaller.php:157
+msgid ""
+"Install PublishPress Hub to activate a new license. It also installs and "
+"updates your Pro plugins."
+msgstr ""
+"I-install ang PublishPress Hub para mag-activate ng bagong lisensya. "
+"Ini-install at ina-update din nito ang iyong mga Pro plugin."
+
+#: src/HubInstaller.php:174
+msgid "Install the Hub"
+msgstr "I-install ang Hub"
+
+#: src/HubInstaller.php:200
+#: src/HubInstaller.php:225
+msgid "Activate the Hub"
+msgstr "I-activate ang Hub"
+
+#: src/HubInstaller.php:222
+msgid "Installed!"
+msgstr "Na-install na!"
+
+#: src/HubInstaller.php:228
+msgid "The Hub could not be installed."
+msgstr "Hindi ma-install ang Hub."
+
+#: src/LicenseBox.php:83, fuzzy
+msgid "License key"
+msgstr "License key"
+
+#: src/LicenseBox.php:87, fuzzy
+msgid "Status: "
+msgstr "Status: "
+
+#: src/LicenseBox.php:91
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"Ilagay ang license key para paganahin ang mga update ng plugin. Papalitan "
+"ng bagong key ang kasalukuyang key."
+
+#: src/LicenseBox.php:102
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "Pinamamahalaan ng PublishPress Hub ang lisensya para sa plugin na ito."
+
+#: src/LicenseBox.php:146
+msgid "Activated"
+msgstr "Na-activate na"
+
+#: src/LicenseBox.php:148
+msgid "Your license key is expired"
+msgstr "Nag-expire na ang iyong license key"
+
+#: src/LicenseBox.php:150
+msgid "Your license key has been disabled"
+msgstr "Na-disable na ang iyong license key"
+
+#: src/LicenseBox.php:152
+msgid "Your license is not active for this URL"
+msgstr "Hindi aktibo ang iyong lisensya para sa URL na ito"
+
+#: src/LicenseBox.php:154
+msgid "This appears to be an invalid license key for this product"
+msgstr "Mukhang hindi valid na license key ito para sa produktong ito"
+
+#: src/LicenseBox.php:159
+msgid "Your license key has reached its activation limit"
+msgstr "Naabot na ng iyong license key ang limitasyon sa pag-activate"
+
+#: src/LicenseBox.php:167
+msgid "Invalid license"
+msgstr "Hindi valid ang lisensya"
+
+#: src/LicenseBox.php:196
+msgid "Replace and activate the license"
+msgstr "Palitan at i-activate ang lisensya"
+
+#: src/LicenseBox.php:197
+msgid "Activate the license"
+msgstr "I-activate ang lisensya"
+
+#: src/LicenseBox.php:204
+msgid "Reset license"
+msgstr "I-reset ang lisensya"

@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 return [
     'spectra' => [
@@ -13,6 +14,7 @@ return [
             'spectra-popup-repetition' => RevisionaryVisualCompareFieldProviders::field('Popup repetition', 'Popup settings', [], 'number'),
         ],
         'blacklist' => [
+            '_uag_custom_page_level_css',
             '_uag_css_file_name', '_uag_js_file_name', '_uag_page_assets',
             '_uag_migration_processed', '_uagb_previous_block_counts', '_uagb_toc_options',
             '_ast_block_templates_image_hash',

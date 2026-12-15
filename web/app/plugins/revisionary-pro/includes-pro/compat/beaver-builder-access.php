@@ -1,11 +1,8 @@
 <?php
-
-if (!defined('ABSPATH')) {
-	exit;
-}
+defined('ABSPATH') || exit;
 
 /**
- * Manages Beaver Builder's Builder Access entry for the Revisor role.
+ * Manages Beaver Builder access for roles with revision contributor capabilities.
  */
 class RevisionaryBeaverBuilderAccess
 {
@@ -14,6 +11,7 @@ class RevisionaryBeaverBuilderAccess
 
 	public static function init()
 	{
+		add_filter('fl_builder_iframe_ui_enabled', [__CLASS__, 'revisionIframeEnabled']);
 		add_action('after_setup_theme', [__CLASS__, 'sync_from_saved_setting'], 99);
 		add_action('updated_option', [__CLASS__, 'actOptionUpdated'], 10, 3);
 		add_action('added_option', [__CLASS__, 'actOptionAdded'], 10, 2);
@@ -21,6 +19,18 @@ class RevisionaryBeaverBuilderAccess
 		add_action('updated_site_option', [__CLASS__, 'actSiteOptionUpdated'], 10, 4);
 		add_action('added_site_option', [__CLASS__, 'actSiteOptionAdded'], 10, 3);
 		add_action('deleted_site_option', [__CLASS__, 'actSiteOptionDeleted'], 10, 2);
+	}
+
+	/** Use Beaver's native legacy UI for authorized workflow revision requests. */
+	public static function revisionIframeEnabled($enabled)
+	{
+		if (!$enabled || !is_user_logged_in()) { return $enabled; }
+		$id = absint($_GET['page_id'] ?? ($_GET['p'] ?? ($_GET['_rvy_builder_revision'] ?? 0))); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Retain existing integration behavior per the PHPCS review scope.
+		if (!$id || !function_exists('rvy_in_revision_workflow') || !rvy_in_revision_workflow($id)
+			|| !current_user_can('edit_post', $id)) { return $enabled; }
+		// This selects a native UI only. Beaver still checks builder access and
+		// its save nonce; shared-resource restrictions remain active.
+		return false;
 	}
 
 	public static function actOptionUpdated($option, $old_value, $value)
@@ -115,69 +125,73 @@ class RevisionaryBeaverBuilderAccess
 	}
 
 	private static function grant_builder_access()
-	{
-		if (!self::isAvailable()) {
-			return;
-		}
-
-		$settings = self::getBuilderSettings();
-		if (!is_array($settings)) {
-			$settings = [];
-		}
-
-		$builder_access = isset($settings['builder_access']) && is_array($settings['builder_access'])
-			? $settings['builder_access']
-			: [];
-
-		if (!is_array(get_option(self::SNAPSHOT_OPTION, false))) {
-			update_option(self::SNAPSHOT_OPTION, [
-				'revisor' => !empty($builder_access['revisor']),
-			]);
-		}
-
-		if (!empty($builder_access['revisor'])) {
-			return;
-		}
-
-		$data = self::prepareSettingsForSave($settings);
-		if (!in_array('revisor', $data['builder_access'], true)) {
-			$data['builder_access'][] = 'revisor';
-		}
-
-		self::saveBuilderSettings($data);
-	}
+    {
+        if (!self::isAvailable() || !function_exists('rvy_has_revisor_capabilities')) { return; }
+        $settings = self::getBuilderSettings();
+        if (!is_array($settings)) { $settings = []; }
+        $access = isset($settings['builder_access']) && is_array($settings['builder_access']) ? $settings['builder_access'] : [];
+        $unrestricted = isset($settings['unrestricted_editing']) && is_array($settings['unrestricted_editing']) ? $settings['unrestricted_editing'] : [];
+        $snapshot = get_option(self::SNAPSHOT_OPTION, []);
+        if (!is_array($snapshot)) { $snapshot = []; }
+        $data = self::prepareSettingsForSave($settings);
+        $roles = wp_roles()->roles;
+        foreach ($snapshot as $name => $original) {
+            if (isset($roles[$name]) && rvy_has_revisor_capabilities((array) $roles[$name]['capabilities'])) {
+                // Migrate the previous single-setting snapshot without losing the
+                // original Beaver full-editing setting before enabling it below.
+                if (!is_array($original)) {
+                    $snapshot[$name] = [
+                        'builder_access' => (bool) $original,
+                        'unrestricted_editing' => !empty($unrestricted[$name]),
+                    ];
+                }
+                continue;
+            }
+            $builder_access = is_array($original) ? !empty($original['builder_access']) : (bool) $original;
+            self::setRoleAccess($data, 'builder_access', $name, $builder_access);
+            if (is_array($original) && array_key_exists('unrestricted_editing', $original)) {
+                self::setRoleAccess($data, 'unrestricted_editing', $name, !empty($original['unrestricted_editing']));
+            }
+            unset($snapshot[$name]);
+        }
+        foreach ($roles as $name => $role) {
+            if (!rvy_has_revisor_capabilities((array) $role['capabilities'])) { continue; }
+            if (!array_key_exists($name, $snapshot)) {
+                $snapshot[$name] = [
+                    'builder_access' => !empty($access[$name]),
+                    'unrestricted_editing' => !empty($unrestricted[$name]),
+                ];
+            }
+            self::setRoleAccess($data, 'builder_access', $name, true);
+            self::setRoleAccess($data, 'unrestricted_editing', $name, true);
+        }
+        update_option(self::SNAPSHOT_OPTION, $snapshot);
+        if ($data !== self::prepareSettingsForSave($settings)) { self::saveBuilderSettings($data); }
+    }
 
 	private static function restore_original_access()
-	{
-		$snapshot = get_option(self::SNAPSHOT_OPTION, false);
-		if (!is_array($snapshot) || !array_key_exists('revisor', $snapshot) || !self::isAvailable()) {
-			return;
-		}
-
-		$settings = self::getBuilderSettings();
-		if (!is_array($settings)) {
-			$settings = [];
-		}
-
-		$current_builder_access = isset($settings['builder_access']) && is_array($settings['builder_access'])
-			? !empty($settings['builder_access']['revisor'])
-			: false;
-		if ($current_builder_access === (bool) $snapshot['revisor']) {
-			delete_option(self::SNAPSHOT_OPTION);
-			return;
-		}
-
-		$data = self::prepareSettingsForSave($settings);
-		$data['builder_access'] = array_values(array_diff($data['builder_access'], ['revisor']));
-
-		if ($snapshot['revisor']) {
-			$data['builder_access'][] = 'revisor';
-		}
-
-		self::saveBuilderSettings($data);
-		delete_option(self::SNAPSHOT_OPTION);
-	}
-
+    {
+        $snapshot = get_option(self::SNAPSHOT_OPTION, false);
+        if (!is_array($snapshot) || !self::isAvailable()) { return; }
+        $settings = self::getBuilderSettings();
+        if (!is_array($settings)) { $settings = []; }
+        $data = self::prepareSettingsForSave($settings);
+        foreach ($snapshot as $name => $original) {
+            $builder_access = is_array($original) ? !empty($original['builder_access']) : (bool) $original;
+            self::setRoleAccess($data, 'builder_access', $name, $builder_access);
+            if (is_array($original) && array_key_exists('unrestricted_editing', $original)) {
+                self::setRoleAccess($data, 'unrestricted_editing', $name, !empty($original['unrestricted_editing']));
+            }
+        }
+        self::saveBuilderSettings($data);
+        delete_option(self::SNAPSHOT_OPTION);
+    }
+    private static function setRoleAccess(&$data, $setting, $role, $enabled)
+    {
+        if (!isset($data[$setting]) || !is_array($data[$setting])) { $data[$setting] = []; }
+        $data[$setting] = array_values(array_diff($data[$setting], [$role]));
+        if ($enabled) { $data[$setting][] = $role; }
+    }
 	private static function prepareSettingsForSave($settings)
 	{
 		$data = [];

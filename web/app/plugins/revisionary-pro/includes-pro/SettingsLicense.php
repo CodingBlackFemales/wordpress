@@ -1,165 +1,66 @@
 <?php
+defined('ABSPATH') || exit;
+
 class RevisionaryLicenseSettings {
     function display($sitewide, $customize_defaults) {
         if ($customize_defaults || (is_multisite() && !$sitewide && rvy_is_network_activated())) {
             return;
         }
-        
+
         $ui = RvyOptionUI::instance(compact('sitewide', 'customize_defaults'));
 
         $tab = 'features';
 
-        require_once(REVISIONARY_PRO_ABSPATH . '/includes-pro/library/Factory.php');
-        $container      = \PublishPress\Revisions\Factory::get_container();
-        $licenseManager = $container['edd_container']['license_manager'];
-
         $use_network_admin = false; !empty($args['use_network_admin']);
         $suppress_updates = false;
+
+        $license_box = new \PublishPress\WordPressLicenseScreen\LicenseBox();
+        $hub_managed = $license_box->hubIsActive();
 
         $section = 'license'; // --- UPDATE KEY SECTION ---
         ?>
         <tr>
-            <td>
+            <td<?php if ($hub_managed) { echo ' class="rvy-hub-managed-license"'; } ?>>
                 <?php
-                global $activated;
-
-                $id = 'edd_key';
-
                 if (!get_transient('revisionary-pro-refresh-update-info')) {
                     revisionary()->keyStatus(true);
                     set_transient('revisionary-pro-refresh-update-info', true, 86400);
                 }
 
-                $opt_val = revisionary()->getOption($id);
+                $opt_val = (array) revisionary()->getOption('edd_key');
 
-                if (!is_array($opt_val) || count($opt_val) < 2) {
-                    $activated = false;
-                    $expired = false;
-                    $key = '';
-                    $opt_val = [];
-                } else {
-                    $activated = !empty($opt_val['license_status']) && ('valid' == $opt_val['license_status']);
-                    $expired = $opt_val['license_status'] && ('expired' == $opt_val['license_status']);
-                }
+                $stored_key = isset($opt_val['license_key']) ? (string) $opt_val['license_key'] : '';
+                $status = isset($opt_val['license_status']) ? (string) $opt_val['license_status'] : '';
+                $activated = ('valid' === $status);
+                $expired = ('expired' === $status);
 
-                if (isset($opt_val['expire_date']) && is_date($opt_val['expire_date'])) {
-                    $date = new \DateTime(gmdate('Y-m-d H:i:s', strtotime($opt_val['expire_date'])), new \DateTimezone('UTC'));
-                    $date->setTimezone(new \DateTimezone('America/New_York'));
-                    $expire_date_gmt = $date->format("Y-m-d H:i:s");
-                    $expire_days = intval((strtotime($expire_date_gmt) - time()) / 86400);
-                } else {
-                    unset($opt_val['expire_date']);
-                }
-
-                $msg = '';
-
-                if ($expired) {
-                    $class = 'activating';
-                    $is_err = true;
-                    $msg = sprintf(
-                        esc_html__('Your license key has expired. For continued priority support, <a href="%s">please renew</a>.', 'revisionary-pro'),
-                        'https://publishpress.com/my-downloads/'
-                    );
-                } elseif (!empty($opt_val['expire_date'])) {
-                    $class = 'activating';
-                    if ($expire_days < 30) {
-                        $is_err = true;
-                    }
-
-                    if ($expire_days == 1) {
-                        $msg = sprintf(
-                            esc_html__('Your license key will expire today. For updates and priority support, <a href="%s">please renew</a>.', 'revisionary-pro'),
-                            esc_html($expire_days),
-                            'https://publishpress.com/my-downloads/'
-                        );
-                    } elseif ($expire_days < 30) {
-                        $msg = sprintf(
-                            esc_html__(
-                                'Your license key (for plugin updates) will expire in %d days. For updates and priority support, <a href="%s">please renew</a>.',
-                                'revisionary-pro'
-                            ),
-                            esc_html($expire_days),
-                            'https://publishpress.com/my-downloads/'
-                        );
-                    } else {
-                        $class = "activating hidden";
-                    }
-                } elseif (!$activated) {
-                    $class = 'activating';
-                    $msg = sprintf(
-                        esc_html__('For updates to PublishPress Revisions Pro, activate your %sPublishPress license key%s.', 'revisionary-pro'),
-                        '<a href="https://publishpress.com/pricing/">',
-                        '</a>'
-                    );
-                } else {
-                    $class = "activating hidden";
-                    $msg = '';
-                }
+                $license_key = new \PublishPress\WordPressLicenseScreen\LicenseKey();
                 ?>
 
-                <div class="pp-key-wrap">
+                <p><label for="edd_key_field"><strong><?php esc_html_e('License Key', 'revisionary-pro'); ?></strong></label></p>
 
-                <?php if ($expired && (!empty($key))) : ?>
-                    <span class="pp-key-expired"><?php esc_html_e("Key Expired", 'revisionary-pro') ?></span>
-                    <input name="<?php echo esc_attr($id); ?>" type="text" id="<?php echo esc_attr($id); ?>" style="display:none"/>
-                    <button type="button" id="activation-button" name="activation-button"
-                            class="button-secondary"><?php esc_html_e('Deactivate Key', 'revisionary-pro'); ?></button>
-                <?php else : ?>
-                    <div class="pp-key-label" style="float:left">
-                        <span class="pp-key-active" <?php if (!$activated) echo 'style="display:none;"';?>><?php esc_html_e("Key Activated", 'revisionary-pro') ?></span>
-                        <span class="pp-key-inactive" <?php if ($activated) echo 'style="display:none;"';?>><?php esc_html_e("License Key", 'revisionary-pro') ?></span>
-                    </div>
-
-                        <input name="<?php echo esc_attr($id); ?>" type="text" placeholder="<?php echo esc_attr('(please enter publishpress.com key)', 'press-permit-pro');?>" id="<?php echo esc_attr($id); ?>"
-                                <?php echo ($activated) ? ' style="display:none"' : ''; ?> />
-
-                        <button type="button" id="activation-button" name="activation-button"
-                                class="button-secondary"><?php if (!$activated) esc_html_e('Activate Key', 'revisionary-pro'); else esc_html_e('Deactivate Key', 'revisionary-pro'); ?></button>
-                <?php endif; ?>
-
-                    <img id="pp_support_waiting" class="waiting" style="display:none;position:relative"
-                            src="<?php echo esc_url(admin_url('images/wpspin_light.gif')) ?>" alt=""/>
-
-                    <div class="pp-key-refresh" style="display:inline">
-                        &bull;&nbsp;&nbsp;<a href="https://publishpress.com/checkout/purchase-history/"
-                                                    target="_blank"><?php esc_html_e('review your account info', 'revisionary-pro'); ?></a>
-                    </div>
-                </div>
-
-                <?php if ($activated) : ?>
-                    <?php if ($expired) : ?>
-                        <div class="pp-key-hint-expired">
-                            <span class="pp-key-expired pp-key-warning"> <?php esc_html_e('note: Renewal does not require deactivation. If you do deactivate, re-entry of the license key will be required.', 'revisionary-pro'); ?></span>
-                        </div>
-                    <?php elseif (revisionary()->getOption('display_hints')) : ?>
-                        <div class="pp-key-hint">
-                        <span class="rvy-subtext"> <?php esc_html_e('note: If you deactive, re-entry of the license key will be required for re-activation.', 'revisionary-pro'); ?></span>
-                    <?php endif; ?>
-                    </div>
-
-                <?php elseif (!$expired) : ?>
-                    <div class="pp-key-hint">
-                        <span class="rvy-subtext"> <?php ?></span>
-                    </div>
-                <?php endif ?>
-
-                <div id="activation-status" class="<?php echo esc_attr($class) ?>"><?php 
-                /* output variables escaped upstream */ 
-                echo $msg;                                                  //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                ?></div>
-
-                <?php if (!empty($is_err)) : ?>
-                    <div id="activation-error" class="error"><?php 
-                    /* output variables escaped upstream */ 
-                    echo $msg;                                              //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                    ?></div>
-                <?php endif; ?>
+                <?php // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- LicenseBox escapes its dynamic values.
+                echo $license_box->render(
+                    [
+                        'stored_key' => $stored_key,
+                        'display_value' => $license_key->maskedLicenseKey($stored_key),
+                        'input_name' => 'edd_key',
+                        'input_id' => 'edd_key',
+                        'plugin_slug' => 'revisionary-pro',
+                        'status' => $status,
+                    ]
+                ); // phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped
+                ?>
             </td>
         </tr>
         <?php
 
         do_action('revisionary_support_key_ui');
         self::footer_js($activated, $expired);
+
+        if ($hub_managed) {
+            return;
+        }
 
         $section = 'version'; // --- VERSION SECTION ---
         ?>
@@ -190,12 +91,12 @@ class RevisionaryLicenseSettings {
                     ?>
                     <div class="pp-key-label " style="float:left">
                         <?php printf(
-                            esc_html__('%1$s PublishPress Revisions Pro %2$s %3$s', 'revisionary-pro'), 
-                            sprintf(esc_html__('%1$sInstalled Version:%2$s', 'revisionary-pro'), '<span class="pp-key-inactive">', '</span>'), 
-                            esc_html(PUBLISHPRESS_REVISIONS_PRO_VERSION), 
+                            esc_html__('%1$s PublishPress Revisions Pro %2$s %3$s', 'revisionary-pro'),
+                            sprintf(esc_html__('%1$sInstalled Version:%2$s', 'revisionary-pro'), '<span class="pp-key-inactive">', '</span>'),
+                            esc_html(PUBLISHPRESS_REVISIONS_PRO_VERSION),
                             ''
-                        ); 
-                        
+                        );
+
                         if (!empty($do_info_link)) {
                             echo "&nbsp;<span class='update-message'> &bull;&nbsp;&nbsp;<a href='" . esc_url($info_url) . "' class='thickbox'>"
                                 . sprintf(esc_html__('view %s&nbsp;details', 'revisionary-pro'), esc_html($wp_plugin_updates->response[plugin_basename(REVISIONARY_PRO_FILE)]->new_version))

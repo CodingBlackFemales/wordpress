@@ -73,7 +73,10 @@ function presspermitSelectAgents(id_sfx, select_into, hierarchical) {
                     if (startdate) attribs += ' data-startdate="' + startdate + '"';
                     if (enddate) attribs += ' data-enddate="' + enddate + '"';
 
-                    $("#" + id_sfx).append('<option value="' + item.id + '" title="' + caption + '" class="pp-new-selection"' + attribs + '>' + caption + '</option>');
+                    var $option = $("<option>").val(item.id).attr("title", caption).addClass("pp-new-selection").text(caption);
+                    if (startdate) $option.attr("data-startdate", startdate);
+                    if (enddate) $option.attr("data-enddate", enddate);
+                    $("#" + id_sfx).append($option);
                 }
             });
             $(selector).val(null).trigger('change');
@@ -87,7 +90,7 @@ function presspermitSelectAgents(id_sfx, select_into, hierarchical) {
                     enddate = $.datepicker.formatDate('yy-mm-dd', enddate);
 
                     if (startdate || enddate) {
-                        var caption = $(this).html() + ' (' + startdate + ' - ' + enddate + ')';
+                        var caption = $(this).text() + ' (' + startdate + ' - ' + enddate + ')';
 
                         var attribs = '';
                         if (startdate)
@@ -96,10 +99,14 @@ function presspermitSelectAgents(id_sfx, select_into, hierarchical) {
                         if (enddate)
                             attribs += ' data-enddate="' + enddate + '"';
 
-                        $("#" + id_sfx).append('<option value="' + $(this).attr("value") + '" title="' + caption + '" class="pp-new-selection"' + attribs + '>' + caption + '</option>');  // todo: translated "[start] to [end]" caption
+                        var $option = $("<option>").val($(this).attr("value")).attr("title", caption).addClass("pp-new-selection").text(caption);
+                        if (startdate) $option.attr("data-startdate", startdate);
+                        if (enddate) $option.attr("data-enddate", enddate);
+                        $("#" + id_sfx).append($option);  // todo: translated "[start] to [end]" caption
                         $(this).remove();
                     } else {
-                        $("#" + id_sfx).append('<option value="' + $(this).attr("value") + '" title="' + $(this).html() + '" class="pp-new-selection">' + $(this).html() + '</option>');
+                        var $option = $("<option>").val($(this).attr("value")).attr("title", $(this).text()).addClass("pp-new-selection").text($(this).text());
+                        $("#" + id_sfx).append($option);
                         $(this).remove();
                     }
                 }
@@ -113,12 +120,12 @@ function presspermitSelectAgents(id_sfx, select_into, hierarchical) {
 function presspermitUnselectListAgents(id_sfx) {
     jQuery(document).ready(function ($) {
         $("#" + id_sfx + " option:selected").each(function () {
-            var caption = $(this).html();
+            var caption = $(this).text();
             var arr = caption.split(' (');
             if (arr.length > 1)
                 caption = arr[0];
 
-            $("#agent_results_" + id_sfx).append('<option value="' + $(this).attr("value") + '" class="pp-new-selection">' + caption + '</option>');
+            $("#agent_results_" + id_sfx).append($("<option>").val($(this).attr("value")).addClass("pp-new-selection").text(caption));
             $(this).remove();
         });
 

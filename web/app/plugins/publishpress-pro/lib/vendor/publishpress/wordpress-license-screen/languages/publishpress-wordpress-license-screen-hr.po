@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 02:28+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
+">= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1: 2);\n"
+"Language: hr\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "Upravljajte licencama u Hubu"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Instalirajte PublishPress Hub za upravljanje licencama i ažuriranje svojih "
+"Pro dodataka. Ovaj licencni ključ nastavlja funkcionirati u ovom dodatku."
+
+#: src/HubInstaller.php:152
+msgid ""
+"PublishPress Hub is required to activate a new license. It also installs "
+"and updates your Pro plugins."
+msgstr ""
+"PublishPress Hub potreban je za aktivaciju nove licence. Također instalira "
+"i ažurira vaše Pro dodatke."
+
+#: src/HubInstaller.php:169
+msgid "Install the Hub"
+msgstr "Instalirajte Hub"
+
+#: src/HubInstaller.php:195
+#: src/HubInstaller.php:220
+msgid "Activate the Hub"
+msgstr "Aktivirajte Hub"
+
+#: src/HubInstaller.php:217
+msgid "Installed!"
+msgstr "Instalirano!"
+
+#: src/HubInstaller.php:223
+msgid "The Hub could not be installed."
+msgstr "Hub nije moguće instalirati."
+
+#: src/LicenseBox.php:83, fuzzy
+msgid "Status: "
+msgstr "Status: "
+
+#: src/LicenseBox.php:86
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"Unesite licencni ključ kako biste omogućili ažuriranja dodatka. Unosom "
+"novog ključa zamjenjuje se postojeći."
+
+#: src/LicenseBox.php:97
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "PublishPress Hub upravlja licencom za ovaj dodatak."
+
+#: src/LicenseBox.php:125
+msgid "Activated"
+msgstr "Aktivirano"
+
+#: src/LicenseBox.php:127
+msgid "Your license key is expired"
+msgstr "Vaš je licencni ključ istekao"
+
+#: src/LicenseBox.php:129
+msgid "Your license key has been disabled"
+msgstr "Vaš je licencni ključ onemogućen"
+
+#: src/LicenseBox.php:131
+msgid "Your license is not active for this URL"
+msgstr "Vaša licenca nije aktivna za ovaj URL"
+
+#: src/LicenseBox.php:133
+msgid "This appears to be an invalid license key for this product"
+msgstr "Čini se da ovaj licencni ključ nije valjan za ovaj proizvod"
+
+#: src/LicenseBox.php:138
+msgid "Your license key has reached its activation limit"
+msgstr "Vaš je licencni ključ dosegnuo ograničenje aktivacija"
+
+#: src/LicenseBox.php:146
+msgid "Invalid license"
+msgstr "Nevažeća licenca"
+
+#: src/LicenseBox.php:175
+msgid "Activate the license"
+msgstr "Aktivirajte licencu"
+
+#: src/LicenseBox.php:180
+msgid "Reset license"
+msgstr "Ponovno postavite licencu"

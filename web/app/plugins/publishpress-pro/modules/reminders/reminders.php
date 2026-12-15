@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package PublishPress
  * @author  PublishPress
@@ -87,7 +88,7 @@ if (!class_exists('PP_Reminders')) {
             // Make sure we have the "before publishing" job running
             add_action('publishpress_workflow_steps_loaded', [$this, 'checkBeforePublishingCronJob']);
 
-            add_filter('cron_schedules', [$this, 'addCronSchedules']);
+            add_filter('cron_schedules', [$this, 'addCronSchedules']); // phpcs:ignore WordPress.WP.CronInterval.ChangeDetected -- addCronSchedules() adds fixed 10 to 45 minute intervals for the reminder check.
 
             add_filter('publishpress_notif_shortcode_post_data', [$this, 'shortcodePostMetaData'], 10, 4);
         }
@@ -97,20 +98,14 @@ if (!class_exists('PP_Reminders')) {
          *
          * @since 0.7
          */
-        public function install()
-        {
-
-        }
+        public function install() {}
 
         /**
          * Upgrade our data in case we need to
          *
          * @since 0.7
          */
-        public function upgrade($previous_version)
-        {
-
-        }
+        public function upgrade($previous_version) {}
 
         /**
          * Check if there is a cron job for the "Before publishing" task.
@@ -134,6 +129,11 @@ if (!class_exists('PP_Reminders')) {
                 return;
             }
 
+            $this->refreshBeforePublishingSchedule();
+        }
+
+        public function refreshBeforePublishingSchedule()
+        {
             $newSchedule = $this->module->options->before_publishing_check_interval;
 
             if (wp_next_scheduled('publishpress_before_publishing_notifications')) {
@@ -151,8 +151,11 @@ if (!class_exists('PP_Reminders')) {
 
             // Check if we already have the job scheduled.
             if (!wp_next_scheduled('publishpress_before_publishing_notifications')) {
-                wp_schedule_event(time(), $newSchedule,
-                    'publishpress_before_publishing_notifications');
+                wp_schedule_event(
+                    time(),
+                    $newSchedule,
+                    'publishpress_before_publishing_notifications',
+                );
             }
         }
 
@@ -163,14 +166,14 @@ if (!class_exists('PP_Reminders')) {
         {
             $view = new \PublishPress\Core\View();
 
-            echo $view->render(
+            $view->display(
                 'settings-tab',
                 [
                     'form_action'        => menu_page_url($this->module->settings_slug, false),
                     'options_group_name' => $this->module->options_group_name,
                     'module_name'        => $this->module->slug,
                 ],
-                $this->viewsPath
+                $this->viewsPath,
             );
         }
 
@@ -187,9 +190,9 @@ if (!class_exists('PP_Reminders')) {
              */
             add_settings_section(
                 $this->module->options_group_name . '_general',
-                '',//esc_html__('General:', 'publishpress-pro'),
+                '',
                 '__return_false',
-                $this->module->options_group_name
+                $this->module->options_group_name,
             );
 
             add_settings_field(
@@ -197,7 +200,7 @@ if (!class_exists('PP_Reminders')) {
                 esc_html__('Interval to look for scheduled posts:', 'publishpress-pro'),
                 [$this, 'settings_before_publishing_check_interval'],
                 $this->module->options_group_name,
-                $this->module->options_group_name . '_general'
+                $this->module->options_group_name . '_general',
             );
         }
 
@@ -209,7 +212,7 @@ if (!class_exists('PP_Reminders')) {
          */
         public function settings_before_publishing_check_interval($args = [])
         {
-            $interval     = isset($this->module->options->before_publishing_check_interval) ? $this->module->options->before_publishing_check_interval : 'every_30_min';
+            $interval     = $this->module->options->before_publishing_check_interval ?? 'every_30_min';
             $schedules    = wp_get_schedules();
             uasort($schedules, function ($scheduleA, $scheduleB) {
                 return $scheduleA['interval'] <=> $scheduleB['interval'];
@@ -241,15 +244,16 @@ if (!class_exists('PP_Reminders')) {
             echo '<option ' . selected('never', $interval, false) . ' value="never">' . esc_html__('Never', 'publishpress-pro') . '</option>';
 
             foreach ($schedules as $schedule => $params) {
-                $selected = ($interval == $schedule) ? 'selected="selected"' : '';
-                echo '<option ' . $selected . ' value="' . esc_attr($schedule) . '">' . esc_html($params['display']) . '</option>';
+                echo '<option ' . selected($interval, $schedule, false) . ' value="' . esc_attr($schedule) . '">' . esc_html($params['display']) . '</option>';
             }
 
             echo '</select>';
-            echo '&nbsp;<span>(' . esc_html__('Next run', 'publishpress-pro') . ': ' . $nextRun . ')</span>';
+            echo '&nbsp;<span>(' . esc_html__('Next run', 'publishpress-pro') . ': ' . esc_html($nextRun) . ')</span>';
 
-            echo '<p class="description">' . esc_html__('How often should we check for scheduled posts? This enables PublishPress to process notifications for scheduled content.',
-                    'publishpress-pro')
+            echo '<p class="description">' . esc_html__(
+                'How often should we check for scheduled posts? This enables PublishPress to process notifications for scheduled content.',
+                'publishpress-pro',
+            )
                 . '&nbsp;<a href="https://publishpress.com/docs/reminders/" target="_blank">' . esc_html__('Click here for more information.', 'publishpress-pro') . '</a></p>';
         }
 
@@ -274,8 +278,12 @@ if (!class_exists('PP_Reminders')) {
         {
             if (in_array($hook_suffix, ['post.php', 'post-new.php'])) {
                 if (PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW === get_post_type()) {
-                    wp_enqueue_script('pspprm-reminders-form', plugin_dir_url(__FILE__) . 'assets/js/reminders.js',
-                        ['jquery', 'psppno-workflow-form', 'psppno-multiple-select'], PUBLISHPRESS_VERSION);
+                    wp_enqueue_script(
+                        'pspprm-reminders-form',
+                        plugin_dir_url(__FILE__) . 'assets/js/reminders.js',
+                        ['jquery', 'psppno-workflow-form', 'psppno-multiple-select'],
+                        PUBLISHPRESS_VERSION,
+                    );
                 }
             }
         }

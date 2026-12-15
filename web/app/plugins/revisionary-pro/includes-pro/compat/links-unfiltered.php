@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 class RevisionaryUnfilteredLinks {
     function home_url( $path = '', $scheme = null ) {

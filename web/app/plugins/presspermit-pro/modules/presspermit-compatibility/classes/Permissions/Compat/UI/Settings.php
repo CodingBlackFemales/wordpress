@@ -3,6 +3,8 @@ namespace PublishPress\Permissions\Compat\UI;
 
 use \PublishPress\Permissions\UI\SettingsAdmin as SettingsAdmin;
 
+\defined('ABSPATH') || exit;
+
 /**
  * PP Compatibility Pack Settings
  *

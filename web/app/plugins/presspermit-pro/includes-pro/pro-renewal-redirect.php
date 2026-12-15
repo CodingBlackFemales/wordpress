@@ -2,9 +2,7 @@
 
 namespace PublishPress\Permissions;
 
-if (!defined('ABSPATH')) {
-    exit;
-}
+\defined('ABSPATH') || exit;
 
 if (!current_user_can('pp_manage_settings')) {
     wp_die(esc_html(PWP::__wp('Cheatin&#8217; uh?')));

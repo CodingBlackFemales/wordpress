@@ -5,7 +5,6 @@ namespace WPMailSMTP\Pro\License;
 use stdClass;
 use WPMailSMTP\Admin\DebugEvents\DebugEvents;
 use WPMailSMTP\Helpers\Helpers;
-use WPMailSMTP\WP;
 
 /**
  * Updater class.
@@ -132,17 +131,22 @@ class Updater {
 			$this->remote_url = WPMS_UPDATER_API;
 		}
 
-		// If the user cannot update plugins,
-		// or it's not a WP CLI request,
-		// stop processing here.
-		if ( ! current_user_can( 'update_plugins' ) && ! Helpers::is_wp_cli() ) {
-			return;
-		}
+		$this->hooks();
+	}
 
-		// Load the updater hooks and filters.
-		add_filter( 'pre_set_site_transient_update_plugins', array( $this, 'update_plugins_filter' ) );
-		add_filter( 'http_request_args', array( $this, 'http_request_args' ), 10, 2 );
-		add_filter( 'plugins_api', array( $this, 'plugins_api' ), 10, 3 );
+	/**
+	 * Register the updater hooks and filters.
+	 *
+	 * @since 4.10.0
+	 *
+	 * @return void
+	 */
+	private function hooks() {
+
+		add_filter( 'pre_set_site_transient_update_plugins', [ $this, 'update_plugins_filter' ] );
+		add_filter( 'http_request_args', [ $this, 'http_request_args' ], 10, 2 );
+		add_filter( 'plugins_api', [ $this, 'plugins_api' ], 10, 3 );
+		add_action( 'upgrader_process_complete', [ $this, 'upgrader_process_complete' ], 10, 2 );
 	}
 
 	/**
@@ -186,7 +190,8 @@ class Updater {
 
 				DebugEvents::add_throttled(
 					sprintf(
-						'Plugin update rejected: package URL host "%s" failed validation.',
+						/* translators: %s - package URL host. */
+						esc_html__( 'Plugin update rejected: package URL host "%s" failed validation.', 'wp-mail-smtp-pro' ),
 						is_string( $host ) ? $host : 'unknown'
 					),
 					'wp_mail_smtp_pro_invalid_update_package_url'
@@ -207,6 +212,44 @@ class Updater {
 
 		// Return the update object.
 		return $value;
+	}
+
+	/**
+	 * Refresh the in-memory plugin version once an upgrade of this plugin completes.
+	 *
+	 * WordPress re-checks for updates on `upgrader_process_complete`, inside the same
+	 * request that just performed the update. At that point the new plugin files are on
+	 * disk, but `$this->version` still holds the version that was loaded into memory at
+	 * the start of the request (PHP does not reload already-included files mid-request).
+	 * Without refreshing it, `update_plugins_filter()` compares the stale old version
+	 * against the remote version and writes a bogus "update available" entry into the
+	 * `update_plugins` transient, so the update notice reappears until the next update.
+	 *
+	 * @since 4.10.0
+	 * @since 4.11.0 Handle single-plugin upgrades, as run by the auto-updater.
+	 *
+	 * @param mixed $upgrader   WP_Upgrader instance. Unused.
+	 * @param array $hook_extra Array of single or bulk item update data.
+	 *
+	 * @return void
+	 */
+	public function upgrader_process_complete( $upgrader, $hook_extra = [] ) {
+
+		// Bulk upgrades pass `plugins`; single ones, which the auto-updater runs, pass `plugin`.
+		$upgraded_plugins = $hook_extra['plugins'] ?? ( isset( $hook_extra['plugin'] ) ? [ $hook_extra['plugin'] ] : [] );
+
+		if ( ! in_array( $this->plugin_path, $upgraded_plugins, true ) ) {
+			return;
+		}
+
+		if ( ! function_exists( 'get_plugin_data' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		// Read the file: get_plugins() is still cached with the pre-upgrade version at this point.
+		$plugin_data = get_plugin_data( WP_PLUGIN_DIR . '/' . $this->plugin_path, false, false );
+
+		$this->version = ! empty( $plugin_data['Version'] ) ? (string) $plugin_data['Version'] : $this->version;
 	}
 
 	/**
@@ -332,7 +375,7 @@ class Updater {
 				'tgm-updater-key'         => $this->key,
 				'tgm-updater-wp-version'  => get_bloginfo( 'version' ),
 				'tgm-updater-php-version' => phpversion(),
-				'tgm-updater-referer'     => WP::get_site_url(),
+				'tgm-updater-referer'     => wp_mail_smtp()->get_license_site_url()->get(),
 			]
 		);
 

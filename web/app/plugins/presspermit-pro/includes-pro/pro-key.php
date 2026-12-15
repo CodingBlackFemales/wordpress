@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 function _presspermit_key_status($refresh = false) {
     $opt_val = presspermit()->getOption('edd_key');
 

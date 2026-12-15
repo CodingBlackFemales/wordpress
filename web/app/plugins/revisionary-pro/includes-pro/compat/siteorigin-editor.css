@@ -1,0 +1,45 @@
+/* The standard Revisions bar belongs to the editor shell, not its preview. */
+body.rvy-siteorigin-live-editor {
+    --rvy-siteorigin-bar-height: 50px;
+    padding-top: var(--rvy-siteorigin-bar-height) !important;
+}
+#pp_revisions_top_bar[data-rvy-editor-shell="siteorigin"] {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000001;
+}
+/* SiteOrigin's popup panels and Live Editor children are position: fixed.
+ * A transformed, inset wrapper gives them a containing viewport below the bar,
+ * preserving native title/content/sidebar offsets and bottom toolbar margins.
+ * SiteOrigin attaches each wrapper directly to body, including nested dialogs.
+ */
+body.rvy-siteorigin-live-editor > :is(
+    .so-panels-dialog-wrapper, .so-panels-live-editor
+) {
+    position: fixed;
+    top: var(--rvy-siteorigin-bar-height) !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: auto !important;
+    transform: translateZ(0);
+}
+body.rvy-siteorigin-live-editor > .so-panels-live-editor {
+    z-index: 99999;
+}
+body.rvy-siteorigin-live-editor > .so-panels-dialog-wrapper {
+    z-index: 100001;
+}
+
+body.rvy-siteorigin-live-editor #pp_revisions_top_bar[data-rvy-editor-shell="siteorigin"] {
+    display: block;
+}
+/* SiteOrigin 2.38 ships this diagnostic panel without its inactive-state CSS.
+ * Keep genuine (.so-active) failures visible; a ready preview must not be
+ * covered by the dormant error message and its Retry button.
+ */
+.so-panels-live-editor .so-preview-error:not(.so-active) {
+    display: none;
+}

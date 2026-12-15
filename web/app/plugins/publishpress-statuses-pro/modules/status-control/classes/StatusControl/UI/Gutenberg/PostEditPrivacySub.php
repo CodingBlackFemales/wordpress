@@ -2,6 +2,8 @@
 
 namespace PublishPress\Statuses\StatusControl\UI\Gutenberg;
 
+\defined('ABSPATH') || exit;
+
 // This class is only used with PublishPress inactive. It supplies the Post Status dropdown (for custom types).
 class PostEditPrivacySub
 {

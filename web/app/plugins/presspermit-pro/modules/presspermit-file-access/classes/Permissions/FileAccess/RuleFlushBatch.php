@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\FileAccess;
 
+\defined('ABSPATH') || exit;
+
 class RuleFlushBatch
 {
     const CRON_HOOK = 'presspermit_flush_file_rules_batch';

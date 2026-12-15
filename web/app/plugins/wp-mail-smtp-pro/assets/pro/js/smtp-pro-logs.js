@@ -147,12 +147,12 @@ WPMailSMTP.Admin.Logs = WPMailSMTP.Admin.Logs || ( function( document, window, $
 
 				if ( ! $details.hasClass( 'closed' ) ) {
 					$details.find( '.inside' ).slideUp( 'fast', function() {
-						$details.addClass( 'closed' );
+						$details.addClass( 'closed' ).find( '.handlediv' ).attr( 'aria-expanded', 'false' );
 						$details.find( '.handle-actions .dashicons' ).removeClass( 'dashicons-arrow-up' ).addClass( 'dashicons-arrow-down' );
 					} );
 				} else {
 					$details.find( '.inside' ).slideDown( 'fast', function() {
-						$details.removeClass( 'closed' );
+						$details.removeClass( 'closed' ).find( '.handlediv' ).attr( 'aria-expanded', 'true' );
 						$details.find( '.handle-actions .dashicons' ).removeClass( 'dashicons-arrow-down' ).addClass( 'dashicons-arrow-up' );
 					} );
 				}
@@ -166,7 +166,7 @@ WPMailSMTP.Admin.Logs = WPMailSMTP.Admin.Logs || ( function( document, window, $
 			 * @param {object} event jQuery event.
 			 */
 			processExtraDetailsClose: function( event ) {
-				$( event.target ).closest( '.postbox' ).find( 'h2.hndle:not(.closed)' ).trigger( 'click' );
+				app.single.processExtraDetailsToggle.call( $( event.target ).closest( '.postbox' ).find( '.postbox-header' ).get( 0 ) );
 			},
 
 			/**

@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\FileAccess;
 
+\defined('ABSPATH') || exit;
+
 require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/RewriteRules.php');
 
 /**
@@ -68,6 +70,9 @@ class RewriteRulesNetLegacy
     // directly inserts essential RS rules into the main wp-mu .htaccess file
     public static function update_ms_htaccess($include_pp_rules = true, $do_live_htaccess = false, $args = [])
     {
+        // Rewrite rules must be updated on the local web server without filesystem credential prompts.
+        // Keep the existing streaming writes to preserve the surrounding multisite .htaccess rules.
+        // phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite, WordPress.WP.AlternativeFunctions.file_system_operations_fclose
         if (file_exists(ABSPATH . '/wp-admin/includes/misc.php'))
             include_once(ABSPATH . '/wp-admin/includes/misc.php');
 
@@ -93,7 +98,7 @@ class RewriteRulesNetLegacy
         if ($do_live_htaccess) {
             // writing to ACTUAL LIVE .htaccess file
             $output_path = $home_path . '.htaccess';
-            if (!is_writable($output_path))
+            if (!wp_is_writable($output_path))
                 return;
 
             // phpcs:ignore WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown
@@ -110,7 +115,7 @@ class RewriteRulesNetLegacy
                 $backup_path = $output_path . '.backup';
                 if (file_exists($output_path)) {
                     if (file_exists($backup_path))
-                        unlink($backup_path);
+                        wp_delete_file($backup_path);
 
                     copy($output_path, $backup_path);
                 }
@@ -140,15 +145,16 @@ class RewriteRulesNetLegacy
         } else {
             // writing to sample file 
             $output_path = $home_path . '.htaccess-required-insertions';
-            if (!is_writable($output_path))
+            if (!wp_is_writable($output_path))
                 return;
 
             if (file_exists($output_path))
-                unlink($output_path);
+                wp_delete_file($output_path);
 
             $rules = self::build_main_rules((array)$args);
             file_put_contents($output_path, $rules);
         }
+        // phpcs:enable WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.WP.AlternativeFunctions.file_system_operations_fwrite, WordPress.WP.AlternativeFunctions.file_system_operations_fclose
     }
 
     public static function build_main_rules($args = [])

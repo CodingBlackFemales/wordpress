@@ -5,7 +5,8 @@ namespace WPMailSMTP\Pro\Providers;
 use WP_Error;
 use WPMailSMTP\Admin\ConnectionSettings;
 use WPMailSMTP\Admin\DebugEvents\DebugEvents;
-use WPMailSMTP\Admin\SetupWizard;
+use WPMailSMTP\Admin\SetupWizard\Launcher as SetupWizardLauncher;
+use WPMailSMTP\Helpers\EmailAddress;
 use WPMailSMTP\Helpers\Helpers;
 use WPMailSMTP\MailCatcherInterface;
 use WPMailSMTP\Pro\Providers\AmazonSES\Auth as SESAuth;
@@ -13,6 +14,7 @@ use WPMailSMTP\Pro\Providers\AmazonSES\Options as SESOptions;
 use WPMailSMTP\Pro\Providers\Gmail\Provider as GmailProvider;
 use WPMailSMTP\Pro\Providers\Outlook\Auth as OutlookAuth;
 use WPMailSMTP\Pro\Providers\Outlook\Provider as OutlookProvider;
+use WPMailSMTP\Pro\Providers\Zoho\Options as ZohoOptions;
 use WPMailSMTP\WP;
 
 /**
@@ -21,6 +23,19 @@ use WPMailSMTP\WP;
  * @since 1.5.0
  */
 class Providers {
+
+	/**
+	 * The mailers Pro adds, as slug => class namespace.
+	 *
+	 * @since 4.10.0
+	 *
+	 * @var array
+	 */
+	const PRO_MAILERS = [
+		'amazonses' => 'WPMailSMTP\Pro\Providers\AmazonSES\\',
+		'outlook'   => 'WPMailSMTP\Pro\Providers\Outlook\\',
+		'zoho'      => 'WPMailSMTP\Pro\Providers\Zoho\\',
+	];
 
 	/**
 	 * Providers constructor.
@@ -48,9 +63,29 @@ class Providers {
 
 		add_action( 'admin_notices', [ $this, 'display_notices' ], 5 );
 
+		add_filter( 'wp_mail_smtp_options_set', [ $this, 'sanitize_options' ] );
+
 		// Init mailers providers.
 		( new GmailProvider() )->hooks();
 		( new OutlookProvider() )->hooks();
+	}
+
+	/**
+	 * Sanitize the Pro mailers options before save.
+	 *
+	 * @since 4.10.3
+	 *
+	 * @param array $options The options to save.
+	 *
+	 * @return array
+	 */
+	public function sanitize_options( $options ) {
+
+		if ( isset( $options['zoho']['domain'] ) ) {
+			$options['zoho']['domain'] = ZohoOptions::normalize_domain( $options['zoho']['domain'] );
+		}
+
+		return $options;
 	}
 
 	/**
@@ -65,11 +100,7 @@ class Providers {
 	 */
 	public function inject_providers( $providers ) {
 
-		$providers['amazonses'] = 'WPMailSMTP\Pro\Providers\AmazonSES\\';
-		$providers['outlook']   = 'WPMailSMTP\Pro\Providers\Outlook\\';
-		$providers['zoho']      = 'WPMailSMTP\Pro\Providers\Zoho\\';
-
-		return $providers;
+		return array_merge( $providers, self::PRO_MAILERS );
 	}
 
 	/**
@@ -109,14 +140,14 @@ class Providers {
 
 		$auth = new OutlookAuth( $connection );
 
-		$redirect_url         = ( new ConnectionSettings( $connection ) )->get_admin_page_url();
-		$outlook_options      = $connection->get_options()->get_group( 'outlook' );
-		$is_setup_wizard_auth = ! empty( $outlook_options['is_setup_wizard_auth'] );
+		$redirect_url    = ( new ConnectionSettings( $connection ) )->get_admin_page_url();
+		$outlook_options = $connection->get_options()->get_group( 'outlook' );
+		$wizard_variant  = isset( $outlook_options['is_setup_wizard_auth'] ) ? $outlook_options['is_setup_wizard_auth'] : false;
 
-		if ( $is_setup_wizard_auth ) {
+		if ( ! empty( $wizard_variant ) ) {
 			$auth->update_is_setup_wizard_auth( false );
 
-			$redirect_url = SetupWizard::get_site_url() . '#/step/configure_mailer/outlook';
+			$redirect_url = SetupWizardLauncher::get_oauth_return_url( $wizard_variant, 'outlook' );
 		}
 
 		if ( ! wp_verify_nonce( $nonce, $auth->state_key ) ) {
@@ -225,7 +256,7 @@ class Providers {
 		wp_enqueue_script(
 			'wp-mail-smtp-admin-pro-settings',
 			wp_mail_smtp()->pro->assets_url . '/js/smtp-pro-settings' . WP::asset_min() . '.js',
-			[ 'jquery', 'wp-mail-smtp-admin-jconfirm' ],
+			[ 'jquery', 'wp-mail-smtp-admin-jconfirm', 'wp-a11y' ],
 			WPMS_PLUGIN_VER,
 			false
 		);
@@ -273,6 +304,10 @@ class Providers {
 				'whatsapp_text_checking'               => esc_html__( 'Rechecking...', 'wp-mail-smtp-pro' ),
 				'whatsapp_text_check_error'            => esc_html__( 'Error rechecking status', 'wp-mail-smtp-pro' ),
 				'whatsapp_text_recheck'                => esc_html__( 'Recheck Status', 'wp-mail-smtp-pro' ),
+				// Plain text for wp.a11y.speak(), which writes textContent: HTML entities would be read aloud.
+				'a11y'                                 => [
+					'record_copied' => __( 'The record has been copied to your clipboard.', 'wp-mail-smtp-pro' ),
+				],
 			]
 		);
 	}
@@ -333,7 +368,7 @@ class Providers {
 				$type  = isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '';
 				$value = isset( $_POST['value'] ) ? sanitize_text_field( wp_unslash( $_POST['value'] ) ) : '';
 
-				if ( $type === 'email' && ! is_email( $value ) ) {
+				if ( $type === 'email' && ! WP::is_email( $value ) ) {
 					wp_send_json_error( esc_html__( 'Please provide a valid email address.', 'wp-mail-smtp-pro' ) );
 				} elseif ( $type === 'domain' && empty( $value ) ) {
 					wp_send_json_error( esc_html__( 'Please provide a domain name.', 'wp-mail-smtp-pro' ) );
@@ -344,7 +379,8 @@ class Providers {
 				// Verify domain for easier conditional checking below.
 				$domain_dkim_tokens = ( $type === 'domain' ) ? $ses->do_verify_domain_dkim( $value ) : '';
 
-				if ( $type === 'email' && $ses->do_verify_email( $value ) === true ) {
+				// SES accepts only an ASCII domain, so a Unicode domain is sent in its Punycode form.
+				if ( $type === 'email' && $ses->do_verify_email( EmailAddress::punyencode_email( $value ) ) === true ) {
 					wp_send_json_success(
 						sprintf(
 							wp_kses( /* translators: %s - email address. */
@@ -376,7 +412,7 @@ class Providers {
 				$type  = isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '';
 				$value = isset( $_POST['value'] ) ? sanitize_text_field( wp_unslash( $_POST['value'] ) ) : '';
 
-				if ( $type === 'email' && ! is_email( $value ) ) {
+				if ( $type === 'email' && ! WP::is_email( $value ) ) {
 					wp_send_json_error( esc_html__( 'Please provide a valid email address.', 'wp-mail-smtp-pro' ) );
 				} elseif ( $type === 'domain' && empty( $value ) ) {
 					wp_send_json_error( esc_html__( 'Please provide a domain name.', 'wp-mail-smtp-pro' ) );

@@ -4,7 +4,7 @@ namespace WPMailSMTP\Pro\Providers\Gmail;
 
 use WPMailSMTP\ConnectionInterface;
 use WPMailSMTP\Options;
-use WPMailSMTP\WP;
+use WPMailSMTP\Pro\Multisite;
 
 /**
  * Class Provider.
@@ -32,11 +32,14 @@ class Provider {
 		// Swap to One-Click Setup if it's enabled.
 		add_filter( 'wp_mail_smtp_providers_loader_get_entity', [ $this, 'swap_to_one_click_setup' ], 10, 4 );
 
+		// Skip the Gmail API client when One-Click Setup is enabled.
+		add_filter( 'wp_mail_smtp_providers_gmail_auth_is_client_needed', [ $this, 'is_auth_client_needed' ], 10, 2 );
+
 		// AJAX callback for reauthorization pingback.
 		add_action( 'wp_ajax_nopriv_wp_mail_smtp_gmail_reauth_pingback', [ $this, 'reauth_pingback' ] );
 
 		// Display provider related admin notices.
-		if ( WP::use_global_plugin_settings() ) {
+		if ( Multisite::use_global_plugin_settings() ) {
 			add_action( 'network_admin_notices', [ $this, 'display_notices' ] );
 		} else {
 			add_action( 'admin_notices', [ $this, 'display_notices' ] );
@@ -145,6 +148,21 @@ class Provider {
 		$options['gmail']['one_click_setup_enabled'] = (bool) $options['gmail']['one_click_setup_enabled'];
 
 		return $options;
+	}
+
+	/**
+	 * Whether the Gmail API client is set up for the connection.
+	 *
+	 * @since 4.10.1
+	 *
+	 * @param bool                $is_client_needed Whether the Gmail API client is set up.
+	 * @param ConnectionInterface $connection       The Connection object.
+	 *
+	 * @return bool
+	 */
+	public function is_auth_client_needed( $is_client_needed, $connection ) {
+
+		return $is_client_needed && empty( $connection->get_options()->get( 'gmail', 'one_click_setup_enabled' ) );
 	}
 
 	/**

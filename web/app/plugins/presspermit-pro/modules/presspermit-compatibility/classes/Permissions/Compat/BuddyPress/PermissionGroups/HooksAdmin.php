@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\BuddyPress\PermissionGroups;
 
+\defined('ABSPATH') || exit;
+
 class HooksAdmin
 {
     function __construct() 
@@ -33,7 +35,7 @@ class HooksAdmin
     {
         $group = (array)$group;
 
-        if (current_user_can('pp_assign_roles') && presspermit()->groups()->userCan('pp_edit_groups', $group['id'], 'bp_group')) {
+        if (current_user_can('pp_manage_permissions') && presspermit()->groups()->userCan('pp_edit_groups', $group['id'], 'bp_group')) {
             $edit_link = "?page=presspermit-edit-permissions&amp;action=edit&amp;agent_type=bp_group&amp;agent_id={$group['id']}";
             $actions['content_perms'] = '<a href="' . $edit_link . '">' . __('Permissions', 'ppbp') . '</a>';
         }

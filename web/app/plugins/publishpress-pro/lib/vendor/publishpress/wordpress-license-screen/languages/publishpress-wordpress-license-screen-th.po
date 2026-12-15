@@ -1,0 +1,120 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 15:40+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"Language: th\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "จัดการใบอนุญาตใน Hub"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Activate PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"เปิดใช้งาน PublishPress Hub เพื่อจัดการใบอนุญาตและอัปเดตปลั๊กอิน Pro ของคุณ "
+"คีย์ใบอนุญาตนี้ยังคงใช้งานได้กับปลั๊กอินนี้"
+
+#: src/HubInstaller.php:152
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"ติดตั้ง PublishPress Hub เพื่อจัดการใบอนุญาตและอัปเดตปลั๊กอิน Pro ของคุณ "
+"คีย์ใบอนุญาตนี้ยังคงใช้งานได้ในปลั๊กอินนี้"
+
+#: src/HubInstaller.php:157
+msgid ""
+"Install PublishPress Hub to activate a new license. It also installs and "
+"updates your Pro plugins."
+msgstr ""
+"ติดตั้ง PublishPress Hub เพื่อเปิดใช้งานใบอนุญาตใหม่ "
+"นอกจากนี้ยังติดตั้งและอัปเดตปลั๊กอิน Pro ของคุณ"
+
+#: src/HubInstaller.php:174
+msgid "Install the Hub"
+msgstr "ติดตั้ง Hub"
+
+#: src/HubInstaller.php:200
+#: src/HubInstaller.php:225
+msgid "Activate the Hub"
+msgstr "เปิดใช้งาน Hub"
+
+#: src/HubInstaller.php:222
+msgid "Installed!"
+msgstr "ติดตั้งแล้ว!"
+
+#: src/HubInstaller.php:228
+msgid "The Hub could not be installed."
+msgstr "ไม่สามารถติดตั้ง Hub ได้"
+
+#: src/LicenseBox.php:83
+msgid "License key"
+msgstr "คีย์ใบอนุญาต"
+
+#: src/LicenseBox.php:87
+msgid "Status: "
+msgstr "สถานะ: "
+
+#: src/LicenseBox.php:91
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"ป้อนคีย์ใบอนุญาตเพื่อเปิดใช้งานการอัปเดตปลั๊กอิน "
+"การป้อนคีย์ใหม่จะแทนที่คีย์เดิม"
+
+#: src/LicenseBox.php:102
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "PublishPress Hub จัดการใบอนุญาตสำหรับปลั๊กอินนี้"
+
+#: src/LicenseBox.php:146
+msgid "Activated"
+msgstr "เปิดใช้งานแล้ว"
+
+#: src/LicenseBox.php:148
+msgid "Your license key is expired"
+msgstr "คีย์ใบอนุญาตของคุณหมดอายุแล้ว"
+
+#: src/LicenseBox.php:150
+msgid "Your license key has been disabled"
+msgstr "คีย์ใบอนุญาตของคุณถูกปิดใช้งานแล้ว"
+
+#: src/LicenseBox.php:152
+msgid "Your license is not active for this URL"
+msgstr "ใบอนุญาตของคุณไม่ได้เปิดใช้งานสำหรับ URL นี้"
+
+#: src/LicenseBox.php:154
+msgid "This appears to be an invalid license key for this product"
+msgstr "ดูเหมือนว่าคีย์ใบอนุญาตนี้ไม่ถูกต้องสำหรับผลิตภัณฑ์นี้"
+
+#: src/LicenseBox.php:159
+msgid "Your license key has reached its activation limit"
+msgstr "คีย์ใบอนุญาตของคุณเปิดใช้งานครบจำนวนสูงสุดแล้ว"
+
+#: src/LicenseBox.php:167
+msgid "Invalid license"
+msgstr "ใบอนุญาตไม่ถูกต้อง"
+
+#: src/LicenseBox.php:196
+msgid "Replace and activate the license"
+msgstr "แทนที่และเปิดใช้งานใบอนุญาต"
+
+#: src/LicenseBox.php:197
+msgid "Activate the license"
+msgstr "เปิดใช้งานใบอนุญาต"
+
+#: src/LicenseBox.php:204
+msgid "Reset license"
+msgstr "รีเซ็ตใบอนุญาต"

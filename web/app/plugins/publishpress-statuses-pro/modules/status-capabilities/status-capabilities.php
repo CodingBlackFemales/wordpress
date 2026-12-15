@@ -1,4 +1,6 @@
 <?php
+
+defined('ABSPATH') || exit;
 // Status capabilities library: loader stub to select latest version of library
 add_filter('publishpress_status_capabilities_library',
     function($status_caps_package_to_use) {

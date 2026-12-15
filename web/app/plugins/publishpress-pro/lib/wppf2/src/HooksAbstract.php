@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     WPPF2
  * @author      PublishPress <help@publishpress.com>
@@ -9,8 +10,7 @@
 
 namespace WPPF2;
 
-
 abstract class HooksAbstract
 {
-    const FILTER_TEMPLATE_PATHS = 'wppf_template_paths';
+    public const FILTER_TEMPLATE_PATHS = 'wppf_template_paths';
 }

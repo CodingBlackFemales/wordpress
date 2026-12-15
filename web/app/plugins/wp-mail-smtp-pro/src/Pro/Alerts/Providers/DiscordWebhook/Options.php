@@ -3,6 +3,7 @@
 namespace WPMailSMTP\Pro\Alerts\Providers\DiscordWebhook;
 
 use WPMailSMTP\Pro\Alerts\AbstractOptions;
+use WPMailSMTP\Helpers\UI;
 
 /**
  * Class Options. Discord Incoming Webhook settings.
@@ -30,7 +31,7 @@ class Options extends AbstractOptions {
 		$description = wp_kses(
 			sprintf(
 				/* translators: %s - Documentation link. */
-				__( 'Paste in the Discord webhook URL you\'d like to use to receive alerts when email sending fails. <a href="%s" target="_blank" rel="noopener noreferrer">Read our documentation on setting up Discord alerts</a>.', 'wp-mail-smtp-pro' ),
+				UI::add_link_attributes( __( 'Paste in the Discord webhook URL you\'d like to use to receive alerts when email sending fails. <a href="%s" target="_blank" rel="noopener noreferrer">Read our documentation on setting up Discord alerts</a>.', 'wp-mail-smtp-pro' ), [ '%s' => 'open_doc' ] ),
 				esc_url(
 					wp_mail_smtp()->get_utm_url(
 						'https://wpmailsmtp.com/docs/setting-up-email-alerts/#discord',
@@ -44,6 +45,7 @@ class Options extends AbstractOptions {
 			[
 				'a' => [
 					'href'   => [],
+					'data-control' => [],
 					'rel'    => [],
 					'target' => [],
 				],

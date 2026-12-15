@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions;
 
+\defined('ABSPATH') || exit;
+
 class FileAccessHooks
 {
     function __construct() {
@@ -22,10 +24,14 @@ class FileAccessHooks
             new FileAccess\Triggers();
         }
 
+        if (defined('WP_CLI') && WP_CLI) {
+            require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/Cli.php');
+            \WP_CLI::add_command('presspermit file-access rebuild', [FileAccess\Cli::class, 'rebuild']);
+        }
+
         add_filter('posts_clauses_request', [$this, 'flt_clauses_trashed_post_image_support'], 50, 2);
 
         add_filter('presspermit_default_options', [$this, 'flt_default_options']);
-        add_filter('presspermit_default_advanced_options', [$this, 'flt_default_advanced_options']);
 
         add_filter('presspermit_enabled_post_types', [$this, 'flt_enable_attachment_filtering']);
         add_filter('presspermit_locked_post_types', [$this, 'flt_enable_attachment_filtering']);
@@ -47,16 +53,9 @@ class FileAccessHooks
     {
         $new = [
             'unattached_files_private' => 0,
+            'incremental_file_rules' => 0,
             'attached_files_private' => 0,
-            'file_access_apply_redirect' => 0,
         ];
-
-        return array_merge($def, $new);
-    }
-
-    function flt_default_advanced_options($def)
-    {
-        $new = ['small_thumbnails_unfiltered' => 0];
 
         return array_merge($def, $new);
     }

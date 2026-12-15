@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses\StatusControl;
 
+\defined('ABSPATH') || exit;
+
 class ItemDelete
 {
     public static function actDeletePost($object_id, $args = [])

@@ -3,6 +3,8 @@ namespace PublishPress\Permissions\Teaser\UI;
 
 use \PublishPress\Permissions\UI\SettingsAdmin as SettingsAdmin;
 
+\defined('ABSPATH') || exit;
+
 require_once(__DIR__ . '/TeaserUIBaseTrait.php');
 
 /**
@@ -16,7 +18,10 @@ class PostsTeaser
 
 	var $blockEditorActive = true;
 
-    function __construct() {
+    function __construct($register_hooks = true) {
+        if (!$register_hooks) {
+            return;
+        }
         add_filter('presspermit_option_tabs', [$this, 'optionTabs'], 7);
         add_filter('presspermit_section_captions', [$this, 'sectionCaptions']);
         add_filter('presspermit_option_captions', [$this, 'optionCaptions']);
@@ -301,7 +306,7 @@ class PostsTeaser
                     ?>
                     <tr>
                         <th>
-                            <?php esc_html_e('Display for readable private posts', 'press-permit-core'); ?>
+                            <label for="rss_private_feed_mode"><?php esc_html_e('Display for readable private posts', 'press-permit-core'); ?></label>
                         </th>
                         <td>
                             <select name="rss_private_feed_mode" id="rss_private_feed_mode" autocomplete="off">
@@ -323,7 +328,7 @@ class PostsTeaser
                     ?>
                     <tr>
                         <th>
-                            <?php esc_html_e('Display for readable non-private posts', 'press-permit-core'); ?>
+                            <label for="rss_nonprivate_feed_mode"><?php esc_html_e('Display for readable non-private posts', 'press-permit-core'); ?></label>
                         </th>
                         <td>
                             <select name="rss_nonprivate_feed_mode" id="rss_nonprivate_feed_mode" autocomplete="off">
@@ -444,6 +449,12 @@ class PostsTeaser
                     <li class="nav-tab<?php if ($current_tab === 'ppp-tab-text-options') echo ' nav-tab-active';?>">
                       <a href="#ppp-tab-text-options">
                           <?php esc_html_e('Text Options', 'press-permit-core') ?>
+                      </a>
+                    </li>
+
+                    <li class="nav-tab<?php if ($current_tab === 'ppp-tab-message-style') echo ' nav-tab-active';?>">
+                      <a href="#ppp-tab-message-style">
+                          <?php esc_html_e('Message Style', 'press-permit-core'); ?>
                       </a>
                     </li>
 
@@ -586,36 +597,33 @@ class PostsTeaser
             <section id="ppp-tab-text-options" style="display:<?php if ($current_tab === 'ppp-tab-text-options') echo 'block'; else echo 'none'; ?>;">
                 <?php $progressive_ui->renderTextOptions(); ?>
             </section>
+            <section id="ppp-tab-message-style" style="display:<?php echo 'ppp-tab-message-style' === $current_tab ? 'block' : 'none'; ?>;">
+                <?php $progressive_ui->renderStyleOptions(); ?>
+            </section>
         <?php
         endif;
 
 
         $section = 'options';                                // --- OPTIONS SECTION ---
-        if (!empty($ui->form_options[$tab][$section])) : ?>
+        $show_teaser_options = !empty($any_teased_types) && !empty($ui->form_options[$tab][$section]);
+        ?>
             <section id="ppp-tab-options" style="display:<?php if ($current_tab === 'ppp-tab-options') echo 'block'; else echo 'none'; ?>;">
+            <div id="pp-teaser-application-options">
+                <div class="pp-teaser-settings-na" style="<?php echo $show_teaser_options ? 'display:none' : ''; ?>">
+                    <?php esc_html_e('Options will appear here after you enable the Teaser for a post type.', 'press-permit-core'); ?>
+                </div>
 
-            <?php
-            $style = (!empty($any_teased_types)) ? "display:none" : '';
-            ?>
-            <p class="pp-teaser-settings-na" style="<?php echo esc_attr($style);?>">
-            <?php
-            SettingsAdmin::echoStr('teaser_settings_not_applicable');
-            ?>
-            </p>
-
-            <?php
-            $style = (empty($any_teased_types)) ? "display:none" : '';
-            ?>
-
-            <div class="pp-teaser-options" style="<?php echo esc_attr($style);?>">
-            <?php
-            $this->renderTeaserApplicationOptions($ui, $tab, $section);
-            $this->renderRssOptions($ui, $tab, $section);
-            ?>
+                <div class="pp-teaser-options" style="<?php echo $show_teaser_options ? '' : 'display:none'; ?>">
+                <?php
+                if (!empty($ui->form_options[$tab][$section])) {
+                    $this->renderTeaserApplicationOptions($ui, $tab, $section);
+                    $this->renderRssOptions($ui, $tab, $section);
+                }
+                ?>
+                </div>
             </div>
             </section>
         <?php
-        endif; // any options accessable in this section
 
         echo "<input type='hidden' name='all_options' value='" . esc_attr(implode(',', $ui->all_options)) . "' />";
         echo "<input type='hidden' name='all_otype_options' value='" . esc_attr(implode(',', $ui->all_otype_options)) . "' />";

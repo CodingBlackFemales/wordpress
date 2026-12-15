@@ -2,8 +2,56 @@
 
 namespace PublishPress\Permissions\DB;
 
+\defined('ABSPATH') || exit;
+
 class Permissions
 {
+    /** Bounded, unfiltered native post IDs for permission-change preflight. */
+    public static function getPostScope(array $types = [], $parent = null, $include_trash = true, $limit = 1001)
+    {
+        global $wpdb;
+        $sql = "SELECT ID FROM $wpdb->posts WHERE 1=1";
+        $params = [];
+        if ($types) {
+            $sql .= ' AND post_type IN (' . implode(',', array_fill(0, count($types), '%s')) . ')';
+            $params = array_values($types);
+        }
+        if (null !== $parent) {
+            $parents = array_map('intval', (array) $parent);
+            if (!$parents) {
+                return [];
+            }
+            $sql .= ' AND post_parent IN (' . implode(',', array_fill(0, count($parents), '%d')) . ')';
+            $params = array_merge($params, $parents);
+        }
+        if (!$include_trash) {
+            $sql .= " AND post_status != 'trash'";
+        }
+        $sql .= ' ORDER BY ID LIMIT %d';
+        $params[] = min(1001, max(1, (int) $limit));
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Fixed clauses and typed placeholders above.
+        $ids = $wpdb->get_col($wpdb->prepare($sql, $params));
+        return $wpdb->last_error ? new \WP_Error('presspermit_scope_read_failed') : array_map('intval', $ids);
+    }
+    /** Bounded native taxonomy scope, unaffected by list-screen query filters. */
+    public static function getTermScope($taxonomy, $parent = null)
+    {
+        global $wpdb;
+        $sql = "SELECT term_id FROM $wpdb->term_taxonomy WHERE taxonomy = %s";
+        $params = [$taxonomy];
+        if (null !== $parent) {
+            $parents = array_map('intval', (array) $parent);
+            if (!$parents) {
+                return [];
+            }
+            $sql .= ' AND parent IN (' . implode(',', array_fill(0, count($parents), '%d')) . ')';
+            $params = array_merge($params, $parents);
+        }
+        $sql .= ' ORDER BY term_id LIMIT 1001';
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared -- Fixed clauses and typed placeholders above.
+        $ids = $wpdb->get_col($wpdb->prepare($sql, $params));
+        return $wpdb->last_error ? new \WP_Error('presspermit_scope_read_failed') : array_map('intval', $ids);
+    }
     // Variable to store hidden exceptions
     static $hidden_exceptions;
 
@@ -363,6 +411,7 @@ class Permissions
         $additional_ids = $user->getExceptionPosts($operation, 'additional', $post_type);
 
         if ($include_ids = $user->getExceptionPosts($operation, 'include', $post_type)) {
+            // Item zero is a sentinel for an empty selection and cannot match a stored post ID.
             if ($additional_ids)
                 $include_ids = array_unique(array_merge($include_ids, $additional_ids));
 
@@ -443,7 +492,7 @@ class Permissions
                     if ($ids = $user->getExceptionPosts($required_operation, $mod, $exc_post_type)) {
                         if (!defined('PP_RESTRICTION_PRIORITY') && !empty($additional_ids['']) && !defined('PP_LEGACY_POST_BLOCKAGE')) {
                         	$ids = array_diff($ids, $additional_ids['']);
-                    	}
+                        }
                         
                         $_args = array_merge($args, compact('mod', 'ids', 'src_table', 'logic'));
 
@@ -798,6 +847,15 @@ class Permissions
             'type_exemption_clause'
         );
        
+        // Exempt authors from this term clause only, leaving base capabilities and post exceptions in effect.
+        if ($where && 'edit' === $required_operation && (int) $user->ID > 0
+            && presspermit()->getOption('own_posts_ignore_term_edit_restrictions')
+        ) {
+            $author_id = (int) $user->ID;
+            $own_post = "$src_table.post_author = $author_id AND $src_table.post_type NOT IN ('attachment', 'revision')";
+            $where = " AND ( ($own_post) OR ( 1=1 $where ) )";
+        }
+
         return apply_filters('presspermit_term_restrictions_clause', $where, $args);
     }
 

@@ -1,14 +1,13 @@
 <?php
 /** Native builder previews. Only the transport and extension hooks are shared. */
-if (!defined('ABSPATH')) {
-    exit;
-}
+defined('ABSPATH') || exit;
 
 final class RevisionaryBuilderCompare {
     private static $adapters = [];
+    private static $registered = false;
 
     public static function init() {
-        foreach (['elementor', 'beaver', 'divi'] as $name) {
+        foreach (['avada', 'elementor', 'beaver', 'divi', 'divi5', 'bricks', 'wpbakery', 'siteorigin', 'seedprod', 'breakdance28', 'breakdance3', 'gutenberg'] as $name) {
             if (isset(self::$adapters[$name])) {
                 continue;
             }
@@ -20,14 +19,17 @@ final class RevisionaryBuilderCompare {
                 }
                 // Honor an explicit administrator opt-out.
                 if (!defined($adapter->optInConstant())) {
-                    define($adapter->optInConstant(), true);
+                    define($adapter->optInConstant(), is_callable([$adapter, 'defaultEnabled']) ? $adapter->defaultEnabled() : true);
                 }
             }
         }
-        if (self::$adapters) {
+        if (!self::$registered) {
+            self::$registered = true;
             require_once __DIR__ . '/FrontendPreview.php';
             RevisionaryBuilderFrontendPreview::init();
             add_action('revisionary_option_ui_builder_compare', [__CLASS__, 'settings'], 10, 3);
+            add_filter('revisionary_option_captions', [__CLASS__, 'optionCaptions']);
+            add_filter('revisionary_option_sections', [__CLASS__, 'optionSections']);
             add_filter('visual_post_compare_comparison_payload', [__CLASS__, 'payload'], 20, 3);
             add_filter('visual_post_compare_script_dependencies', [__CLASS__, 'scripts'], 20);
         }
@@ -38,18 +40,36 @@ final class RevisionaryBuilderCompare {
     }
 
     public static function diviThemeActive() {
-        // get_template() identifies the parent theme for child themes as well.
-        return function_exists('get_template') && 'divi' === strtolower(get_template());
+        // Divi's theme function also identifies renamed theme folders (Divi5
+        // on staging) and child themes; the standalone Builder does not define it.
+        return function_exists('et_divi_replace_parent_stylesheet')
+            || (function_exists('get_template') && 'divi' === strtolower(get_template()));
     }
 
     public static function externalRequestsEnabled() {
         return !self::diviThemeActive() && function_exists('rvy_get_option') && (bool) rvy_get_option('builder_compare_external_requests');
     }
 
+    public static function settingsAvailable() {
+        return !empty(self::$adapters) && !self::diviThemeActive();
+    }
+
+    public static function optionCaptions($captions) {
+        if (self::settingsAvailable()) {
+            $captions['builder_compare_external_requests'] = __('Page builder comparisons load external page requests', 'revisionary-pro');
+        }
+        return $captions;
+    }
+
+    public static function optionSections($sections) {
+        if (self::settingsAvailable()) {
+            $sections['features']['revisions'][] = 'builder_compare_external_requests';
+        }
+        return $sections;
+    }
+
     public static function settings($ui, $tab, $section) {
-        if (!self::$adapters || self::diviThemeActive()) { return; }
-        $ui->option_captions['builder_compare_external_requests'] = __('Page builder comparisons load external page requests', 'revisionary-pro');
-        $ui->form_options[$tab][$section][] = 'builder_compare_external_requests';
+        if (!self::settingsAvailable()) { return; }
         $ui->option_checkbox('builder_compare_external_requests', $tab, $section, __('This may provide more accurate styling, possibly with performance drawbacks.', 'revisionary-pro'));
     }
 
@@ -59,13 +79,23 @@ final class RevisionaryBuilderCompare {
     }
 
     public static function scripts($dependencies) {
+        self::init();
         wp_register_script('revisionary-elementor-compare-runtime', plugins_url('includes-pro/visual-compare-fields/builders/elementor-runtime.js', REVISIONARY_PRO_FILE), ['wp-hooks'], PUBLISHPRESS_REVISIONS_PRO_VERSION, true);
-        wp_register_script('revisionary-builder-compare', plugins_url('includes-pro/visual-compare-fields/builders/compare.js', REVISIONARY_PRO_FILE), ['wp-element', 'wp-hooks', 'wp-i18n', 'revisionary-elementor-compare-runtime'], PUBLISHPRESS_REVISIONS_PRO_VERSION, true);
+        wp_register_script('revisionary-bricks-compare-runtime', plugins_url('includes-pro/visual-compare-fields/builders/bricks-runtime.js', REVISIONARY_PRO_FILE), ['wp-hooks'], PUBLISHPRESS_REVISIONS_PRO_VERSION, true);
+        wp_register_script('revisionary-builder-compare', plugins_url('includes-pro/visual-compare-fields/builders/compare.js', REVISIONARY_PRO_FILE), ['wp-element', 'wp-hooks', 'wp-i18n', 'revisionary-elementor-compare-runtime', 'revisionary-bricks-compare-runtime'], PUBLISHPRESS_REVISIONS_PRO_VERSION . '-' . substr(md5_file(__DIR__ . '/builders/compare.js'), 0, 12), true);
+        
+        wp_set_script_translations(
+            'revisionary-builder-compare',
+            'revisionary-pro',
+            REVISIONARY_PRO_ABSPATH . '/languages'
+        );
+        
         $dependencies[] = 'revisionary-builder-compare';
         return array_values(array_unique($dependencies));
     }
 
     public static function payload($payload, $current_post, $slider_posts) {
+        self::init();
         if (!is_array($payload) || !$current_post instanceof WP_Post) {
             return $payload;
         }
@@ -93,13 +123,16 @@ final class RevisionaryBuilderCompare {
                 $ids[(int) $item['id']] = true;
             }
         }
+        $ids[(int) $current_post->ID] = true;
+        if ($selected) { $ids[(int) $selected->ID] = true; }
+        if (!empty($payload['comparisonBase']['id'])) { $ids[(int) $payload['comparisonBase']['id']] = true; }
         $documents = [];
         foreach (array_keys($ids) as $id) {
             $post = get_post($id);
-            if (!$post || !current_user_can('read_post', $id)) {
+			if (!$post || !\PublishPress\Visual_Post_Compare::can_access_comparison_post($post, $authorized['revision'])) {
                 continue;
             }
-            $parent = wp_is_post_revision($post) ?: (rvy_in_revision_workflow($post) ? rvy_post_id($post) : $id);
+            $parent = (int) $id === (int) $current_post->ID ? $id : (wp_is_post_revision($post) ?: (rvy_in_revision_workflow($post) ? rvy_post_id($post) : $id));
             if ((int) $parent !== (int) $current_post->ID) {
                 continue;
             }
@@ -128,6 +161,11 @@ final class RevisionaryBuilderCompare {
         foreach (['wp_styles', 'wp_scripts'] as $name) {
             if (isset($GLOBALS[$name]) && is_object($GLOBALS[$name])) {
                 $GLOBALS[$name] = clone $GLOBALS[$name];
+                // WP_Dependencies stores mutable dependency objects. A shallow
+                // registry clone leaks inline data added by each snapshot.
+                foreach ($GLOBALS[$name]->registered as $handle => $dependency) {
+                    $GLOBALS[$name]->registered[$handle] = clone $dependency;
+                }
                 if ('wp_scripts' === $name) {
                     // The iframe has its own runtime: admin scripts already
                     // printed in the parent are not available inside it.
@@ -147,9 +185,9 @@ final class RevisionaryBuilderCompare {
         $parent = wp_is_post_revision($post) ? get_post($post->post_parent) : null;
         $query->is_page = 'page' === ($parent ? $parent->post_type : $post->post_type);
         $query->is_single = !$query->is_page;
-        $GLOBALS['post'] = $post;
-        $GLOBALS['wp_query'] = $query;
-        $GLOBALS['wp_the_query'] = $query;
+        $GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Native renderer requires this temporary snapshot context; original globals are restored in finally.
+        $GLOBALS['wp_query'] = $query; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Native renderer requires this temporary snapshot context; original globals are restored in finally.
+        $GLOBALS['wp_the_query'] = $query; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Native renderer requires this temporary snapshot context; original globals are restored in finally.
         $level = ob_get_level();
         // Native renderers may populate postmeta caches while reading a layout.
         // A comparison must neither change a source snapshot nor its parent.
@@ -161,12 +199,23 @@ final class RevisionaryBuilderCompare {
             // Some third-party modules echo while returning their markup.
             ob_start();
             $theme_css = '';
+            $theme_scripts = '';
             if (!self::externalRequestsEnabled() && function_exists('wp_enqueue_scripts')) {
                 // Standard frontend enqueue callbacks, isolated from the admin
                 // registry. Themes with explicit admin guards may still skip.
                 ob_start();
-                wp_enqueue_scripts();
+                if (self::diviThemeActive() && self::javascriptEnabled()) {
+                    // Divi's deferred jQuery queue is initialized by wp_head,
+                    // outside WP_Scripts. Capture it before replaying consumers.
+                    do_action('wp_head');
+                } else {
+                    wp_enqueue_scripts();
+                }
                 $printed = ob_get_clean();
+                if (self::diviThemeActive() && self::javascriptEnabled()
+                    && preg_match_all('#<script\b[^>]*>.*?</script>#is', $printed, $head_scripts)) {
+                    $theme_scripts = implode("\n", $head_scripts[0]);
+                }
                 if (preg_match_all('#<style\b[^>]*>(.*?)</style>#is', $printed, $matches)) {
                     $theme_css = implode("\n", $matches[1]);
                 }
@@ -176,7 +225,7 @@ final class RevisionaryBuilderCompare {
                 ob_start();
                 wp_print_head_scripts();
                 wp_print_footer_scripts();
-                $result['scripts'] = ob_get_clean();
+                $result['scripts'] = $theme_scripts . ($result['scripts'] ?? '') . ob_get_clean();
             }
             if (is_array($result) && $theme_css) {
                 $result['inline_styles'] = $theme_css . "\n" . ($result['inline_styles'] ?? '');
@@ -197,6 +246,20 @@ final class RevisionaryBuilderCompare {
                 }
             }
         }
+    }
+
+    /** Add comparison identity without changing layout wrappers. */
+    public static function annotate($html, $id) {
+        if (class_exists('WP_HTML_Tag_Processor')) {
+            $tags = new WP_HTML_Tag_Processor($html);
+            while ($tags->next_tag()) {
+                if (in_array($tags->get_tag(), ['STYLE', 'SCRIPT', 'LINK', 'META'], true)) { continue; }
+                if (null !== $tags->get_attribute('data-rvy-builder-id')) { return $html; }
+                $tags->set_attribute('data-rvy-builder-id', $id);
+                return $tags->get_updated_html();
+            }
+        }
+        return preg_replace('/<(div|section|article|p|ul|ol|li|table|thead|tbody|tr|td|th|figure|span|h[1-6]|img|a|button)(?=[\s>])/i', '<$1 data-rvy-builder-id="' . esc_attr($id) . '"', $html, 1);
     }
 
     public static function document($html, $css, $nodes, $styles = [], $body_class = '') {

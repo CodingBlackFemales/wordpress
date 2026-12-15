@@ -4,6 +4,7 @@ namespace WPMailSMTP\Pro\Alerts;
 
 use WPMailSMTP\Admin\Area;
 use WPMailSMTP\ConnectionInterface;
+use WPMailSMTP\Helpers\EmailAddress;
 use WPMailSMTP\MailCatcherInterface;
 use WPMailSMTP\Options;
 use WPMailSMTP\Pro\Alerts\Admin\SettingsTab;
@@ -81,10 +82,87 @@ class Alerts {
 		add_filter( 'wp_mail_smtp_admin_get_pages', [ $this, 'init_settings_tab' ] );
 		add_filter( 'wp_mail_smtp_admin_process_ajax_test_alerts_data', [ $this, 'process_ajax_test_alerts_data' ] );
 
+		add_filter( 'wp_mail_smtp_options_set', [ $this, 'sanitize_options' ] );
 		add_action( 'wp_mail_smtp_options_set', [ $this, 'remove_empty_send_to_for_alert_email' ] );
 
 		( new PushProvider() )->hooks();
 		( new WhatsAppProvider() )->hooks();
+	}
+
+	/**
+	 * Sanitize the alerts options before save.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @param array $options The options to save.
+	 *
+	 * @return array
+	 */
+	public function sanitize_options( $options ) {
+
+		$options = (array) $options;
+
+		foreach ( $options as $group => $group_options ) {
+			if ( strpos( $group, 'alert_' ) !== 0 || ! is_array( $group_options ) ) {
+				continue;
+			}
+
+			foreach ( $group_options as $key => $value ) {
+				if ( $group === 'alert_events' || $key === 'enabled' ) {
+					$options[ $group ][ $key ] = (bool) $value;
+				} elseif ( $key === 'connections' ) {
+					$options[ $group ][ $key ] = array_map( [ $this, 'sanitize_connection' ], array_filter( (array) $value, 'is_array' ) );
+				} else {
+					$options[ $group ][ $key ] = map_deep( $value, 'sanitize_text_field' );
+				}
+			}
+		}
+
+		return $options;
+	}
+
+	/**
+	 * Sanitize the settings of a single alert connection.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @param array $connection Connection settings.
+	 *
+	 * @return array
+	 */
+	private function sanitize_connection( $connection ) {
+
+		foreach ( $connection as $key => $value ) {
+			if ( $key === 'send_to' ) {
+				$connection[ $key ] = is_string( $value ) ? sanitize_email( (string) EmailAddress::get_valid_ascii_email( trim( $value ) ) ) : '';
+			} elseif ( $key === 'webhook_url' ) {
+				$connection[ $key ] = $this->sanitize_webhook_url( $value );
+			} else {
+				$connection[ $key ] = map_deep( $value, 'sanitize_text_field' );
+			}
+		}
+
+		return $connection;
+	}
+
+	/**
+	 * Get the webhook URL as entered, or an empty string if it is not a valid http(s) URL.
+	 *
+	 * @since 4.11.0
+	 *
+	 * @param mixed $value Webhook URL.
+	 *
+	 * @return string
+	 */
+	private function sanitize_webhook_url( $value ) {
+
+		$url = is_string( $value ) ? trim( $value ) : '';
+
+		if ( ! filter_var( $url, FILTER_VALIDATE_URL ) ) {
+			return '';
+		}
+
+		return in_array( strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) ), [ 'http', 'https' ], true ) ? $url : '';
 	}
 
 	/**

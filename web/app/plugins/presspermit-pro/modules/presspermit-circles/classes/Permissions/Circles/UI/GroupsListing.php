@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Circles\UI;
 
+\defined('ABSPATH') || exit;
+
 class GroupsListing
 {
     function __construct()

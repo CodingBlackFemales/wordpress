@@ -150,16 +150,23 @@ class Subscriber extends AbstractSubscriber {
 			return $response;
 		}
 
-		if ( empty( $response['data'] ) || empty( $response['data']['webhooks'] ) ) {
+		if ( empty( $response['data'] ) ) {
 			return false;
 		}
 
+		// The API returns the list directly under `data`, while its docs show a single object there.
+		$webhooks = $response['data']['webhooks'] ?? $response['data'];
+
+		if ( isset( $webhooks['id'] ) ) {
+			$webhooks = [ $webhooks ];
+		}
+
 		$webhooks = array_filter(
-			$response['data']['webhooks'],
+			$webhooks,
 			function ( $data ) use ( $event ) {
 				return (
 					$data['url'] === $this->provider->get_url() &&
-					in_array( $event, $data['events'], true )
+					in_array( $event, (array) $data['events'], true )
 				);
 			}
 		);

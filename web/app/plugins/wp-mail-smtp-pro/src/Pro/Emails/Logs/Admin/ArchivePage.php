@@ -82,7 +82,7 @@ class ArchivePage extends PageAbstract {
 			 */
 			do_action( 'wp_mail_smtp_admin_pages_before_content' );
 			?>
-			<form action="<?php echo esc_url( $page_url ); ?>" method="get">
+			<form action="<?php echo esc_url( $page_url ); ?>" method="get" data-section="email_list">
 				<input type="hidden" name="page" value="<?php echo esc_attr( Area::SLUG . '-logs' ); ?>" />
 
 				<?php

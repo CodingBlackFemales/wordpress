@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-03-03 12:30+0000\n"
-"PO-Revision-Date: 2026-10-14 11:02+0000\n"
+"PO-Revision-Date: 2026-11-27 08:52+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: capabilities-pro\n"
 "Language: yor\n"
@@ -382,7 +382,7 @@ msgstr "Fipamọ Ṣatunkọ"
 #: includes-pro/features/admin-features-block-url.php:358
 #: includes-pro/features/admin-features-css-hide.php:278
 #: includes-pro/features/admin-features-css-hide.php:377
-#: includes-pro/features/admin-menus/admin-menus-pro.php:26
+#: includes-pro/features/admin-menus/admin-menus-pro.php:31
 #: includes-pro/features/config/custom-config.php:179
 #: includes-pro/features/config/custom-config.php:248
 msgid "An error occured!"
@@ -551,15 +551,15 @@ msgstr "URL ti a fojusi"
 msgid "URL wildcard"
 msgstr "URL wildcard"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:31
+#: includes-pro/features/admin-menus/admin-menus-pro.php:36
 msgid "Security check failed"
 msgstr "Ayẹwo aabo kuna"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:33
+#: includes-pro/features/admin-menus/admin-menus-pro.php:38
 msgid "Permission denied"
 msgstr "Iwe-aṣẹ kọ"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:76
+#: includes-pro/features/admin-menus/admin-menus-pro.php:81
 msgid "New menu added successfully. Reloading page..."
 msgstr "Menu tuntun ti ṣàfikún pẹ̀lú àseyọrí. Nṣiṣẹ́ àtúnṣe oju-iwe..."
 
@@ -789,10 +789,8 @@ msgstr[0] ""
 "Your PublishPress license key (for plugin updates) will expire in %d days. "
 "For updates and priority support, <a href=\"%s\">please renew</a>."
 msgstr[0] ""
-"Your PublishPress license key (for plugin updates) will expire in %d days. "
-"For updates and priority support, <a href=\"%s\">please renew</a>.Your "
-"PublishPress license key (for plugin updates) will expire in %d days. For "
-"updates and priority support, <a href=\"%s\">please renew</a>."
+"Bọtini iwe-aṣẹ PublishPress rẹ yoo pari ni ọjọ %d. Fun awọn imudojuiwọn ati "
+"atilẹyin pataki, <a href=\"%s\">jọwọ tunse</a>."
 msgstr[1] ""
 
 #: includes-pro/settings-ui.php:331

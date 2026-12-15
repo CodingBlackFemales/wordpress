@@ -116,7 +116,7 @@ class Table extends \WP_List_Table {
 	public function column_subject( $item ) {
 
 		return sprintf(
-			'<a href="#" class="subject-toggle-single-stats" data-subject="%1$s">%2$s</a>',
+			'<a href="#" class="subject-toggle-single-stats" data-control="view_subject_stats" data-subject="%1$s">%2$s</a>',
 			Email::esc_subject_attr( $item['subject'] ),
 			esc_html( $item['subject'] )
 		);
@@ -257,7 +257,7 @@ class Table extends \WP_List_Table {
 	public function column_graph( $item ) {
 
 		return sprintf(
-			'<div class="wp-mail-smtp-toggle-single-stats-btn-container"><button type="button" class="js-wp-mail-smtp-toggle-single-stats" data-subject="%s"><i class="dashicons dashicons-chart-line"></i></button></div>',
+			'<div class="wp-mail-smtp-toggle-single-stats-btn-container"><button type="button" class="js-wp-mail-smtp-toggle-single-stats" data-control="view_subject_stats" data-subject="%s"><i class="dashicons dashicons-chart-line"></i></button></div>',
 			Email::esc_subject_attr( $item['subject'] )
 		);
 	}

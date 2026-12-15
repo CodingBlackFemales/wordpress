@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\StatusCapabilities;
 
+\defined('ABSPATH') || exit;
+
 class StatusAdminPro
 {
     public function __construct() {

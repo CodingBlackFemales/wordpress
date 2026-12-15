@@ -185,12 +185,12 @@ class SettingsTab extends SmartRoutingTab {
 		<form method="POST" action="">
 			<?php $this->wp_nonce_field(); ?>
 
-			<div class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-content section-heading wp-mail-smtp-smart-routing-header">
+			<div class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-content section-heading wp-mail-smtp-smart-routing-header" data-section="header">
 				<div class="wp-mail-smtp-setting-field">
 					<h2 class="wp-mail-smtp-smart-routing-header__heading">
 						<?php esc_html_e( 'Smart Routing', 'wp-mail-smtp-pro' ); ?>
 						<?php if ( $this->additional_connections->has_connections() ) : ?>
-							<a href="#" class="wp-mail-smtp-smart-routing-route-add">
+							<a data-control="add_route" href="#" class="wp-mail-smtp-smart-routing-route-add">
 								<?php esc_html_e( 'Add New', 'wp-mail-smtp-pro' ); ?>
 							</a>
 						<?php endif; ?>
@@ -199,7 +199,7 @@ class SettingsTab extends SmartRoutingTab {
 						<?php
 						echo wp_kses(
 							sprintf( /* translators: %s - Smart Routing documentation page URL. */
-								__( 'Send emails from different additional connections based on your configured conditions. Emails that do not match any of the conditions below will be sent via your Primary Connection. <a href="%s" target="_blank" rel="noopener noreferrer">Learn More</a>.', 'wp-mail-smtp-pro' ),
+								UI::add_link_attributes( __( 'Send emails from different additional connections based on your configured conditions. Emails that do not match any of the conditions below will be sent via your Primary Connection. <a href="%s" target="_blank" rel="noopener noreferrer">Learn More</a>.', 'wp-mail-smtp-pro' ), [ '%s' => 'open_doc' ] ),
 								esc_url(
 									wp_mail_smtp()->get_utm_url(
 										'https://wpmailsmtp.com/docs/setting-up-smart-email-routing/',
@@ -212,6 +212,7 @@ class SettingsTab extends SmartRoutingTab {
 							[
 								'a' => [
 									'href'   => [],
+									'data-control' => [],
 									'target' => [],
 									'rel'    => [],
 								],
@@ -222,13 +223,31 @@ class SettingsTab extends SmartRoutingTab {
 				</div>
 			</div>
 
+			<?php
+			/**
+			 * Fires after a page's section heading, before its settings.
+			 *
+			 * @since 4.10.0
+			 */
+			do_action( 'wp_mail_smtp_admin_pages_after_section_heading' ); // phpcs:ignore WPForms.PHP.ValidateHooks.InvalidHookName
+			?>
+
 			<?php if ( ! $this->additional_connections->has_connections() ) : ?>
-				<div class="wp-mail-smtp-notice notice-info notice-inline wp-mail-smtp-smart-routing-notice-top wp-mail-smtp-smart-routing-notice-top--no-connections">
+				<div class="wp-mail-smtp-notice notice-info notice-inline wp-mail-smtp-smart-routing-notice-top wp-mail-smtp-smart-routing-notice-top--no-connections" data-section="no_connections_notice">
 					<p>
 						<?php
 						echo wp_kses(
-							sprintf( /* translators: %s - Additional connections settings page url. */
-								__( 'You need to configure at least one <a href="%s">additional connection</a> before you can use Smart Routing.', 'wp-mail-smtp-pro' ),
+							sprintf(
+								UI::add_link_attributes(
+									/* translators: %s - Additional connections settings page url. */
+									__( 'You need to configure at least one <a href="%s">additional connection</a> before you can use Smart Routing.', 'wp-mail-smtp-pro' ),
+									[
+										'%s' => [
+											'data-control' => 'add_connection',
+											'data-prop-connection' => 'additional',
+										],
+									]
+								),
 								add_query_arg(
 									[
 										'tab' => 'connections',
@@ -238,7 +257,9 @@ class SettingsTab extends SmartRoutingTab {
 							),
 							[
 								'a' => [
-									'href' => [],
+									'href'                 => [],
+									'data-control'         => [],
+									'data-prop-connection' => [],
 								],
 							]
 						);
@@ -268,21 +289,31 @@ class SettingsTab extends SmartRoutingTab {
 					<?php endforeach; ?>
 				</div>
 
-				<div class="wp-mail-smtp-smart-routing-routes-note">
+				<div class="wp-mail-smtp-smart-routing-routes-note" data-section="routes_notice">
 					<img src="<?php echo esc_url( wp_mail_smtp()->assets_url . '/images/icons/lightbulb.svg' ); ?>" alt="<?php esc_attr_e( 'Light bulb icon', 'wp-mail-smtp-pro' ); ?>">
 					<p>
 						<?php
 						echo wp_kses(
 							sprintf(
-								/* translators: %s - Primary Connection settings page URL. */
-								__( 'Friendly reminder, your <u><b><a href="%s">Primary Connection</a></b></u> will be used for all emails that do not match the conditions above.', 'wp-mail-smtp-pro' ),
+								UI::add_link_attributes(
+									/* translators: %s - Primary Connection settings page URL. */
+									__( 'Friendly reminder, your <u><b><a href="%s">Primary Connection</a></b></u> will be used for all emails that do not match the conditions above.', 'wp-mail-smtp-pro' ),
+									[
+										'%s' => [
+											'data-control' => 'manage_connection',
+											'data-prop-connection' => 'primary',
+										],
+									]
+								),
 								esc_url( wp_mail_smtp()->get_admin()->get_admin_page_url() )
 							),
 							[
 								'b' => [],
 								'u' => [],
 								'a' => [
-									'href' => [],
+									'href'                 => [],
+									'data-control'         => [],
+									'data-prop-connection' => [],
 								],
 							]
 						);
@@ -316,15 +347,15 @@ class SettingsTab extends SmartRoutingTab {
 
 				<div class="wp-mail-smtp-smart-routing-route__actions">
 					<div class="wp-mail-smtp-smart-routing-route__order">
-						<button class="wp-mail-smtp-smart-routing-route__order-btn wp-mail-smtp-smart-routing-route__order-btn--up">
+						<button data-control="move_route_up" class="wp-mail-smtp-smart-routing-route__order-btn wp-mail-smtp-smart-routing-route__order-btn--up">
 							<img src="<?php echo esc_url( wp_mail_smtp()->assets_url . '/images/icons/arrow-up.svg' ); ?>" alt="<?php esc_attr_e( 'Arrow Up', 'wp-mail-smtp-pro' ); ?>">
 						</button>
-						<button class="wp-mail-smtp-smart-routing-route__order-btn wp-mail-smtp-smart-routing-route__order-btn--down">
+						<button data-control="move_route_down" class="wp-mail-smtp-smart-routing-route__order-btn wp-mail-smtp-smart-routing-route__order-btn--down">
 							<img src="<?php echo esc_url( wp_mail_smtp()->assets_url . '/images/icons/arrow-up.svg' ); ?>" alt="<?php esc_attr_e( 'Arrow Down', 'wp-mail-smtp-pro' ); ?>">
 						</button>
 					</div>
 
-					<button class="wp-mail-smtp-smart-routing-route__delete" <?php disabled( empty( $route ) ); ?>>
+					<button data-control="delete_route" class="wp-mail-smtp-smart-routing-route__delete" <?php disabled( empty( $route ) ); ?>>
 						<i class="dashicons dashicons-trash"></i>
 					</button>
 				</div>

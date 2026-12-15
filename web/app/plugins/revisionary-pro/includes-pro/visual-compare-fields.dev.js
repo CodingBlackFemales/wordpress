@@ -17,7 +17,7 @@
 	function compactFieldValue(value, depth = 0) {
 		if (depth >= 3 && value && typeof value === 'object') return '[Array]';
 		if (value === null || typeof value === 'undefined' || value === '') return '—';
-		if (typeof value === 'boolean') return value ? __('Yes', 'revisionary') : __('No', 'revisionary');
+		if (typeof value === 'boolean') return value ? __('Yes', 'revisionary-pro') : __('No', 'revisionary-pro');
 		if (Array.isArray(value)) return value.map((item) => compactFieldValue(item, depth + 1));
 		if (isPlainObject(value)) {
 			return Object.keys(value).reduce((result, key) => {
@@ -40,13 +40,13 @@
 	function providerSelectCaption(provider) {
 		const providerName = providerNameForCaption(provider);
 
-		return sprintf(__('Select all %s fields', 'revisionary'), providerName);
+		return sprintf(__('Select all %s fields', 'revisionary-pro'), providerName);
 	}
 
 	function providerNameForCaption(provider) {
 		return provider.id === 'acf'
-			? __('ACF', 'revisionary')
-			: (provider.id === 'wordpress' ? __('WordPress', 'revisionary') : provider.label);
+			? __('ACF', 'revisionary-pro')
+			: (provider.id === 'wordpress' ? __('WordPress', 'revisionary-pro') : provider.label);
 	}
 
 	function providersForKeys(providers, keys) {
@@ -88,7 +88,7 @@
 			if (!response || !response.success) {
 				throw new Error(response && response.data && response.data.message
 					? response.data.message
-					: __('Unable to update ignored fields.', 'revisionary'));
+					: __('Unable to update ignored fields.', 'revisionary-pro'));
 			}
 			if (listType === 'suppressed') config.suppressedFields = response.data.ignoredFields || [];
 			else config.ignoredFields = response.data.ignoredFields || [];
@@ -153,8 +153,8 @@
 		const removedValue = hasRemoved ? el('del', { className: 'revision-diff-removed' }, removed) : null;
 		const addedValue = hasAdded ? el('ins', { className: 'revision-diff-added' }, added) : null;
 		return el('div', { className: 'visual-post-compare-fields__scalar', ...tooltipProps },
-			removedValue ? (currentImage ? el(FieldImagePreview, { image: currentImage, originalImage: currentImageOriginal, label: __('Revision version', 'revisionary') }, removedValue) : removedValue) : null,
-			addedValue ? (revisionImage ? el(FieldImagePreview, { image: revisionImage, originalImage: revisionImageOriginal, label: __('Current version', 'revisionary') }, addedValue) : addedValue) : null
+			removedValue ? (currentImage ? el(FieldImagePreview, { image: currentImage, originalImage: currentImageOriginal, label: __('Revision version', 'revisionary-pro') }, removedValue) : removedValue) : null,
+			addedValue ? (revisionImage ? el(FieldImagePreview, { image: revisionImage, originalImage: revisionImageOriginal, label: __('Current version', 'revisionary-pro') }, addedValue) : addedValue) : null
 		);
 	}
 
@@ -291,7 +291,7 @@
 				compactFieldValue(revisionObject[key], depth)
 			)
 		));
-		const newEntryLabel = typeof current === 'undefined' ? __('[New entry:]', 'revisionary') : '';
+		const newEntryLabel = typeof current === 'undefined' ? __('[New entry:]', 'revisionary-pro') : '';
 		const identifiers = displayedIdentifierKeys.length
 			? el(ArrayItemIdentifiers, { current, revision, keys: displayedIdentifierKeys, tooltipCaptions, contextLabel: newEntryLabel, key: 'identifiers' })
 			: null;
@@ -394,17 +394,17 @@
 		const promo = (comparison.presentation || {}).fieldsPromo;
 		const historicalComparison = Boolean(comparison.isPastComparison && comparison.compareToCurrent === false);
 		const tooltipCaptions = historicalComparison ? {
-			remove: __('This field was removed', 'revisionary'),
-			add: __('This field was added', 'revisionary'),
-			modify: __('This field was modified', 'revisionary'),
+			remove: __('This field was removed', 'revisionary-pro'),
+			add: __('This field was added', 'revisionary-pro'),
+			modify: __('This field was modified', 'revisionary-pro'),
 		} : comparison.revision.isPastRevision ? {
-			remove: __('Revision Restore will remove this field', 'revisionary'),
-			add: __('Revision Restore will add this field', 'revisionary'),
-			modify: __('Revision Restore will modify this field', 'revisionary'),
+			remove: __('Revision Restore will remove this field', 'revisionary-pro'),
+			add: __('Revision Restore will add this field', 'revisionary-pro'),
+			modify: __('Revision Restore will modify this field', 'revisionary-pro'),
 		} : {
-			remove: __('Revision publication will remove this field', 'revisionary'),
-			add: __('Revision publication will add this field', 'revisionary'),
-			modify: __('Revision publication will modify this field', 'revisionary'),
+			remove: __('Revision publication will remove this field', 'revisionary-pro'),
+			add: __('Revision publication will add this field', 'revisionary-pro'),
+			modify: __('Revision publication will modify this field', 'revisionary-pro'),
 		};
 		useEffect(() => {
 			setSelectedFields([]);
@@ -443,7 +443,7 @@
 				className: 'visual-post-compare-fields__select-field',
 				checked: selectedFields.includes(field.key),
 				onChange: (event) => toggleField(field.key, event.target.checked),
-				'aria-label': sprintf(__('Select field: %s', 'revisionary'), field.label),
+				'aria-label': sprintf(__('Select field: %s', 'revisionary-pro'), field.label),
 			}) : null,
 			el('div', { className: 'visual-post-compare-fields__label' }, field.label),
 			config.canManage ? el('div', { className: 'visual-post-compare-fields__actions' },
@@ -451,7 +451,7 @@
 					type: 'button',
 					className: 'visual-post-compare-fields__actions-toggle',
 					'aria-expanded': openMenu === field.key,
-					'aria-label': sprintf(__('Field actions: %s', 'revisionary'), field.label),
+					'aria-label': sprintf(__('Field actions: %s', 'revisionary-pro'), field.label),
 					onMouseDown: (event) => event.stopPropagation(),
 					onClick: (event) => { event.stopPropagation(); setOpenMenu(openMenu === field.key ? '' : field.key); },
 				}, el('span', { 'aria-hidden': true }, '\u22ee')),
@@ -459,9 +459,9 @@
 					className: 'visual-post-compare-fields__actions-menu',
 					onMouseDown: (event) => event.stopPropagation(),
 				},
-					el('button', { type: 'button', onClick: () => updateFieldList([field.key]) }, __('Ignore this field', 'revisionary')),
-					config.canSuppress ? el('button', { type: 'button', onClick: () => updateFieldList([field.key], 'suppressed') }, __('Suppress this field for all users', 'revisionary')) : null,
-					el('button', { type: 'button', onClick: () => { setBulkSelect(true); setOpenMenu(''); } }, __('Bulk-select fields to ignore', 'revisionary'))
+					el('button', { type: 'button', onClick: () => updateFieldList([field.key]) }, __('Ignore this field', 'revisionary-pro')),
+					config.canSuppress ? el('button', { type: 'button', onClick: () => updateFieldList([field.key], 'suppressed') }, __('Suppress this field for all users', 'revisionary-pro')) : null,
+					el('button', { type: 'button', onClick: () => { setBulkSelect(true); setOpenMenu(''); } }, __('Bulk-select fields to ignore', 'revisionary-pro'))
 				) : null
 			) : null
 		);
@@ -469,8 +469,8 @@
 			config.canManage ? el('button', {
 				type: 'button',
 				className: 'visual-post-compare-fields__manage-button',
-				'aria-label': __('Manage comparison fields', 'revisionary'),
-				title: __('Manage comparison fields', 'revisionary'),
+				'aria-label': __('Manage comparison fields', 'revisionary-pro'),
+				title: __('Manage comparison fields', 'revisionary-pro'),
 				onClick: () => setManagerOpen(true),
 			}, el('span', { className: 'dashicons dashicons-admin-generic', 'aria-hidden': true })) : null,
 			managerOpen ? el(FieldsManagementModal, {
@@ -484,21 +484,21 @@
 					el('div', { className: 'meta-box-sortables' },
 						el('div', { className: 'advertisement-box-content postbox' },
 							el('div', { className: 'postbox-header' },
-								el('h3', { className: 'advertisement-box-header hndle is-non-sortable' }, __('Compare Custom Fields', 'revisionary'))
+								el('h3', { className: 'advertisement-box-header hndle is-non-sortable' }, __('Compare Custom Fields', 'revisionary-pro'))
 							),
 							el('div', { className: 'inside' },
-								el('p', null, __('Revisions Pro displays cleanly formatted field changes for:', 'revisionary')),
+								el('p', null, __('Revisions Pro displays cleanly formatted field changes for:', 'revisionary-pro')),
 								el('ul', null,
 									...[
-										{ label: __('Featured Image', 'revisionary') },
-										{ label: __('Core WordPress fields', 'revisionary') },
+										{ label: __('Featured Image', 'revisionary-pro') },
+										{ label: __('Core WordPress fields', 'revisionary-pro') },
 										{ label: 'Advanced Custom Fields' },
 										{ label: 'Pods' },
 										{ label: 'PublishPress Cart' },
 										{ label: 'WooCommerce' },
 										{ label: 'Yoast SEO' },
-										{ label: __('Many other popular plugins', 'revisionary'), integrationLink: true },
-										{ label: __('Many popular themes', 'revisionary'), integrationLink: true },
+										{ label: __('Many other popular plugins', 'revisionary-pro'), integrationLink: true },
+										{ label: __('Many popular themes', 'revisionary-pro'), integrationLink: true },
 									].map((item) => el('li', { key: item.label },
 										item.integrationLink && promo.integrationUrl
 											? el('a', { className: 'visual-post-compare-fields__integration-link', href: promo.integrationUrl, target: '_blank', rel: 'noopener noreferrer' }, item.label)
@@ -506,7 +506,7 @@
 									))
 								),
 								el('div', { className: 'pp-pro-badge-banner' },
-									el('a', { className: 'pp-upgrade-btn', href: promo.url, target: '_blank', rel: 'noopener noreferrer' }, __('Upgrade to Pro', 'revisionary'))
+									el('a', { className: 'pp-upgrade-btn', href: promo.url, target: '_blank', rel: 'noopener noreferrer' }, __('Upgrade to Pro', 'revisionary-pro'))
 								)
 							)
 						)
@@ -518,7 +518,7 @@
 				id: 'visual-post-compare-fields-provider-' + provider.id,
 				key: provider.id,
 			},
-				el('h3', { className: 'visual-post-compare-fields__headline' }, provider.id === 'wordpress' ? __('Field Changes', 'revisionary') : provider.label),
+				el('h3', { className: 'visual-post-compare-fields__headline' }, provider.id === 'wordpress' ? __('Field Changes', 'revisionary-pro') : provider.label),
 				...(provider.groups || []).map((group) => el('div', { className: 'visual-post-compare-fields__group', key: group.label },
 					(provider.id === 'pods' && String(group.label).toLowerCase() === 'fields')
 					|| (provider.id === 'other' && String(group.label).toLowerCase() === 'other')
@@ -544,17 +544,17 @@
 					className: 'button button-primary',
 					disabled: !selectedFields.length || saving,
 					onClick: () => updateFieldList(selectedFields),
-				}, __('Ignore Selected', 'revisionary'))
+				}, __('Ignore Selected', 'revisionary-pro'))
 			) : null
-			) : el('p', { className: 'visual-post-compare-fields__empty' }, __('No field changes detected.', 'revisionary'))
+			) : el('p', { className: 'visual-post-compare-fields__empty' }, __('No field changes detected.', 'revisionary-pro'))
 		);
 	}
 
 	function ArchiveFieldsNotice({ notice }) {
 		if (!notice || !notice.url) return null;
 		const message = notice.publication
-			? __('Custom field archiving at revision publication is <link>currently disabled</link>. Enable this plugin setting to compare field changes on this screen.', 'revisionary')
-			: __('Custom field archiving at post edit is <link>currently disabled</link>. Enable this plugin setting to compare field changes on this screen.', 'revisionary');
+			? __('Custom field archiving at revision publication is <link>currently disabled</link>. Enable this plugin setting to compare field changes on this screen.', 'revisionary-pro')
+			: __('Custom field archiving at post edit is <link>currently disabled</link>. Enable this plugin setting to compare field changes on this screen.', 'revisionary-pro');
 
 		return el('section', { className: 'visual-post-compare-fields' },
 			el('div', { className: 'visual-post-compare-fields__promo pp-revisions-pro-promo-right-sidebar' },
@@ -562,7 +562,7 @@
 					el('div', { className: 'meta-box-sortables' },
 						el('div', { className: 'advertisement-box-content postbox' },
 							el('div', { className: 'postbox-header' },
-								el('h3', { className: 'advertisement-box-header hndle is-non-sortable' }, __('Compare Custom Fields', 'revisionary'))
+								el('h3', { className: 'advertisement-box-header hndle is-non-sortable' }, __('Compare Custom Fields', 'revisionary-pro'))
 							),
 							el('div', { className: 'inside' },
 								el('p', null, createInterpolateElement(message, {
@@ -626,32 +626,32 @@
 
 		return el('div', { className: 'visual-post-compare-fields__manager-modal' },
 			el('div', { className: 'visual-post-compare-fields__manager-backdrop', onClick: onClose }),
-			el('div', { className: 'visual-post-compare-fields__manager-frame', role: 'dialog', 'aria-modal': true, 'aria-label': __('Manage comparison fields', 'revisionary') },
-				el('button', { type: 'button', className: 'visual-post-compare-fields__manager-close', onClick: onClose, 'aria-label': __('Close', 'revisionary') },
+			el('div', { className: 'visual-post-compare-fields__manager-frame', role: 'dialog', 'aria-modal': true, 'aria-label': __('Manage comparison fields', 'revisionary-pro') },
+				el('button', { type: 'button', className: 'visual-post-compare-fields__manager-close', onClick: onClose, 'aria-label': __('Close', 'revisionary-pro') },
 					el('span', { className: 'dashicons dashicons-no-alt', 'aria-hidden': true })
 				),
 				el('div', { className: 'visual-post-compare-fields__manager-columns' },
 					el('div', { className: 'visual-post-compare-fields__manager-column' },
 						el(ManagerHeadline, {
-							label: __('Ignore Fields', 'revisionary'),
-							tooltip: __('Changes to these fields will be hidden from the current user.', 'revisionary'),
+							label: __('Ignore Fields', 'revisionary-pro'),
+							tooltip: __('Changes to these fields will be hidden from the current user.', 'revisionary-pro'),
 						}),
 						el('div', { className: 'visual-post-compare-fields__manager-scroll' },
-							el(IgnoredFieldsReview, { providers: ignoredProviders, ignoredFields: ignoredSelection, onSelectionChange: setIgnoredSelection, emptyCaption: __('No ignored fields.', 'revisionary') })
+							el(IgnoredFieldsReview, { providers: ignoredProviders, ignoredFields: ignoredSelection, onSelectionChange: setIgnoredSelection, emptyCaption: __('No ignored fields.', 'revisionary-pro') })
 						)
 					),
 					config.canSuppress ? el('div', { className: 'visual-post-compare-fields__manager-column' },
 						el(ManagerHeadline, {
-							label: __('Suppress Fields', 'revisionary'),
-							tooltip: __('Changes to these fields will be hidden from all users.', 'revisionary'),
+							label: __('Suppress Fields', 'revisionary-pro'),
+							tooltip: __('Changes to these fields will be hidden from all users.', 'revisionary-pro'),
 						}),
 						el('div', { className: 'visual-post-compare-fields__manager-scroll' },
-							el(IgnoredFieldsReview, { providers: suppressedProviders, ignoredFields: suppressedSelection, onSelectionChange: setSuppressedSelection, emptyCaption: __('No suppressed fields.', 'revisionary') })
+							el(IgnoredFieldsReview, { providers: suppressedProviders, ignoredFields: suppressedSelection, onSelectionChange: setSuppressedSelection, emptyCaption: __('No suppressed fields.', 'revisionary-pro') })
 						)
 					) : null
 				),
 				el('div', { className: 'visual-post-compare-fields__manager-actions' },
-					el('button', { type: 'button', className: 'button button-primary', disabled: Boolean(savingList), onClick: save }, __('Update', 'revisionary'))
+					el('button', { type: 'button', className: 'button button-primary', disabled: Boolean(savingList), onClick: save }, __('Update', 'revisionary-pro'))
 				)
 			)
 		);
@@ -681,7 +681,7 @@
 		})).filter((provider) => provider.groups.length);
 	}
 
-	function IgnoredFieldsReview({ providers, ignoredFields, onSelectionChange, emptyCaption = __('No ignored fields.', 'revisionary') }) {
+	function IgnoredFieldsReview({ providers, ignoredFields, onSelectionChange, emptyCaption = __('No ignored fields.', 'revisionary-pro') }) {
 		const [selected, setSelected] = useState(ignoredFields || []);
 		const [openProviderMenu, setOpenProviderMenu] = useState('');
 		const reviewRef = useRef(null);
@@ -707,13 +707,13 @@
 			!(providers || []).length ? el('p', { className: 'visual-post-compare-fields__empty' }, emptyCaption) : null,
 			...(providers || []).map((provider) => el('div', { className: 'visual-post-compare-fields__provider', key: provider.id },
 				el('div', { className: 'visual-post-compare-fields__provider-header' },
-					el('h3', { className: 'visual-post-compare-fields__headline' }, provider.id === 'wordpress' ? __('Field Changes', 'revisionary') : provider.label),
+					el('h3', { className: 'visual-post-compare-fields__headline' }, provider.id === 'wordpress' ? __('Field Changes', 'revisionary-pro') : provider.label),
 					el('div', { className: 'visual-post-compare-fields__actions' },
 						el('button', {
 							type: 'button',
 							className: 'visual-post-compare-fields__actions-toggle',
 							'aria-expanded': openProviderMenu === provider.id,
-							'aria-label': sprintf(__('Field provider actions: %s', 'revisionary'), providerNameForCaption(provider)),
+							'aria-label': sprintf(__('Field provider actions: %s', 'revisionary-pro'), providerNameForCaption(provider)),
 							onClick: () => setOpenProviderMenu(openProviderMenu === provider.id ? '' : provider.id),
 						}, el('span', { 'aria-hidden': true }, '\u22ee')),
 						openProviderMenu === provider.id ? el('div', { className: 'visual-post-compare-fields__actions-menu' },
@@ -725,8 +725,8 @@
 									setOpenProviderMenu('');
 								},
 							}, providerFields([provider]).every((field) => selected.includes(field.key))
-								? sprintf(__('Unselect all %s fields', 'revisionary'), providerNameForCaption(provider))
-								: sprintf(__('Select all %s fields', 'revisionary'), providerNameForCaption(provider)))
+								? sprintf(__('Unselect all %s fields', 'revisionary-pro'), providerNameForCaption(provider))
+								: sprintf(__('Select all %s fields', 'revisionary-pro'), providerNameForCaption(provider)))
 						) : null
 					)
 				),
@@ -775,7 +775,7 @@
 			const providers = fieldsByRevision[String(comparison.revision.id)] || [];
 			return getVisibleFieldProviders(providers).map((provider) => ({
 				id: provider.id,
-				label: provider.id === 'wordpress' ? __('WordPress Fields', 'revisionary') : provider.label,
+				label: provider.id === 'wordpress' ? __('WordPress Fields', 'revisionary-pro') : provider.label,
 				count: (provider.groups || []).reduce((providerTotal, group) => providerTotal
 					+ (group.fields || []).reduce((groupTotal, field) => groupTotal
 						+ countFieldValueChanges(field.current, field.revision), 0), 0),

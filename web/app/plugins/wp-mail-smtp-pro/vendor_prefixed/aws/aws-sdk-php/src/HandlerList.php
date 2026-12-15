@@ -320,7 +320,7 @@ class HandlerList implements \Countable
             $ele = \is_string($fn[0]) ? $fn[0] : \get_class($fn[0]);
             return "callable(['{$ele}', '{$fn[1]}'])";
         }
-        return 'callable(' . \spl_object_hash($fn) . ')';
+        return 'callable(' . \spl_object_id($fn) . ')';
     }
     /**
      * Sort the middleware, and interpose if needed in the sorted list.

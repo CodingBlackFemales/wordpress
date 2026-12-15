@@ -1,5 +1,7 @@
 <?php
 
+defined('ABSPATH') || exit;
+
 function pp_permissions_statuses_info() {
     static $return_val;
 
@@ -61,8 +63,8 @@ if (is_admin()) {
             ) {
                 if (!empty($_REQUEST['action']) && ('install-plugin' == $_REQUEST['action'])  // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
                 && !empty($_SERVER['HTTP_REFERER'])                                           // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
-                && false === strpos($_SERVER['HTTP_REFERER'], 'plugins.php')                  // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
-                && false === strpos($_SERVER['HTTP_REFERER'], 'plugin-install.php')           // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
+                && false === strpos(wp_unslash($_SERVER['HTTP_REFERER']), 'plugins.php')                  // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
+                && false === strpos(wp_unslash($_SERVER['HTTP_REFERER']), 'plugin-install.php')           // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
                 ) {
                     activate_plugin('publishpress-statuses/publishpress-statuses.php');
                 }

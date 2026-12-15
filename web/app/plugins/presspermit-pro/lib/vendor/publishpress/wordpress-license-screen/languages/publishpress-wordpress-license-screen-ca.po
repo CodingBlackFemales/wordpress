@@ -1,0 +1,105 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 02:28+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: ca\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "Gestiona les llicències al Hub"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Instal·la PublishPress Hub per gestionar les llicències i actualitzar els "
+"teus connectors Pro. Aquesta clau de llicència continuarà funcionant en "
+"aquest connector."
+
+#: src/HubInstaller.php:152
+msgid ""
+"PublishPress Hub is required to activate a new license. It also installs "
+"and updates your Pro plugins."
+msgstr ""
+"Cal PublishPress Hub per activar una llicència nova. També instal·la i "
+"actualitza els teus connectors Pro."
+
+#: src/HubInstaller.php:169
+msgid "Install the Hub"
+msgstr "Instal·la el Hub"
+
+#: src/HubInstaller.php:195
+#: src/HubInstaller.php:220
+msgid "Activate the Hub"
+msgstr "Activa el Hub"
+
+#: src/HubInstaller.php:217
+msgid "Installed!"
+msgstr "Instal·lat!"
+
+#: src/HubInstaller.php:223
+msgid "The Hub could not be installed."
+msgstr "No s’ha pogut instal·lar el Hub."
+
+#: src/LicenseBox.php:83
+msgid "Status: "
+msgstr "Estat: "
+
+#: src/LicenseBox.php:86
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"Introdueix la clau de llicència per activar les actualitzacions del "
+"connector. Si n’introdueixes una de nova, se substituirà l’existent."
+
+#: src/LicenseBox.php:97
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "PublishPress Hub gestiona la llicència d’aquest connector."
+
+#: src/LicenseBox.php:125
+msgid "Activated"
+msgstr "Activada"
+
+#: src/LicenseBox.php:127
+msgid "Your license key is expired"
+msgstr "La teva clau de llicència ha caducat"
+
+#: src/LicenseBox.php:129
+msgid "Your license key has been disabled"
+msgstr "La teva clau de llicència s’ha desactivat"
+
+#: src/LicenseBox.php:131
+msgid "Your license is not active for this URL"
+msgstr "La teva llicència no està activa per a aquest URL"
+
+#: src/LicenseBox.php:133
+msgid "This appears to be an invalid license key for this product"
+msgstr "Sembla que aquesta clau de llicència no és vàlida per a aquest producte"
+
+#: src/LicenseBox.php:138
+msgid "Your license key has reached its activation limit"
+msgstr "La teva clau de llicència ha arribat al límit d’activacions"
+
+#: src/LicenseBox.php:146
+msgid "Invalid license"
+msgstr "Llicència no vàlida"
+
+#: src/LicenseBox.php:175
+msgid "Activate the license"
+msgstr "Activa la llicència"
+
+#: src/LicenseBox.php:180
+msgid "Reset license"
+msgstr "Restableix la llicència"

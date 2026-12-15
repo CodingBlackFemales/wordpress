@@ -293,163 +293,89 @@
         },
         {
             "name": "publishpress/publishpress-permissions",
-            "version": "v4.9.1",
-            "version_normalized": "4.9.1.0",
+            "version": "dev-release-5-1-2",
+            "version_normalized": "dev-release-5-1-2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/publishpress/publishpress-permissions.git",
-                "reference": "5bf13209abd9678e7ed0612ce3615ce285392354"
+                "reference": "e85b1a1f993c92b7009902b136f6f628baf5ffd3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/publishpress/publishpress-permissions/zipball/5bf13209abd9678e7ed0612ce3615ce285392354",
-                "reference": "5bf13209abd9678e7ed0612ce3615ce285392354",
+                "url": "https://api.github.com/repos/publishpress/publishpress-permissions/zipball/e85b1a1f993c92b7009902b136f6f628baf5ffd3",
+                "reference": "e85b1a1f993c92b7009902b136f6f628baf5ffd3",
                 "shasum": ""
             },
             "require": {
                 "ext-json": "*",
-                "php": ">=7.2.5"
+                "php": ">=8.2"
             },
             "require-dev": {
-                "automattic/vipwpcs": "^3.0",
-                "dealerdirect/phpcodesniffer-composer-installer": "^0.7",
-                "friendsofphp/php-cs-fixer": "^3.4",
-                "overtrue/phplint": "^2.1",
-                "phpcompatibility/php-compatibility": "^9.3",
-                "phpstan/extension-installer": "^1.2",
-                "publishpress/publishpress-phpcs-standards": "^1.0.0",
-                "publishpress/translations": "^1.0.0",
-                "squizlabs/php_codesniffer": "^3.5",
-                "szepeviktor/phpstan-wordpress": "^1.1",
-                "wp-cli/i18n-command": "^2.2",
-                "wp-coding-standards/wpcs": "^3.0"
+                "publishpress/dev-workspace": "^2.1.10"
             },
-            "time": "2026-10-14T13:04:05+00:00",
+            "time": "2026-12-11T22:51:52+00:00",
             "type": "wordpress-plugin",
             "extra": {
                 "plugin-slug": "press-permit-core",
                 "plugin-name": "publishpress-permissions",
-                "plugin-folder": "press-permit-core"
+                "plugin-folder": "press-permit-core",
+                "version-constant": "PRESSPERMIT_VERSION",
+                "plugin-lang-domain": "press-permit-core",
+                "plugin-github-repo": "publishpress/publishpress-permissions",
+                "plugin-composer-package": "publishpress/publishpress-permissions"
             },
             "installation-source": "dist",
             "scripts": {
-                "build": [
-                    "build zip"
+                "info:version": [
+                    "@info:versions"
                 ],
                 "build:dir": [
-                    "build dir"
+                    "@pack:dir"
                 ],
                 "build:clean": [
-                    "build clean"
-                ],
-                "info:versions": [
-                    "bash ./dev-workspace/scripts/dependency-versions.sh"
+                    "@pack:clean"
                 ],
                 "gen:mo": [
                     "wp i18n make-mo ./languages ./languages --allow-root"
                 ],
                 "gen:pot": [
-                    "wp i18n make-pot . languages/press-permit-core.pot --domain=press-permit-core --exclude=dev-workspace,.wordpress-org,.github,dist,tests,lib,tmp,doc,*.js,*.js.map --allow-root"
-                ],
-                "check:longpath": [
-                    "longpath ."
+                    "wp i18n make-pot . languages/press-permit-core.pot --domain=press-permit-core --exclude=dev-workspace-cache,vendor,.wordpress-org,.github,dist,tests,lib,tmp,doc,*.js,*.js.map --allow-root"
                 ],
                 "check:lint": [
-                    "phplint"
+                    "@lint:php"
                 ],
                 "check:phpcs": [
-                    "phpcs"
-                ],
-                "check:php": [
-                    "@check:php56",
-                    "@check:php72",
-                    "@check:php74",
-                    "@check:php80",
-                    "@check:php81",
-                    "@check:php82"
+                    "@lint:phpcs"
                 ],
                 "check:php56": [
-                    "phpcs --standard=.phpcs-php-compatibility.xml --runtime-set testVersion 5.6 ./press-permit-core.php"
+                    "@check:php-5.6"
                 ],
                 "check:php72": [
-                    "phpcs --standard=.phpcs-php-compatibility.xml --runtime-set testVersion 7.2"
+                    "@check:php-7.2"
                 ],
                 "check:php74": [
-                    "phpcs --standard=.phpcs-php-compatibility.xml --runtime-set testVersion 7.4"
+                    "@check:php-7.4"
                 ],
                 "check:php80": [
-                    "phpcs --standard=.phpcs-php-compatibility.xml --runtime-set testVersion 8.0"
+                    "@check:php-8.0"
                 ],
                 "check:php81": [
-                    "phpcs --standard=.phpcs-php-compatibility.xml --runtime-set testVersion 8.1"
+                    "@check:php-8.1"
                 ],
                 "check:php82": [
-                    "phpcs --standard=.phpcs-php-compatibility.xml --runtime-set testVersion 8.2"
+                    "@check:php-8.2"
                 ],
                 "pre-autoload-dump": [
-                    "composer dumpautoload --working-dir=./lib"
+                    "@composer dumpautoload --working-dir=./lib"
                 ],
                 "pre-update-cmd": [
-                    "composer update --working-dir=./lib"
+                    "@composer update --working-dir=./lib"
                 ],
                 "pre-install-cmd": [
-                    "composer install --working-dir=./lib"
+                    "@composer install --working-dir=./lib"
                 ],
                 "term": [
-                    "cd dev-workspace && ./run"
-                ],
-                "translate": [
-                    "vendor/bin/publishpress-translate"
-                ],
-                "translate:dry-run": [
-                    "vendor/bin/publishpress-translate --dry-run"
-                ],
-                "translate:download": [
-                    "vendor/bin/publishpress-translate --download"
-                ],
-                "translate:upload": [
-                    "vendor/bin/publishpress-translate --upload"
-                ],
-                "translate:custom": [
-                    "vendor/bin/publishpress-translate --languages"
-                ],
-                "translate:force": [
-                    "vendor/bin/publishpress-translate --force"
-                ],
-                "translate:force-custom": [
-                    "vendor/bin/publishpress-translate --force --languages"
-                ],
-                "translate:repair-plurals": [
-                    "vendor/bin/publishpress-translate --repair-plurals"
-                ],
-                "translate:clean-po": [
-                    "vendor/bin/publishpress-translate --clean-po"
-                ],
-                "translate:sync-files": [
-                    "vendor/bin/publishpress-translate --sync-files"
-                ],
-                "translate:audit": [
-                    "vendor/bin/publishpress-translate --audit"
-                ],
-                "translate:audit:report": [
-                    "vendor/bin/publishpress-translate --audit --audit-mode=report"
-                ],
-                "translate:compile": [
-                    "@translate:mo",
-                    "@translate:json",
-                    "@translate:php"
-                ],
-                "translate:pot": [
-                    "wp i18n make-pot . languages/press-permit-core.pot --domain=press-permit-core --exclude=dev-workspace,.wordpress-org,.github,dist,tests,lib,tmp,doc,*.js,*.js.map --allow-root"
-                ],
-                "translate:mo": [
-                    "wp i18n make-mo ./languages ./languages --allow-root"
-                ],
-                "translate:json": [
-                    "bash ./dev-workspace/scripts/lang-make-json.sh"
-                ],
-                "translate:php": [
-                    "wp i18n make-php ./languages --allow-root"
+                    "bash ./vendor/publishpress/dev-workspace/scripts/run.sh"
                 ]
             },
             "license": [
@@ -472,24 +398,24 @@
             "description": "WordPress plugin: control permissions for publishing workflow and presentation",
             "homepage": "https://publishpress.com/",
             "support": {
-                "source": "https://github.com/publishpress/publishpress-permissions/tree/v4.9.1",
+                "source": "https://github.com/publishpress/publishpress-permissions/tree/release-5-1-2",
                 "issues": "https://github.com/publishpress/publishpress-permissions/issues"
             },
             "install-path": "../publishpress/publishpress-permissions"
         },
         {
             "name": "publishpress/wordpress-edd-license",
-            "version": "3.0.6",
-            "version_normalized": "3.0.6.0",
+            "version": "3.0.7",
+            "version_normalized": "3.0.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/publishpress/library-wordpress-edd-license.git",
-                "reference": "458d118df7d319b42212e26a51a93245a18b7671"
+                "reference": "0d46b27a130817899de878b2c84fbba69fd533c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/publishpress/library-wordpress-edd-license/zipball/458d118df7d319b42212e26a51a93245a18b7671",
-                "reference": "458d118df7d319b42212e26a51a93245a18b7671",
+                "url": "https://api.github.com/repos/publishpress/library-wordpress-edd-license/zipball/0d46b27a130817899de878b2c84fbba69fd533c0",
+                "reference": "0d46b27a130817899de878b2c84fbba69fd533c0",
                 "shasum": ""
             },
             "require": {
@@ -501,7 +427,8 @@
             "require-dev": {
                 "publishpress/version-loader-generator": "^1.0"
             },
-            "time": "2026-05-13T14:49:36+00:00",
+            "time": "2026-12-09T02:12:32+00:00",
+            "published-time": "2026-12-09T02:12:49+00:00",
             "type": "library",
             "extra": {
                 "generator": {
@@ -548,9 +475,81 @@
             ],
             "support": {
                 "issues": "https://github.com/publishpress/library-wordpress-edd-license/issues",
-                "source": "https://github.com/publishpress/library-wordpress-edd-license/tree/3.0.6"
+                "source": "https://github.com/publishpress/library-wordpress-edd-license/tree/3.0.7"
             },
             "install-path": "../publishpress/wordpress-edd-license"
+        },
+        {
+            "name": "publishpress/wordpress-license-screen",
+            "version": "1.0.10",
+            "version_normalized": "1.0.10.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/publishpress/library-wordpress-license-screen.git",
+                "reference": "b93a536091c4a424174d4be1ed34c0c9227a80d9c5f25f8ca3f1bcd2576ff6fd"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/publishpress/library-wordpress-license-screen/zipball/b93a536091c4a424174d4be1ed34c0c9227a80d9c5f25f8ca3f1bcd2576ff6fd",
+                "reference": "b93a536091c4a424174d4be1ed34c0c9227a80d9c5f25f8ca3f1bcd2576ff6fd",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.2.5"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.49",
+                "overtrue/phplint": "^9.1",
+                "phpcompatibility/php-compatibility": "^9.3",
+                "phpstan/phpstan": "^1.10",
+                "publishpress/dev-workspace": "^2.1.0",
+                "publishpress/publishpress-phpcs-standards": "^1.0.0",
+                "publishpress/translations": "^1.0.0",
+                "publishpress/version-loader-generator": "^1.0",
+                "squizlabs/php_codesniffer": "^3.8",
+                "wp-coding-standards/wpcs": "^3"
+            },
+            "time": "2026-12-10T21:23:08+00:00",
+            "published-time": "2026-12-10T21:27:28+00:00",
+            "type": "library",
+            "extra": {
+                "generator": {
+                    "src-dir": "src",
+                    "lib-class-test": "class_exists('PublishPress\\\\WordPressLicenseScreen\\\\LicenseBox', false)",
+                    "generate-test-file": false,
+                    "action-register-priority": "-190",
+                    "action-initialize-priority": "-150"
+                },
+                "plugin-name": "PublishPress WordPress License Screen",
+                "plugin-slug": "publishpress-wordpress-license-screen",
+                "plugin-folder": "wordpress-license-screen",
+                "plugin-github-repo": "publishpress/library-wordpress-license-screen",
+                "plugin-lang-domain": "publishpress-wordpress-license-screen",
+                "plugin-composer-package": "publishpress/wordpress-license-screen"
+            },
+            "installation-source": "dist",
+            "autoload": {
+                "files": [
+                    "src/include.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "PublishPress",
+                    "email": "help@publishpress.com"
+                }
+            ],
+            "description": "Shared Settings > License screen for PublishPress plugins.",
+            "homepage": "https://publishpress.com/",
+            "support": {
+                "issues": "https://github.com/publishpress/library-wordpress-license-screen/issues",
+                "source": "https://github.com/publishpress/library-wordpress-license-screen/tree/v1.0.10"
+            },
+            "install-path": "../publishpress/wordpress-license-screen"
         },
         {
             "name": "publishpress/wordpress-reviews",
@@ -698,6 +697,6 @@
             "install-path": "../publishpress/wordpress-version-notices"
         }
     ],
-    "dev": true,
+    "dev": false,
     "dev-package-names": []
 }

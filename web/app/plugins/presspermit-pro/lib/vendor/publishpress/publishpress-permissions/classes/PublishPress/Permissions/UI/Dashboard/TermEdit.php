@@ -2,6 +2,8 @@
 
 namespace PublishPress\Permissions\UI\Dashboard;
 
+\defined('ABSPATH') || exit;
+
 require_once(PRESSPERMIT_CLASSPATH . '/UI/Dashboard/ItemEdit.php');
 
 class TermEdit
@@ -22,10 +24,10 @@ class TermEdit
 	        if (presspermit()->getOption('use_tabbed_metabox')) {
                 // Always use our own Select2 version with unique handles to avoid conflicts with other plugins (e.g., WooCommerce)
                 if (!wp_style_is('presspermit-select2-css', 'registered')) {
-                    wp_register_style('presspermit-select2-css', PRESSPERMIT_URLPATH . '/common/lib/select2-4.0.13/css/select2.min.css', array(), '4.0.13', 'screen');
+                    wp_register_style('presspermit-select2-css', PRESSPERMIT_URLPATH . '/common/lib/select2-4.1.0/css/select2.min.css', array(), '4.1.0', 'screen');
                 }
                 if (!wp_script_is('presspermit-select2-js', 'registered')) {
-                    wp_register_script('presspermit-select2-js', PRESSPERMIT_URLPATH . '/common/lib/select2-4.0.13/js/select2.full.min.js', ['jquery'], '4.0.13', true);
+                    wp_register_script('presspermit-select2-js', PRESSPERMIT_URLPATH . '/common/lib/select2-4.1.0/js/select2.full.min.js', ['jquery'], '4.1.0', true);
                 }
                 wp_enqueue_style('presspermit-select2-css');
                 wp_enqueue_script('presspermit-select2-js');
@@ -193,7 +195,8 @@ class TermEdit
             'for_item_source' => 'post',
             'for_item_type' => $post_type,
             'via_item_type' => $taxonomy,
-            'item_id' => $term->term_taxonomy_id
+            'item_id' => $term->term_taxonomy_id,
+            'group_picker_term_id' => $term->term_taxonomy_id
         ];
 
         $this->item_exceptions_ui->drawTabbedExceptionsUI($operations_data, $args);
@@ -419,7 +422,7 @@ class TermEdit
 
             $tt_id = PWP::termidToTtid($tag_ID, $taxonomy);
 
-            $args = ['for_item_type' => $post_type, 'hierarchical' => is_taxonomy_hierarchical($post_type)];  // via_src, for_src, via_type, item_id, args
+            $args = ['sparse_groups' => presspermit()->getOption('use_tabbed_metabox'), 'for_item_type' => $post_type, 'hierarchical' => is_taxonomy_hierarchical($post_type)];  // via_src, for_src, via_type, item_id, args
             $this->item_exceptions_ui->data->loadExceptions('term', 'post', $taxonomy, $tt_id, $args);
 
             do_action('presspermit_prep_metaboxes', 'term', $taxonomy, $tt_id);
@@ -536,9 +539,13 @@ class TermEdit
 
     public function drawSettingsUI($term, $box)
     {
+        if (!current_user_can('pp_manage_settings')) {
+            return;
+        }
+        wp_nonce_field('pp_enable_taxonomy-' . $term->taxonomy, '_pp_enable_permissions_nonce');
         if ($tx = get_taxonomy($term->taxonomy)) :
             ?>
-            <label for="pp_enable_taxonomy"><input type="checkbox" name="pp_enable_taxonomy"/>
+            <label for="pp_enable_taxonomy_cb"><input type="checkbox" name="pp_enable_taxonomy" id="pp_enable_taxonomy_cb"/>
                 <?php printf(esc_html__('enable custom permissions for %s', 'press-permit-core'), esc_html($tx->labels->name)); ?>
             </label>
         <?php

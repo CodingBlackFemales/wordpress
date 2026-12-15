@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 $disabled = ['1' => 'Disabled', '0' => 'Enabled', 'on' => 'Disabled', 'off' => 'Enabled'];
 

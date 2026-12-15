@@ -3,6 +3,7 @@
 namespace WPMailSMTP\Pro\Alerts\Providers\WhatsApp;
 
 use WPMailSMTP\Pro\Alerts\AbstractOptions;
+use WPMailSMTP\Helpers\UI;
 
 /**
  * Class Options. WhatsApp alert settings.
@@ -30,7 +31,7 @@ class Options extends AbstractOptions {
 		$description = wp_kses(
 			sprintf(
 			/* translators: %1$s - Documentation link. */
-				__( 'Enter your WhatsApp Cloud API credentials to receive alerts when email sending fails. You\'ll need to create a Meta developer account, set up a WhatsApp Business Platform account, and register the "wp_mail_smtp_alert" template in the Meta developer portal. <a href="%1$s" target="_blank" rel="noopener noreferrer">Read our documentation on setting up WhatsApp alerts</a>.', 'wp-mail-smtp-pro' ),
+				UI::add_link_attributes( __( 'Enter your WhatsApp Cloud API credentials to receive alerts when email sending fails. You\'ll need to create a Meta developer account, set up a WhatsApp Business Platform account, and register the "wp_mail_smtp_alert" template in the Meta developer portal. <a href="%1$s" target="_blank" rel="noopener noreferrer">Read our documentation on setting up WhatsApp alerts</a>.', 'wp-mail-smtp-pro' ), [ '%1$s' => 'open_doc' ] ),
 				esc_url(
 					wp_mail_smtp()->get_utm_url(
 						'https://wpmailsmtp.com/docs/setting-up-email-alerts/#whatsapp',
@@ -44,6 +45,7 @@ class Options extends AbstractOptions {
 			[
 				'a' => [
 					'href'   => [],
+					'data-control' => [],
 					'rel'    => [],
 					'target' => [],
 				],
@@ -140,7 +142,7 @@ class Options extends AbstractOptions {
 						printf(
 						/* translators: %s - URL to Facebook Developers page. */
 							esc_html__( 'Your permanent access token with WhatsApp Business Messaging permission. Generate it in the %1$sMeta App Dashboard%2$s under "User Token Generator" or "System User" section.', 'wp-mail-smtp-pro' ),
-							'<a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener noreferrer">',
+							'<a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener noreferrer" data-control="open_provider_site">',
 							'</a>'
 						);
 						?>
@@ -179,7 +181,7 @@ class Options extends AbstractOptions {
 						printf(
 						/* translators: %1$s - opening link tag, %2$s - closing link tag. */
 							esc_html__( 'Your WhatsApp Business Account ID from the Meta Business Platform. Find it in the %1$sWhatsApp Accounts section%2$s of your Meta Business Manager.', 'wp-mail-smtp-pro' ),
-							'<a href="https://business.facebook.com/settings/whatsapp-business-accounts/" target="_blank" rel="noopener noreferrer">',
+							'<a href="https://business.facebook.com/settings/whatsapp-business-accounts/" target="_blank" rel="noopener noreferrer" data-control="open_provider_site">',
 							'</a>'
 						);
 						?>
@@ -218,7 +220,7 @@ class Options extends AbstractOptions {
 						printf(
 						/* translators: %1$s - opening link tag, %2$s - closing link tag. */
 							esc_html__( 'Your business phone number ID from the WhatsApp Cloud API. This is a numeric value found in the %1$sWhatsApp Manager → API Setup screen%2$s when you click on your business phone number.', 'wp-mail-smtp-pro' ),
-							'<a href="https://business.facebook.com/wa/manage/phone-numbers/" target="_blank" rel="noopener noreferrer">',
+							'<a href="https://business.facebook.com/wa/manage/phone-numbers/" target="_blank" rel="noopener noreferrer" data-control="open_provider_site">',
 							'</a>'
 						);
 						?>
@@ -265,7 +267,7 @@ class Options extends AbstractOptions {
 							<?php esc_html_e( 'WhatsApp Message Template Status', 'wp-mail-smtp-pro' ); ?>
 
 							<span class="wp-mail-smtp-tooltip wp-mail-smtp-tooltip-with-icon">
-								<img src="<?php echo esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/info-circle.svg' ); ?>" width="15" height="15" alt="info"/>
+								<img src="<?php echo esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/info-circle.svg' ); ?>" width="15" height="15" alt=""/>
 								<span class="wp-mail-smtp-tooltip-text wp-mail-smtp-tooltip-small-text">
 									<?php esc_html_e( 'To send WhatsApp alerts, a message template must be created. We generate it automatically for you, so you don\'t need to do anything, but it must be approved by the WhatsApp team before it can be used. This review process can take up to 24–48 hours, though it\'s usually completed sooner.', 'wp-mail-smtp-pro' ); ?>
 								</span>
@@ -386,7 +388,7 @@ class Options extends AbstractOptions {
 		echo '<a href="#" class="wp-mail-smtp-whatsapp-recheck-status" data-connection-id="' .
 				 esc_attr( hash( 'sha256', wp_json_encode( $connection ) ) ) . '">' .
 				 '<span>' . esc_html__( 'Recheck Status', 'wp-mail-smtp-pro' ) . '</span>' .
-				 '<img src="' . esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/arrow-rotate-right-purple.svg' ) . '" alt="arrow-rotate-right-purple" />' .
+				 '<img src="' . esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/arrow-rotate-right-purple.svg' ) . '" alt="" />' .
 				 '</a>';
 	}
 

@@ -5,7 +5,6 @@ namespace WPMailSMTP\Pro;
 use WPMailSMTP\Pro\Tasks\LicenseCheckTask;
 use WPMailSMTP\Tasks\NotificationsUpdateTask;
 use WPMailSMTP\UsageTracking\SendUsageTask;
-use WPMailSMTP\WP;
 
 /**
  * Pro specific upgrades.
@@ -50,7 +49,7 @@ class Upgrade {
 	 */
 	public function v440_upgrade() {
 
-		if ( ! WP::use_global_plugin_settings() || is_main_site() ) {
+		if ( ! Multisite::use_global_plugin_settings() || is_main_site() ) {
 			return;
 		}
 

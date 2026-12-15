@@ -2,6 +2,8 @@
 
 namespace PublishPress;
 
+\defined('ABSPATH') || exit;
+
 class PermissionsHooks
 {
     // object references
@@ -10,6 +12,7 @@ class PermissionsHooks
 
     // status
     public $direct_file_access = false;
+    private $initializing_user = false;
     private $filters_loaded = false;
     private $post_filters_loaded = false;
     private $filtering_enabled = true;
@@ -26,6 +29,8 @@ class PermissionsHooks
         }
 
         add_filter('presspermit_options', [$this, 'fltForceAdvancedDefaults']);
+        require_once(PRESSPERMIT_CLASSPATH . '/Compat/PublicPreview.php');
+        add_filter('presspermit_public_preview_post', ['\\PublishPress\\Permissions\\Compat\\PublicPreview', 'postForQuery'], 10, 2);
 
         // REST logging and blockers
         add_filter('rest_pre_dispatch', [$this, 'fltRestPreDispatch'], 10, 3);
@@ -457,7 +462,15 @@ class PermissionsHooks
         }
 
         // Capabilities() instantiation forces type-specific cap names for enabled post types and taxonomies
+        $early_cap_defs = isset($pp->cap_defs);
         $pp->capDefs();
+
+        // If the capabilities were already defined early (init priority 5, see loadFilters()), post types
+        // registered since then at the default init priority are not in all_type_caps yet. Without them,
+        // type capability checks such as edit_others_{type} are not credited for Specific Permissions.
+        if ($early_cap_defs) {
+            $pp->capDefs()->refresh();
+        }
 
         do_action('presspermit_pre_init');
 
@@ -468,6 +481,22 @@ class PermissionsHooks
 
     // Load filters that depend on user capabilities. Executes very late on the 'init' action (priority 70)
     public function actInitUser()
+    {
+        // Capability checks in presspermit_user_init handlers must not restart initialization.
+        if ($this->initializing_user) {
+            return;
+        }
+
+        $this->initializing_user = true;
+        try {
+            $this->initializeUser();
+        } finally {
+            // Allow later initialization after a legitimate user change.
+            $this->initializing_user = false;
+        }
+    }
+
+    private function initializeUser()
     {
         $pp = presspermit();
 
@@ -484,7 +513,7 @@ class PermissionsHooks
         if (
             defined('JSON_API_VERSION') && !defined('PP_FILTER_JSON_REST')
             && isset($_SERVER['REQUEST_URI'])
-            && (false !== strpos(esc_url_raw($_SERVER['REQUEST_URI']), apply_filters('json_url_prefix', 'wp-json')))
+            && (false !== strpos(esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])), apply_filters('json_url_prefix', 'wp-json')))
         ) {
             return;
         }

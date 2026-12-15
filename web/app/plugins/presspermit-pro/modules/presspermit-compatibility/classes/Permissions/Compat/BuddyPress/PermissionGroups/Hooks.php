@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\BuddyPress\PermissionGroups;
 
+\defined('ABSPATH') || exit;
+
 class Hooks
 {
     function __construct() 

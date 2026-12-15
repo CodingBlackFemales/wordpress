@@ -460,7 +460,8 @@ var WPMailSMTPEmailReports = window.WPMailSMTPEmailReports || ( function( docume
 			// Update table state.
 			$tableRow.addClass( 'wp-mail-smtp-active-row' );
 
-			$toggleButton.addClass( 'dismiss-single-stats' );
+			$toggleButton.addClass( 'dismiss-single-stats' ).removeAttr( 'data-control' );
+			$tableRow.find( '.subject-toggle-single-stats' ).removeAttr( 'data-control' );
 			$icon.removeClass( 'dashicons-chart-line' ).addClass( 'dashicons-dismiss' );
 
 			app.loadSingleStats( subject, timespan, date ).done( function( data ) {
@@ -541,6 +542,7 @@ var WPMailSMTPEmailReports = window.WPMailSMTPEmailReports || ( function( docume
 			$wpListTable.find( '.wp-mail-smtp-active-row' ).removeClass( 'wp-mail-smtp-active-row' );
 			$wpListTable.find( '.dashicons-dismiss' ).removeClass( 'dashicons-dismiss' ).addClass( 'dashicons-chart-line' );
 			$wpListTable.find( '.dismiss-single-stats' ).removeClass( 'dismiss-single-stats' );
+			$wpListTable.find( '.subject-toggle-single-stats, .js-wp-mail-smtp-toggle-single-stats' ).attr( 'data-control', 'view_subject_stats' );
 		},
 
 		/**

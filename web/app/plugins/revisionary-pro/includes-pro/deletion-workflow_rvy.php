@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 class Rvy_Deletion_Workflow_UI {
     function do_notifications( $notification_type, $status, $post_arr, $args ) {
@@ -33,13 +34,13 @@ class Rvy_Deletion_Workflow_UI {
             
             $blogname = wp_specialchars_decode( get_option('blogname'), ENT_QUOTES );
             
-            $title = sprintf( esc_html__('[%s] %s', 'revisionary'), $blogname, pp_revisions_status_label('pending-revision', 'name') );
+            $title = sprintf( esc_html__('[%s] %s', 'revisionary-pro'), $blogname, pp_revisions_status_label('pending-revision', 'name') );
             
-            $message = sprintf( esc_html__('%1$s submitted a deletion request for the %2$s "%3$s".', 'revisionary'), $current_user->display_name, $type_caption, $post_arr['post_title'] ) . "\r\n\r\n";
+            $message = sprintf( esc_html__('%1$s submitted a deletion request for the %2$s "%3$s".', 'revisionary-pro'), $current_user->display_name, $type_caption, $post_arr['post_title'] ) . "\r\n\r\n";
         
-            $message .= esc_html__( 'Deletion Queue: ', 'revisionary' ) . rvy_admin_url("admin.php?page=revisionary-deletion") . "\r\n\r\n";
+            $message .= esc_html__( 'Deletion Queue: ', 'revisionary-pro' ) . rvy_admin_url("admin.php?page=revisionary-deletion") . "\r\n\r\n";
                 
-            $message .= esc_html__( 'Edit Post:', 'revisionary' ) . ' ' . rvy_admin_url("post.php?action=edit&post={$post->ID}") . "\r\n";
+            $message .= esc_html__( 'Edit Post:', 'revisionary-pro' ) . ' ' . rvy_admin_url("post.php?action=edit&post={$post->ID}") . "\r\n";
 
             if ( $admin_notify ) {
                 // share recipient logic with pending revision submission
@@ -111,7 +112,7 @@ class Rvy_Deletion_Workflow_UI {
                     $title, 
                     $message, 
                     [
-                        'revision_id' => $revision_id, 
+                        'revision_id' => $published_post->ID,
                         'post_id' => $published_post->ID, 
                         'notification_type' => $notification_type,
                         'notification_class' => $notification_class,

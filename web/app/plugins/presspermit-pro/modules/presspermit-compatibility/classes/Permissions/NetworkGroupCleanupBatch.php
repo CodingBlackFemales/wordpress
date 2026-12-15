@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions;
 
+\defined('ABSPATH') || exit;
+
 class NetworkGroupCleanupBatch
 {
     const CRON_HOOK = 'presspermit_network_group_cleanup_batch';

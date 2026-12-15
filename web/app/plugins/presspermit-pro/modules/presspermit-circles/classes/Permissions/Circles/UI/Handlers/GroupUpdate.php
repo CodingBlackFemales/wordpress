@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Circles\UI\Handlers;
 
+\defined('ABSPATH') || exit;
+
 class GroupUpdate
 {
     public static function updateGroup($group_type, $group_id)
@@ -10,13 +12,13 @@ class GroupUpdate
 		}
 
 		if (!PWP::empty_REQUEST("_pp_nonce_roles")) {
-            check_admin_referer('pp-update-roles_' . $group_id, '_pp_nonce_roles');
+            check_admin_referer('pp-update-roles_' . $group_type . '_' . $group_id, '_pp_nonce_roles');
         } elseif (!PWP::empty_REQUEST("_pp_nonce_exceptions")) {
-            check_admin_referer('pp-update-exceptions_' . $group_id, '_pp_nonce_exceptions');
+            check_admin_referer('pp-update-exceptions_' . $group_type . '_' . $group_id, '_pp_nonce_exceptions');
         } elseif (!PWP::empty_REQUEST("_wpnonce_pp-create-group")) {
             check_admin_referer('pp-create-group', '_wpnonce_pp-create-group');
         } else {
-            check_admin_referer('pp-update-group_' . $group_id);
+            check_admin_referer('pp-update-group_' . $group_type . '_' . $group_id);
         }
 
         if (empty($_REQUEST['reviewed_circle_types'])) {
@@ -49,7 +51,7 @@ class GroupUpdate
                             $delete_circles = array_intersect_key(
                                 array_merge($delete_circles, $old), 
                                 array_flip(
-                                    array_map('sanitize_key', explode(",", sanitize_text_field($_REQUEST['reviewed_circle_types'])))
+                                    array_map('sanitize_key', explode(",", sanitize_text_field(wp_unslash($_REQUEST['reviewed_circle_types']))))
                                 )
                             );  // don't remove circle activation for types which are not currently registered
                         }
@@ -70,34 +72,8 @@ class GroupUpdate
             }
         }
 
-        global $wpdb;
-        if ($delete_circles) {
-            $id_csv = implode("','", array_map('intval', $delete_circles));
-
-            // phpcs Note: Direct query on plugin table, used for plugin admin queries
-
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-            $wpdb->query(
-                "DELETE FROM $wpdb->pp_circles WHERE ID IN ('$id_csv')"  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-            );
-        }
-
-        if ($add_circles) {
-            foreach (array_keys($add_circles) as $circle_type) {
-                foreach ($add_circles[$circle_type] as $post_type) {
-                    // phpcs Note: Direct query on plugin table, used for plugin admin queries
-
-                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-                    $wpdb->query(
-                        $wpdb->prepare(
-                            "INSERT INTO $wpdb->pp_circles"
-                            . " (group_type,group_id,circle_type,post_type) VALUES (%s,%d,%s,%s)", 
-                            
-                            $group_type, $group_id, $circle_type, $post_type
-                        )
-                    );
-                }
-            }
-        }
+        require_once PRESSPERMIT_CIRCLES_CLASSPATH . '/DB/Groups.php';
+        \PublishPress\Permissions\Circles\DB\Groups::applyChanges($group_type, $group_id, $delete_circles, $add_circles);
     }
 }
+

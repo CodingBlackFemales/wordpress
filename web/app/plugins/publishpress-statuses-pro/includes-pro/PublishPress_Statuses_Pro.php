@@ -1,5 +1,7 @@
 <?php
 
+defined('ABSPATH') || exit;
+
 class PublishPress_Statuses_Pro {
     public $version;
     private static $instance = null;

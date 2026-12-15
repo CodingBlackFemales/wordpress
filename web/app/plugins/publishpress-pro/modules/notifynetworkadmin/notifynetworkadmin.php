@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package PublishPress
  * @author  PublishPress
@@ -37,8 +38,7 @@ if (!class_exists('PP_Notifynetworkadmin')) {
     #[\AllowDynamicProperties]
     class PP_Notifynetworkadmin extends PP_Module
     {
-
-        const SETTINGS_SLUG = 'pp-notifynetworkadmin-settings';
+        public const SETTINGS_SLUG = 'pp-notifynetworkadmin-settings';
 
         public $module_name = 'notifynetworkadmin';
 
@@ -71,7 +71,7 @@ if (!class_exists('PP_Notifynetworkadmin')) {
             // Apply a filter to the default options
             $args['default_options'] = apply_filters(
                 'pp_notify_network_admin_default_options',
-                $args['default_options']
+                $args['default_options'],
             );
 
             $this->module = PublishPress()->register_module($this->module_name, $args);
@@ -95,18 +95,14 @@ if (!class_exists('PP_Notifynetworkadmin')) {
          *
          * @since 0.7
          */
-        public function install()
-        {
-        }
+        public function install() {}
 
         /**
          * Upgrade our data in case we need to
          *
          * @since 0.7
          */
-        public function upgrade($previous_version)
-        {
-        }
+        public function upgrade($previous_version) {}
 
         public function filterStepReceivers($classes)
         {
@@ -126,7 +122,7 @@ if (!class_exists('PP_Notifynetworkadmin')) {
                     $commentData['comment_meta'] = [
                         NotificationsLogModel::META_NOTIF_STATUS    => 'cloned',
                         NotificationsLogModel::META_NOTIF_BLOG_ID   => sanitize_text_field($commentData['comment_meta'][NotificationsLogModel::META_NOTIF_BLOG_ID]),
-                        NotificationsLogModel::META_NOTIF_PARENT_ID => (int)$logId,
+                        NotificationsLogModel::META_NOTIF_PARENT_ID => (int) $logId,
                     ];
 
                     wp_insert_comment($commentData);

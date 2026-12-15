@@ -4,13 +4,13 @@
  * Plugin Name: PublishPress Permissions Pro
  * Plugin URI:  https://publishpress.com/permissions
  * Description: PublishPress Permissions allows you to enable or deny access to posts, pages, categories, tags and more.
- * Version: 4.9.1
+ * Version: 5.1.2
  * Author: PublishPress
  * Author URI:  https://publishpress.com/
  * Text Domain: presspermit-pro
  * Domain Path: /languages/
  * Requires at least: 5.5
- * Requires PHP: 7.2.5
+ * Requires PHP: 8.2
  *
  * Copyright (c) 2025 PublishPress
  *
@@ -37,14 +37,14 @@
  *
  **/
 
-if (!defined('ABSPATH')) exit; // Exit if accessed directly
+defined('ABSPATH') || exit;
 
 global $wp_version;
 
-$min_php_version = '7.2.5';
+$min_php_version = '8.2';
 $min_wp_version  = '5.5';
 
-$invalid_php_version = version_compare(phpversion(), $min_php_version, '<');
+$invalid_php_version = version_compare(PHP_VERSION, $min_php_version, '<');
 $invalid_wp_version = version_compare($wp_version, $min_wp_version, '<');
 
 // If the PHP version is not compatible, terminate the plugin execution and show an admin notice.
@@ -115,6 +115,11 @@ if (!defined('PRESSPERMIT_PRO_FILE')) {
         require_once PRESSPERMIT_PRO_INTERNAL_VENDORPATH . '/autoload.php';
     }
 
+    $licenseScreenInclude = PRESSPERMIT_PRO_INTERNAL_VENDORPATH . '/publishpress/wordpress-license-screen/src/include.php';
+    if (is_file($licenseScreenInclude) && is_readable($licenseScreenInclude)) {
+        require_once $licenseScreenInclude;
+    }
+
     // negative priority to precede any default WP action handlers
     add_action(
         'plugins_loaded',
@@ -134,7 +139,7 @@ if (!defined('PRESSPERMIT_PRO_FILE')) {
 
             if (
                 defined('PMXE_VERSION') && !empty($_SERVER['SCRIPT_NAME'])
-                && (false !== strpos(esc_url_raw($_SERVER['SCRIPT_NAME']), 'wp-load.php'))
+                && (false !== strpos(esc_url_raw(wp_unslash($_SERVER['SCRIPT_NAME'])), 'wp-load.php'))
                 && !empty($_REQUEST['export_key'])  // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
             ) {
                 return;
@@ -146,7 +151,7 @@ if (!defined('PRESSPERMIT_PRO_FILE')) {
                 return;
             }
 
-            define('PRESSPERMIT_PRO_VERSION', '4.9.1');
+            define('PRESSPERMIT_PRO_VERSION', '5.1.2');
 
             $edd_id = get_option('presspermit_edd_id', 21050);
             define('PRESSPERMIT_EDD_ITEM_ID', $edd_id);
@@ -154,15 +159,23 @@ if (!defined('PRESSPERMIT_PRO_FILE')) {
             add_action(
                 'init',
                 function () {
+                    // Pro is distributed outside WordPress.org and loads its bundled translations.
+                    // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
                     @load_plugin_textdomain('presspermit-pro', false, dirname(plugin_basename(PRESSPERMIT_PRO_FILE)) . '/languages');
                 },
                 5
             );
 
+            if (defined('PRESSPERMIT_ENABLE_PAGE_TEMPLATE_LIMITER') && PRESSPERMIT_ENABLE_PAGE_TEMPLATE_LIMITER) {
+                require_once(__DIR__ . '/includes-pro/PageTemplateLimiter.php');
+                new \PublishPress\Permissions\PageTemplateLimiter();
+            }
+
             require_once(__DIR__ . '/includes-pro/admin-load.php');
             new \PublishPress\Permissions\AdminLoadPro();
 
             require_once(__DIR__ . '/lib/vendor/publishpress/publishpress-permissions/press-permit-core.php');
+            require_once __DIR__ . '/includes-pro/Mcp/bootstrap.php';
         },
         -10
     );
@@ -181,3 +194,4 @@ if (!defined('PRESSPERMIT_PRO_FILE')) {
         }
     );
 }
+

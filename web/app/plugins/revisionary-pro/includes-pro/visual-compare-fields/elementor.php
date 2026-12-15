@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 return [
     'elementor' => [
@@ -12,6 +13,7 @@ return [
             '_elementor_edit_mode' => RevisionaryVisualCompareFieldProviders::field('Editing mode', 'Settings', ['builder' => 'Elementor', 'default' => 'WordPress']),
         ],
         'blacklist' => [
+            '_elementor_data', '_elementor_page_settings',
             '_elementor_css', '_elementor_page_assets', '_elementor_controls_usage',
             '_elementor_oembed_cache', '_elementor_source_image_hash',
             '_elementor_element_cache',

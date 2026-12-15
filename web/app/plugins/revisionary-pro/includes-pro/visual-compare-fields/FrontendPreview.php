@@ -1,5 +1,5 @@
 <?php
-if (!defined('ABSPATH')) { exit; }
+defined('ABSPATH') || exit;
 
 /** Isolated authenticated frontend styling for native builder comparisons. */
 final class RevisionaryBuilderFrontendPreview {
@@ -15,6 +15,8 @@ final class RevisionaryBuilderFrontendPreview {
     }
 
     public static function url($post_id, $authorization_id, $builder, $parent_id) {
+        $route = get_post($parent_id);
+        if ($route && rvy_in_revision_workflow($route)) { $parent_id = rvy_post_id($route); }
         return add_query_arg([
             'rvy_builder_frame' => $post_id,
             'rvy_frame_authorization' => $authorization_id,
@@ -32,10 +34,10 @@ final class RevisionaryBuilderFrontendPreview {
         }
         $authorized = \PublishPress\Visual_Post_Compare::authorized_comparison($authorization_id);
         $post = get_post($post_id);
-        if (is_wp_error($authorized) || !$post || !current_user_can('read_post', $post_id)) {
+        if (is_wp_error($authorized) || !$post || !\PublishPress\Visual_Post_Compare::can_access_comparison_post($post, is_wp_error($authorized) ? null : $authorized['revision'])) {
             return new WP_Error('rvy_frame_forbidden', __('You are not allowed to view this builder comparison.', 'revisionary-pro'));
         }
-        $parent = wp_is_post_revision($post) ?: (rvy_in_revision_workflow($post) ? rvy_post_id($post) : $post->ID);
+        $parent = (int) $post->ID === (int) $authorized['current_post']->ID ? $post->ID : (wp_is_post_revision($post) ?: (rvy_in_revision_workflow($post) ? rvy_post_id($post) : $post->ID));
         if ((int) $parent !== (int) $authorized['current_post']->ID || !RevisionaryBuilderCompare::frontendAdapter($builder)) {
             return new WP_Error('rvy_frame_forbidden', __('You are not allowed to view this builder comparison.', 'revisionary-pro'));
         }
@@ -43,8 +45,8 @@ final class RevisionaryBuilderFrontendPreview {
     }
 
     public static function authorize() {
-        if (!isset($_GET['rvy_builder_frame'])) { return; }
-        $context = self::validate(absint($_GET['rvy_builder_frame']), absint($_GET['rvy_frame_authorization'] ?? 0), sanitize_key($_GET['rvy_frame_builder'] ?? ''), sanitize_text_field(wp_unslash($_GET['_rvy_frame_nonce'] ?? '')));
+        if (!isset($_GET['rvy_builder_frame'])) { return; } // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- validate verifies the frame nonce and comparison access before context is installed or content is rendered.
+        $context = self::validate(absint($_GET['rvy_builder_frame']), absint($_GET['rvy_frame_authorization'] ?? 0), sanitize_key($_GET['rvy_frame_builder'] ?? ''), sanitize_text_field(wp_unslash($_GET['_rvy_frame_nonce'] ?? ''))); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- validate verifies the frame nonce and comparison access before context is installed or content is rendered.
         if (is_wp_error($context)) { wp_die(esc_html($context->get_error_message()), '', ['response' => 403]); }
         self::$context = $context;
         nocache_headers();
@@ -57,7 +59,7 @@ final class RevisionaryBuilderFrontendPreview {
             add_filter($hook, '__return_true', PHP_INT_MAX);
         }
         add_filter('redirect_canonical', '__return_false', PHP_INT_MAX);
-        add_filter('show_admin_bar', '__return_false', PHP_INT_MAX);
+        add_filter('show_admin_bar', '__return_false', PHP_INT_MAX); // phpcs:ignore WordPressVIPMinimum.UserExperience.AdminBarRemoval.RemovalDetected -- Hide toolbar only inside the authorized comparison frame to avoid embedding editor controls in the snapshot.
         add_filter('revisionary_do_revision_notice', '__return_false', PHP_INT_MAX);
         add_filter('template_include', [__CLASS__, 'template'], PHP_INT_MAX);
     }
@@ -65,7 +67,7 @@ final class RevisionaryBuilderFrontendPreview {
     public static function snapshotContext() {
         if (!self::$context) { return; }
         global $post, $wp_query, $wp_the_query;
-        $post = clone self::$context['post'];
+        $post = clone self::$context['post']; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Authorized comparison frame uses the selected snapshot as the native theme query context for this request.
         // Theme conditional logic uses the source page's type/template while
         // all content and metadata reads retain the selected snapshot's ID.
         $post->post_type = self::$context['parent']->post_type;
@@ -81,7 +83,7 @@ final class RevisionaryBuilderFrontendPreview {
         $wp_query->is_home = false;
         $wp_query->is_archive = false;
         $wp_query->is_404 = false;
-        $wp_the_query = $wp_query;
+        $wp_the_query = $wp_query; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Authorized comparison frame uses the selected snapshot as the native theme query context for this request.
         status_header(200);
     }
 
@@ -138,12 +140,16 @@ final class RevisionaryBuilderFrontendPreview {
             $body = $root;
             if (preg_match('#<body\b[^>]*>(.*?)</body>#is', $theme, $match) && false !== strpos($match[1], 'id="rvy-builder-preview-root"')) {
                 $body = $match[1];
+            } elseif ('bricks' === self::$context['builder'] && RevisionaryBuilderCompare::javascriptEnabled() && preg_match('#<body\b[^>]*>(.*?)</body>#is', $theme, $match) && preg_match_all('#<script\b[^>]*>.*?</script>#is', $match[1], $scripts)) {
+                // Bricks renders directly rather than through the_content. Keep
+                // its deferred frontend scripts with the isolated snapshot root.
+                $body .= implode("\n", $scripts[0]);
             }
             foreach ($document['styles'] ?? [] as $url) {
                 $head .= '<link rel="stylesheet" href="' . esc_url($url) . '">';
             }
             $head .= '<style>' . str_ireplace('</style', '<\\/style', ($document['inline_styles'] ?? '') . "\n" . ($document['css'] ?? '')) . '</style>';
-            echo '<!doctype html><html><head><meta charset="' . esc_attr(get_bloginfo('charset')) . '"><base href="' . esc_url(home_url('/')) . '">' . $head . '</head><body class="' . esc_attr($body_class) . '">' . $body . '</body></html>';
+            echo '<!doctype html><html><head><meta charset="' . esc_attr(get_bloginfo('charset')) . '"><base href="' . esc_url(home_url('/')) . '">' . $head . '</head><body class="' . esc_attr($body_class) . '">' . $body . '</body></html>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Intentional native theme and builder HTML/CSS output in the authorized sandboxed comparison frame; escaping would break the preview.
         } catch (\Throwable $error) {
             while (ob_get_level() > $level) { ob_end_clean(); }
             wp_die(esc_html__('The frontend builder preview could not be rendered.', 'revisionary-pro'), '', ['response' => 500]);

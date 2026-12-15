@@ -1,6 +1,5 @@
 <?php
-if (!empty($_SERVER['SCRIPT_FILENAME']) && basename(__FILE__) == basename(esc_url_raw(wp_unslash($_SERVER['SCRIPT_FILENAME']))) )
-	die( 'This page cannot be called directly.' );
+defined('ABSPATH') || exit;
 	
 /**
  * @package     PublishPress\Revisions\RevisionaryBeaverBuilder
@@ -13,10 +12,15 @@ class RevisionaryBeaverBuilder
 {		
 	// minimal config retrieval to support pre-init usage by WP_Scoped_User before text domain is loaded
 	function __construct() {
+        if (rvy_get_option('permissions_compat_mode')) { return; }
 		add_action('wp_print_scripts', [$this, 'submissionRedirect']);
+		add_action('wp_ajax_revisionary_beaver_transition', [$this, 'ajaxWorkflowTransition']);
 		add_filter('fl_builder_post_types', [$this, 'previewPostTypes']);
 
-		add_filter('fl_builder_ui_bar_review', [$this, 'flt_publish_caption']);
+		// Native draft saves update the workflow revision without submitting it.
+		add_filter('fl_builder_ui_bar_draft', [$this, 'flt_draft_caption']);
+		// Review and Publish invoke the same capability-gated workflow action.
+		add_filter('fl_builder_ui_bar_review', [$this, 'flt_review_caption']);
 		add_filter('fl_builder_ui_bar_publish', [$this, 'flt_publish_caption']);
 		
 		if (defined('REVISIONARY_BEAVER_FILTER_EDIT_URL')) {
@@ -43,7 +47,7 @@ class RevisionaryBeaverBuilder
         if (!is_admin() && is_singular()) {
             $post = get_queried_object();
             if ($post instanceof WP_Post && wp_is_post_revision($post)
-                && current_user_can('read_post', $post->ID)
+                && rvy_can_read_post($post->ID)
                 && get_post_meta($post->ID, '_fl_builder_enabled', true)) {
                 $types[] = 'revision';
             }
@@ -84,7 +88,7 @@ class RevisionaryBeaverBuilder
 	}
 
 	function getBeaverUrlArgs() {
-		return method_exists('FLBuilderUIIFrame', 'is_enabled') && FLBuilderUIIFrame::is_enabled() ? ['fl_builder' => '', 'fl_builder_ui' => ''] : ['fl_builder' => ''];
+		return ['fl_builder' => ''];
 	}
 
 	function flt_edit_url($url, $post) {
@@ -115,38 +119,110 @@ class RevisionaryBeaverBuilder
 		return $url;
 	}
 
+	function flt_draft_caption($caption) {
+		global $post;
+		return $post && rvy_in_revision_workflow($post)
+			? esc_html__('Update', 'revisionary-pro') : $caption;
+	}
+
+	function flt_review_caption($caption) {
+		return $this->flt_publish_caption($caption);
+	}
+
 	function flt_publish_caption($caption) {
 		global $post;
-
-		// @ todo: implement this with Save Copy functionality
-
-		if ($post && rvy_in_revision_workflow($post)) {
-			switch ($post->post_mime_type) {
-				case 'draft-revision':
-					if (current_user_can("set_revision_pending-revision", $post->ID)) {
-						$caption = pp_revisions_status_label('pending-revision', 'submit_short');
-					} else {
-						$caption = pp_revisions_status_label('draft-revision', 'update');
-					}
-
-					break;
-
-				case 'pending-revision':
-					if (current_user_can("edit_post", rvy_post_id($post))) {
-						$caption = esc_html__('Approve', 'revisionary-pro');
-					} else {
-						$caption = pp_revisions_status_label('pending-revision', 'update');
-					}
-					
-					break;
-
-				default:
-					$caption = pp_revisions_label('update_revision');
-			}
+		if (!$post || !rvy_in_revision_workflow($post)) {
+			return $caption;
 		}
 
-		return $caption;
+		$action = $this->workflowAction($post);
+		if ('approve' === $action) {
+			return rvy_approval_will_schedule($post) ? esc_html__('Schedule', 'revisionary-pro') : esc_html__('Approve', 'revisionary-pro');
+		}
+		if ('submit' === $action) {
+			return pp_revisions_status_label('pending-revision', 'submit_short');
+		}
+		return esc_html__('Update', 'revisionary-pro');
 	}
+
+	function workflowAction($post) {
+		if ($post && in_array($post->post_mime_type, ['draft-revision', 'pending-revision'], true)
+			&& current_user_can('approve_revision', $post->ID)) {
+			return 'approve';
+		}
+		if ($post && 'draft-revision' === $post->post_mime_type
+			&& (is_content_administrator_rvy() || current_user_can('set_revision_pending-revision', $post->ID))) {
+			return 'submit';
+		}
+		return 'update';
+	}
+
+	    /** Called after Beaver has committed this revision's native layout save. */
+    static function completeWorkflowSave($post_id, $publish) {
+        $post_id = absint($post_id);
+        clean_post_cache($post_id);
+        $post = get_post($post_id);
+        if (!$post) { return; }
+        if (!rvy_in_revision_workflow($post)) { return; }
+
+        $can_edit = current_user_can('edit_post', $post_id);
+        $can_approve = current_user_can('approve_revision', $post_id);
+        $can_submit = is_content_administrator_rvy() || current_user_can('set_revision_pending-revision', $post_id);
+        // Update must never submit or approve a revision.
+        if (!$publish || !$can_edit) { return; }
+
+        if ($can_approve && in_array($post->post_mime_type, ['draft-revision', 'pending-revision'], true)) {
+            require_once dirname(REVISIONARY_FILE) . '/admin/revision-action_rvy.php';
+            rvy_revision_approve($post_id);
+            return;
+        }
+        $result = self::submitRevision($post_id);
+        if (is_wp_error($result)) {
+            // Fail the native save response visibly, rather than exiting as if submitted.
+            wp_send_json_error(['message' => $result->get_error_message()], 400);
+        }
+    }
+
+    /** Authorize every attempt, and treat an already submitted revision as success. */
+    static function submitRevision($revision_id) {
+        clean_post_cache($revision_id);
+        $revision = get_post($revision_id);
+        $can_edit = current_user_can('edit_post', $revision_id);
+        $can_submit = is_content_administrator_rvy() || current_user_can('set_revision_pending-revision', $revision_id);
+        if (!$revision || !rvy_in_revision_workflow($revision)
+            || !in_array($revision->post_mime_type, ['draft-revision', 'pending-revision'], true)
+            || !$can_edit || !$can_submit) {
+            return new WP_Error('rvy_beaver_forbidden', __('You cannot submit this revision.', 'revisionary-pro'));
+        }
+        if ('pending-revision' === $revision->post_mime_type) {
+            return true;
+        }
+
+        require_once dirname(REVISIONARY_FILE) . '/admin/revision-action_rvy.php';
+        $result = rvy_revision_submit($revision_id);
+        clean_post_cache($revision_id);
+        $saved = get_post($revision_id);
+        $verified = $saved && 'pending-revision' === $saved->post_mime_type
+            && in_array($saved->post_status, ['draft', 'pending', 'pending-revision'], true);
+        if (!$verified || false === $result || is_wp_error($result)) {
+            return new WP_Error('rvy_beaver_submit_failed', __('The revision was saved, but could not be submitted.', 'revisionary-pro'));
+        }
+        return true;
+    }
+
+    /** Retain the nonce-protected endpoint for older editor sessions and safe retries. */
+    function ajaxWorkflowTransition() {
+        $revision_id = absint($_POST['revision_id'] ?? 0);
+        $nonce = sanitize_text_field(wp_unslash($_POST['nonce'] ?? ''));
+        if (!$revision_id || !wp_verify_nonce($nonce, 'rvy-beaver-transition:' . $revision_id)) {
+            wp_send_json_error(['message' => __('Invalid revision editing session.', 'revisionary-pro')], 403);
+        }
+        $result = self::submitRevision($revision_id);
+        if (is_wp_error($result)) {
+            wp_send_json_error(['message' => $result->get_error_message()], 'rvy_beaver_forbidden' === $result->get_error_code() ? 403 : 400);
+        }
+        wp_send_json_success(['url' => rvy_preview_url($revision_id)]);
+    }
 
 	function submissionRedirect() {
 		if ($post_id = rvy_detect_post_id()) {
@@ -160,12 +236,28 @@ class RevisionaryBeaverBuilder
 				var rvyBBinitSave = false;
 				var rvyBBisSaving = false;
 				var rvyRedirectDone = false;
+                var rvyBBApproval = false;
+				var rvyBBConfiguredAction = <?php echo wp_json_encode($this->workflowAction(get_post($post_id))); ?>;
 				var rvyBBWindows = [window];
 				try {
 					if (window.parent && window.parent !== window) {
 						rvyBBWindows.push(window.parent);
 					}
 				} catch (e) {}
+
+                // Native draft/review saves also close the builder. Only the
+                // Publish action captioned Approve should show confirmation.
+                rvyBBWindows.forEach(function(win) {
+                    try {
+                        win.document.addEventListener('click', function(event) {
+                            var control = event.target.closest && event.target.closest('.fl-builder-publish-actions [data-action]');
+                            if (control) {
+                                var action = control.getAttribute('data-action');
+                                rvyBBApproval = rvyBBConfiguredAction === 'approve' && action === 'publish';
+                            }
+                        }, true);
+                    } catch (e) {}
+                });
 
 				function rvyBBFindElement(className) {
 					for (var i = 0; i < rvyBBWindows.length; i++) {
@@ -180,7 +272,7 @@ class RevisionaryBeaverBuilder
 				}
 
 				function rvyBBIsVisible(element) {
-					if (!element) {
+					if (!element || !element.getClientRects().length) {
 						return false;
 					}
 					var style = element.ownerDocument.defaultView.getComputedStyle(element);
@@ -199,7 +291,7 @@ class RevisionaryBeaverBuilder
 					} else {
 						if (! rvyBBisSaving) {
 							if (!actionMaskVisible) {
-								var doneButton = rvyBBFindElement("fl-builderdone-button");
+								var doneButton = rvyBBFindElement("fl-builder-done-button");
 								if (!doneButton || !rvyBBIsVisible(doneButton.element)) {
 									rvyBBisSaving = true;
 								}
@@ -215,7 +307,11 @@ class RevisionaryBeaverBuilder
 								clearInterval(rvyIntDetectStatusChange);
 
 									rvyRedirectDone = true;
-									builderBar ? builderBar.win.location = <?php echo wp_json_encode(esc_url_raw(add_query_arg('base_post', rvy_post_id($post_id), rvy_preview_url($post_id)))); ?> : window.location = <?php echo wp_json_encode(esc_url_raw(add_query_arg('base_post', rvy_post_id($post_id), rvy_preview_url($post_id)))); ?>;
+									var redirectUrl = rvyBBApproval
+                                        ? <?php echo wp_json_encode(add_query_arg('rvy_approval', 1, get_permalink(rvy_post_id($post_id)))); ?>
+                                        : <?php echo wp_json_encode(add_query_arg('base_post', rvy_post_id($post_id), rvy_preview_url($post_id))); ?>;
+                                    if (builderBar) { builderBar.win.location = redirectUrl; }
+                                    else { window.location = redirectUrl; }
 							}
 						}
 					}
@@ -226,6 +322,11 @@ class RevisionaryBeaverBuilder
 
 				<style>
 				body.fl-builder-edit div.rvy_view_revision a.rvy_preview_linkspan {display: none;}
+				<?php if ('update' === $this->workflowAction(get_post($post_id))) : ?>
+				/* The native draft action already provides Update. Keep a second
+				   control only when it can Submit or Approve this revision. */
+				.fl-builder-publish-actions [data-action="publish"] {display: none !important;}
+				<?php endif; ?>
 				</style>
 
 				<?php

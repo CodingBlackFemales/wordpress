@@ -12,23 +12,23 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-10T09:46:29+00:00\n"
-"PO-Revision-Date: 2026-10-02 19:10+0000\n"
+"PO-Revision-Date: 2026-12-10 22:40+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: publishpress-pro\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: fi\n"
 
-#: publishpress-pro.php, fuzzy
+#: publishpress-pro.php:4
 #. Plugin Name of the plugin
 msgid "PublishPress Planner Pro"
 msgstr "PublishPress Planner Pro"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:5
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:6
 #. Description of the plugin
 msgid ""
 "PublishPress Planner helps you plan and publish content inside WordPress. "
@@ -38,21 +38,21 @@ msgstr ""
 "WordPressissä. Ominaisuuksiin kuuluvat sisältökalenteri, kanban-taulu ja "
 "ilmoitukset."
 
-#: publishpress-pro.php
+#: publishpress-pro.php:8
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:9
 #. Author URI of the plugin
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
 
-#: checkup.php:42
+#: checkup.php:41
 msgid "Warning"
 msgstr "Varoitus"
 
-#: checkup.php:56
+#: checkup.php:52
 msgid ""
 "Please, deactivate and remove PublishPress Slack before using PublishPress "
 "Pro."
@@ -60,7 +60,7 @@ msgstr ""
 "Ole hyvä ja poista käytöstä ja poista PublishPress Slack ennen PublishPress "
 "Pro:n käyttöä."
 
-#: checkup.php:64
+#: checkup.php:60
 msgid ""
 "Please, deactivate and remove PublishPress Reminders before using "
 "PublishPress Pro."
@@ -68,7 +68,7 @@ msgstr ""
 "Ole hyvä ja poista käytöstä ja poista PublishPress Reminders ennen "
 "PublishPress Pro:n käyttöä."
 
-#: checkup.php:77
+#: checkup.php:73
 msgid ""
 "It seems like you have multiple PublishPress Pro running. Please, "
 "deactivate and remove one of them."
@@ -76,192 +76,220 @@ msgstr ""
 "Näyttää siltä, että sinulla on useita PublishPress Pro -versioita "
 "käynnissä. Ole hyvä ja poista käytöstä yksi niistä."
 
-#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:27
-#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:82
+#: core/Mcp/Extension.php:23
+msgid "Test the configured Planner Slack connection"
+msgstr "Testaa Plannerin määritettyä Slack-yhteyttä"
+
+#: core/Mcp/Extension.php:24
+msgid ""
+"Send the native synthetic test message to Planner's configured Slack "
+"destination. No arbitrary destination or message is accepted. Requires "
+"active Slack and manage_options. dry_run checks configuration without "
+"sending."
+msgstr ""
+"Lähetä Plannerin määritettyyn Slack-kohteeseen natiivi synteettinen "
+"testiviesti. Vapaasti valittua kohdetta tai viestiä ei hyväksytä. "
+"Edellyttää aktiivista Slack-yhteyttä ja manage_options-oikeutta. dry_run "
+"tarkistaa määritykset lähettämättä viestiä."
+
+#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:28
+#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:83
 msgid "Network Administrator"
 msgstr "Verkkoylläpitäjä"
 
-#: modules/calendar-pro/calendar-pro.php:56
+#: modules/calendar-pro/calendar-pro.php:60
 msgid "Content Calendar Pro"
 msgstr "Sisältökalenteri Pro"
 
-#: modules/calendar-pro/calendar-pro.php:130
-#: modules/content-board-pro/content-board-pro.php:139
-#: modules/content-overview-pro/content-overview-pro.php:139
+#: modules/calendar-pro/calendar-pro.php:131
+#: modules/content-board-pro/content-board-pro.php:141
+#: modules/content-overview-pro/content-overview-pro.php:141
 msgid "An error occured"
 msgstr "Tapahtui virhe"
 
-#: modules/calendar-pro/calendar-pro.php:133
-#: modules/content-board-pro/content-board-pro.php:143
-#: modules/content-overview-pro/content-overview-pro.php:143
+#: modules/calendar-pro/calendar-pro.php:134
+#: modules/content-board-pro/content-board-pro.php:145
+#: modules/content-overview-pro/content-overview-pro.php:145
 msgid "Error validating nonce. Please reload this page and try again."
 msgstr ""
 "Virhe noncea validoidessa. Ole hyvä ja lataa tämä sivu uudelleen ja yritä "
 "uudelleen."
 
-#: modules/calendar-pro/calendar-pro.php:135
-#: modules/content-board-pro/content-board-pro.php:145
-#: modules/content-overview-pro/content-overview-pro.php:145
+#: modules/calendar-pro/calendar-pro.php:136
+#: modules/content-board-pro/content-board-pro.php:147
+#: modules/content-overview-pro/content-overview-pro.php:147
 msgid "Invalid form request."
 msgstr "Virheellinen lomakepyyntö."
 
-#: modules/calendar-pro/calendar-pro.php:147
-#: modules/content-board-pro/content-board-pro.php:157
-#: modules/content-overview-pro/content-overview-pro.php:157
+#: modules/calendar-pro/calendar-pro.php:152
+#: modules/content-board-pro/content-board-pro.php:163
+#: modules/content-overview-pro/content-overview-pro.php:163
 msgid "Error fetching post data."
 msgstr "Virhe haettaessa postitietoja."
 
-#: modules/calendar-pro/calendar-pro.php:149
-#: modules/calendar-pro/calendar-pro.php:153
-#: modules/content-board-pro/content-board-pro.php:159
-#: modules/content-board-pro/content-board-pro.php:163
-#: modules/content-overview-pro/content-overview-pro.php:159
-#: modules/content-overview-pro/content-overview-pro.php:163
+#: modules/calendar-pro/calendar-pro.php:154
+#: modules/calendar-pro/calendar-pro.php:165
+#: modules/content-board-pro/content-board-pro.php:165
+#: modules/content-board-pro/content-board-pro.php:176
+#: modules/content-overview-pro/content-overview-pro.php:165
+#: modules/content-overview-pro/content-overview-pro.php:176
 msgid "You do not have permission to edit this post."
 msgstr "Sinulla ei ole oikeuksia muokata tätä viestiä."
 
-#: modules/calendar-pro/calendar-pro.php:219
-#: modules/content-board-pro/content-board-pro.php:227
-#: modules/content-overview-pro/content-overview-pro.php:228
+#: modules/calendar-pro/calendar-pro.php:222
+#: modules/content-board-pro/content-board-pro.php:231
+#: modules/content-overview-pro/content-overview-pro.php:232
 msgid "Changes saved!"
 msgstr "Muutokset tallennettu!"
 
-#: modules/calendar-pro/calendar-pro.php:271
-#: modules/content-board-pro/content-board-pro.php:279
-#: modules/content-overview-pro/content-overview-pro.php:280
+#: modules/calendar-pro/calendar-pro.php:275
+#: modules/content-board-pro/content-board-pro.php:284
+#: modules/content-overview-pro/content-overview-pro.php:285
 msgid "SEO score"
 msgstr "SEO-pisteet"
 
-#: modules/calendar-pro/calendar-pro.php:272
-#: modules/calendar-pro/calendar-pro.php:316
-#: modules/content-board-pro/content-board-pro.php:280
-#: modules/content-board-pro/content-board-pro.php:354
-#: modules/content-overview-pro/content-overview-pro.php:281
-#: modules/content-overview-pro/content-overview-pro.php:355
+#: modules/calendar-pro/calendar-pro.php:276
+#: modules/calendar-pro/calendar-pro.php:321
+#: modules/content-board-pro/content-board-pro.php:285
+#: modules/content-board-pro/content-board-pro.php:361
+#: modules/content-overview-pro/content-overview-pro.php:286
+#: modules/content-overview-pro/content-overview-pro.php:362
 msgid "Readability"
 msgstr "Luettavuus"
 
-#: modules/calendar-pro/calendar-pro.php:273
-#: modules/content-board-pro/content-board-pro.php:281
-#: modules/content-overview-pro/content-overview-pro.php:282
+#: modules/calendar-pro/calendar-pro.php:277
+#: modules/content-board-pro/content-board-pro.php:286
+#: modules/content-overview-pro/content-overview-pro.php:287
 msgid "SEO Title"
 msgstr "SEO-otsikko"
 
-#: modules/calendar-pro/calendar-pro.php:274
-#: modules/content-board-pro/content-board-pro.php:282
-#: modules/content-overview-pro/content-overview-pro.php:283
+#: modules/calendar-pro/calendar-pro.php:278
+#: modules/content-board-pro/content-board-pro.php:287
+#: modules/content-overview-pro/content-overview-pro.php:288
 msgid "Meta Description"
 msgstr "Meta-kuvaus"
 
-#: modules/calendar-pro/calendar-pro.php:275
-#: modules/content-board-pro/content-board-pro.php:283
-#: modules/content-overview-pro/content-overview-pro.php:284
+#: modules/calendar-pro/calendar-pro.php:279
+#: modules/content-board-pro/content-board-pro.php:288
+#: modules/content-overview-pro/content-overview-pro.php:289
 msgid "Focus Keywords"
 msgstr "Keskeiset avainsanat"
 
-#: modules/calendar-pro/calendar-pro.php:276
-#: modules/content-board-pro/content-board-pro.php:284
-#: modules/content-overview-pro/content-overview-pro.php:285
+#: modules/calendar-pro/calendar-pro.php:280
+#: modules/content-board-pro/content-board-pro.php:289
+#: modules/content-overview-pro/content-overview-pro.php:290
 msgid "Outgoing internal links"
 msgstr "Lähtevät sisäiset linkit"
 
-#: modules/calendar-pro/calendar-pro.php:277
-#: modules/content-board-pro/content-board-pro.php:285
-#: modules/content-overview-pro/content-overview-pro.php:286
+#: modules/calendar-pro/calendar-pro.php:281
+#: modules/content-board-pro/content-board-pro.php:290
+#: modules/content-overview-pro/content-overview-pro.php:291
 msgid "Received internal links"
 msgstr "Saapuvat sisäiset linkit"
 
-#: modules/calendar-pro/calendar-pro.php:278
-#: modules/content-board-pro/content-board-pro.php:286
-#: modules/content-overview-pro/content-overview-pro.php:287
+#: modules/calendar-pro/calendar-pro.php:282
+#: modules/content-board-pro/content-board-pro.php:291
+#: modules/content-overview-pro/content-overview-pro.php:292
 msgid "Facebook Title"
 msgstr "Facebook-otsikko"
 
-#: modules/calendar-pro/calendar-pro.php:279
-#: modules/content-board-pro/content-board-pro.php:287
-#: modules/content-overview-pro/content-overview-pro.php:288
+#: modules/calendar-pro/calendar-pro.php:283
+#: modules/content-board-pro/content-board-pro.php:292
+#: modules/content-overview-pro/content-overview-pro.php:293
 msgid "Facebook Description"
 msgstr "Facebook-kuvaus"
 
-#: modules/calendar-pro/calendar-pro.php:280
-#: modules/content-board-pro/content-board-pro.php:288
-#: modules/content-overview-pro/content-overview-pro.php:289
+#: modules/calendar-pro/calendar-pro.php:284
+#: modules/content-board-pro/content-board-pro.php:293
+#: modules/content-overview-pro/content-overview-pro.php:294
 msgid "Facebook Image"
 msgstr "Facebook-kuva"
 
-#: modules/calendar-pro/calendar-pro.php:281
-#: modules/content-board-pro/content-board-pro.php:289
-#: modules/content-overview-pro/content-overview-pro.php:290
+#: modules/calendar-pro/calendar-pro.php:285
+#: modules/content-board-pro/content-board-pro.php:294
+#: modules/content-overview-pro/content-overview-pro.php:295
 msgid "Twitter Title"
 msgstr "Twitter-otsikko"
 
-#: modules/calendar-pro/calendar-pro.php:282
-#: modules/content-board-pro/content-board-pro.php:290
-#: modules/content-overview-pro/content-overview-pro.php:291
+#: modules/calendar-pro/calendar-pro.php:286
+#: modules/content-board-pro/content-board-pro.php:295
+#: modules/content-overview-pro/content-overview-pro.php:296
 msgid "Twitter Description"
 msgstr "Twitter-kuvaus"
 
-#: modules/calendar-pro/calendar-pro.php:283
-#: modules/content-board-pro/content-board-pro.php:291
-#: modules/content-overview-pro/content-overview-pro.php:292
+#: modules/calendar-pro/calendar-pro.php:287
+#: modules/content-board-pro/content-board-pro.php:296
+#: modules/content-overview-pro/content-overview-pro.php:297
 msgid "Twitter Image"
 msgstr "Twitter-kuva"
 
-#: modules/calendar-pro/calendar-pro.php:304
-#: modules/content-board-pro/content-board-pro.php:311
-#: modules/content-board-pro/content-board-pro.php:342
-#: modules/content-overview-pro/content-overview-pro.php:312
-#: modules/content-overview-pro/content-overview-pro.php:343
+#: modules/calendar-pro/calendar-pro.php:309
+#: modules/content-board-pro/content-board-pro.php:317
+#: modules/content-board-pro/content-board-pro.php:349
+#: modules/content-overview-pro/content-overview-pro.php:318
+#: modules/content-overview-pro/content-overview-pro.php:350
 msgid "PublishPress Checklists"
 msgstr "PublishPress-tarkistukset"
 
-#: modules/calendar-pro/calendar-pro.php:305
-#: modules/content-board-pro/content-board-pro.php:312
-#: modules/content-board-pro/content-board-pro.php:343
-#: modules/content-overview-pro/content-overview-pro.php:313
-#: modules/content-overview-pro/content-overview-pro.php:344
+#: modules/calendar-pro/calendar-pro.php:310
+#: modules/content-board-pro/content-board-pro.php:318
+#: modules/content-board-pro/content-board-pro.php:350
+#: modules/content-overview-pro/content-overview-pro.php:319
+#: modules/content-overview-pro/content-overview-pro.php:351
 msgid "You do not have any checklists requirement enabled."
 msgstr "Sinulla ei ole aktiivisia tarkistuslistavaatimuksia."
 
-#: modules/calendar-pro/calendar-pro.php:313
-#: modules/content-board-pro/content-board-pro.php:320
-#: modules/content-board-pro/content-board-pro.php:351
-#: modules/content-overview-pro/content-overview-pro.php:321
-#: modules/content-overview-pro/content-overview-pro.php:352, fuzzy
+#: modules/calendar-pro/calendar-pro.php:318
+#: modules/content-board-pro/content-board-pro.php:326
+#: modules/content-board-pro/content-board-pro.php:358
+#: modules/content-overview-pro/content-overview-pro.php:327
+#: modules/content-overview-pro/content-overview-pro.php:359, fuzzy
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: modules/calendar-pro/calendar-pro.php:315
-#: modules/content-board-pro/content-board-pro.php:353
-#: modules/content-overview-pro/content-overview-pro.php:354
+#: modules/calendar-pro/calendar-pro.php:320
+#: modules/content-board-pro/content-board-pro.php:360
+#: modules/content-overview-pro/content-overview-pro.php:361
 msgid "SEO Scores"
 msgstr "SEO-pisteet"
 
-#: modules/content-board-pro/content-board-pro.php:55
+#: modules/content-board-pro/content-board-pro.php:60
 msgid "Content Board Pro"
 msgstr "Sisältötaulu Pro"
 
-#: modules/content-overview-pro/content-overview-pro.php:55
+#: modules/content-overview-pro/content-overview-pro.php:60
 msgid "Content Overview Pro"
 msgstr "Sisällön yleiskatsaus Pro"
 
-#: modules/elementor/elementor.php:54
+#: modules/elementor/elementor.php:55
 msgid "Elementor Integration"
 msgstr "Elementor-integraatio"
+
+#: modules/includes/class-update-post-authorization.php:249
+msgid "You do not have permission to move post to selected post status."
+msgstr "Sinulla ei ole oikeutta siirtää artikkelia valittuun tilaan."
+
+#: modules/includes/class-update-post-authorization.php:250
+msgid "You do not have permission to change the author of this post."
+msgstr "Sinulla ei ole oikeutta vaihtaa tämän artikkelin kirjoittajaa."
+
+#: modules/includes/class-update-post-authorization.php:251
+msgid "You do not have permission to assign these terms."
+msgstr "Sinulla ei ole oikeutta määrittää näitä luokitteluja."
 
 #: modules/notifynetworkadmin/notifynetworkadmin.php:58
 msgid "Notify Network Admin"
 msgstr "Ilmoita verkkoadministraattorille"
 
-#: modules/prosettings/prosettings.php:102
+#: modules/prosettings/prosettings.php:106
 msgid "License"
 msgstr "Lisenssi"
 
-#: modules/prosettings/prosettings.php:185
+#: modules/prosettings/prosettings.php:175
 msgid "License key:"
 msgstr "Lisenssiavain:"
 
-#: modules/prosettings/prosettings.php:193
+#: modules/prosettings/prosettings.php:183
 msgid "Display PublishPress branding in the admin:"
 msgstr "Näytä PublishPress-brändäys hallinnassa:"
 
@@ -269,68 +297,68 @@ msgstr "Näytä PublishPress-brändäys hallinnassa:"
 msgid "After the content is published"
 msgstr "Julkaisun jälkeen"
 
-#: modules/reminders/core/Workflow/Step/Event/BeforePublishing.php:30
+#: modules/reminders/core/Workflow/Step/Event/BeforePublishing.php:31
 msgid "Before the selected publish date"
 msgstr "Valitun julkaisupäivämäärän ennen"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:76
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:78
 msgid "Amount"
 msgstr "Määrä"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:77
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:79
 msgid "Unit of time"
 msgstr "Aikayksikkö"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:78
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:80
 msgid "Hours"
 msgstr "Tunnit"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:79
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:81
 msgid "Days"
 msgstr "Päivät"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:80
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:82
 msgid "Weeks"
 msgstr "Viikot"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:81
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:83
 msgid "Months"
 msgstr "Kuukaudet"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:82
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:84
 msgid "For content in this status"
 msgstr "Tässä tilassa olevan sisällön osalta"
 
-#: modules/reminders/reminders.php:54
+#: modules/reminders/reminders.php:55
 msgid "Reminders"
 msgstr "Muistutukset"
 
-#: modules/reminders/reminders.php:197
+#: modules/reminders/reminders.php:200
 msgid "Interval to look for scheduled posts:"
 msgstr "Aikaväli ajoitettujen viestien etsimiseen:"
 
-#: modules/reminders/reminders.php:221
+#: modules/reminders/reminders.php:224
 msgid "Not scheduled"
 msgstr "Ei aikataulutettu"
 
-#: modules/reminders/reminders.php:227
+#: modules/reminders/reminders.php:230
 msgid "now"
 msgstr "nyt"
 
-#: modules/reminders/reminders.php:230
+#: modules/reminders/reminders.php:233
 #, php-format
 msgid "%s seconds"
 msgstr "%s sekuntia"
 
-#: modules/reminders/reminders.php:241
+#: modules/reminders/reminders.php:244
 msgid "Never"
 msgstr "Ei koskaan"
 
-#: modules/reminders/reminders.php:249
+#: modules/reminders/reminders.php:251
 msgid "Next run"
 msgstr "Seuraava ajo"
 
-#: modules/reminders/reminders.php:251
+#: modules/reminders/reminders.php:253
 msgid ""
 "How often should we check for scheduled posts? This enables PublishPress to "
 "process notifications for scheduled content."
@@ -338,52 +366,52 @@ msgstr ""
 "Kuinka usein meidän pitäisi tarkistaa ajoitettuja viestejä? Tämä "
 "mahdollistaa PublishPressin käsitellä ilmoituksia ajoitetusta sisällöstä."
 
-#: modules/reminders/reminders.php:253
+#: modules/reminders/reminders.php:257
 msgid "Click here for more information."
 msgstr "Napsauta tästä lisätietoja varten."
 
-#: modules/reminders/reminders.php:304
+#: modules/reminders/reminders.php:312
 msgid "Every 10 minutes"
 msgstr "Joka 10 minuutin välein"
 
-#: modules/reminders/reminders.php:305
+#: modules/reminders/reminders.php:313
 msgid "Every 15 minutes"
 msgstr "Joka 15 minuutin välein"
 
-#: modules/reminders/reminders.php:306
+#: modules/reminders/reminders.php:314
 msgid "Every 20 minutes"
 msgstr "Joka 20 minuutin välein"
 
-#: modules/reminders/reminders.php:307
+#: modules/reminders/reminders.php:315
 msgid "Every 30 minutes"
 msgstr "Joka 30 minuutin välein"
 
-#: modules/reminders/reminders.php:308
+#: modules/reminders/reminders.php:316
 msgid "Every 45 minutes"
 msgstr "Joka 45 minuutin välein"
 
-#: modules/revision-integration/revision-integration.php:56
+#: modules/revision-integration/revision-integration.php:55
 msgid "PublishPress Revision Integration"
 msgstr "PublishPress Revision -integraatio"
 
-#: modules/revision-integration/revision-integration.php:184
-#: modules/revision-integration/revision-integration.php:351
-#: modules/revision-integration/revision-integration.php:357
+#: modules/revision-integration/revision-integration.php:181
+#: modules/revision-integration/revision-integration.php:350
+#: modules/revision-integration/revision-integration.php:356
 #: modules/revision-integration/revision-integration.php:376
-#: modules/revision-integration/revision-integration.php:431
-#: modules/revision-integration/revision-integration.php:437
+#: modules/revision-integration/revision-integration.php:433
+#: modules/revision-integration/revision-integration.php:439
 msgid "Revision Status"
 msgstr "Revision tila"
 
-#: modules/revision-integration/revision-integration.php:188
+#: modules/revision-integration/revision-integration.php:185
 msgid "All statuses"
 msgstr "Kaikki tilat"
 
-#: modules/revision-integration/revision-integration.php:276, fuzzy
+#: modules/revision-integration/revision-integration.php:274, fuzzy
 msgid "[Rev]"
 msgstr "[Rev]"
 
-#: modules/revision-integration/revision-integration.php:301
+#: modules/revision-integration/revision-integration.php:299
 msgid "Show Revisions"
 msgstr "Näytä revisionit"
 
@@ -392,11 +420,27 @@ msgstr "Näytä revisionit"
 msgid "Slack"
 msgstr "Slack"
 
-#: modules/slack/library/Workflow/Step/Channel/Slack.php:188
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:202
+msgid "You cannot change this notification preference."
+msgstr "Et voi muuttaa tätä ilmoitusasetusta."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:209
+msgid ""
+"Enter a Slack channel, a Slack user, an email address, or leave the field "
+"blank."
+msgstr ""
+"Kirjoita Slack-kanava, Slack-käyttäjä tai sähköpostiosoite tai jätä kenttä "
+"tyhjäksi."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:215
+msgid "Preference saving could not be confirmed."
+msgstr "Asetuksen tallentumista ei voitu vahvistaa."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:245
 msgid "Slack channel:"
 msgstr "Slack-kanava:"
 
-#: modules/slack/library/Workflow/Step/Channel/Slack.php:189
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:246
 msgid ""
 "Slack channel in which notification will be sent to. For example #general, "
 "@username, or user@email.com"
@@ -551,32 +595,43 @@ msgstr ""
 "Ole hyvä ja mene PublishPressiin > Asetukset > Slack ja yhdistä uudelleen "
 "Slackiin"
 
-#: modules/slack/slack.php:879
+#: modules/slack/slack.php:880
 msgid "Slack OAuth token not found on PublishPress. Please, reconnect to Slack"
 msgstr ""
 "Slack OAuth -tokenia ei löytynyt PublishPressista. Ole hyvä ja yhdistä "
 "uudelleen Slackiin"
 
-#: modules/slack/slack.php:955
-#: modules/slack/slack.php:1005
-#: modules/slack/slack.php:1025
+#: modules/slack/slack.php:908
+msgid "The Slack notification body is empty or invalid."
+msgstr "Slack-ilmoituksen tekstiosa on tyhjä tai virheellinen."
+
+#: modules/slack/slack.php:911
+msgid "The Slack notification exceeds the 50-block message limit."
+msgstr "Slack-ilmoitus ylittää 50 lohkon viestirajan."
+
+#: modules/slack/slack.php:965
+#: modules/slack/slack.php:983
+#: modules/slack/slack.php:1001
+#: modules/slack/slack.php:1021
 msgid "Access denied"
 msgstr "Pääsy evätty"
 
-#: modules/slack/slack.php:964
-msgid "Invalid OAuth token"
-msgstr "Virheellinen OAuth-tunnus"
+#: modules/slack/slack.php:968
+msgid "Connect Slack in Planner settings first."
+msgstr "Yhdistä Slack ensin Plannerin asetuksissa."
 
-#: modules/slack/slack.php:969
+#: modules/slack/slack.php:973
 msgid "Hey, congrats! Everything looks good on PublishPress Pro's Slack settings."
 msgstr ""
 "Heippa, onneksi olkoon! Kaikki näyttää hyvältä PublishPress Pron "
 "Slack-asetuksissa."
 
-#: modules/slack/slack.php:981
-msgid "Error from Slack: "
-msgstr "Virhe Slackista: "
+#: modules/slack/slack.php:974
+msgid "Slack did not confirm delivery. Check the native connection settings."
+msgstr ""
+"Slack ei vahvistanut viestin toimitusta. Tarkista natiivin yhteyden "
+"asetukset."
 
-#: modules/slack/slack.php:1089
+#: modules/slack/slack.php:1085
 msgid "Error from PublshPress.com: "
 msgstr "Virhe PublshPress.comista: "

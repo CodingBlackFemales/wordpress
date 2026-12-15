@@ -1,7 +1,5 @@
 <?php
-if (!defined('ABSPATH')) {
-    exit;
-}
+defined('ABSPATH') || exit;
 
 return new class {
     public function available() {
@@ -10,6 +8,14 @@ return new class {
     }
     public function optInConstant() { return 'REVISIONARY_DIVI_VISUAL_COMPARE'; }
     public function label() { return 'Divi 4'; }
+    public function register() {
+        add_filter('revisionary_compare_meta_from', static function ($meta) {
+            // These page settings are also included in the builder compare
+            // canvas root, so avoid showing the same change in Field Changes.
+            unset($meta['_et_pb_page_layout'], $meta['_et_pb_custom_css'], $meta['_et_pb_side_nav'], $meta['_et_pb_post_hide_nav']);
+            return $meta;
+        });
+    }
     public function uses($post) {
         return 'on' === get_post_meta($post->ID, '_et_pb_use_builder', true)
             || false !== strpos($post->post_content, '[et_pb_');

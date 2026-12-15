@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\BBPress\UI\Dashboard;
 
+\defined('ABSPATH') || exit;
+
 class Helper
 {
     public static function dropdown_include_private_topics($query)

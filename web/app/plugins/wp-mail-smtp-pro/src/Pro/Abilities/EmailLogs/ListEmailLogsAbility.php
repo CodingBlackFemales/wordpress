@@ -62,8 +62,9 @@ class ListEmailLogsAbility extends AbstractEmailLogAbility {
 	public function get_input_schema() {
 
 		return [
-			'type'       => 'object',
-			'properties' => [
+			'type'                 => 'object',
+			'default'              => [],
+			'properties'           => [
 				'limit'     => $this->limit_schema(),
 				'offset'    => $this->offset_schema(),
 				'status'    => $this->status_schema(),
@@ -91,6 +92,7 @@ class ListEmailLogsAbility extends AbstractEmailLogAbility {
 					'default'     => 'desc',
 				],
 			],
+			'additionalProperties' => false,
 		];
 	}
 

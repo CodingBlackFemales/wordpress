@@ -1,6 +1,6 @@
 <?php
 namespace PublishPress\Statuses\StatusControl;
-
+\defined('ABSPATH') || exit;
 class ItemSave
 {
     public static function get_parent_conditions($attribute, $scope, $source_name, $parent_id)
@@ -86,23 +86,28 @@ class ItemSave
             $post_status = get_post_stati(['public' => true, 'private' => true], 'names', 'or');
 
             if ($published_subposts = PPS::getDescendantIds(
-                'post', 
-                $post_id, 
+                'post',
+                $post_id,
                 ['post_status' => $post_status, 'append_clause' => "AND post_password = ''"]
             )) {
-                global $wpdb;
+                foreach ($published_subposts as $subpost_id) {
+                    $subpost_id = (int) $subpost_id;
+                    $subpost = get_post($subpost_id);
 
-                $subposts_id_csv = implode("','", array_map('intval', $published_subposts));
+                    if (!$subpost
+                    || !current_user_can('edit_post', $subpost_id)
+                    || !PPS::haveStatusPermission('set_status', $subpost->post_type, $visibility, ['internal_call' => true])
+                    ) {
+                        continue;
+                    }
 
-                // phpcs Note: Direct query of posts table during admin operation, to query posts without further filtering
-
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-                $wpdb->query(
-                    $wpdb->prepare(
-                        "UPDATE $wpdb->posts SET post_status = %s WHERE ID IN ('$subposts_id_csv')",  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                        $visibility
-                    )
-                );
+                    // Use the normal WordPress update path so status transition hooks and
+                    // downstream authorization filters are not bypassed.
+                    wp_update_post([
+                        'ID' => $subpost_id,
+                        'post_status' => $visibility,
+                    ]);
+                }
             }
         } else {
             PPS::clearItemCondition('force_visibility', 'object', 'post', $post_id, 'item');

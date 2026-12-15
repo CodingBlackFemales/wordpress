@@ -2,8 +2,8 @@
 
 /*****************************************************************
  * This file is generated on composer update command by
- * a custom script.
- *
+ * a custom script. 
+ * 
  * Do not edit it manually!
  ****************************************************************/
 
@@ -20,7 +20,7 @@ if (! function_exists(__NAMESPACE__ . '\register2Dot0Dot2Dot1')) {
     if (! defined('PUBLISHPRESS_PSR_CONTAINER_INCLUDED')) {
         define('PUBLISHPRESS_PSR_CONTAINER_INCLUDED', __DIR__);
     }
-
+        
     if (! class_exists('PublishPress\PsrContainer\Versions')) {
         require_once __DIR__ . '/Versions.php';
 
@@ -40,11 +40,11 @@ if (! function_exists(__NAMESPACE__ . '\register2Dot0Dot2Dot1')) {
     function initialize2Dot0Dot2Dot1()
     {
         require_once __DIR__ . '/autoload.php';
-
+        
         if (! defined('PUBLISHPRESS_PSR_CONTAINER_VERSION')) {
             define('PUBLISHPRESS_PSR_CONTAINER_VERSION', '2.0.2.1');
         }
-
+        
         do_action('publishpress_psr_container_2Dot0Dot2Dot1_initialized');
     }
 }

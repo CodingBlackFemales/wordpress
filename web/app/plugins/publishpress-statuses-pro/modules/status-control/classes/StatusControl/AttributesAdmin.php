@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses\StatusControl;
 
+\defined('ABSPATH') || exit;
+
 class AttributesAdmin
 {
     // phpcs:ignore Squiz.PHP.CommentedOutCode.Found

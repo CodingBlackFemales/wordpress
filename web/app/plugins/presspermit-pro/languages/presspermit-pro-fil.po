@@ -12,13 +12,13 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-02T18:54:49+00:00\n"
-"PO-Revision-Date: 2026-10-01 19:50+0000\n"
+"PO-Revision-Date: 2026-10-30 16:19+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: presspermit-pro\n"
+"Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 "
 "|| n % 10 == 6 || n % 10 == 9);\n"
-"Language: fil\n"
 "|| n % 10 == 6 || n % 10 == 9);: \n"
-"Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 || n % 10 == 6 || n % 10 == 9);\n"
+"Language: fil\n"
 
 #: presspermit-pro.php:4, fuzzy
 #. Plugin Name of the plugin
@@ -49,7 +49,7 @@ msgstr "PublishPress"
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
 
-#: includes-pro/admin-load.php:93
+#: includes-pro/admin-load.php:95
 #, php-format
 msgid ""
 "Should pages with privacy status \"premium\" require set_pages_premium and "
@@ -62,7 +62,7 @@ msgstr ""
 "mong %1$sitalaga ang isang status-specific na Papel na Editor%2$s o "
 "%3$sidagdag ang mga kakayahan nang diretso sa isang tungkulin%4$s."
 
-#: includes-pro/admin-load.php:121
+#: includes-pro/admin-load.php:123
 #, php-format
 msgid ""
 "Note: Workflow sequence and branching for pre-publication is configured "
@@ -71,12 +71,12 @@ msgstr ""
 "Tandaan: Ang pagkakasunod-sunod ng workflow at branching para sa "
 "pre-publication ay naka-configure %son a separate screen%s"
 
-#: includes-pro/admin-load.php:136
+#: includes-pro/admin-load.php:138
 #, php-format
 msgid "Additional settings provided by the %s module."
 msgstr "Karagdagang mga setting na ibinibigay ng %s module."
 
-#: includes-pro/admin-load.php:140
+#: includes-pro/admin-load.php:142
 msgid ""
 "Note: If you deactive, re-entry of the license key will be required for "
 "re-activation."
@@ -84,7 +84,7 @@ msgstr ""
 "Tandaan: Kung iyong i-deactivate, ang muling pagpasok ng license key ay "
 "kinakailangan para sa muling pag-activate."
 
-#: includes-pro/admin-load.php:145
+#: includes-pro/admin-load.php:147
 msgid ""
 "If enabled, custom group membership is applied network-wide (though role "
 "assignments are still site-specific)."
@@ -93,17 +93,17 @@ msgstr ""
 "buong network (bagamat ang mga itinalagang tungkulin ay tiyak pa rin sa "
 "site)."
 
-#: includes-pro/admin-load.php:148
+#: includes-pro/admin-load.php:150
 msgid "Can create network-wide permission groups"
 msgstr "Maaari kang lumikha ng mga grupong may pahintulot sa buong network"
 
-#: includes-pro/admin-load.php:151
+#: includes-pro/admin-load.php:153
 msgid "If group editing is allowed, can also modify network group membership"
 msgstr ""
 "Kung pinapayagan ang pag-edit ng grupo, maaari ring baguhin ang pagiging "
 "miyembro ng network group"
 
-#: includes-pro/admin-load.php:156
+#: includes-pro/admin-load.php:158
 msgid ""
 "This feature will control direct URL access to files in /uploads/ folder. "
 "By default, files are blocked if they are attached to a post which the user "
@@ -113,7 +113,7 @@ msgstr ""
 "file sa /uploads/ na folder. Sa default, ang mga file ay naka-block kung "
 "sila ay nakatali sa isang post na hindi ma-view ng gumagamit."
 
-#: includes-pro/admin-load.php:159
+#: includes-pro/admin-load.php:161
 #, php-format
 msgid ""
 "File Access on multisite installations will require the following rules to "
@@ -124,19 +124,19 @@ msgstr ""
 "mga sumusunod na patakaran na maipasok sa itaas ng stock na ms-files.php na "
 "mga patakaran sa %1$smain .htaccess file%2$s:"
 
-#: includes-pro/admin-load.php:162
+#: includes-pro/admin-load.php:164
 msgid "But your .htaccess is missing or not writeable!"
 msgstr "Ngunit nawawala o hindi ma-write ang iyong .htaccess!"
 
-#: includes-pro/admin-load.php:165
+#: includes-pro/admin-load.php:167
 msgid ".htaccess needs to be updated to include these rules."
 msgstr "Kailangang i-update ang .htaccess upang maisama ang mga patakarang ito."
 
-#: includes-pro/admin-load.php:168
+#: includes-pro/admin-load.php:170
 msgid ".htaccess file has all required rules."
 msgstr "Ang .htaccess file ay may lahat ng kinakailangang patakaran."
 
-#: includes-pro/admin-load.php:171
+#: includes-pro/admin-load.php:173
 msgid ""
 "These rules will not be inserted automatically.  You are responsible for "
 "editing .htaccess and later removing the rules if the functionality is no "
@@ -146,7 +146,7 @@ msgstr ""
 "sa pag-edit ng .htaccess at sa kalaunan ay alisin ang mga patakaran kung "
 "hindi na ito kinakailangan."
 
-#: includes-pro/admin-load.php:174
+#: includes-pro/admin-load.php:176
 #, php-format
 msgid ""
 "Note that an additional rule will need to be added with each new site. "
@@ -157,7 +157,7 @@ msgstr ""
 "bagong site. %1$sUpang alisin ang kinakailangang ito, magsaliksik ng "
 "\"WordPress alisin ang ms-files\".%2$s"
 
-#: includes-pro/admin-load.php:177
+#: includes-pro/admin-load.php:179
 msgid ""
 "You will need to manually restore the .htacces file to default contents if "
 "anything goes wrong. Proceed?"
@@ -165,23 +165,23 @@ msgstr ""
 "Kailangan mong manu-manong ibalik ang .htaccess file sa default na "
 "nilalaman kung may anumang mangyaring masama. Magpatuloy?"
 
-#: includes-pro/admin-load.php:180
+#: includes-pro/admin-load.php:182
 msgid "Update .htaccess now"
 msgstr "I-update ang .htaccess ngayon"
 
-#: includes-pro/admin-load.php:183
+#: includes-pro/admin-load.php:185
 msgid "only for sites with protected files"
 msgstr "para lamang sa mga site na may protektadong mga file"
 
-#: includes-pro/admin-load.php:186
+#: includes-pro/admin-load.php:188
 msgid "for all sites"
 msgstr "para sa lahat ng mga site"
 
-#: includes-pro/admin-load.php:189
+#: includes-pro/admin-load.php:191
 msgid "NONE: remove Permissions rules"
 msgstr "WALA: alisin ang mga patakaran sa Permissions"
 
-#: includes-pro/admin-load.php:192
+#: includes-pro/admin-load.php:194
 msgid ""
 "Since the plugin is not network-activated, you will need to modify the "
 ".htaccess file manually, inserting a RewriteRule as shown above for each "
@@ -192,7 +192,7 @@ msgstr ""
 "tulad ng ipinakita sa itaas para sa bawat site na nangangailangan ng file "
 "filtering."
 
-#: includes-pro/admin-load.php:195
+#: includes-pro/admin-load.php:197
 msgid ""
 "This extends the File Access feature to files that are not attached to any "
 "post. This will not apply to user who have the edit_private_files or "
@@ -202,7 +202,7 @@ msgstr ""
 "sa anumang post. Ito ay hindi magiging naaangkop sa mga gumagamit na may "
 "kakayahan sa edit_private_files o pp_list_all_files."
 
-#: includes-pro/admin-load.php:198
+#: includes-pro/admin-load.php:200
 msgid ""
 "Make attached files unreadable to users who do not have the "
 "edit_private_files or pp_list_all_files capability."
@@ -210,7 +210,7 @@ msgstr ""
 "Gawing hindi mabasa ang mga nakalakip na file para sa mga gumagamit na "
 "walang kakayahan sa edit_private_files o pp_list_all_files."
 
-#: includes-pro/admin-load.php:201
+#: includes-pro/admin-load.php:203
 msgid ""
 "Improve Media Library performance by disabling file filtering for "
 "thumbnails (size specified in Settings > Media)."
@@ -219,7 +219,7 @@ msgstr ""
 "file filtering para sa mga thumbnail (sukat na tinukoy sa Mga Setting > "
 "Media)."
 
-#: includes-pro/admin-load.php:204
+#: includes-pro/admin-load.php:206
 msgid ""
 "On some sites, an additional redirect is required to correctly deliver "
 "protected files. Leave this disabled for better performance if possible."
@@ -228,7 +228,7 @@ msgstr ""
 "maipadala ang mga protektadong file. Iwanang hindi naka-enable ito para sa "
 "mas mahusay na pagganap kung maaari."
 
-#: includes-pro/admin-load.php:207
+#: includes-pro/admin-load.php:209
 #, php-format
 msgid ""
 "The File Access feature uses an %1$s.htaccess%2$s file located at "
@@ -241,7 +241,7 @@ msgstr ""
 "aksyon, ngunit ang pag-click sa pindutan sa ibaba ay mag-uupdate ng mga URL "
 "key (sa susunod na pag-access ng site) na nagpoprotekta sa mga file."
 
-#: includes-pro/admin-load.php:210
+#: includes-pro/admin-load.php:212
 #, php-format
 msgid ""
 "The File Access feature uses an %1$s.htaccess%2$s file located at "
@@ -253,7 +253,7 @@ msgstr ""
 "aksyon, ngunit ang pag-click sa pindutan sa ibaba ay mag-uupdate ng mga URL "
 "key na nagpoprotekta sa mga file."
 
-#: includes-pro/admin-load.php:213
+#: includes-pro/admin-load.php:215
 msgid ""
 "Best practice is to access the above url periodically (using your own cron "
 "service) to prevent long-term bookmarking of protected files."
@@ -262,7 +262,7 @@ msgstr ""
 "paminsan-minsan (gamit ang iyong sariling cron service) upang maiwasan ang "
 "pangmatagalang bookmarking ng mga protektadong file."
 
-#: includes-pro/admin-load.php:216
+#: includes-pro/admin-load.php:218
 msgid ""
 "Supply a custom key which will enable a support url to regenerate file "
 "access keys.  Then execute the url regularly (using your own cron service) "
@@ -273,7 +273,7 @@ msgstr ""
 "ang url nang regular (gamit ang iyong sariling cron service) upang maiwasan "
 "ang pangmatagalang bookmarking ng mga protektadong file."
 
-#: includes-pro/admin-load.php:219
+#: includes-pro/admin-load.php:221
 msgid ""
 "File Access can also protect files uploaded by FTP or other manual file "
 "copy, but does not detect them automatically. Click the button below to "
@@ -284,21 +284,21 @@ msgstr ""
 "ito awtomatikong natutukoy. I-click ang pindutan sa ibaba upang i-scan ang "
 "iyong uploads folder para sa mga file na protektahan."
 
-#: includes-pro/admin-load.php:223
+#: includes-pro/admin-load.php:225
 msgid "Invalid file filtering key argument."
 msgstr "Hindi wastong argumento ng file filtering key."
 
-#: includes-pro/admin-load.php:226
+#: includes-pro/admin-load.php:228
 msgid "Please configure File Access options!"
 msgstr "Mangyaring i-configure ang mga opsyon sa File Access!"
 
-#: includes-pro/admin-load.php:229
+#: includes-pro/admin-load.php:231
 msgid "The wp-content folder cannot be relocated outside the main WordPress folder."
 msgstr ""
 "Ang wp-content folder ay hindi maaaring ilipat sa labas ng pangunahing "
 "WordPress folder."
 
-#: includes-pro/admin-load.php:238
+#: includes-pro/admin-load.php:240
 #, php-format
 msgid ""
 "Files linked in post content must be in %1$s (or a subfolder of it). If you "
@@ -309,7 +309,7 @@ msgstr ""
 "subfolder nito). Kung ililipat mo ang mga file, isaalang-alang ang paggamit "
 "ng %2$s search at palitan na plugin%3$s upang i-update ang mga URL na iyon."
 
-#: includes-pro/admin-load.php:241
+#: includes-pro/admin-load.php:243
 msgid ""
 "File Access can also protect files uploaded by FTP or other manual "
 "processes, but does not detect them automatically. This utility can find "
@@ -320,7 +320,7 @@ msgstr ""
 "awtomatikong natutukoy. Ang utility na ito ay makakahanap at makakaprotekta "
 "sa anumang na-upload na mga file."
 
-#: includes-pro/admin-load.php:244
+#: includes-pro/admin-load.php:246
 msgid ""
 "To run this utility by cron task or other direct request, use the following "
 "URL:"
@@ -328,7 +328,7 @@ msgstr ""
 "Upang patakbuhin ang utility na ito sa pamamagitan ng cron task o iba pang "
 "direktang kahilingan, gamitin ang sumusunod na URL:"
 
-#: includes-pro/admin-load.php:247
+#: includes-pro/admin-load.php:249
 msgid ""
 "To run this utility by direct URL, set a file filtering regen key on "
 "Permissions Settings"
@@ -336,7 +336,7 @@ msgstr ""
 "Upang patakbuhin ang utility na ito sa pamamagitan ng direktang URL, "
 "mag-set ng file filtering regen key sa Mga Setting ng Permissions"
 
-#: includes-pro/admin-load.php:250
+#: includes-pro/admin-load.php:252
 msgid ""
 "Note: Direct access to uploaded file attachments cannot be filtered because "
 "your WP_CONTENT_DIR is not in the WordPress branch."
@@ -345,48 +345,48 @@ msgstr ""
 "hindi maaaring i-filter dahil ang iyong WP_CONTENT_DIR ay hindi nasa "
 "WordPress branch."
 
-#: includes-pro/admin-load.php:253
+#: includes-pro/admin-load.php:255
 msgid "The operation was terminated due to an invalid configuration."
 msgstr "Ang operasyon ay tinapos dahil sa hindi wastong configuration."
 
-#: includes-pro/admin-load.php:256
+#: includes-pro/admin-load.php:258
 #, php-format
 msgid "Checking %s posts / pages..."
 msgstr "Sinusuri ang %s mga post / pahina..."
 
-#: includes-pro/admin-load.php:259
+#: includes-pro/admin-load.php:261
 #, php-format
 msgid "%1$s skipping unfilterable file in %2$s \"%3$s\":%4$s %5$s"
 msgstr "%1$s nilaktawan ang hindi ma-filter na file sa %2$s \"%3$s\":%4$s %5$s"
 
-#: includes-pro/admin-load.php:262
+#: includes-pro/admin-load.php:264
 #, php-format
 msgid "%1$s skipping missing file in %2$s \"%3$s\":%4$s %5$s"
 msgstr "%1$s nilaktawan ang nawawalang file sa %2$s \"%3$s\":%4$s %5$s"
 
-#: includes-pro/admin-load.php:265
-#: includes-pro/admin-load.php:268
+#: includes-pro/admin-load.php:267
+#: includes-pro/admin-load.php:270
 #, php-format
 msgid "%1$sNew attachment in %2$s \"%3$s\":%4$s %5$s"
 msgstr "%1$sBagong attachment sa %2$s \"%3$s\":%4$s %5$s"
 
-#: includes-pro/admin-load.php:271
+#: includes-pro/admin-load.php:273
 #, php-format
 msgid "%s linked uploads were found in your post / page content."
 msgstr ""
 "%s mga naka-link na uploads ang natagpuan sa nilalaman ng iyong post / "
 "pahina."
 
-#: includes-pro/admin-load.php:274
+#: includes-pro/admin-load.php:276
 #, php-format
 msgid "%s attachment records were added to the database."
 msgstr "%s mga rekord ng attachment ang idinagdag sa database."
 
-#: includes-pro/admin-load.php:277
+#: includes-pro/admin-load.php:279
 msgid "All linked uploads are already registered as attachments."
 msgstr "Lahat ng naka-link na uploads ay nakarehistro na bilang mga attachment."
 
-#: includes-pro/admin-load.php:282
+#: includes-pro/admin-load.php:284
 msgid ""
 "Statuses enabled here are available as Visibility options for post "
 "publishing. Affected posts become inaccessable without a corresponding "
@@ -397,7 +397,7 @@ msgstr ""
 "nagiging hindi ma-access nang walang katumbas na role assignment na "
 "partikular sa status."
 
-#: includes-pro/admin-load.php:285
+#: includes-pro/admin-load.php:287
 msgid ""
 "Statuses enabled here are available in the editor as additional steps "
 "between Draft and Published."
@@ -405,7 +405,7 @@ msgstr ""
 "Ang mga Status na pinagana dito ay magagamit sa editor bilang karagdagang "
 "hakbang sa pagitan ng Draft at Published."
 
-#: includes-pro/admin-load.php:288
+#: includes-pro/admin-load.php:290
 msgid ""
 "Statuses alter your content's accessibility by imposing additional "
 "capability requirements."
@@ -413,7 +413,7 @@ msgstr ""
 "Binabago ng mga Status ang accessibility ng iyong nilalaman sa pamamagitan "
 "ng pagpataw ng karagdagang mga kinakailangan sa kakayahan."
 
-#: includes-pro/admin-load.php:291
+#: includes-pro/admin-load.php:293
 #, php-format
 msgid ""
 "Enable Custom Capabilities by toggling the link below status name. If "
@@ -425,7 +425,7 @@ msgstr ""
 "mangangailangan ng katumbas na %ssupplemental role%s upang i-edit ang mga "
 "post ng status na iyon."
 
-#: includes-pro/admin-load.php:294
+#: includes-pro/admin-load.php:296
 #, php-format
 msgid ""
 "For post edit by a user who cannot publish, %sworkflow is configured%s to "
@@ -436,7 +436,7 @@ msgstr ""
 "%sworkflow ay na-configure%s upang gawin ang Publish button na i-increment "
 "ang post sa susunod na pinapayagang workflow status."
 
-#: includes-pro/admin-load.php:297
+#: includes-pro/admin-load.php:299
 #, php-format
 msgid ""
 "For post edit by a user who cannot publish, %sworkflow is configured%s to "
@@ -447,7 +447,7 @@ msgstr ""
 "%sworkflow ay na-configure%s upang gawin ang Publish button na i-escalate "
 "ang post sa pinakamataas na order na pinapayagang workflow status."
 
-#: includes-pro/admin-load.php:300
+#: includes-pro/admin-load.php:302
 msgid ""
 "For post edit by a user who cannot publish, the Publish button will "
 "escalate the post to the highest-order status permitted to the user."
@@ -456,12 +456,12 @@ msgstr ""
 "Publish button ay i-escalate ang post sa pinakamataas na order na status na "
 "pinapayagan para sa gumagamit."
 
-#: includes-pro/admin-load.php:303
+#: includes-pro/admin-load.php:305
 #, php-format
 msgid "Please enable the PublishPress %sStatuses feature%s."
 msgstr "Mangyaring i-enable ang PublishPress %sMga feature ng Statuses%s."
 
-#: includes-pro/admin-load.php:306
+#: includes-pro/admin-load.php:308
 #, php-format
 msgid ""
 "Note that the Post Type itself will also need to have %sPermissions%s "
@@ -470,7 +470,7 @@ msgstr ""
 "Tandaan na ang Post Type mismo ay kailangan ding magkaroon ng "
 "%sPermissions%s na pinagana."
 
-#: includes-pro/admin-load.php:314
+#: includes-pro/admin-load.php:316
 msgid ""
 "To disable custom visibility statuses, first re-assign posts to a different "
 "status."
@@ -478,7 +478,7 @@ msgstr ""
 "Upang i-disable ang mga custom visibility statuses, unang muling i-assign "
 "ang mga post sa ibang status."
 
-#: includes-pro/admin-load.php:317
+#: includes-pro/admin-load.php:319
 msgid ""
 "Note, this only applies if the role definition includes the pp_moderate_any "
 "capability"
@@ -486,15 +486,15 @@ msgstr ""
 "Tandaan, ito ay nalalapat lamang kung ang depinisyon ng role ay nagsasama "
 "ng capability na pp_moderate_any"
 
-#: includes-pro/admin-load.php:320
+#: includes-pro/admin-load.php:322
 msgid "Create or edit custom Privacy or Workflow statuses."
 msgstr "Lumikha o mag-edit ng mga pasadyang Privacy o Workflow na estado."
 
-#: includes-pro/admin-load.php:323
+#: includes-pro/admin-load.php:325
 msgid "Create or edit custom Privacy statuses."
 msgstr "Lumikha o mag-edit ng mga pasadyang Privacy na estado."
 
-#: includes-pro/admin-load.php:326
+#: includes-pro/admin-load.php:328
 msgid ""
 "Extra Roles created as a type-specific copy of this role will enable "
 "assignment of specified custom statuses."
@@ -502,7 +502,7 @@ msgstr ""
 "Ang Extra Roles na nilikha bilang isang type-specific na kopya ng role na "
 "ito ay magpapahintulot sa pagtatalaga ng mga tinukoy na custom statuses."
 
-#: includes-pro/admin-load.php:329
+#: includes-pro/admin-load.php:331
 msgid ""
 "Editors do not need status-specific editing capabilities for workflow posts "
 "(Assigned, In Progress, Approved)."
@@ -510,7 +510,7 @@ msgstr ""
 "Ang mga Editor ay hindi nangangailangan ng status-specific editing "
 "capabilities para sa workflow posts (Assigned, In Progress, Approved)."
 
-#: includes-pro/admin-load.php:332
+#: includes-pro/admin-load.php:334
 msgid ""
 "If enabled, non-Editors will need to be granted editing access via the "
 "\"Permissions\" screen."
@@ -518,7 +518,7 @@ msgstr ""
 "Kung pinagana, ang mga hindi Editor ay kailangang bigyan ng pag-edit na "
 "access sa pamamagitan ng \"Permissions\" screen."
 
-#: includes-pro/admin-load.php:335
+#: includes-pro/admin-load.php:337
 msgid ""
 "If enabled, a Visibility Status dropdown will appear in Quick Edit for easy "
 "status assignment."
@@ -526,7 +526,7 @@ msgstr ""
 "Kung pinagana, lilitaw ang isang Visibility Status dropdown sa Quick Edit "
 "para sa madaling pagtatalaga ng status."
 
-#: includes-pro/admin-load.php:338
+#: includes-pro/admin-load.php:340
 msgid ""
 "If enabled, this will add Visibility Statuses support to the PublishPress "
 "Status plugin."
@@ -534,31 +534,31 @@ msgstr ""
 "Kung pinagana, ito ay magdadagdag ng suporta para sa Visibility Statuses sa "
 "PublishPress Status plugin."
 
-#: includes-pro/admin-load.php:343
+#: includes-pro/admin-load.php:345
 msgid "Post property or meta field to match with user field"
 msgstr "Pag-aari ng post o meta field upang tumugma sa user field"
 
-#: includes-pro/admin-load.php:346
+#: includes-pro/admin-load.php:348
 msgid "User property or meta field to match with post field"
 msgstr "Pag-aari ng user o meta field upang tumugma sa post field"
 
-#: includes-pro/admin-load.php:349
+#: includes-pro/admin-load.php:351
 msgid "User meta field to match with post field"
 msgstr "User meta field upang tumugma sa post field"
 
-#: includes-pro/admin-load.php:352
+#: includes-pro/admin-load.php:354
 msgid "User role to include in synchronization"
 msgstr "Tungkulin ng user na isasama sa pagsasabay"
 
-#: includes-pro/admin-load.php:355
+#: includes-pro/admin-load.php:357
 msgid "Parent id for created posts"
 msgstr "Id ng magulang para sa mga nilikhang post"
 
-#: includes-pro/admin-load.php:358
+#: includes-pro/admin-load.php:360
 msgid "Choose post field from suggested meta key names"
 msgstr "Pumili ng field ng post mula sa mga iminungkahing pangalan ng meta key"
 
-#: includes-pro/admin-load.php:361
+#: includes-pro/admin-load.php:363
 msgid ""
 "When a new user of specified role is added, create or designate a post for "
 "them."
@@ -566,21 +566,21 @@ msgstr ""
 "Kapag may bagong gumagamit ng tinukoy na papel na idinadagdag, lumikha o "
 "itakda ang isang post para sa kanila."
 
-#: includes-pro/admin-load.php:364
+#: includes-pro/admin-load.php:366
 msgid "Create or designate a post for existing users."
 msgstr "Lumikha o italaga ang isang post para sa mga umiiral na user."
 
-#: includes-pro/admin-load.php:367
+#: includes-pro/admin-load.php:369
 msgid "This post type is not hierarchical"
 msgstr "Ang uri ng post na ito ay hindi hierarchical"
 
-#: includes-pro/admin-load.php:370
+#: includes-pro/admin-load.php:372
 msgid "Automatically create a post for each user in selected roles."
 msgstr ""
 "Awtomatikong lumikha ng isang post para sa bawat user sa mga napiling "
 "tungkulin."
 
-#: includes-pro/admin-load.php:373
+#: includes-pro/admin-load.php:375
 #, php-format
 msgid ""
 "Hint: If %s have custom fields (like email address), create one to assist "
@@ -590,11 +590,11 @@ msgstr ""
 "address), lumikha ng isa upang makatulong sa pagtuklas ng pangalan ng "
 "patlang."
 
-#: includes-pro/admin-load.php:376
+#: includes-pro/admin-load.php:378
 msgid "Enable each user to edit their own User Posts."
 msgstr "Pahintulutan ang bawat user na i-edit ang kanilang sariling User Posts."
 
-#: includes-pro/admin-load.php:380
+#: includes-pro/admin-load.php:382
 #, php-format
 msgid ""
 "Settings for replacing unreadable content with teaser text, provided by the "
@@ -603,7 +603,7 @@ msgstr ""
 "Mga setting para sa pagpapalit ng hindi mababasang nilalaman ng teaser na "
 "teksto, na ibinibigay ng %s module."
 
-#: includes-pro/admin-load.php:383
+#: includes-pro/admin-load.php:385
 msgid ""
 "Settings on this tab do not apply because teaser filtering is disabled for "
 "all post types."
@@ -611,7 +611,7 @@ msgstr ""
 "Ang mga setting sa tab na ito ay hindi nalalapat dahil ang teaser filtering "
 "ay hindi pinagana para sa lahat ng uri ng post."
 
-#: includes-pro/admin-load.php:386
+#: includes-pro/admin-load.php:388
 msgid ""
 "Since some browsers will cache feeds without regard to user login, block "
 "RSS content even for qualified users."
@@ -620,7 +620,7 @@ msgstr ""
 "isinasaalang-alang ang pag-login ng gumagamit, i-block ang nilalaman ng RSS "
 "kahit para sa mga kwalipikadong gumagamit."
 
-#: includes-pro/admin-load.php:389
+#: includes-pro/admin-load.php:391
 msgid ""
 "This feature controls what users will see when trying to view content they "
 "are blocked from accessing."
@@ -629,7 +629,7 @@ msgstr ""
 "gumagamit kapag sinusubukan nilang tingnan ang nilalaman na hindi nila "
 "ma-access."
 
-#: includes-pro/admin-load.php:392
+#: includes-pro/admin-load.php:394
 msgid ""
 "These settings adjust which views, link types and visibility statuses the "
 "teaser is applied to."
@@ -637,7 +637,7 @@ msgstr ""
 "Ang mga setting na ito ay nag-aayos kung aling mga view, uri ng link at mga "
 "katayuan ng visibility ang inilalapat sa teaser."
 
-#: includes-pro/admin-load.php:401
+#: includes-pro/admin-load.php:403
 msgid ""
 "You can override Teaser settings within the Nav Menu by hiding links to "
 "unreadable posts that are associated with the terms you select below."
@@ -646,7 +646,7 @@ msgstr ""
 "pamamagitan ng pagtatago ng mga link sa mga hindi mababasang post na "
 "konektado sa mga terminong pinili mo sa ibaba."
 
-#: includes-pro/admin-load.php:404
+#: includes-pro/admin-load.php:406
 msgid ""
 "Keep unreadable content hidden in the blogroll and link lists, but show the "
 "teaser on direct access attempts."
@@ -655,7 +655,7 @@ msgstr ""
 "listahan ng link, ngunit ipakita ang teaser sa mga direktang pagtatangkang "
 "ma-access."
 
-#: includes-pro/admin-load.php:407
+#: includes-pro/admin-load.php:409
 msgid ""
 "Hide unreadable private posts, but show a teaser for posts which are "
 "unreadable due to regular Privacy or Role Restrictions."
@@ -664,7 +664,7 @@ msgstr ""
 "teaser para sa mga post na hindi mababasa dahil sa mga regular na "
 "Limitasyon sa Privacy o Papel."
 
-#: includes-pro/admin-load.php:410
+#: includes-pro/admin-load.php:412
 msgid ""
 "If anyone tries to view a post they don't have access to, redirect to "
 "another post instead of displaying a teaser."
@@ -672,7 +672,7 @@ msgstr ""
 "Kung may sinuman na sumusubok na tingnan ang isang post na wala silang "
 "access, i-redirect sa ibang post sa halip na ipakita ang teaser."
 
-#: includes-pro/admin-load.php:413
+#: includes-pro/admin-load.php:415
 msgid ""
 "Replace post content or excerpt with custom text, possibly including an "
 "inline login form. You can also add text before or after the post title and "
@@ -682,7 +682,7 @@ msgstr ""
 "kasama ang isang inline na form ng pag-login. Maaari ka ring magdagdag ng "
 "teksto bago o pagkatapos ng pamagat ng post at excerpt."
 
-#: includes-pro/admin-load.php:416
+#: includes-pro/admin-load.php:418
 msgid ""
 "Unreadable items of these comma-separated types will have nav menu item "
 "hidden."
@@ -690,19 +690,19 @@ msgstr ""
 "Ang mga hindi mababasang item ng mga uri na pinaghihiwalay ng kuwit na ito "
 "ay magkakaroon ng nakatagong item sa nav menu."
 
-#: includes-pro/admin-load.php:420
+#: includes-pro/admin-load.php:422
 msgid "Visibility Circle membership does not limit viewing access."
 msgstr ""
 "Ang pagiging miyembro ng Visibility Circle ay hindi naglilimita sa "
 "pag-access sa pagtingin."
 
-#: includes-pro/admin-load.php:423
+#: includes-pro/admin-load.php:425
 msgid "Editorial Circle membership does not limit editing access."
 msgstr ""
 "Ang pagiging miyembro ng Editorial Circle ay hindi naglilimita sa "
 "pag-access sa pag-edit."
 
-#: includes-pro/admin-load.php:435
+#: includes-pro/admin-load.php:437
 msgid ""
 "When searching for users via Permissions ajax, return return only users "
 "registered to current site"
@@ -710,7 +710,7 @@ msgstr ""
 "Kapag naghahanap ng mga gumagamit sa pamamagitan ng Permissions ajax, "
 "bumalik lamang ng mga gumagamit na nakarehistro sa kasalukuyang site"
 
-#: includes-pro/admin-load.php:438
+#: includes-pro/admin-load.php:440
 msgid ""
 "If user is a super admin or has 'pp_manage_network_members' capability, "
 "user searches via Permissions ajax return users from all sites"
@@ -719,7 +719,7 @@ msgstr ""
 "na kakayahan, ang mga paghahanap ng gumagamit sa pamamagitan ng Permissions "
 "ajax ay nagbabalik ng mga gumagamit mula sa lahat ng site"
 
-#: includes-pro/admin-load.php:446
+#: includes-pro/admin-load.php:448
 msgid ""
 "Count users as a member of a BuddyPress Permissions Group only if they are "
 "a moderator of the BP group"
@@ -727,7 +727,7 @@ msgstr ""
 "Bilangin ang mga gumagamit bilang isang miyembro ng BuddyPress Permissions "
 "Group lamang kung sila ay isang moderator ng BP group"
 
-#: includes-pro/admin-load.php:449
+#: includes-pro/admin-load.php:451
 msgid ""
 "Count users as a member of a BuddyPress Permissions Group only if they are "
 "an administrator of the BP group"
@@ -735,7 +735,7 @@ msgstr ""
 "Bilangin ang mga gumagamit bilang isang miyembro ng BuddyPress Permissions "
 "Group lamang kung sila ay isang administrator ng BP group"
 
-#: includes-pro/admin-load.php:457
+#: includes-pro/admin-load.php:459
 msgid ""
 "CMS Page Tree View plugin: hide 'add' links (for all hierarchical post "
 "types) based on user's association permissions"
@@ -743,7 +743,7 @@ msgstr ""
 "CMS Page Tree View plugin: itago ang mga 'add' na link (para sa lahat ng "
 "hierarchical post types) batay sa mga pahintulot ng asosasyon ng gumagamit"
 
-#: includes-pro/admin-load.php:460
+#: includes-pro/admin-load.php:462
 msgid ""
 "CMS Page Tree View plugin: hide 'add' links (for pages) based on user's "
 "page association permissions"
@@ -751,7 +751,7 @@ msgstr ""
 "CMS Page Tree View plugin: itago ang mga 'add' na link (para sa mga pahina) "
 "batay sa mga pahintulot ng asosasyon ng pahina ng gumagamit"
 
-#: includes-pro/admin-load.php:463
+#: includes-pro/admin-load.php:465
 msgid ""
 "CMS Page Tree View plugin: hide 'add' links (for specified hierarchical "
 "post type) based on user's association permissions"
@@ -759,27 +759,27 @@ msgstr ""
 "CMS Page Tree View plugin: itago ang mga 'add' na link (para sa tinukoy na "
 "hierarchical post type) batay sa mga pahintulot ng asosasyon ng gumagamit"
 
-#: includes-pro/admin-load.php:470
+#: includes-pro/admin-load.php:472
 msgid "Prevent Permission from filtering the Nested Pages listing at all"
 msgstr "Pigilan ang Pahintulot mula sa pag-filter ng listahan ng Nested Pages"
 
-#: includes-pro/admin-load.php:473
+#: includes-pro/admin-load.php:475
 msgid "Force Permissions to filter the Nested Pages listing"
 msgstr "Piliting i-filter ng Pahintulot ang listahan ng Nested Pages"
 
-#: includes-pro/admin-load.php:476
+#: includes-pro/admin-load.php:478
 msgid "Comma-separated list of roles that are allowed to Quick Edit nested pages"
 msgstr ""
 "Listahan ng mga tungkulin na pinahihintulutang mabilis na i-edit ang mga "
 "nested na pahina, na pinaghihiwalay ng kuwit"
 
-#: includes-pro/admin-load.php:479
+#: includes-pro/admin-load.php:481
 msgid "Comma-separated list of roles that are allowed to use the Context Menu"
 msgstr ""
 "Listahan ng mga tungkulin na pinahihintulutang gumamit ng Context Menu, na "
 "pinaghihiwalay ng kuwit"
 
-#: includes-pro/admin-load.php:482
+#: includes-pro/admin-load.php:484
 msgid ""
 "Never allow unfiltered users to use the Context Menu, even if they have "
 "pp_force_quick_edit capability"
@@ -787,7 +787,7 @@ msgstr ""
 "Huwag payagan ang mga unfiltered na gumagamit na gumamit ng Context Menu, "
 "kahit na mayroon silang pp_force_quick_edit na kakayahan"
 
-#: includes-pro/admin-load.php:485
+#: includes-pro/admin-load.php:487
 msgid ""
 "Disable Add Child link unless user is unfiltered (Administrator or has "
 "pp_nested_pages_unfiltered capability)"
@@ -795,84 +795,84 @@ msgstr ""
 "I-disable ang link na Add Child maliban kung ang gumagamit ay unfiltered "
 "(Administrator o mayroon silang pp_nested_pages_unfiltered na kakayahan)"
 
-#: includes-pro/admin-load.php:488
+#: includes-pro/admin-load.php:490
 msgid "Disable Add Child Page link unless user is unfiltered"
 msgstr ""
 "Huwag paganahin ang link na Magdagdag ng Anak na Pahina maliban kung ang "
 "gumagamit ay hindi na-filter"
 
-#: includes-pro/admin-load.php:491
+#: includes-pro/admin-load.php:493
 msgid "Disable Insert Page Before link unless user is unfiltered"
 msgstr ""
 "Huwag paganahin ang link na Magpasok ng Pahina Bago maliban kung ang "
 "gumagamit ay hindi na-filter"
 
-#: includes-pro/admin-load.php:494
+#: includes-pro/admin-load.php:496
 msgid "Disable Insert Page After link unless user is unfiltered"
 msgstr ""
 "Huwag paganahin ang link na Magpasok ng Pahina Pagkatapos maliban kung ang "
 "gumagamit ay hindi na-filter"
 
-#: includes-pro/admin-load.php:497
+#: includes-pro/admin-load.php:499
 msgid "Disable Push to Top link unless user is unfiltered"
 msgstr ""
 "Huwag paganahin ang link na itulak sa itaas maliban kung ang gumagamit ay "
 "hindi na-filter"
 
-#: includes-pro/admin-load.php:500
+#: includes-pro/admin-load.php:502
 msgid "Disable Push to Bottom link unless user is unfiltered"
 msgstr ""
 "Huwag paganahin ang link na itulak sa ilalim maliban kung ang gumagamit ay "
 "hindi na-filter"
 
-#: includes-pro/admin-load.php:503
+#: includes-pro/admin-load.php:505
 msgid "Disable Clone link unless user is unfiltered"
 msgstr ""
 "Huwag paganahin ang link na Kopyahin maliban kung ang gumagamit ay hindi "
 "na-filter"
 
-#: includes-pro/SettingsTabInstall.php:21
+#: includes-pro/SettingsTabInstall.php:23
 msgid "License"
 msgstr "Lisensya"
 
-#: includes-pro/SettingsTabInstall.php:28
-#: includes-pro/SettingsTabInstall.php:128
+#: includes-pro/SettingsTabInstall.php:30
+#: includes-pro/SettingsTabInstall.php:130
 msgid "License Key"
 msgstr "Susi ng Lisensya"
 
-#: includes-pro/SettingsTabInstall.php:29
+#: includes-pro/SettingsTabInstall.php:31
 msgid "Version"
 msgstr "Bersyon"
 
-#: includes-pro/SettingsTabInstall.php:41
-#: includes-pro/SettingsTabInstall.php:42
+#: includes-pro/SettingsTabInstall.php:43
+#: includes-pro/SettingsTabInstall.php:44
 msgid "settings"
 msgstr "mga setting"
 
-#: includes-pro/SettingsTabInstall.php:121
+#: includes-pro/SettingsTabInstall.php:123
 msgid "Key Expired"
 msgstr "Nagtapos ang Susi"
 
-#: includes-pro/SettingsTabInstall.php:124
-#: includes-pro/SettingsTabInstall.php:136
-#: includes-pro/SettingsTabInstall.php:348
+#: includes-pro/SettingsTabInstall.php:126
+#: includes-pro/SettingsTabInstall.php:138
+#: includes-pro/SettingsTabInstall.php:350
 msgid "Deactivate Key"
 msgstr "Deaktibahin ang Susi"
 
-#: includes-pro/SettingsTabInstall.php:127
+#: includes-pro/SettingsTabInstall.php:129
 msgid "Key Activated"
 msgstr "Na-activate ang Susi"
 
-#: includes-pro/SettingsTabInstall.php:131
+#: includes-pro/SettingsTabInstall.php:133
 msgid "(please enter publishpress.com key)"
 msgstr "(mangyaring ipasok ang publishpress.com key)"
 
-#: includes-pro/SettingsTabInstall.php:135
-#: includes-pro/SettingsTabInstall.php:347
+#: includes-pro/SettingsTabInstall.php:137
+#: includes-pro/SettingsTabInstall.php:349
 msgid "Activate Key"
 msgstr "I-activate ang Susi"
 
-#: includes-pro/SettingsTabInstall.php:146
+#: includes-pro/SettingsTabInstall.php:148
 msgid ""
 "Note: Renewal does not require deactivation. If you do deactivate, re-entry "
 "of the license key will be required."
@@ -880,8 +880,8 @@ msgstr ""
 "Tandaan: Ang renewal ay hindi nangangailangan ng deactivation. Kung ikaw ay "
 "magde-deactivate, kinakailangan ang muling pagpasok ng license key."
 
-#: includes-pro/SettingsTabInstall.php:178
-#: includes-pro/SettingsTabInstall.php:214
+#: includes-pro/SettingsTabInstall.php:180
+#: includes-pro/SettingsTabInstall.php:216
 #, php-format
 msgid ""
 "Your license key has expired. For continued priority support, %1$splease "
@@ -890,7 +890,7 @@ msgstr ""
 "Ang iyong license key ay nag-expire na. Para sa patuloy na priority "
 "support, %1$smangyaring i-renew%2$s."
 
-#: includes-pro/SettingsTabInstall.php:185
+#: includes-pro/SettingsTabInstall.php:187
 #, php-format
 msgid ""
 "Your license key will expire today. For updates and priority support, "
@@ -899,7 +899,7 @@ msgstr ""
 "Ang iyong license key ay mag-e-expire ngayong araw. Para sa mga update at "
 "priority support, %1$smangyaring i-renew%2$s."
 
-#: includes-pro/SettingsTabInstall.php:191
+#: includes-pro/SettingsTabInstall.php:193
 #, php-format
 msgid ""
 "Your license key (for plugin updates) will expire in %1$d day(s). For "
@@ -909,7 +909,7 @@ msgstr ""
 "%1$d araw(a). Para sa mga update at priority support, %2$smangyaring "
 "i-renew%3$s."
 
-#: includes-pro/SettingsTabInstall.php:199
+#: includes-pro/SettingsTabInstall.php:201
 #, php-format
 msgid ""
 "For updates to Permissions Pro, activate your %1$sPublishPress license "
@@ -918,113 +918,113 @@ msgstr ""
 "Para sa mga update sa Permissions Pro, i-activate ang iyong "
 "%1$sPublishPress license key%2$s."
 
-#: includes-pro/SettingsTabInstall.php:208
+#: includes-pro/SettingsTabInstall.php:210
 msgid "reload module info"
 msgstr "i-reload ang impormasyon ng module"
 
-#: includes-pro/SettingsTabInstall.php:258
-#: includes-pro/SettingsTabInstall.php:266
+#: includes-pro/SettingsTabInstall.php:260
+#: includes-pro/SettingsTabInstall.php:268
 #, php-format
 msgid "Permissions Pro Version: %1$s %2$s"
 msgstr "Mga Pahintulot Pro Versyon: %1$s %2$s"
 
-#: includes-pro/SettingsTabInstall.php:262
+#: includes-pro/SettingsTabInstall.php:264
 #, php-format
 msgid "view %s&nbsp;details"
 msgstr "tingnan ang %s&nbsp;detalye"
 
-#: includes-pro/SettingsTabInstall.php:276
+#: includes-pro/SettingsTabInstall.php:278
 msgid "update check / install"
 msgstr "suriin ang pag-update / i-install"
 
-#: includes-pro/SettingsTabInstall.php:280
+#: includes-pro/SettingsTabInstall.php:282
 #, php-format
 msgid "Database Schema Version: %s"
 msgstr "Bersyon ng Database Schema: %s"
 
-#: includes-pro/SettingsTabInstall.php:291
+#: includes-pro/SettingsTabInstall.php:293
 msgid "Installation History"
 msgstr "Kasaysayan ng Pag-install"
 
-#: includes-pro/SettingsTabInstall.php:313
+#: includes-pro/SettingsTabInstall.php:315
 #, php-format
 msgid "%s (previous install)"
 msgstr "%s (nakaraang pag-install)"
 
-#: includes-pro/SettingsTabInstall.php:330
+#: includes-pro/SettingsTabInstall.php:332
 #, php-format
 msgid "WordPress Version: %s"
 msgstr "Bersyon ng WordPress: %s"
 
-#: includes-pro/SettingsTabInstall.php:334
+#: includes-pro/SettingsTabInstall.php:336
 #, php-format
 msgid "PHP Version: %s"
 msgstr "Bersyon ng PHP: %s"
 
-#: includes-pro/SettingsTabInstall.php:349
+#: includes-pro/SettingsTabInstall.php:351
 msgid "The request could not be processed due to a connection failure."
 msgstr "Ang kahilingan ay hindi maiproseso dahil sa pagkabigo ng koneksyon."
 
-#: includes-pro/SettingsTabInstall.php:350
+#: includes-pro/SettingsTabInstall.php:352
 msgid "Please enter the license key shown on your order receipt."
 msgstr "Mangyaring ipasok ang license key na nakikita sa iyong order receipt."
 
-#: includes-pro/SettingsTabInstall.php:351
+#: includes-pro/SettingsTabInstall.php:353
 msgid "An unidentified error occurred."
 msgstr "Isang hindi natukoy na error ang nangyari."
 
-#: includes-pro/SettingsTabInstall.php:353
+#: includes-pro/SettingsTabInstall.php:355
 msgid "The key has been deactivated."
 msgstr "Ang key ay na-deactivate na."
 
-#: includes-pro/SettingsTabInstall.php:354
+#: includes-pro/SettingsTabInstall.php:356
 msgid "The key has been activated."
 msgstr "Ang key ay na-activate na."
 
-#: includes-pro/SettingsTabInstall.php:355
+#: includes-pro/SettingsTabInstall.php:357
 msgid "The key has expired."
 msgstr "Ang key ay nag-expire na."
 
-#: includes-pro/SettingsTabInstall.php:356
+#: includes-pro/SettingsTabInstall.php:358
 msgid "The key is invalid."
 msgstr "Ang key ay hindi wasto."
 
-#: includes-pro/SettingsTabInstall.php:357
+#: includes-pro/SettingsTabInstall.php:359
 msgid "The key could not be activated. Please retry."
 msgstr "Ang key ay hindi ma-activate. Mangyaring subukang muli."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:19, fuzzy
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:21, fuzzy
 msgid "Circle Membership"
 msgstr "Circle Membership"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:21
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:23
 msgid "Viewing"
 msgstr "Nanonood"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:21
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:23
 msgid "Editing"
 msgstr "Nagmamanipula"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:27
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:29
 #, php-format
 msgid "%s is limited to circle authors only, for these post types:"
 msgstr ""
 "%s ay limitado lamang sa mga may-akda ng bilog, para sa mga uri ng post na "
 "ito:"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:47
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:49
 msgid "Circle Activation"
 msgstr "Pag-activate ng Circle"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:57, fuzzy
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:59, fuzzy
 msgid "Visibility Circle"
 msgstr "Visibility Circle"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:57, fuzzy
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:59, fuzzy
 msgid "Editorial Circle"
 msgstr "Editorial Circle"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:75
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:77
 msgid ""
 "Users in this group will only be able to view posts that were authored by "
 "other users in this group."
@@ -1032,7 +1032,7 @@ msgstr ""
 "Ang mga gumagamit sa grupong ito ay makakakita lamang ng mga post na "
 "isinulat ng ibang mga gumagamit sa grupong ito."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:76
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:78
 msgid ""
 "Users in this group will only be able to edit posts that were authored by "
 "other users in this group."
@@ -1040,30 +1040,30 @@ msgstr ""
 "Ang mga gumagamit sa grupong ito ay makakapag-edit lamang ng mga post na "
 "isinulat ng ibang mga gumagamit sa grupong ito."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:78
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:80
 msgid "Normal capability requirements will also be enforced."
 msgstr "Ang mga normal na kinakailangan sa kakayahan ay ipatutupad din."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:82
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:84
 #, php-format
 msgid "This group is a %s"
 msgstr "Ang grupong ito ay isang %s"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:95
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:97
 #, php-format
 msgid "Circles cannot be enforced on roles with %s capabilities."
 msgstr "Hindi maipapatupad ang mga bilog sa mga tungkulin na may %s na kakayahan."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:104
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:106
 #, php-format
 msgid "%s%s restrictions%s do not apply to this role. %s"
 msgstr "%s%s mga paghihigpit%s ay hindi nalalapat sa tungkuling ito. %s"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:135
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:137
 msgid "Apply limitation for post types:"
 msgstr "Mag-apply ng limitasyon para sa mga uri ng post:"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:213
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:215
 #, php-format
 msgid ""
 "Users may be excused from Circle restrictions by adding the %1$s or %2$s "
@@ -1072,71 +1072,71 @@ msgstr ""
 "Maaaring hindi isama ang mga gumagamit sa mga paghihigpit ng Circle sa "
 "pamamagitan ng pagdaragdag ng %1$s o %2$s na kakayahan sa kanilang papel."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:14
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:16
 msgid "Circle Type"
 msgstr "Uri ng Circle"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:47, fuzzy
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:49, fuzzy
 msgid "Visibility"
 msgstr "Visibility"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:55
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:57
 msgid "Editorial"
 msgstr "Pampanitikan"
 
-#: modules/presspermit-circles/classes/Permissions/CirclesHooksAdmin.php:54
+#: modules/presspermit-circles/classes/Permissions/CirclesHooksAdmin.php:56
 msgid "Access Circle restrictions apply to revisions"
 msgstr "Nalalapat ang mga paghihigpit sa Access Circle sa mga rebisyon"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:39
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:41
 msgid "Create Topics in"
 msgstr "Lumikha ng mga Paksa sa"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:40
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:42
 msgid "Topic Creation"
 msgstr "Paglikha ng Paksa"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:41
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:43
 msgid "Create Topic"
 msgstr "Lumikha ng Paksa"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:46
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:48
 msgid "Submit Replies in"
 msgstr "Mag-submit ng mga Tugon sa"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:47
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:49
 msgid "Reply Submission"
 msgstr "Pagsumite ng Tugon"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:48
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:50
 msgid "Submit Reply"
 msgstr "Mag-submit ng Tugon"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/GroupsListTable.php:298
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/GroupsListTable.php:300
 msgid "Show more details"
 msgstr "Ipakita ang higit pang mga detalye"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/Hooks.php:37, fuzzy
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/Hooks.php:39, fuzzy
 msgid "BuddyPress Group"
 msgstr "BuddyPress Group"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:160, fuzzy
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:162, fuzzy
 msgid "BP Permission Group"
 msgstr "BP Permission Group"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:161, fuzzy
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:163, fuzzy
 msgid "BP Permission Groups"
 msgstr "BP Permission Groups"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:174
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:176
 msgid "Manage"
 msgstr "Pamahalaan"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:185
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:187
 msgid "BuddyPress Groups"
 msgstr "Mga Grupo ng BuddyPress"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:112
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:114
 msgid ""
 "Page creation was blocked because you are not allowed to select that parent "
 "page."
@@ -1144,102 +1144,102 @@ msgstr ""
 "Ang paglikha ng pahina ay naharang dahil hindi ka pinapayagang pumili ng "
 "parent page na iyon."
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:113
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:115
 msgid "Back to Dashboard"
 msgstr "Bumalik sa Dashboard"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:115
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:117
 msgid "Permission Denied"
 msgstr "Tinatanggihan ang Pahintulot"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:117
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:119
 msgid "You are not allowed to select that parent page."
 msgstr "Hindi ka pinapayagang pumili ng parent page na iyon."
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:19
+#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:21
 msgid "Network Groups"
 msgstr "Mga Grupo ng Network"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:19
+#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:21
 msgid "Network Group"
 msgstr "Grupo ng Network"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:46
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:48
 msgid "Teaser text"
 msgstr "Teksto ng Teaser"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:54, fuzzy
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:56, fuzzy
 msgid "Network"
 msgstr "Network"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:64
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:66
 msgid "Groups"
 msgstr "Mga Grupo"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:73
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:75
 msgid "Forum Teaser"
 msgstr "Teaser ng Forum"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:88
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:90
 msgid "Network-wide groups"
 msgstr "Mga grupo sa buong Network"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:92
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:94
 msgid "Teaser Topics"
 msgstr "Mga Paksa ng Teaser"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:93
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:95
 msgid "Hide Topic / Reply Author Link"
 msgstr "Itago ang Link ng May-Akda ng Paksa / Tugon"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:126, fuzzy
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:128, fuzzy
 msgid "Compatibility Pack"
 msgstr "Compatibility Pack"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:184
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:186
 #, php-format
 msgid "Topic Teaser Text (%s):"
 msgstr "Teksto ng Teaser ng Paksa (%s):"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:185
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:187
 #, php-format
 msgid "Reply Teaser Text (%s):"
 msgstr "Teksto ng Teaser ng Tugon (%s):"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:189
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:191
 msgid "First Reply"
 msgstr "Unang Tugon"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:190
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:192
 msgid "Other Replies"
 msgstr "Ibang Tugon"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:207
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:209
 msgid "Not Logged In"
 msgstr "Hindi Nakalogin"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:207
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:209
 msgid "Logged In Users"
 msgstr "Mga Nakalog-in na Gumagamit"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:240
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:242
 #, php-format
 msgid "Insert a login form by using %s[login_form]%s shortcode."
 msgstr "Mag-insert ng login form gamit ang %s[login_form]%s shortcode."
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:284
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:286
 msgid "Hide Topics and Replies"
 msgstr "Itago ang Mga Paksa at Tugon"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:285
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:287
 msgid "Tease Topics and Replies"
 msgstr "I-tease ang Mga Paksa at Tugon"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:286
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:288
 msgid "Show Topics, Tease Replies"
 msgstr "Ipakita ang Mga Paksa, I-tease ang mga Tugon"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:320
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:322
 msgid ""
 "The single forum teaser may be customized by "
 "STYLESHEETPATH/press-permit/teaser-content-forum.php"
@@ -1247,54 +1247,54 @@ msgstr ""
 "Ang single forum teaser ay maaaring i-customize sa pamamagitan ng "
 "STYLESHEETPATH/press-permit/teaser-content-forum.php"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:237
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:241
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:239
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:243
 msgid "[This topic requires additional permissions or membership.]"
 msgstr ""
 "[Ang paksa na ito ay nangangailangan ng karagdagang pahintulot o pagiging "
 "miyembro.]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:238
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:242, fuzzy
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:240
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:244, fuzzy
 msgid "[...]"
 msgstr "[...]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:239
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:241
 msgid "[This topic requires site login.]"
 msgstr "[Ang paksa na ito ay nangangailangan ng pag-login sa site.]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:240
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:244
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:242
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:246
 msgid "[login required]"
 msgstr "[kinakailangan ang pag-login]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:243
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:245
 msgid "[This reply requires site login.]"
 msgstr "[Ang tugon na ito ay nangangailangan ng pag-login sa site.]"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:31
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:38
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:33
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:40
 msgid "File Access"
 msgstr "Pag-access sa File"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:50
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:286
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:52
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:288
 msgid "File Access Reset Key:"
 msgstr "Suskey para sa Pag-reset ng Pag-access sa File:"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:51
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:53
 msgid "Small Thumbnails Unfiltered"
 msgstr "Maliit na Thumbnails na Walang Filter"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:52
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:54
 msgid "Make Unattached Files Private"
 msgstr "Gawing Pribado ang Mga Hindi Nakalakip na File"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:53
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:55
 msgid "Make Attached Files Private"
 msgstr "Gawing Pribado ang Mga Nakalakip na File"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:86
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:88
 #, php-format
 msgid ""
 "%1$sNote%2$s: Direct access to uploaded file attachments cannot be filtered "
@@ -1304,7 +1304,7 @@ msgstr ""
 "attachments ay hindi maaaring i-filter dahil hindi naka-enable ang "
 "mod_rewrite sa iyong server."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:92
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:94
 #, php-format
 msgid ""
 "%1$sNote%2$s: Direct access to uploaded file attachments will not be "
@@ -1313,7 +1313,7 @@ msgstr ""
 "%1$sTandaan%2$s: Ang direktang pag-access sa mga na-upload na file "
 "attachments ay hindi ma-i-filter dahil sa hindi pamantayang UPLOADS path mo."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:100
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:102
 #, php-format
 msgid ""
 "%1$sNote%2$s: Direct access to uploaded file attachments cannot be filtered "
@@ -1323,47 +1323,47 @@ msgstr ""
 "attachments ay hindi maaaring i-filter dahil ang mga permalink ng WordPress "
 "ay nakatakda sa default."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:160
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:162
 msgid "show required rules"
 msgstr "ipakita ang kinakailangang mga patakaran"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:292
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:294
 msgid "Copy"
 msgstr "Kopyahin"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:303
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:305
 msgid "Copied!"
 msgstr "Nakopya na!"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:353
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:355
 msgid "Regenerate Access File"
 msgstr "Muling Lumikha ng Access File"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:365
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:80
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:367
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:82
 msgid "Attachments Utility"
 msgstr "Utility ng Mga Attachment"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:375
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:377
 #, php-format
 msgid "For Nginx integration, see %spublishpress.com documentation%s."
 msgstr ""
 "Para sa integrasyon ng Nginx, tingnan ang %spublishpress.com na "
 "dokumentasyon%s."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:83
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:85
 msgid "Back to Permissions Settings"
 msgstr "Bumalik sa Mga Setting ng Pahintulot"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:88
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:90
 msgid "File Access for Files Uploaded via FTP"
 msgstr "Pag-access ng File para sa mga File na Na-upload sa pamamagitan ng FTP"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:95
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:97
 msgid "Find Files Uploaded via FTP"
 msgstr "Hanapin ang mga File na Na-upload sa pamamagitan ng FTP"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:104
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:106
 msgid ""
 "The network attachment scan has been queued and will continue in the "
 "background via WP-Cron."
@@ -1371,17 +1371,17 @@ msgstr ""
 "Ang pagsisiyasat ng pagkakabit ng network ay nakaiskedyul na at "
 "magpapatuloy sa background sa pamamagitan ng WP-Cron."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:106
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:108
 msgid "A network attachment scan is already in progress or could not be scheduled."
 msgstr ""
 "Mayroong kasalukuyang isinasagawang pagsisiyasat ng pagkakabit ng network o "
 "hindi ito maiskedyul."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:116
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:118
 msgid "Site Configuration Requirements"
 msgstr "Mga Kinakailangan sa Pag-configure ng Site"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:118
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:120
 msgid ""
 "For proper access control of direct file URLs, your site must meet these "
 "requirements:"
@@ -1389,48 +1389,48 @@ msgstr ""
 "Para sa wastong kontrol sa access ng direktang URL ng file, ang iyong site "
 "ay dapat matugunan ang mga kinakailangang ito:"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:150
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:152
 msgid "Automated Processing"
 msgstr "Automated na Pagproseso"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:166
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:168
 msgid "Utility Endpoint URL:"
 msgstr "URL ng Utility Endpoint:"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:168
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:170
 msgid "Copy URL"
 msgstr "Kopyahin ang URL"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:173
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:175
 msgid "Go to Settings"
 msgstr "Pumunta sa Mga Setting"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:270
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:272
 msgid "RUNNING"
 msgstr "TUMAKBO"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:445
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:447
 msgid "Operation complete"
 msgstr "Natapos na ang operasyon"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:471
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:473
 msgid "Scan Again"
 msgstr "I-scan Muli"
 
-#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:178
-#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:184
+#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:180
+#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:186
 #, fuzzy, php-format
 msgid "%1$s (%2$s - %3$s)"
 msgstr "%1$s (%2$s - %3$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncHooksAdmin.php:169
+#: modules/presspermit-sync/classes/Permissions/SyncHooksAdmin.php:171
 #, php-format
 msgid "Role selection is required for %s. Please select at least one role."
 msgstr ""
 "Kinakailangan ang pagpili ng papel para sa %s. Mangyaring pumili ng hindi "
 "bababa sa isang papel."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/Helper.php:61
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/Helper.php:63
 #, php-format
 msgid ""
 "You seem to be using a Team / Staff plugin. To synchronize posts to users "
@@ -1441,162 +1441,162 @@ msgstr ""
 "post sa mga gumagamit at bigyan sila ng pahintulot sa pag-edit, pumunta sa "
 "%1$sPermissions > Settings > Sync Posts%2$s"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:33
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:35
 msgid "User Posts"
 msgstr "Mga Post ng Gumagamit"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:41
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:43
 msgid "Synchronize Posts"
 msgstr "I-synchronize ang mga Post"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:54
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:112
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:56
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:114
 msgid "Create Posts for Users"
 msgstr "Gumawa ng mga Post para sa mga Gumagamit"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:55
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:130
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:57
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:132
 msgid "Grant Author Permissions"
 msgstr "Bigyan ng Pahintulot sa May-akda"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:56
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:58
 msgid "Post Types"
 msgstr "Mga Uri ng Post"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:57
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:59
 msgid "Match Post Field"
 msgstr "I-match ang Patlang ng Post"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:58
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:60
 msgid "Match User Field"
 msgstr "I-match ang Patlang ng Gumagamit"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:59
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:61
 msgid "User Role"
 msgstr "Tungkulin ng Gumagamit"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:60
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:62
 msgid "Parent Post"
 msgstr "Magulang na Post"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:61
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:430
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:63
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:432
 msgid "Quantity"
 msgstr "Dami"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:62
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:64
 msgid "Post Status"
 msgstr "Katayuan ng Post"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:368
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:370
 msgid "Post Title"
 msgstr "Pamagat ng Post"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:369
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:371
 msgid "Post slug"
 msgstr "Slug ng post"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:373
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:375
 msgid "User Display Name"
 msgstr "Pangalan ng Gumagamit sa Display"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:374
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:376
 msgid "User email"
 msgstr "Email ng Gumagamit"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:375
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:377
 msgid "User login"
 msgstr "Pag-login ng Gumagamit"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:376
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:378
 msgid "User nicename"
 msgstr "Magandang Pangalan ng Gumagamit"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:401
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:403
 msgid "User Posts Created:"
 msgstr "Mga Post ng Gumagamit na Nalikha:"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:414
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:416
 msgid "Post Type"
 msgstr "Uri ng Post"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:415
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:417
 msgid "Select where posts will be created for users."
 msgstr "Pumili kung saan gagawa ng mga post para sa mga gumagamit."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:418
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:420
 msgid "New Users"
 msgstr "Mga Bagong Gumagamit"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:419
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:421
 msgid "Create posts for new users."
 msgstr "Lumikha ng mga post para sa mga bagong gumagamit."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:422
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:424
 msgid "Current Users"
 msgstr "Mga Kasalukuyang Gumagamit"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:423
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:425
 msgid "Create posts for existing users."
 msgstr "Lumikha ng mga post para sa mga umiiral na gumagamit."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:426
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:428
 msgid "Role"
 msgstr "Papel"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:427
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:429
 msgid "Create posts for users in these roles."
 msgstr "Lumikha ng mga post para sa mga gumagamit sa mga papel na ito."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:431
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:433
 msgid "Set the number of posts to create for each user."
 msgstr "Itakda ang bilang ng mga post na lilikhain para sa bawat gumagamit."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:434
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:436
 msgid "Status"
 msgstr "Katayuan"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:435
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:437
 msgid "Set the status for created posts."
 msgstr "Itakda ang katayuan para sa mga nilikhang post."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:443
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:445
 msgid "No post types are enabled for user pages."
 msgstr "Walang mga uri ng post na pinagana para sa mga pahina ng gumagamit."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:445
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:447
 msgid "Go to Permissions Settings"
 msgstr "Pumunta sa Mga Setting ng Pahintulot"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:487
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:489
 msgid "Click to expand/collapse advanced settings"
 msgstr "I-click upang palawakin/itago ang mga advanced na setting"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:533
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:535
 msgid "(All Roles)"
 msgstr "(Lahat ng Papel)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:569
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:571
 msgid "Published"
 msgstr "Nai-publish"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:570
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:572
 msgid "Draft"
 msgstr "Borrador"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:571
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:573
 msgid "Pending Review"
 msgstr "Naghihintay ng Pagsusuri"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:572
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:574
 msgid "Private"
 msgstr "Pribado"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:589
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:591
 msgid "Avoid Creating Duplicates"
 msgstr "Iwasan ang Paglikha ng mga Duplicates"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:590
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:592
 msgid ""
 "This setting can prevent the creation of duplicate posts for a user. If the "
 "selected fields are a match, a new post will not be created."
@@ -1605,42 +1605,42 @@ msgstr ""
 "gumagamit. Kung ang mga napiling field ay tugma, walang bagong post na "
 "malilikha."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:595, fuzzy
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:597, fuzzy
 msgid "Post Match Field"
 msgstr "Post Match Field"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:596
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:598
 msgid "Choose which post field to match with users."
 msgstr "Pumili kung aling field ng post ang itutugma sa mga gumagamit."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:636
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:683
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:638
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:685
 msgid "(other)"
 msgstr "(iba pa)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:648
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:692
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:650
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:694
 msgid "select..."
 msgstr "pumili..."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:649
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:693
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:651
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:695
 msgid "cancel"
 msgstr "kanselahin"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:657
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:659
 msgid "User Match Field"
 msgstr "Field ng Pagtutugma ng Gumagamit"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:658
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:660
 msgid "Select which user field to match with posts."
 msgstr "Pumili kung aling field ng gumagamit ang itutugma sa mga post."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:701
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:703
 msgid "Available Template Parameters"
 msgstr "Magagamit na Template Parameters"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:704
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:706
 msgid ""
 "You can use these placeholders in the User Match Field to create custom "
 "templates:"
@@ -1648,96 +1648,96 @@ msgstr ""
 "Maaari mong gamitin ang mga placeholder na ito sa User Match Field upang "
 "lumikha ng mga custom template:"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:717
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:719
 msgid "Examples:"
 msgstr "Mga Halimbawa:"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:731
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:733
 msgid "Additional Field"
 msgstr "Karagdagang Field"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:732
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:734
 msgid "Additional configuration options for post creation."
 msgstr "Karagdagang mga opsyon sa configuration para sa paglikha ng post."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:737
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:739
 msgid "Parent Post ID"
 msgstr "ID ng Parent Post"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:738
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:740
 msgid "Specify the Post ID of a parent post for hierarchical post types."
 msgstr ""
 "Tukuyin ang Post ID ng isang parent post para sa mga hierarchical post "
 "types."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:749
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:751
 msgid "Enter parent post ID (0 for no parent)"
 msgstr "Ilagay ang ID ng parent post (0 para sa walang parent)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:895
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:897
 msgid "Validation Errors in User Posts Settings:"
 msgstr "Mga Validation Errors sa Mga Setting ng User Posts:"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:903
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:905
 msgid "Please fix these errors and try again."
 msgstr "Pakisuyong ayusin ang mga error na ito at subukang muli."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:156
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:158
 #, php-format
 msgid "%s: Skipping because no roles are selected"
 msgstr "%s: Skipping dahil walang napiling mga role"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:190
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:192
 #, php-format
 msgid "%s: Enabled PressPermit filtering (Core > Filtered Post Types)"
 msgstr "%s: Pinagana ang PressPermit filtering (Core > Filtered Post Types)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:208
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:210
 #, php-format
 msgid "%1$s: Assigned extra %2$s Author role to %3$s role"
 msgstr "%1$s: Nakatalaga ang karagdagang %2$s Author role sa %3$s role"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:356
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:358
 #, php-format
 msgid "Ambiguous %1$s match (%2$s)"
 msgstr "Malabong %1$s match (%2$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:386
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:388
 #, php-format
 msgid "Ambiguous user match for %1$s (%2$s, post id %3$s"
 msgstr "Hindi user match para sa %1$s (%2$s, post id %3$s"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:411
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:413
 #, php-format
 msgid "Ambiguous user match for %1$s (%2$s, $post id %3$s)"
 msgstr "Hindi user match para sa %1$s (%2$s, $post id %3$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:560
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:584
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:562
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:586
 #, php-format
 msgid "Ambiguous user match for %1$s (%2$s)"
 msgstr "Hindi user match para sa %1$s (%2$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:620
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:622
 #, php-format
 msgid "%1$s: %2$s posts created."
 msgstr "%1$s: %2$s mga post na nilikha."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:626
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:628
 #, php-format
 msgid "%1$s: %2$s posts updated."
 msgstr "%1$s: %2$s mga post na na-update."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:642
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:644
 msgid "All Roles"
 msgstr "Lahat ng Papel"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:646
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:648
 #, php-format
 msgid "%1$s: Done for %2$s."
 msgstr "%1$s: Tapos na para sa %2$s."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:648
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:650
 #, php-format
 msgid "%s: Done."
 msgstr "%s: Tapos na."

@@ -3,6 +3,8 @@ namespace PublishPress\Permissions\SyncPosts\UI;
 
 use \PublishPress\Permissions\UI\SettingsAdmin as SettingsAdmin;
 
+\defined('ABSPATH') || exit;
+
 /**
  * PressPermit Sync Settings
  *
@@ -16,8 +18,39 @@ class SettingsTabSyncPosts
 {
     var $bbp_teaser_disabled = false;
 
-    function __construct()
+    public static function excludedPostTypes()
     {
+        return (array) apply_filters('presspermit_disabled_sync_posts_to_users_types',
+            ['block', 'attachment', 'forum', 'topic', 'reply']);
+    }
+
+    public static function postTypeChoices()
+    {
+        $enabled = presspermit()->getEnabledPostTypes();
+        $allowed_private = SyncPosts::getAllowedPrivatePostTypes();
+        $excluded = self::excludedPostTypes();
+        return array_filter(get_post_types([], 'object'), static function ($type) use ($enabled, $allowed_private, $excluded) {
+            return !in_array($type->name, $excluded, true) && 'attachment' !== $type->name
+                && in_array($type->name, $enabled, true)
+                && ($type->public || $type->show_ui || in_array($type->name, $allowed_private, true));
+        });
+    }
+
+    public static function statusChoices()
+    {
+        return [
+            'publish' => __('Published', 'presspermit-pro'),
+            'draft' => __('Draft', 'presspermit-pro'),
+            'pending' => __('Pending Review', 'presspermit-pro'),
+            'private' => __('Private', 'presspermit-pro'),
+        ];
+    }
+
+    function __construct($register_hooks = true)
+    {
+        if (!$register_hooks) {
+            return;
+        }
         add_filter('presspermit_option_tabs', [$this, 'optionTabs'], 14);
 
         add_filter('presspermit_section_captions', [$this, 'sectionCaptions']);
@@ -136,11 +169,6 @@ class SettingsTabSyncPosts
                                         ?>
                                     </div>
                         <?php
-                        $skip_post_types = apply_filters(
-                            'presspermit_disabled_sync_posts_to_users_types', 
-                            ['block', 'attachment', 'forum', 'topic', 'reply']
-                        );
-
                         $option_names = [
                             'sync_posts_to_users_types',
                             'sync_posts_to_users_new',
@@ -172,27 +200,8 @@ class SettingsTabSyncPosts
 
                         $suggested_values = [];
 
-                        $all_post_types = get_post_types([], 'object');
-                        $post_type_objects = $all_post_types; // Preserve original objects
+                        $all_post_types = self::postTypeChoices();
 
-                        // Filter by enabled post types from PressPermit settings
-                        $enabled_post_types = presspermit()->getEnabledPostTypes();
-                        foreach ($all_post_types as $post_type => $post_type_obj) {
-                            if (!in_array($post_type, $enabled_post_types, true)) {
-                                unset($all_post_types[$post_type]);
-                                unset($post_type_objects[$post_type]);
-                            }
-                        }
-
-                        $private_types = SyncPosts::getAllowedPrivatePostTypes();
-                        foreach ($all_post_types as $post_type => $post_type_obj) {
-                            if (is_object($post_type_obj) && empty($post_type_obj->public) && empty($post_type_obj->show_ui) && !in_array($post_type, $private_types, true)) {
-                                unset($all_post_types[$post_type]);
-                                unset($post_type_objects[$post_type]);
-                            }
-                        }
-
-                        // retrieve stored values, blending in defaults and stripping out disabled types
                         foreach ($option_names as $option_name) {
                             $defaults = array_fill_keys(array_keys($all_post_types), '');
                             $stored_settings = $ui->getOptionArray($option_name);
@@ -351,7 +360,6 @@ class SettingsTabSyncPosts
                             // skip stored types that are not enabled
                             $opt_values[$option_name] = array_intersect_key($opt_values[$option_name], $all_post_types);
 
-                            $opt_values[$option_name] = array_diff_key($opt_values[$option_name], array_fill_keys($skip_post_types, true));
                         }
 
                         $style = ($ui->getOption('sync_posts_to_users')) ? '' : 'display:none';
@@ -453,7 +461,7 @@ class SettingsTabSyncPosts
                                 // Check if new users sync is enabled for this post type (separate from old sync_posts_to_users_types)
                                 if (
                                     isset($_POST['_wpnonce']) &&
-                                    wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'presspermit-settings') &&
+                                    wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'presspermit-settings') &&
                                     isset($_POST["sync_posts_to_users_new"][$object_type])
                                 ) {
                                     $new_users_enabled = !empty($_POST["sync_posts_to_users_new"][$object_type]);
@@ -565,12 +573,7 @@ class SettingsTabSyncPosts
                                     $status_setting = (!empty($opt_values[$status_option_name][$object_type])) ? $opt_values[$status_option_name][$object_type] : 'publish';
                                     
                                     // Available post statuses
-                                    $available_statuses = [
-                                        'publish' => __('Published', 'presspermit-pro'),
-                                        'draft'   => __('Draft', 'presspermit-pro'),
-                                        'pending' => __('Pending Review', 'presspermit-pro'),
-                                        'private' => __('Private', 'presspermit-pro')
-                                    ];
+                                    $available_statuses = self::statusChoices();
                                     ?>
                                     <td class="pp-toggle pp-sync-status" style='<?php echo esc_attr($row_style); ?>'>
                                         <select name='<?php echo esc_attr($status_name); ?>' id='<?php echo esc_attr($status_id); ?>' class='pp-status-select2' title='<?php echo esc_attr($status_title); ?>' <?php echo esc_attr($status_disabled); ?>>
@@ -812,9 +815,9 @@ class SettingsTabSyncPosts
                 $like = str_replace('%', '&', $like);
 
                 if ($or) {
-                    $key_like_clause .= $wpdb->prepare("OR meta_key LIKE '%s'", $like);
+                    $key_like_clause .= $wpdb->prepare("OR meta_key LIKE %s", $like);
                 } else {
-                    $key_like_clause .= $wpdb->prepare("meta_key LIKE '%s'", $like);
+                    $key_like_clause .= $wpdb->prepare("meta_key LIKE %s", $like);
                 }
 
                 $key_like_clause = str_replace('&', '%', $key_like_clause);
@@ -878,7 +881,7 @@ class SettingsTabSyncPosts
         // Only display on settings page
         if (
             !isset($_GET['page']) || $_GET['page'] !== 'presspermit-settings'
-            || !isset($_GET['_wpnonce']) || !wp_verify_nonce(sanitize_text_field($_GET['_wpnonce']), 'presspermit-settings')
+            || !isset($_GET['_wpnonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), 'presspermit-settings')
         ) {
             return;
         }

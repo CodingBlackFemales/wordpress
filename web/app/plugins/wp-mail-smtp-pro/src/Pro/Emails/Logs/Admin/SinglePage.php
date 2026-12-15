@@ -254,14 +254,14 @@ class SinglePage extends PageAbstract {
 	 */
 	public function email_extra_details( $email ) {
 		?>
-		<div id="wp-mail-smtp-extra-details" class="postbox closed">
+		<div id="wp-mail-smtp-extra-details" class="postbox closed" data-section="technical_details">
 
-			<div class="postbox-header js-wp-mail-smtp-pro-logs-toggle-extra-details">
+			<div class="postbox-header js-wp-mail-smtp-pro-logs-toggle-extra-details" data-control="expand_technical_details">
 				<h2 class="hndle">
 					<span>
 						<?php esc_html_e( 'Technical Details', 'wp-mail-smtp-pro' ); ?>
 						<?php if ( $email->has_error() ) : ?>
-							<img class="error-icon" src="<?php echo esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/exclamation-circle-solid-red.svg' ); ?>" alt="<?php esc_attr_e( 'Error icon', 'wp-mail-smtp' ); ?>">
+							<img class="error-icon" src="<?php echo esc_url( wp_mail_smtp()->assets_url . '/images/font-awesome/exclamation-circle-solid-red.svg' ); ?>" alt="<?php esc_attr_e( 'Error icon', 'wp-mail-smtp-pro' ); ?>">
 						<?php endif; ?>
 					</span>
 				</h2>
@@ -290,12 +290,12 @@ class SinglePage extends PageAbstract {
 				}
 				?>
 				<?php if ( ! empty( $troubleshoot_url ) ) : ?>
-					<a href="<?php echo esc_url( $troubleshoot_url ); ?>" class="button button-primary" target="_blank" rel="noopener noreferrer">
+					<a href="<?php echo esc_url( $troubleshoot_url ); ?>" class="button button-primary" target="_blank" rel="noopener noreferrer" data-prop-doc="troubleshooting" data-control="open_doc">
 						<?php esc_html_e( 'Open Troubleshoot Guide', 'wp-mail-smtp-pro' ); ?>
 					</a>
 				<?php endif; ?>
 
-				<button class="button js-wp-mail-smtp-pro-logs-close-extra-details">
+				<button class="button js-wp-mail-smtp-pro-logs-close-extra-details" data-control="collapse_technical_details">
 					<?php esc_html_e( 'Hide Technical Details', 'wp-mail-smtp-pro' ); ?>
 				</button>
 
@@ -337,7 +337,7 @@ class SinglePage extends PageAbstract {
 	 */
 	public function email_meta( $email ) { // phpcs:ignore Generic.Metrics.CyclomaticComplexity.MaxExceeded
 		?>
-		<div id="wp-mail-smtp-email-meta" class="postbox">
+		<div id="wp-mail-smtp-email-meta" class="postbox" data-section="email_details">
 
 			<div class="postbox-header">
 				<h2 class="hndle">
@@ -476,7 +476,7 @@ class SinglePage extends PageAbstract {
 								'wp_mail_smtp_pro_logs_log_delete'
 							);
 							?>
-							<a href="<?php echo esc_url( $delete_url ); ?>" class="submitdelete deletion email-delete js-wp-mail-smtp-pro-logs-email-delete">
+							<a href="<?php echo esc_url( $delete_url ); ?>" class="submitdelete deletion email-delete js-wp-mail-smtp-pro-logs-email-delete" data-control="delete_email_log">
 								<?php esc_html_e( 'Delete Log', 'wp-mail-smtp-pro' ); ?>
 							</a>
 						</div>
@@ -499,7 +499,7 @@ class SinglePage extends PageAbstract {
 								wp_nonce_url( wp_mail_smtp()->get_admin()->get_admin_page_url( Area::SLUG . '-logs' ), 'wp_mail_smtp_pro_logs_log_preview' )
 							);
 							?>
-							<a href="<?php echo esc_url( $preview_url ); ?>" title="<?php echo Email::esc_subject_attr( $email->get_subject() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>" class="thickbox wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-orange email-preview">
+							<a href="<?php echo esc_url( $preview_url ); ?>" title="<?php echo Email::esc_subject_attr( $email->get_subject() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>" class="thickbox wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-orange email-preview" data-control="preview_email">
 								<?php esc_html_e( 'View Email', 'wp-mail-smtp-pro' ); ?>
 							</a>
 						<?php } ?>
@@ -531,6 +531,12 @@ class SinglePage extends PageAbstract {
 			],
 			wp_mail_smtp()->get_admin()->get_admin_page_url( Area::SLUG . '-logs' )
 		);
+
+		$action_controls = [
+			'print'                => 'print_email',
+			'resend'               => 'resend_email',
+			'recheck_email_status' => 'recheck_delivery_status',
+		];
 
 		$action_links = [
 			'print'       => [
@@ -594,7 +600,7 @@ class SinglePage extends PageAbstract {
 		 */
 		$action_links = apply_filters( 'wp_mail_smtp_pro_emails_logs_admin_single_page_email_actions', $action_links, $email );
 		?>
-		<div id="wp-mail-smtp-email-actions" class="postbox">
+		<div id="wp-mail-smtp-email-actions" class="postbox" data-section="email_actions">
 			<div class="postbox-header">
 				<h2 class="hndle"><?php esc_html_e( 'Actions', 'wp-mail-smtp-pro' ); ?></h2>
 			</div>
@@ -602,9 +608,11 @@ class SinglePage extends PageAbstract {
 				<ul>
 					<?php
 					foreach ( $action_links as $slug => $link ) {
-						$window = ! empty( $link['target'] ) ? 'target="_blank" rel="noopener noreferrer"' : '';
+						$window  = ! empty( $link['target'] ) ? 'target="_blank" rel="noopener noreferrer"' : '';
+						$control = isset( $action_controls[ $slug ] ) ? 'data-control="' . esc_attr( $action_controls[ $slug ] ) . '"' : '';
+
 						printf( '<li class="wp-mail-smtp-email-log-%s">', esc_attr( $slug ) );
-							printf( '<a href="%1$s" %2$s>', esc_url( $link['url'] ), $window ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							printf( '<a href="%1$s" %2$s %3$s>', esc_url( $link['url'] ), $window, $control ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 								printf( '<span class="dashicons %s"></span>', esc_attr( $link['icon'] ) );
 								echo esc_html( $link['label'] );
 							echo '</a>';

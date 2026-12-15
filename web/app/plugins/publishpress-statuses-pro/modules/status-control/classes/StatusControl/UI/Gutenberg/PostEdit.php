@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses\StatusControl\UI\Gutenberg;
 
+\defined('ABSPATH') || exit;
+
 class PostEdit
 {
     function __construct() 

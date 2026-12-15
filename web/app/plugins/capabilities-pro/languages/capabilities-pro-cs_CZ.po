@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-19T15:36:12+00:00\n"
-"PO-Revision-Date: 2026-10-14 11:01+0000\n"
+"PO-Revision-Date: 2026-11-27 08:52+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: capabilities-pro\n"
 "Language: cs_CZ\n"
@@ -387,7 +387,7 @@ msgstr "Uložit úpravy"
 #: includes-pro/features/admin-features-block-url.php:358
 #: includes-pro/features/admin-features-css-hide.php:278
 #: includes-pro/features/admin-features-css-hide.php:377
-#: includes-pro/features/admin-menus/admin-menus-pro.php:26
+#: includes-pro/features/admin-menus/admin-menus-pro.php:31
 #: includes-pro/features/config/custom-config.php:179
 #: includes-pro/features/config/custom-config.php:248
 msgid "An error occured!"
@@ -556,15 +556,15 @@ msgstr "Cílové URL"
 msgid "URL wildcard"
 msgstr "Divoké znaky URL"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:31
+#: includes-pro/features/admin-menus/admin-menus-pro.php:36
 msgid "Security check failed"
 msgstr "Kontrola zabezpečení selhala"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:33
+#: includes-pro/features/admin-menus/admin-menus-pro.php:38
 msgid "Permission denied"
 msgstr "Přístup odepřen"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:76
+#: includes-pro/features/admin-menus/admin-menus-pro.php:81
 msgid "New menu added successfully. Reloading page..."
 msgstr "Nové menu bylo úspěšně přidáno. Načítání stránky..."
 
@@ -752,9 +752,7 @@ msgstr "Povolit vlastní viditelnost stavů"
 msgid ""
 "For Visibility Statuses, %1$senable the Status Control module%2$s in "
 "Permissions Pro"
-msgstr ""
-"Pro viditelnost stavů, %1$zpovolení modulu Ovládání stavů%2$s v Permissions "
-"Pro"
+msgstr "U stavů viditelnosti %1$spovolte modul Řízení stavů%2$s v Permissions Pro"
 
 #: includes-pro/settings-ui.php:182
 msgid ""
@@ -798,16 +796,16 @@ msgstr[2] ""
 "Your PublishPress license key (for plugin updates) will expire in %d days. "
 "For updates and priority support, <a href=\"%s\">please renew</a>."
 msgstr[0] ""
-"Váš klíč k licenci PublishPress vyprší za %d den. Pro aktualizace a "
-"prioritní podporu, <a href=\"%s\">prosím obnovte</a>."
+"Platnost vašeho licenčního klíče PublishPress vyprší za %d den. Kvůli "
+"aktualizacím a přednostní podpoře si jej <a href=\"%s\">obnovte</a>."
 msgstr[1] ""
-"Váš klíč k licenci PublishPress (pro aktualizace pluginu) vyprší za %d dny. "
-"Pro aktualizace a prioritní podporu, <a href=\"%s\">prosím obnovte</a>."
+"Platnost vašeho licenčního klíče PublishPress (pro aktualizace pluginu) "
+"vyprší za %d dny. Kvůli aktualizacím a přednostní podpoře si jej <a "
+"href=\"%s\">obnovte</a>."
 msgstr[2] ""
-"Your PublishPress license key (for plugin updates) will expire in %d days. "
-"For updates and priority support, <a href=\"%s\">please renew</a>.Váš klíč "
-"k licenci PublishPress vyprší za %d dny. Pro aktualizace a prioritní "
-"podporu, <a href=\"%s\">prosím obnovte</a>."
+"Platnost vašeho licenčního klíče PublishPress (pro aktualizace pluginu) "
+"vyprší za %d dní. Kvůli aktualizacím a přednostní podpoře si jej <a "
+"href=\"%s\">obnovte</a>."
 
 #: includes-pro/settings-ui.php:331
 msgid "Key Expired"

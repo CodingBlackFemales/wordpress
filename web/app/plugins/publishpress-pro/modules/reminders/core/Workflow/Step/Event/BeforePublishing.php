@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPress\Reminders
  * @author      PublishPress <help@publishpress.com>
@@ -17,9 +18,9 @@ use PublishPress\Notifications\Workflow\Step\Event_Content\Filter\Post_Type as P
 
 class BeforePublishing extends Base
 {
-    const META_KEY_SELECTED = '_psppno_evtbeforepublishing';
+    public const META_KEY_SELECTED = '_psppno_evtbeforepublishing';
 
-    const META_VALUE_SELECTED = 'beforepublishing';
+    public const META_VALUE_SELECTED = 'beforepublishing';
 
     /**
      * The constructor
@@ -134,7 +135,7 @@ class BeforePublishing extends Base
                 // Get posts accepted by this workflow, based on post type and scheduled publishing date.
                 $posts = $this->getPostsRelatedToTheWorkflow(
                     $workflow->workflow_post->ID,
-                    ['post_status' => $workflowPostStatusFilter]
+                    ['post_status' => $workflowPostStatusFilter],
                 );
 
                 // If we have posts, get each post and run the workflow, to schedule a notification
@@ -153,7 +154,7 @@ class BeforePublishing extends Base
 
                         $notificationSentFlagMetaKey = $this->getNotificationSentFlagMetaKey(
                             $workflow->workflow_post->ID,
-                            $post->post_status
+                            $post->post_status,
                         );
 
                         // Go ahead and do the action to run workflows
@@ -162,7 +163,7 @@ class BeforePublishing extends Base
                             'event_key' => static::META_KEY_SELECTED,
                             'user_id'   => get_current_user_id(),
                             'params'    => [
-                                'post_id'    => (int)$post->ID,
+                                'post_id'    => (int) $post->ID,
                                 'new_status' => $post->post_status,
                                 'old_status' => $post->post_status,
                             ],
@@ -190,8 +191,8 @@ class BeforePublishing extends Base
                     }
 
                     foreach ($dings as $ding) {
-                        if (((int)$ding['args'][0]['workflow_id'] === (int)$workflowId)
-                            && ((int)$ding['args'][0]['event_args']['params']['post_id'] === (int)$postId)
+                        if (((int) $ding['args'][0]['workflow_id'] === (int) $workflowId)
+                            && ((int) $ding['args'][0]['event_args']['params']['post_id'] === (int) $postId)
                             && ($ding['args'][0]['event_args']['event'] === 'before_publishing_reminder')) {
                             return true;
                         }
@@ -255,7 +256,7 @@ class BeforePublishing extends Base
         $subject,
         $body,
         $deliveryResult,
-        $async
+        $async,
     ) {
         if ($workflow->event_args['event'] !== 'before_publishing_reminder') {
             return;
@@ -285,11 +286,11 @@ class BeforePublishing extends Base
 
         // Build the query
         $queryArgs = [
-            'nopaging'      => true,
+            'nopaging'      => true, // phpcs:ignore WordPressVIPMinimum.Performance.NoPaging.nopaging_nopaging -- Every matching post needs its reminder; pagination would skip notifications.
             'post_status'   => $postStatus,
             'no_found_rows' => true,
             'cache_results' => true,
-            'meta_query'    => [
+            'meta_query'    => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- The sent flag excludes posts that already got this reminder.
                 [
                     'key'     => $notificationSentFlagMetaKey,
                     'compare' => 'NOT EXISTS',
@@ -300,7 +301,7 @@ class BeforePublishing extends Base
         // Check if the workflow filters by post type
         $workflowPostTypes = get_post_meta(
             $workflowPostId,
-            Post_Type_Filter::META_KEY_POST_TYPE
+            Post_Type_Filter::META_KEY_POST_TYPE,
         );
 
         if (!empty($workflowPostTypes)) {
@@ -310,7 +311,7 @@ class BeforePublishing extends Base
         // Check if the workflow filters by category
         $workflowCategories = get_post_meta(
             $workflowPostId,
-            Category::META_KEY_CATEGORY
+            Category::META_KEY_CATEGORY,
         );
 
         if (!empty($workflowCategories)) {

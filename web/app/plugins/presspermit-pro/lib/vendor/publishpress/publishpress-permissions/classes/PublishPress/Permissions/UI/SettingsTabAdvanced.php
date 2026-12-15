@@ -2,15 +2,20 @@
 
 namespace PublishPress\Permissions\UI;
 
+\defined('ABSPATH') || exit;
+
 class SettingsTabAdvanced
 {
     private $enabled;
     private $advanced_option_captions = [];
 
-    public function __construct()
+    public function __construct($register_hooks = true)
     {
         // if disabled, will show only available option will be "enable"
         $this->enabled = presspermit()->getOption('advanced_options');
+        if (!$register_hooks) {
+            return;
+        }
 
         add_filter('presspermit_option_tabs', [$this, 'optionTabs'], 95);
         add_filter('presspermit_section_captions', [$this, 'sectionCaptions']);
@@ -70,6 +75,7 @@ class SettingsTabAdvanced
             'list_others_uneditable_posts'           => esc_html__('List other user\'s uneditable posts', 'press-permit-core'),
             'lock_top_pages'                         => esc_html__('Pages can be set or removed from Top Level by: ', 'press-permit-core'),
             'create_tag_require_edit_cap'            => esc_html__('Tag creation requires Tag edit capability', 'press-permit-core'),
+            'own_posts_ignore_term_edit_restrictions' => esc_html__('Users can always edit their own post', 'press-permit-core'),
             'display_group_exceptions'               => esc_html__('Permission Groups in Edit Permissions', 'press-permit-core'),
         ];
 
@@ -158,16 +164,18 @@ class SettingsTabAdvanced
     {
         $new = [
             'enable' => ['advanced_options', 'delete_settings_on_uninstall'],
+            'post_editor' => ['lock_top_pages', 'page_parent_editable_only', 'auto_assign_available_term', 'create_tag_require_edit_cap', 'own_posts_ignore_term_edit_restrictions'],
+            'front_end' => ['media_search_results', 'regulate_category_archive_page', 'term_counts_unfiltered'],
         ];
 
 
         // Advanced tab (populated here because they do not apply if Editing Permissions module is disabled)
         if ($this->enabled) {
             $additional = [
-                'post_editor'         => ['lock_top_pages', 'page_parent_order', 'page_parent_editable_only', 'auto_assign_available_term', 'create_tag_require_edit_cap', 'use_tabbed_metabox'],
+                'post_editor'         => ['page_parent_order', 'use_tabbed_metabox'],
                 'permissions'         => ['post_blockage_priority', 'suppress_administrator_metagroups', 'publish_exceptions', 'non_admins_set_read_exceptions', 'non_admins_set_edit_exceptions'],
                 'user_management'     => ['new_user_groups_ui', 'display_user_profile_groups', 'display_user_profile_roles', 'display_group_exceptions', 'users_bulk_groups', 'add_author_pages', 'publish_author_pages', 'limit_user_edit_enabled', 'limit_user_edit_by_level', 'user_permissions'],
-                'front_end'           => ['media_search_results', 'anonymous_unfiltered', 'regulate_category_archive_page', 'limit_front_end_term_filtering', 'term_counts_unfiltered', 'strip_private_caption', 'force_nav_menu_filter'],
+                'front_end'           => ['anonymous_unfiltered', 'limit_front_end_term_filtering', 'strip_private_caption', 'force_nav_menu_filter'],
                 'role_integration'    => ['pattern_roles_include_generic_rolecaps', 'dynamic_wp_roles'],
                 'nav_menu_management' => ['admin_nav_menu_partial_editing', 'admin_nav_menu_lock_custom'],
                 'misc'                => ['force_taxonomy_cols', 'users_bulk_groups', 'user_search_by_role', 'display_hints', 'display_extension_hints'],
@@ -361,6 +369,9 @@ class SettingsTabAdvanced
                         $ui->optionCheckbox('create_tag_require_edit_cap', $tab, $section, $hint);
                     }
 
+                    $hint = esc_html__('Allow users to edit their own posts, regardless of any term restrictions.', 'press-permit-core');
+                    $ui->optionCheckbox('own_posts_ignore_term_edit_restrictions', $tab, $section, $hint);
+
                     $hint = esc_html__('Display all permission operations in a single metabox with tabs (modern UI). When disabled, each operation has a separate metabox (legacy UI).', 'press-permit-core');
                     $ui->optionCheckbox('use_tabbed_metabox', $tab, $section, $hint);
 
@@ -501,7 +512,7 @@ class SettingsTabAdvanced
                         ?>
                         <div id="pp_limit_user_edit_by_level_wrap" style="margin-top:20px; <?php echo esc_attr($sub_style); ?>">
                         <?php
-                        esc_html_e('User editing capabilities apply for', 'press-permit-core');
+                        echo "<label for='" . esc_attr($option_name) . "'>" . esc_html__('User editing capabilities apply for', 'press-permit-core') . '</label>';
                         echo "&nbsp;<select name='" . esc_attr($option_name) . "' id='" . esc_attr($option_name) . "' autocomplete='off'>";
 
                         $captions = ['1' => esc_html__("equal or lower role levels", 'press-permit-core'), 'lower_levels' => esc_html__("lower role levels", 'press-permit-core')];
@@ -574,6 +585,8 @@ class SettingsTabAdvanced
                 </td>
             </tr>
         <?php endif; // any options accessable in this section
+
+        do_action('presspermit_advanced_options_after_role_integration_ui');
 
         $section = 'misc'; // --- MISC SECTION ---
         if (!empty($ui->form_options[$tab][$section])) : ?>
@@ -793,7 +806,7 @@ class SettingsTabAdvanced
                         $msg = __("To modify one or more default settings network-wide, <strong>copy</strong> the following code into your theme's <strong>functions.php</strong> file (or some other file which is always executed and not auto-updated) and modify as desired:", 'press-permit-core');
                         echo esc_html(wp_strip_all_tags($msg));
                         ?>
-                        <textarea rows='10' cols='150' readonly='readonly'>
+                        <textarea rows='10' cols='150' readonly='readonly' aria-label='<?php esc_attr_e('Default settings code', 'press-permit-core'); ?>'>
     // Use this filter if you want to change the default, but still allow manual setting
     add_filter( 'presspermit_default_options', 'my_presspermit_default_options', 99 );
 
@@ -813,7 +826,7 @@ class SettingsTabAdvanced
                         $msg  = __("To force the value of one or more settings network-wide, <strong>copy</strong> the following code into your theme's <strong>functions.php</strong> file (or some other file which is always executed and not auto-updated) and modify as desired:", 'press-permit-core');
                         echo esc_html(wp_strip_all_tags($msg));
                         ?>
-                        <textarea rows='13' cols='150' readonly='readonly'>
+                        <textarea rows='13' cols='150' readonly='readonly' aria-label='<?php esc_attr_e('Forced settings code', 'press-permit-core'); ?>'>
     // Use this filter if you want to force an option, blocking/disregarding manual setting
     add_filter( 'presspermit_options', 'my_presspermit_options', 99 );
 

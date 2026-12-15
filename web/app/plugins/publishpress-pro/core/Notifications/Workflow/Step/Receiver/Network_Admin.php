@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPress\Notifications
  * @author      PublishPress <help@publishpress.com>
@@ -14,9 +15,9 @@ use PublishPress\Notifications\Workflow\Step\Receiver\Simple_Checkbox;
 
 class Network_Admin extends Simple_Checkbox implements Receiver_Interface
 {
-    const META_KEY = '_psppno_tonetworkadmin';
+    public const META_KEY = '_psppno_tonetworkadmin';
 
-    const META_VALUE = 'network_admin';
+    public const META_VALUE = 'network_admin';
 
     /**
      * The constructor
@@ -52,7 +53,7 @@ class Network_Admin extends Simple_Checkbox implements Receiver_Interface
             $receivers[] = [
                 'receiver' => $admin_email,
                 'channel'  => 'email',
-                'group'    => self::META_VALUE
+                'group'    => self::META_VALUE,
             ];
 
             /**

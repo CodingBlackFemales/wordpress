@@ -3,6 +3,8 @@ namespace PublishPress\Permissions;
 
 use \PublishPress\Permissions\UI\SettingsAdmin as SettingsAdmin;
 
+\defined('ABSPATH') || exit;
+
 class CirclesHooksAdmin
 {
     function __construct() 
@@ -15,7 +17,7 @@ class CirclesHooksAdmin
         add_action('show_user_profile', [$this, 'actUserUI'], 12);
         add_action('edit_user_profile', [$this, 'actUserUI'], 12);
 
-        add_action('presspermit_delete_group', [$this, 'actDeleteGroup']);
+
         add_filter('presspermit_cap_descriptions', [$this, 'fltCapDescriptions'], 7);
 
         add_filter('presspermit_editable_group_types', [$this, 'fltEditableGroupTypes']);
@@ -175,17 +177,7 @@ class CirclesHooksAdmin
 
     function actDeleteGroup($group_id)
     {
-        global $wpdb;
-        
-        // phpcs Note: Direct query on plugin table for plugin admin operation
-
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        $wpdb->query(
-            $wpdb->prepare(
-                "DELETE FROM $wpdb->pp_circles WHERE group_type = 'pp_group' AND group_id = %d",
-                $group_id
-            )
-        );
+        CirclesHooks::actDeleteGroup($group_id);
     }
 
     function fltFlagPermissionsCapabilities($caps) {

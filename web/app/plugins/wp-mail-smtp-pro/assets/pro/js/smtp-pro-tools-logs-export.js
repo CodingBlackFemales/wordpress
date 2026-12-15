@@ -143,7 +143,9 @@ var WPMailSmtpEmailLogsExport = window.WPMailSmtpEmailLogsExport || ( function( 
 						msg = i18n.prc_3_done;
 					}
 
-					msg += '<br>' + i18n.prc_3_download + ', <a href="#" class="wp-mail-smtp-download-link">' + i18n.prc_3_click_here + '</a>.';
+					msg += '<br>' + i18n.prc_3_download
+						.replace( '%1$s', '<a href="#" class="wp-mail-smtp-download-link">' )
+						.replace( '%2$s', '</a>' );
 					app.addSubmitMsg( msg, 'info' );
 
 					$.each( res.data.notices, function( i, notice ) {

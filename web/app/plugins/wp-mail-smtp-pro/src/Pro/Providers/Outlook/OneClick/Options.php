@@ -102,7 +102,7 @@ class Options extends OptionsAbstract {
 		<div class="wp-mail-smtp-mailer-option__group wp-mail-smtp-mailer-option__group--outlook-one_click_setup" <?php echo $one_click_setup_enabled !== true ? 'style="display: none;"' : ''; ?>>
 			<?php if ( ! wp_mail_smtp()->get_pro()->get_license()->is_valid() ) : ?>
 				<!-- License notice. -->
-				<div class="wp-mail-smtp-setting-row" style="margin-top: -10px;">
+				<div class="wp-mail-smtp-setting-row" data-sub-section="authorize" style="margin-top: -10px;">
 					<div class="wp-mail-smtp-setting-field">
 						<?php $this->display_license_notice(); ?>
 					</div>
@@ -110,7 +110,7 @@ class Options extends OptionsAbstract {
 			<?php endif; ?>
 
 			<!-- Authorization button. -->
-			<div id="wp-mail-smtp-setting-row-outlook-one-click-setup-authorize" class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-text">
+			<div id="wp-mail-smtp-setting-row-outlook-one-click-setup-authorize" data-sub-section="authorize" class="wp-mail-smtp-setting-row wp-mail-smtp-setting-row-text">
 				<div class="wp-mail-smtp-setting-label">
 					<label><?php esc_html_e( 'Authorization', 'wp-mail-smtp-pro' ); ?></label>
 				</div>
@@ -138,10 +138,11 @@ class Options extends OptionsAbstract {
 					<?php
 					printf(
 						wp_kses( /* translators: %1$s - WPMailSMTP.com renew URL. */
-							__( 'One-Click Setup requires an active license. <a href="%1$s" target="_blank" rel="noopener noreferrer">Renew your license</a> and reconnect your authorization.', 'wp-mail-smtp-pro' ),
+							UI::add_link_attributes( __( 'One-Click Setup requires an active license. <a href="%1$s" target="_blank" rel="noopener noreferrer">Renew your license</a> and reconnect your authorization.', 'wp-mail-smtp-pro' ), [ '%1$s' => 'renew_license' ] ),
 							[
 								'a' => [
 									'href'   => [],
+									'data-control' => [],
 									'target' => [],
 									'rel'    => [],
 								],
@@ -192,7 +193,7 @@ class Options extends OptionsAbstract {
 		?>
 		<?php if ( $this->connection->get_mailer_slug() === self::SLUG ) : ?>
 			<?php if ( $auth->is_auth_required() ) : ?>
-				<a href="<?php echo esc_url( $auth->get_auth_url() ); ?>" class="wp-mail-smtp-sign-in-btn<?php echo ! $license->is_valid() ? ' wp-mail-smtp-sign-in-btn--disabled' : ''; ?>">
+				<a data-control="authorize_mailer" href="<?php echo esc_url( $auth->get_auth_url() ); ?>" class="wp-mail-smtp-sign-in-btn<?php echo ! $license->is_valid() ? ' wp-mail-smtp-sign-in-btn--disabled' : ''; ?>">
 					<div class="wp-mail-smtp-sign-in-btn__icon">
 						<svg width="46" height="46" viewBox="0 0 46 46" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;"><g><g><path class="wp-mail-smtp-sign-in-icon__border" d="M43,5c0,-1.104 -0.896,-2 -2,-2l-36,0c-1.104,0 -2,0.896 -2,2l0,36c0,1.104 0.896,2 2,2l36,0c1.104,0 2,-0.896 2,-2l0,-36Z" fill="#4285f4"/><g><path class="wp-mail-smtp-sign-in-icon__bg" d="M42,5c0,-0.552 -0.448,-1 -1,-1l-36,0c-0.552,0 -1,0.448 -1,1l0,36c0,0.552 0.448,1 1,1l36,0c0.552,0 1,-0.448 1,-1l0,-36Z" fill="#fff"/></g><rect class="wp-mail-smtp-sign-in-icon__symbol" x="14" y="14" width="8.556" height="8.556" fill="#f25022"/><rect class="wp-mail-smtp-sign-in-icon__symbol" x="23.444" y="14" width="8.556" height="8.556" fill="#7fba00"/><rect class="wp-mail-smtp-sign-in-icon__symbol" x="14" y="23.444" width="8.556" height="8.556" fill="#00a4ef"/><rect class="wp-mail-smtp-sign-in-icon__symbol" x="23.444" y="23.444" width="8.556" height="8.556" fill="#ffb900"/></g></svg>
 					</div>
@@ -202,10 +203,10 @@ class Options extends OptionsAbstract {
 				</a>
 			<?php elseif ( $auth->is_reauth_required() && $license->is_valid() ) : ?>
 				<div class="wp-mail-smtp-connected-row">
-					<a href="<?php echo esc_url( $auth->get_auth_url() ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish">
+					<a data-control="authorize_mailer" href="<?php echo esc_url( $auth->get_auth_url() ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-blueish">
 						<?php esc_html_e( 'Reconnect', 'wp-mail-smtp-pro' ); ?>
 					</a>
-					<a href="<?php echo esc_url( $this->get_remove_connection_url() ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-red js-wp-mail-smtp-provider-remove">
+					<a data-control="disconnect_mailer" href="<?php echo esc_url( $this->get_remove_connection_url() ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-red js-wp-mail-smtp-provider-remove">
 						<?php esc_html_e( 'Remove OAuth Connection', 'wp-mail-smtp-pro' ); ?>
 					</a>
 					<div class="wp-mail-smtp-connected-row__info">
@@ -227,7 +228,7 @@ class Options extends OptionsAbstract {
 				</p>
 			<?php else : ?>
 				<div class="wp-mail-smtp-connected-row">
-					<a href="<?php echo esc_url( $this->get_remove_connection_url() ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-red js-wp-mail-smtp-provider-remove">
+					<a data-control="disconnect_mailer" href="<?php echo esc_url( $this->get_remove_connection_url() ); ?>" class="wp-mail-smtp-btn wp-mail-smtp-btn-md wp-mail-smtp-btn-red js-wp-mail-smtp-provider-remove">
 						<?php esc_html_e( 'Remove OAuth Connection', 'wp-mail-smtp-pro' ); ?>
 					</a>
 					<div class="wp-mail-smtp-connected-row__info">

@@ -4,6 +4,8 @@ namespace PublishPress\Permissions\FileAccess;
 // NOTE: This class is currently not needed because attached file attachments are not applied until Post Save.
 // It is left as a pattern for possible third party integration issues.
 
+\defined('ABSPATH') || exit;
+
 class REST
 {
     var $is_view_method = false;

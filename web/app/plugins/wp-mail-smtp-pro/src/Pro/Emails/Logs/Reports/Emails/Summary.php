@@ -44,6 +44,20 @@ class Summary extends SummaryLite {
 	 */
 	protected function get_main_html() {
 
+		ob_start();
+
+		$this->render_main();
+
+		return ob_get_clean();
+	}
+
+	/**
+	 * Print summary report email general content HTML.
+	 *
+	 * @since 4.10.5
+	 */
+	protected function render_main() {
+
 		$view_all_link = $this->get_view_all_link();
 
 		$comparison_report = $this->get_comparison_report();
@@ -54,7 +68,6 @@ class Summary extends SummaryLite {
 		// Get first four stat items.
 		$stats_by_subject = array_slice( $this->report->get_stats_by_subject(), 0, 4 );
 
-		ob_start();
 		?>
 		<h6 class="main-heading dark-white-color" style="margin: 0;padding: 0;color: #444444;word-wrap: normal;font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;font-weight: bold;mso-line-height-rule: exactly;line-height: 22px;;text-align: left;font-size: 18px;margin-bottom: 10px;">
 			<?php esc_html_e( 'Hi there,', 'wp-mail-smtp-pro' ); ?>
@@ -67,11 +80,11 @@ class Summary extends SummaryLite {
 			<tr style="padding: 0;vertical-align: top;text-align: left;">
 				<td class="stats-totals-item-wrapper" style="word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens: auto;padding: 0;vertical-align: top;text-align: left;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #444444;font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;font-weight: normal;margin: 0;mso-line-height-rule: exactly;line-height: 140%;font-size: 14px;border-collapse: collapse !important;">
 					<?php
-					echo $this->get_stats_total_html( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					$this->render_stats_total(
 						__( 'Total Emails', 'wp-mail-smtp-pro' ),
 						'icon-email.png',
-						$this->report->get_total_count( $stats_totals ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-						$this->report->get_total_count( $prev_stats_totals ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						$this->report->get_total_count( $stats_totals ),
+						$this->report->get_total_count( $prev_stats_totals ),
 						'#809EB0',
 						! Helpers::mailer_without_send_confirmation() ? 'border-top-right-radius: 0;border-bottom-right-radius: 0;' : ''
 					);
@@ -81,11 +94,11 @@ class Summary extends SummaryLite {
 				<?php if ( Helpers::mailer_without_send_confirmation() ) : ?>
 					<td class="stats-totals-item-wrapper" style="word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens: auto;padding: 0;vertical-align: top;text-align: center;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #444444;font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;font-weight: normal;margin: 0;mso-line-height-rule: exactly;line-height: 140%;font-size: 14px;border-collapse: collapse !important;">
 						<?php
-						echo $this->get_stats_total_html( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						$this->render_stats_total(
 							__( 'Sent', 'wp-mail-smtp-pro' ),
 							'icon-check.png',
-							$this->report->get_sent_count( $stats_totals ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-							$this->report->get_sent_count( $prev_stats_totals ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							$this->report->get_sent_count( $stats_totals ),
+							$this->report->get_sent_count( $prev_stats_totals ),
 							'#6AA08B'
 						);
 						?>
@@ -93,11 +106,11 @@ class Summary extends SummaryLite {
 				<?php else : ?>
 					<td class="stats-totals-item-wrapper" style="word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens: auto;padding: 0;vertical-align: top;text-align: center;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #444444;font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;font-weight: normal;margin: 0;mso-line-height-rule: exactly;line-height: 140%;font-size: 14px;border-collapse: collapse !important;">
 						<?php
-						echo $this->get_stats_total_html( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						$this->render_stats_total(
 							__( 'Confirmed', 'wp-mail-smtp-pro' ),
 							'icon-check.png',
-							$this->report->get_confirmed_count( $stats_totals ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-							$this->report->get_confirmed_count( $prev_stats_totals ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							$this->report->get_confirmed_count( $stats_totals ),
+							$this->report->get_confirmed_count( $prev_stats_totals ),
 							'#6AA08B',
 							'border-left:none;border-radius: 0;'
 						);
@@ -105,11 +118,11 @@ class Summary extends SummaryLite {
 					</td>
 					<td class="stats-totals-item-wrapper" style="word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens: auto;padding: 0;vertical-align: top;text-align: center;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #444444;font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;font-weight: normal;margin: 0;mso-line-height-rule: exactly;line-height: 140%;font-size: 14px;border-collapse: collapse !important;">
 						<?php
-						echo $this->get_stats_total_html( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						$this->render_stats_total(
 							__( 'Unconfirmed', 'wp-mail-smtp-pro' ),
 							'icon-check-gray.png',
-							$this->report->get_unconfirmed_count( $stats_totals ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-							$this->report->get_unconfirmed_count( $prev_stats_totals ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							$this->report->get_unconfirmed_count( $stats_totals ),
+							$this->report->get_unconfirmed_count( $prev_stats_totals ),
 							'#787C82',
 							'border-left:none;border-right:none;border-radius: 0;'
 						);
@@ -119,11 +132,11 @@ class Summary extends SummaryLite {
 
 				<td class="stats-totals-item-wrapper" style="word-wrap: break-word;-webkit-hyphens: auto;-moz-hyphens: auto;hyphens: auto;padding: 0;vertical-align: top;text-align: right;mso-table-lspace: 0pt;mso-table-rspace: 0pt;-ms-text-size-adjust: 100%;-webkit-text-size-adjust: 100%;color: #444444;font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;font-weight: normal;margin: 0;mso-line-height-rule: exactly;line-height: 140%;font-size: 14px;border-collapse: collapse !important;">
 					<?php
-					echo $this->get_stats_total_html( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					$this->render_stats_total(
 						__( 'Failed', 'wp-mail-smtp-pro' ),
 						'icon-error.png',
-						$this->report->get_unsent_count( $stats_totals ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-						$this->report->get_unsent_count( $prev_stats_totals ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						$this->report->get_unsent_count( $stats_totals ),
+						$this->report->get_unsent_count( $prev_stats_totals ),
 						'#D63638',
 						! Helpers::mailer_without_send_confirmation() ? 'border-top-left-radius: 0;border-bottom-left-radius: 0;' : ''
 					);
@@ -241,7 +254,6 @@ class Summary extends SummaryLite {
 			</div>
 		<?php endif; ?>
 		<?php
-		return ob_get_clean();
 	}
 
 	/**
@@ -269,7 +281,7 @@ class Summary extends SummaryLite {
 		<![endif]-->
 			<div class="stats-subject-column <?php echo esc_attr( $column ); ?>" style="width:100%;max-width:<?php echo intval( $width ); ?>px;display:inline-block;vertical-align:top;padding:0px 0px 10px 0px;font-size:13px;line-height:15px;">
 				<img src="<?php echo esc_url( $images_dir_url . $icon ); ?>"
-						 alt="<?php esc_attr( $title ); ?>" style="outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;width: <?php echo esc_attr( $icon_width ); ?>px;height: 15px;max-width: 100%;clear: both;vertical-align: bottom;" width="<?php echo esc_attr( $icon_width ); ?>" height="15">&nbsp;
+						 alt="<?php echo esc_attr( $title ); ?>" style="outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;width: <?php echo esc_attr( $icon_width ); ?>px;height: 15px;max-width: 100%;clear: both;vertical-align: bottom;" width="<?php echo esc_attr( $icon_width ); ?>" height="15">&nbsp;
 				<span class="stats-subject-column-value" style="line-height: 100%;white-space: nowrap !important; color: #50575E;">
 					<?php echo wp_kses( $value, [ 'span' => [ 'style' => [] ] ] ); ?>
 				</span>

@@ -40,8 +40,9 @@ class Processor extends AbstractProcessor {
 		}
 
 		$event_data = [
-			'error'   => $request->get_param( 'error' ),
-			'comment' => $request->get_param( 'comment' ),
+			'error'            => $request->get_param( 'error' ),
+			'error_related_to' => $request->get_param( 'error_related_to' ),
+			'comment'          => $request->get_param( 'comment' ),
 		];
 		$event      = false;
 

@@ -1,7 +1,5 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
+defined('ABSPATH') || exit;
 
 require_once( ABSPATH . 'wp-admin/includes/class-wp-posts-list-table.php' );
 
@@ -64,7 +62,11 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 		}
 
 		if (!empty($_REQUEST['pp_revisions_deleted'])) {
-			check_admin_referer('revisions-deleted');
+			$delete_id = absint($_REQUEST['pp_revisions_deleted']);
+            check_admin_referer('revisions-deleted-' . $delete_id);
+            if (!current_user_can('delete_post', $delete_id)) {
+                wp_die(esc_html__('Sorry, you are not allowed to delete this item.', 'revisionary'), '', ['response' => 403]);
+            }
 
 			global $current_user;
 			
@@ -73,7 +75,7 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 			if (('trash' == get_post_field('post_status', $delete_id))) {
 				$revision = get_post($delete_id);
 				
-				if (!empty($revision->comment_count)) {
+				if (!empty($revision->comment_count) && rvy_in_revision_workflow($revision)) {
 					$triggered_deletions[$delete_id] = $revision->comment_count;
 				}
 			}
@@ -87,6 +89,12 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 			}
 
 			if ($revision_id) {
+                $deletion_target = get_post($revision_id);
+                if (!$deletion_target || 'trash' !== $deletion_target->post_status
+                    || !rvy_in_revision_workflow($deletion_target)
+                    || !current_user_can('delete_post', $revision_id)) {
+                    continue;
+                }
 				wp_delete_post($revision_id, true);
 
 				$revision_count[$post_id] = $revision_count[$post_id] ? $revision_count[$post_id] - 1 : 0;
@@ -427,10 +435,7 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 	}
 
 	function fltFixMimeTypeClause($where) {
-		$where = str_replace("-revision/%'", "-revision'", $where);
-		$where = preg_replace("#post_mime_type LIKE '([a-z0-9_\-]*)/%'#", "post_mime_type LIKE '$1'", $where);
-
-		return $where;
+		return rvy_revision_mime_where($where);
 	}
 
 	function fltScheduledOnlyWhere( $where ) {
@@ -751,7 +756,7 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 		$revision_status_csv = implode("','", array_map('sanitize_key', rvy_revision_statuses()));
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		if ($revision_ids = $wpdb->get_col("SELECT ID FROM $wpdb->posts WHERE post_mime_type IN ('$revision_status_csv') AND comment_count = 0")) {
+		if ($revision_ids = $wpdb->get_col("SELECT ID FROM $wpdb->posts WHERE post_mime_type IN ('$revision_status_csv') AND post_status NOT IN ('publish', 'private', 'future') AND comment_count = 0")) {
 			foreach($revision_ids as $revision_id) {
 				if ($main_post_id = get_post_meta($revision_id, '_rvy_base_post_id', true)) {
 					if ('revision' == get_post_field('post_type', $main_post_id)) {
@@ -850,6 +855,9 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 
 			case 'preview':
 				$url = rvy_preview_url($post->ID);
+				if (!$url) {
+					break;
+				}
 				echo "<a href='" . esc_url($url) . "' aria-label='" . esc_attr__('View preview', 'revisionary') . "'><span class='dashicons dashicons-cover-image' title='" . esc_attr__('View preview', 'revisionary') . "' aria-hidden='true'></span></a>";
 				break;
 
@@ -1213,7 +1221,7 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 			}
 		}
 
-		$action_rows = function_exists( 'rvy_scheduled_revision_action_rows' ) ? rvy_scheduled_revision_action_rows() : [];
+		$action_rows = function_exists( 'rvy_scheduled_revision_action_rows' ) ? rvy_scheduled_revision_action_rows(array_keys($future_posts)) : [];
 		$permitted_parent_ids = [];
 		if ( ! is_content_administrator_rvy() && $this->published_post_ids_query ) {
 			// This is the same Permissions-filtered parent-post query used by the normal Revisionary list.
@@ -1767,33 +1775,25 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 		if (null !== $this->bulk_approval_allowed) {
 			return $this->bulk_approval_allowed;
 		}
-		$this->bulk_approval_allowed = is_content_administrator_rvy();
-		if ($this->bulk_approval_allowed) {
-			return true;
-		}
+		$this->bulk_approval_allowed = false;
 
 		// Use the filtered result set, including rows beyond the current page.
-		$post_types = [];
+		$revision_ids = [];
 		$request = isset($wp_query->request) ? $wp_query->request : '';
 		$from_position = stripos($request, " FROM $wpdb->posts");
 		if (false !== $from_position) {
-			$request = "SELECT DISTINCT $wpdb->posts.post_type" . substr($request, $from_position);
+			$request = "SELECT DISTINCT $wpdb->posts.ID" . substr($request, $from_position);
 			$request = $this->strip_outer_order_and_limit($request);
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-			$post_types = (array) $wpdb->get_col($request);
+			$revision_ids = (array) $wpdb->get_col($request);
 		} elseif (!empty($wp_query->posts)) {
-			$post_types = wp_list_pluck($wp_query->posts, 'post_type');
+			$revision_ids = wp_list_pluck($wp_query->posts, 'ID');
 		}
 
-		$require_approve = rvy_get_option('approve_capability');
-		foreach (array_unique($post_types) as $post_type) {
-			$type_obj = get_post_type_object($post_type);
-			if (!$type_obj || empty($type_obj->cap->edit_others_posts)) {
-				continue;
-			}
-			$approve_cap = str_replace('edit_', 'approve_', $type_obj->cap->edit_others_posts);
-			if (current_user_can($approve_cap)
-			|| (!$require_approve && !empty($type_obj->cap->publish_posts) && current_user_can($type_obj->cap->publish_posts))) {
+		foreach (array_unique(array_map('intval', $revision_ids)) as $revision_id) {
+			// Match the row action: ownership and Permissions exceptions are
+			// evaluated for the actual revision, not a post-type capability.
+			if ($revision_id && current_user_can('approve_revision', $revision_id)) {
 				$this->bulk_approval_allowed = true;
 				break;
 			}
@@ -1819,7 +1819,7 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 		$actions['submit_revision'] = esc_html__('Submit', 'revisionary');
 
 		$approval_potential = apply_filters('revisionary_bulk_action_approval', $approval_potential);
-		$can_bulk_approve = $this->scheduled_only ? $approval_potential : $this->bulk_approval_allowed();
+		$can_bulk_approve = $this->bulk_approval_allowed();
 		if ($can_bulk_approve) {
 			$actions['approve_revision'] = esc_html__('Approve', 'revisionary');
 			$actions['decline_revision'] = esc_html__('Decline', 'revisionary');
@@ -1913,9 +1913,27 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 		$filter_revision_statuses = $this->scheduled_only ? ['future-revision'] : array_diff( rvy_revision_statuses(), ['future-revision'] );
 		$revision_status_csv = implode("','", array_map('sanitize_key', $filter_revision_statuses));
 
-		$author_ids = $wpdb->get_col("SELECT DISTINCT post_author FROM $wpdb->posts WHERE post_mime_type IN ('$revision_status_csv')");  // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+        $facet_args = [
+            'post_type' => $this->post_types, 'post_status' => ['draft', 'pending', 'draft-revision', 'pending-revision', 'future-revision'],
+            'post_mime_type' => explode("','", $revision_status_csv), 'posts_per_page' => 60,
+            'orderby' => 'modified', 'order' => 'DESC',
+        ];
+        if (rvy_get_option('revisor_hide_others_revisions') && !is_content_administrator_rvy()
+            && !current_user_can('list_others_revisions') && !current_user_can('preview_others_revisions')) {
+            $facet_args['author'] = get_current_user_id();
+        }
+        $post_ids = [];
+        $author_ids = [];
+        foreach (get_posts($facet_args) as $facet_revision) {
+            $parent_id = rvy_post_id($facet_revision->ID);
+            if ($parent_id && rvy_can_read_revision_and_parent($facet_revision->ID)) {
+                $post_ids[] = (int) $parent_id;
+                $author_ids[] = (int) $facet_revision->post_author;
+            }
+        }
+
 		
-		$id_csv = implode( "','", $author_ids);
+		$id_csv = implode( "','", array_map('intval', $author_ids));
 		$_users = $wpdb->get_results("SELECT ID, display_name FROM $wpdb->users WHERE ID IN ('" . $id_csv . "')");						 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPressVIPMinimum.Variables.RestrictedVariables.user_meta__wpdb__users
 
 		$authors = [];
@@ -1985,8 +2003,7 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 		? intval( $_REQUEST['published_post'] )																	//phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		: '';
 
-		$post_ids = $wpdb->get_col("SELECT comment_count FROM $wpdb->posts WHERE post_mime_type IN ('$revision_status_csv') AND post_status NOT IN ('trash', 'auto-draft', 'inherit') ORDER BY post_modified_gmt DESC LIMIT 60");  // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		
+
 		$post_id_csv = implode("','", array_map('intval', $post_ids));
 
 		$posts = [];
@@ -2022,7 +2039,7 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 		
 		$author_ids = $wpdb->get_col("SELECT DISTINCT post_author FROM $wpdb->posts WHERE ID IN ('$post_id_csv') AND post_status NOT IN ('trash', 'auto-draft', 'inherit')");	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
-		$id_csv = implode( "','", $author_ids);
+		$id_csv = implode( "','", array_map('intval', $author_ids));
 		$_users = $wpdb->get_results("SELECT ID, display_name FROM $wpdb->users WHERE ID IN ('" . $id_csv . "')");	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPressVIPMinimum.Variables.RestrictedVariables.user_meta__wpdb__users
 
 		$authors = [];
@@ -2244,6 +2261,10 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 		}
 
 		echo "</strong>\n";
+        if ('future-revision' === $post->post_mime_type && rvy_can_read_revision_and_parent($post->ID)
+            && ($publication_error = get_post_meta($post->ID, '_rvy_publication_error', true))) {
+            echo '<p class="notice-error">' . esc_html__('Publication failed:', 'revisionary') . ' ' . esc_html($publication_error) . '</p>';
+        }
 	}
 
 	public function rvy_scheduling_log_title_cell( $post ) {
@@ -2320,12 +2341,12 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 
 			if ($main_post_id 
 			&& in_array($post->post_status, array_merge(['draft', 'pending'], rvy_revision_statuses()), true)
-			&& current_user_can('copy_post', $main_post_id)
+			&& rvy_can_access_copy_source($post->ID)
 			) {
 				//phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				$redirect_arg = ( ! empty($_REQUEST['rvy_redirect']) ) ? "&rvy_redirect=" . esc_url_raw(wp_unslash($_REQUEST['rvy_redirect'])) : '';
-				$url = rvy_admin_url("admin.php?page=rvy-revisions&amp;post={$post->ID}&amp;action=copy$redirect_arg");
-				$actions['copy_revision'] = "<a href='$url'>" . esc_html__('Copy', 'revisionary') . '</a>';
+				$redirect_url = !empty($_REQUEST['rvy_redirect']) ? esc_url_raw(wp_unslash($_REQUEST['rvy_redirect'])) : '';
+				$url = rvy_creation_action_url($post->ID, 'copy', ['rvy_redirect' => $redirect_url]);
+				$actions['copy_revision'] = "<a href='" . esc_url($url) . "'>" . esc_html__('Duplicate', 'revisionary') . '</a>';
 			}
 		}
 
@@ -2374,10 +2395,11 @@ class Revisionary_List_Table extends WP_Posts_List_Table {
 		}
 
 		// todo: make this work for Author with Revision exceptions
-		if ( $can_edit_post && ! $is_scheduled_history ) {
+		if (!$is_scheduled_history && ($can_edit_post
+			|| (!rvy_revision_has_public_preview($post) && rvy_can_read_revision_and_parent($post->ID)))) {
 			$actions['diff'] = sprintf(
 				'<a href="%1$s" class="" title="%2$s" aria-label="%2$s" target="_revision_diff">%3$s</a>',
-				rvy_compare_url($post->ID),
+				esc_url(rvy_compare_url($post->ID)),
 				esc_attr__('Compare Changes', 'revisionary'),
 				_x('Compare', 'revisions', 'revisionary')
 			);

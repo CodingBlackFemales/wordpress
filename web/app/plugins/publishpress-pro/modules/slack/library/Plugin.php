@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPress\Slack
  * @author      PublishPress <help@publishpress.com>
@@ -8,7 +9,6 @@
  */
 
 namespace PublishPress\Addon\Slack;
-
 
 defined('ABSPATH') or die('No direct script access allowed.');
 
@@ -22,8 +22,5 @@ class Plugin
     /**
      * @deprecated
      */
-    public function init()
-    {
-
-    }
+    public function init() {}
 }

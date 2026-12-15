@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPress\Notifications
  * @author      PublishPress <help@publishpress.com>
@@ -16,11 +17,11 @@ use PublishPress\Notifications\Workflow\Workflow;
 
 abstract class BaseTimer extends Base implements Filter_Interface
 {
-    const META_KEY_POST_STATUS_AMOUNT = '_psppno_pubamount';
+    public const META_KEY_POST_STATUS_AMOUNT = '_psppno_pubamount';
 
-    const META_KEY_POST_STATUS_UNIT = '_psppno_pubunit';
+    public const META_KEY_POST_STATUS_UNIT = '_psppno_pubunit';
 
-    const META_KEY_POST_STATUS = '_psppno_pubstatus';
+    public const META_KEY_POST_STATUS = '_psppno_pubstatus';
 
     /**
      * Function to render and return the HTML markup for the
@@ -41,15 +42,16 @@ abstract class BaseTimer extends Base implements Filter_Interface
 
         if ('event_beforepublishing' == $this->step_name && version_compare(PUBLISHPRESS_VERSION, '1.20.7', '>=')) {
             if (class_exists('PublishPress_Statuses')) {
-                //$statuses = $publishpress->custom_status->get_custom_statuses([], true);
                 $statuses = $publishpress->getPostStatuses([]);
 
                 foreach ($statuses as $status_obj) {
                     $post_statuses[$status_obj->name] = $status_obj->label;
                 }
 
-                $post_statuses = array_diff_key($post_statuses,
-                    get_post_stati(['public' => true, 'private' => true], 'object', 'OR'));
+                $post_statuses = array_diff_key(
+                    $post_statuses,
+                    get_post_stati(['public' => true, 'private' => true], 'object', 'OR'),
+                );
 
                 if (empty($post_statuses['future'])) {
                     $post_statuses['future'] = __('Scheduled');
@@ -67,7 +69,7 @@ abstract class BaseTimer extends Base implements Filter_Interface
             $post_status = 'future';
         }
 
-        echo $view->render(
+        $view->display(
             'workflow_filter_timer',
             [
                 'name'          => "publishpress_notif[{$this->step_name}_filters][timer]",
@@ -88,7 +90,7 @@ abstract class BaseTimer extends Base implements Filter_Interface
                 ],
                 'post_statuses' => $post_statuses,
             ],
-            PUBLISHPRESS_PRO_DIR_PATH . '/modules/reminders/views'
+            PUBLISHPRESS_PRO_DIR_PATH . '/modules/reminders/views',
         );
     }
 
@@ -100,21 +102,31 @@ abstract class BaseTimer extends Base implements Filter_Interface
      */
     public function save_metabox_data($id, $post)
     {
+        if (!isset($_POST['publishpress_notif_metabox_events_nonce'])
+            || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['publishpress_notif_metabox_events_nonce'])), 'publishpress_notif_save_metabox')) {
+            return;
+        }
+        return $this->save_values($id, $post, wp_unslash($_POST), true);
+    }
+
+    /** Persist unslashed native workflow values independently of a browser form. */
+    public function save_values($id, $post, array $data, $fromForm = false)
+    {
         // Amount
-        if (!isset($_POST['publishpress_notif']["{$this->step_name}_filters"]['timer']['amount'])) {
+        if (!isset($data['publishpress_notif']["{$this->step_name}_filters"]['timer']['amount'])) {
             $amount = '1';
         } else {
-            $amount = $_POST['publishpress_notif']["{$this->step_name}_filters"]['timer']['amount'];
+            $amount = $data['publishpress_notif']["{$this->step_name}_filters"]['timer']['amount'];
         }
         $amount = [$amount];
 
         $this->update_metadata_array($id, static::META_KEY_POST_STATUS_AMOUNT, $amount);
 
         // Unit
-        if (!isset($_POST['publishpress_notif']["{$this->step_name}_filters"]['timer']['unit'])) {
+        if (!isset($data['publishpress_notif']["{$this->step_name}_filters"]['timer']['unit'])) {
             $unit = 'hour';
         } else {
-            $unit = $_POST['publishpress_notif']["{$this->step_name}_filters"]['timer']['unit'];
+            $unit = $data['publishpress_notif']["{$this->step_name}_filters"]['timer']['unit'];
         }
         $unit = [$unit];
 
@@ -122,15 +134,16 @@ abstract class BaseTimer extends Base implements Filter_Interface
 
         if ('event_beforepublishing' == $this->step_name) {
             // Post Status
-            if (!isset($_POST['publishpress_notif']["{$this->step_name}_filters"]['timer']['post_status'])) {
+            if (!isset($data['publishpress_notif']["{$this->step_name}_filters"]['timer']['post_status'])) {
                 $post_status = 'future';
             } else {
-                $post_status = $_POST['publishpress_notif']["{$this->step_name}_filters"]['timer']['post_status'];
+                $post_status = $data['publishpress_notif']["{$this->step_name}_filters"]['timer']['post_status'];
             }
             $post_status = [$post_status];
 
             $this->update_metadata_array($id, static::META_KEY_POST_STATUS, $post_status);
         }
+
     }
 
     /**

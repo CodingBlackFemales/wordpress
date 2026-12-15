@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses\StatusControl\DB;
 
+\defined('ABSPATH') || exit;
+
 require_once(PUBLISHPRESS_STATUS_CONTROL_ABSPATH . '/db-config.php');
 
 class DatabaseSetup

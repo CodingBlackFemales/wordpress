@@ -1,4 +1,5 @@
 <?php
+
 /**
  * File responsible for defining basic general constants used by the plugin.
  *
