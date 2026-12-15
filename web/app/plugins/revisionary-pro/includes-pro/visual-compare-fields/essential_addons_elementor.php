@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 return [
     'essential_addons_elementor' => [

@@ -1,6 +1,6 @@
 <?php
 namespace PublishPress\Statuses;
-
+\defined('ABSPATH') || exit;
 class StatusControlHooksAdmin 
 {
     function __construct() {
@@ -206,7 +206,7 @@ class StatusControlHooksAdmin
     public function actDefaultPrivacyWorkaround()
     {
         if (\PP_Statuses_Functions::empty_POST('publish') && \PP_Statuses_Functions::is_POST('visibility') && \PP_Statuses_Functions::is_POST('post_type') 
-        && \PublishPress_Statuses::instance()->options->default_privacy[\PP_Statuses_Functions::POST_key('post_type')]
+        && !empty(\PublishPress_Statuses::instance()->options->default_privacy[\PP_Statuses_Functions::POST_key('post_type')])
         ) {
             $stati = get_post_stati(['moderation' => true], 'names');
             if (!\PP_Statuses_Functions::empty_POST('post_status') && in_array(\PP_Statuses_Functions::POST_key('post_status'), $stati, true)) {

@@ -87,6 +87,7 @@ if (! class_exists('PP_Notifications')) {
                     'notify_author_by_default' => '1',
                     'notify_current_user_by_default' => '1',
                     'blacklisted_taxonomies' => '',
+                    'shortcode_meta_keys' => '',
                 ],
                 'configure_page_cb' => 'print_configure_view',
                 'post_type_support' => 'pp_notification',
@@ -1268,7 +1269,15 @@ if (! class_exists('PP_Notifications')) {
          *
          * @return true|WP_Error     $response  True on success, WP_Error on failure
          */
-        private function post_set_users_to_notify($post, $users, $append = true)
+        public static function getWorkflowTaxonomies()
+        {
+            $excluded = array_filter(array_map('trim', explode(',', (string) self::getOption('blacklisted_taxonomies'))));
+            return array_filter(get_taxonomies([], 'objects'), static function ($taxonomy) use ($excluded) {
+                return !empty($taxonomy->labels->name) && !in_array($taxonomy->name, $excluded, true);
+            });
+        }
+
+        public function post_set_users_to_notify($post, $users, $append = true)
         {
             $post = get_post($post);
             if (! $post) {
@@ -1320,7 +1329,7 @@ if (! class_exists('PP_Notifications')) {
          *
          * @return true|WP_Error     $response  True on success, WP_Error on failure
          */
-        private function post_set_roles_to_notify($post, $roles, $append = true)
+        public function post_set_roles_to_notify($post, $roles, $append = true)
         {
             $post = get_post($post);
             if (! $post) {
@@ -1366,7 +1375,7 @@ if (! class_exists('PP_Notifications')) {
          *
          * @return true|WP_Error     $response  True on success, WP_Error on failure
          */
-        private function post_set_groups_to_notify($post, $groups, $append = true)
+        public function post_set_groups_to_notify($post, $groups, $append = true)
         {
             $post = get_post($post);
             if (! $post) {
@@ -1417,7 +1426,7 @@ if (! class_exists('PP_Notifications')) {
          *
          * @return true|WP_Error     $response  True on success, WP_Error on failure
          */
-        private function post_set_emails_to_notify($post, $emails, $append = true)
+        public function post_set_emails_to_notify($post, $emails, $append = true)
         {
             $post = get_post($post);
             if (! $post) {
@@ -1730,7 +1739,13 @@ if (! class_exists('PP_Notifications')) {
                 'order' => 'DESC',
                 'post_status' => 'any',
             ];
+            $paging = array_intersect_key((array) $args, ['posts_per_page' => true, 'offset' => true]);
+            $post_args = array_merge($post_args, $paging);
             $post_args = apply_filters('pp_user_to_notify_posts_query_args', $post_args);
+            if ($args !== null) {
+                $post_args['posts_per_page'] = max(1, min(101, (int) ($paging['posts_per_page'] ?? 10)));
+                $post_args['offset'] = max(0, (int) ($paging['offset'] ?? 0));
+            }
             $posts = get_posts($post_args);
 
             return $posts;
@@ -1786,6 +1801,14 @@ if (! class_exists('PP_Notifications')) {
                 'blacklisted_taxonomies',
                 __('Blacklisted taxonomies for Notifications', 'publishpress'),
                 [$this, 'settings_blacklisted_taxonomies_option'],
+                $this->module->options_group_name,
+                $this->module->options_group_name . '_general'
+            );
+
+            add_settings_field(
+                'shortcode_meta_keys',
+                __('Allowed post meta keys for the meta shortcode:', 'publishpress'),
+                [$this, 'settings_shortcode_meta_keys_option'],
                 $this->module->options_group_name,
                 $this->module->options_group_name . '_general'
             );
@@ -1898,7 +1921,7 @@ if (! class_exists('PP_Notifications')) {
                         value="<?php
                         echo esc_attr($blacklisted_taxonomies); ?>"
                         placeholder="<?php
-                        esc_html_e('slug1,slug2', 'publishpress'); ?>"
+                        esc_attr_e('slug1,slug2', 'publishpress'); ?>"
                         style="width: 100%;"
                 />
 
@@ -1906,6 +1929,39 @@ if (! class_exists('PP_Notifications')) {
                     <p><?php
                         esc_html_e(
                             'Add a list of taxonomy-slugs separated by comma that should not be loaded by the Taxonomy content filter when adding a new Notification Workflow.',
+                            'publishpress'
+                        ); ?></p>
+                </div>
+            </div>
+            <?php
+        }
+
+        /**
+         * Exact meta keys the [psppno_post meta:key] shortcode may print.
+         */
+        public function settings_shortcode_meta_keys_option()
+        {
+            $shortcode_meta_keys = isset($this->module->options->shortcode_meta_keys)
+                ? $this->module->options->shortcode_meta_keys
+                : '';
+
+            if (is_array($shortcode_meta_keys)) {
+                $shortcode_meta_keys = implode(', ', $shortcode_meta_keys);
+            }
+            ?>
+            <div style="max-width: 400px;">
+                <textarea
+                        id="<?php echo esc_attr($this->module->slug); ?>_shortcode_meta_keys"
+                        name="<?php echo esc_attr($this->module->options_group_name); ?>[shortcode_meta_keys]"
+                        rows="4"
+                        style="width: 100%;"
+                        placeholder="<?php echo esc_attr('ppma_authors_name'); ?>"
+                ><?php echo esc_textarea($shortcode_meta_keys); ?></textarea>
+
+                <div style="margin-top: 5px;">
+                    <p><?php
+                        esc_html_e(
+                            'Enter exact meta keys, separated by commas or line breaks. Use a key in [psppno_post meta:key]. Planner editorial metadata is already allowed. A key that is not in this list stays blank.',
                             'publishpress'
                         ); ?></p>
                 </div>
@@ -1930,7 +1986,7 @@ if (! class_exists('PP_Notifications')) {
             );
 
             if (isset($new_options['email_from'])) {
-                $new_options['email_from_name'] = filter_var($new_options['email_from_name'], FILTER_SANITIZE_STRING);
+                $new_options['email_from_name'] = sanitize_text_field($new_options['email_from_name'] ?? '');
                 $new_options['email_from'] = filter_var($new_options['email_from'], FILTER_SANITIZE_EMAIL);
             }
 
@@ -1946,6 +2002,11 @@ if (! class_exists('PP_Notifications')) {
                 $new_options['notify_current_user_by_default'] = (bool)$new_options['notify_current_user_by_default'] ? '1' : '0';
             } else {
                 $new_options['notify_current_user_by_default'] = '0';
+            }
+
+            if (isset($new_options['shortcode_meta_keys'])) {
+                $meta_keys = \PublishPress\Notifications\Shortcodes::sanitize_shortcode_meta_keys($new_options['shortcode_meta_keys']);
+                $new_options['shortcode_meta_keys'] = implode(', ', $meta_keys);
             }
 
             return $new_options;

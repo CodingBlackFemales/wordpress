@@ -1,0 +1,121 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 15:40+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"% 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
+"% 100 >= 3 && n % 100 <= 10 ? 3: n % 100 >= 11 ? 4 : 5);\n"
+"&& n%100<=10 ? 3: n%100>=11 ? 4 : 5);\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "إدارة التراخيص في Hub"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Activate PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"فعّل PublishPress Hub لإدارة التراخيص وتحديث إضافات Pro. سيظل مفتاح الترخيص "
+"هذا يعمل في هذه الإضافة."
+
+#: src/HubInstaller.php:152
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"ثبّت PublishPress Hub لإدارة التراخيص وتحديث إضافات Pro. سيظل مفتاح الترخيص "
+"هذا يعمل في هذه الإضافة."
+
+#: src/HubInstaller.php:157
+msgid ""
+"Install PublishPress Hub to activate a new license. It also installs and "
+"updates your Pro plugins."
+msgstr "ثبّت PublishPress Hub لتفعيل ترخيص جديد. كما أنه يثبّت إضافات Pro ويحدّثها."
+
+#: src/HubInstaller.php:174
+msgid "Install the Hub"
+msgstr "تثبيت Hub"
+
+#: src/HubInstaller.php:200
+#: src/HubInstaller.php:225
+msgid "Activate the Hub"
+msgstr "تفعيل Hub"
+
+#: src/HubInstaller.php:222
+msgid "Installed!"
+msgstr "تم التثبيت!"
+
+#: src/HubInstaller.php:228
+msgid "The Hub could not be installed."
+msgstr "تعذّر تثبيت Hub."
+
+#: src/LicenseBox.php:83
+msgid "License key"
+msgstr "مفتاح الترخيص"
+
+#: src/LicenseBox.php:87
+msgid "Status: "
+msgstr "الحالة: "
+
+#: src/LicenseBox.php:91
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"أدخل مفتاح الترخيص لتفعيل تحديثات الإضافة. يؤدي إدخال مفتاح جديد إلى "
+"استبدال المفتاح الحالي."
+
+#: src/LicenseBox.php:102
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "يدير PublishPress Hub ترخيص هذه الإضافة."
+
+#: src/LicenseBox.php:146
+msgid "Activated"
+msgstr "مفعّل"
+
+#: src/LicenseBox.php:148
+msgid "Your license key is expired"
+msgstr "انتهت صلاحية مفتاح الترخيص"
+
+#: src/LicenseBox.php:150
+msgid "Your license key has been disabled"
+msgstr "تم تعطيل مفتاح الترخيص"
+
+#: src/LicenseBox.php:152
+msgid "Your license is not active for this URL"
+msgstr "ترخيصك غير نشط لهذا الرابط"
+
+#: src/LicenseBox.php:154
+msgid "This appears to be an invalid license key for this product"
+msgstr "يبدو أن مفتاح الترخيص هذا غير صالح لهذا المنتج"
+
+#: src/LicenseBox.php:159
+msgid "Your license key has reached its activation limit"
+msgstr "بلغ مفتاح الترخيص حد التفعيلات المسموح به"
+
+#: src/LicenseBox.php:167
+msgid "Invalid license"
+msgstr "ترخيص غير صالح"
+
+#: src/LicenseBox.php:196
+msgid "Replace and activate the license"
+msgstr "استبدال الترخيص وتفعيله"
+
+#: src/LicenseBox.php:197
+msgid "Activate the license"
+msgstr "تفعيل الترخيص"
+
+#: src/LicenseBox.php:204
+msgid "Reset license"
+msgstr "إعادة تعيين الترخيص"

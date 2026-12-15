@@ -12,12 +12,12 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-03-03 12:30+0000\n"
-"PO-Revision-Date: 2026-10-14 11:01+0000\n"
+"PO-Revision-Date: 2026-11-27 08:52+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: capabilities-pro\n"
 "|| n % 10 == 6 || n % 10 == 9);\n"
-"Language: fil\n"
 "|| n % 10 == 6 || n % 10 == 9);: \n"
+"Language: fil\n"
 "Plural-Forms: nplurals=2; plural=n != 1 && n != 2 && n != 3 && (n % 10 == 4 || n % 10 == 6 || n % 10 == 9);\n"
 
 #: capabilities-pro.php:3, fuzzy
@@ -397,7 +397,7 @@ msgstr "I-save ang Pag-edit"
 #: includes-pro/features/admin-features-block-url.php:358
 #: includes-pro/features/admin-features-css-hide.php:278
 #: includes-pro/features/admin-features-css-hide.php:377
-#: includes-pro/features/admin-menus/admin-menus-pro.php:26
+#: includes-pro/features/admin-menus/admin-menus-pro.php:31
 #: includes-pro/features/config/custom-config.php:179
 #: includes-pro/features/config/custom-config.php:248
 msgid "An error occured!"
@@ -570,15 +570,15 @@ msgstr "URL na tinarget"
 msgid "URL wildcard"
 msgstr "URL wildcard"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:31
+#: includes-pro/features/admin-menus/admin-menus-pro.php:36
 msgid "Security check failed"
 msgstr "Nabigong suriin ang seguridad"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:33
+#: includes-pro/features/admin-menus/admin-menus-pro.php:38
 msgid "Permission denied"
 msgstr "Tanggihan ang pahintulot"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:76
+#: includes-pro/features/admin-menus/admin-menus-pro.php:81
 msgid "New menu added successfully. Reloading page..."
 msgstr "Matagumpay na naidagdag ang bagong menu. Nag-re-reload ng pahina..."
 
@@ -819,14 +819,12 @@ msgstr[1] ""
 "Your PublishPress license key (for plugin updates) will expire in %d days. "
 "For updates and priority support, <a href=\"%s\">please renew</a>."
 msgstr[0] ""
-"Ang iyong PublishPress license key ay mag-eexpire sa %d araw. Para sa mga "
-"update at priyoridad na suporta, <a href=\"%s\">pakirenew</a>."
+"Mag-e-expire ang iyong PublishPress license key sa loob ng %d araw. Para sa "
+"mga update at prayoridad na suporta, <a href=\"%s\">paki-renew</a>."
 msgstr[1] ""
-"Your PublishPress license key (for plugin updates) will expire in %d days. "
-"For updates and priority support, <a href=\"%s\">please renew</a>.Ang iyong "
-"PublishPress license key (para sa mga update ng plugin) ay mag-eexpire sa "
-"%d araw. Para sa mga update at priyoridad na suporta, <a "
-"href=\"%s\">pakirenew</a>."
+"Mag-e-expire ang iyong PublishPress license key (para sa mga update ng "
+"plugin) sa loob ng %d araw. Para sa mga update at prayoridad na suporta, <a "
+"href=\"%s\">paki-renew</a>."
 
 #: includes-pro/settings-ui.php:331
 msgid "Key Expired"

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPress\Slack
  * @author      PublishPress <help@publishpress.com>

@@ -68,6 +68,7 @@ jQuery(document).ready(function ($) {
             var data = {'publishpress_statuses_ajax_settings': 'deactivate_key'};
             $.ajax({
                 url: statusesProSettings.deactivateURL,
+                type: "POST",
                 data: data,
                 dataType: "json",
                 cache: false,
@@ -86,6 +87,7 @@ jQuery(document).ready(function ($) {
             var data = {'publishpress_statuses_ajax_settings': 'activate_key', 'key': key};
             $.ajax({
                 url: statusesProSettings.activateURL,
+                type: "POST",
                 data: data,
                 dataType: "json",
                 cache: false,

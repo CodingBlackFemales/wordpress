@@ -1,0 +1,148 @@
+/*
+ * Plugins still print a settings-row label ("License", "License key").
+ * The card replaces that label. Hide only the row that holds this screen.
+ */
+.form-table tr:has(.publishpress-license-screen) > th {
+    display: none;
+}
+
+.form-table tr:has(.publishpress-license-screen) > td {
+    padding-left: 0;
+}
+
+/* WPDK settings (PublishPress Shortlinks and similar). */
+.wpdk_settings-field:has(.publishpress-license-screen) .wpdk_settings-title {
+    display: none;
+}
+
+.wpdk_settings-field:has(.publishpress-license-screen) .wpdk_settings-fieldset {
+    float: none;
+    width: 100%;
+    max-width: none;
+}
+
+.wpdk_settings-field.publishpress-license-settings-field,
+.wpdk_settings-field:has(.publishpress-license-screen) {
+    display: block !important;
+    grid-template-columns: none !important;
+}
+
+.tinypress-settings-layout.tinypress-design-refresh .wpdk_settings-section .wpdk_settings-field.publishpress-license-settings-field,
+.tinypress-settings-layout.tinypress-design-refresh .wpdk_settings-section .wpdk_settings-field:has(.publishpress-license-screen) {
+    display: block !important;
+    grid-template-columns: none !important;
+    min-height: 0 !important;
+    align-items: stretch !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+}
+
+.tinypress-settings-layout.tinypress-design-refresh .wpdk_settings-section .wpdk_settings-field.publishpress-license-settings-field .publishpress-license-screen,
+.tinypress-settings-layout.tinypress-design-refresh .wpdk_settings-section .wpdk_settings-field:has(.publishpress-license-screen) .publishpress-license-screen {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+.publishpress-license-screen {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin-top: 4px;
+    padding: 16px 18px 18px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(19, 19, 22, 0.04);
+}
+
+.publishpress-license-screen__key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+}
+
+.publishpress-license-screen input[type="text"] {
+    width: min(100%, 40em);
+    margin: 0;
+}
+
+.publishpress-license-screen__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.publishpress-license-screen__status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 auto;
+}
+
+.publishpress-license-screen__status--valid {
+    color: #135e1a;
+    background: #e6f4e8;
+}
+
+.publishpress-license-screen__status--valid span {
+    color: #135e1a;
+}
+
+.publishpress-license-screen__status--invalid {
+    color: #8a2424;
+    background: #fcf0f1;
+}
+
+.publishpress-license-screen__status--invalid span {
+    color: #8a2424;
+}
+
+.publishpress-license-screen > .description {
+    margin: 12px 0 0;
+    max-width: 62ch;
+}
+
+.publishpress-license-screen__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.publishpress-license-screen__hub {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: #f6f4fa;
+    border-radius: 4px;
+}
+
+.publishpress-license-screen--hub .publishpress-license-screen__hub {
+    margin-top: 0;
+}
+
+.publishpress-license-screen__hub .description {
+    margin: 0 0 12px;
+    color: #3c334a;
+}
+
+.publishpress-license-screen__hub .button {
+    margin-top: 2px;
+}
+
+.publishpress-license-screen__hub-license {
+    margin: 14px 0 0;
+}
+
+.publishpress-license-screen__hub-license a {
+    font-weight: 600;
+}

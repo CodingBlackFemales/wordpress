@@ -7,9 +7,7 @@ namespace PublishPress;
  * Loaded lazily only for Visual Post Compare REST requests.
  */
 
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
+\defined('ABSPATH') || exit;
 
 final class Visual_Post_Compare_Dedicated_Payload_Builder {
 	const PAST_COMPARE_USER_OPTION = 'rvy_visual_compare_to_current';
@@ -77,7 +75,7 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 
 		foreach ( $listed as $post_item ) {
 			$post = $post_item instanceof \WP_Post ? $post_item : get_post( absint( $post_item ) );
-			if ( ! $post || isset( $seen[ $post->ID ] ) || ! current_user_can( 'read_post', $post->ID ) ) {
+			if ( ! $post || isset( $seen[ $post->ID ] ) || ! Visual_Post_Compare::can_access_comparison_post( $post, $revision ) ) {
 				continue;
 			}
 			$post_parent = wp_is_post_revision( $post ) ?: ( rvy_in_revision_workflow( $post ) ? rvy_post_id( $post ) : 0 );
@@ -109,13 +107,15 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 		$historical_mode = $is_past_comparison && ! $compare_to_current;
 		$slider_data = $historical_mode
 			? array_map( array( __CLASS__, 'slider_post_data' ), $slider_posts )
-			: array_map( array( __CLASS__, 'post_data' ), $slider_posts );
-		$current_data = self::post_data( $current_post );
+			: array_map( static function ( $post ) use ( $revision ) {
+				return self::post_data( $post, true, $revision );
+			}, $slider_posts );
+		$current_data = self::post_data( $current_post, true, $revision );
 
 		$payload = array(
 			'presentation' => self::presentation_options( $comparison_key, $comparison_posts ),
 			'current'      => $current_data,
-			'revision'     => $select_current ? $current_data : self::post_data( $revision ),
+			'revision'     => $select_current ? $current_data : self::post_data( $revision, true, $revision ),
 			'posts'        => $slider_data,
 			'selectedId'   => $select_current ? (int) $current_post->ID : (int) $revision->ID,
 			'isPastComparison' => $is_past_comparison,
@@ -125,7 +125,7 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 			'authorizationRevisionId' => (int) $revision->ID,
 		);
 		if ( $is_past_comparison && ! $compare_to_current && $previous_revision ) {
-			$payload['comparisonBase'] = self::post_data( $comparison_base );
+			$payload['comparisonBase'] = self::post_data( $comparison_base, true, $revision );
 		}
 
 		return apply_filters( 'visual_post_compare_comparison_payload', $payload, $current_post, $slider_posts );
@@ -149,7 +149,7 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 			)
 		);
 
-		if ( ! $revision_id || ! current_user_can( 'read_post', (int) $revision_id ) ) {
+		if ( ! $revision_id || ! Visual_Post_Compare::can_access_revision( (int) $revision_id ) ) {
 			return null;
 		}
 
@@ -177,7 +177,7 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 			)
 		);
 
-		if ( ! $previous_id || ! current_user_can( 'read_post', (int) $previous_id ) ) {
+		if ( ! $previous_id || ! Visual_Post_Compare::can_access_revision( (int) $previous_id ) ) {
 			return null;
 		}
 
@@ -222,7 +222,7 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 			'loadingComparison' => esc_html__('Loading comparison...', 'revisionary'),
 			'revisionApplied' => esc_html__('The target post content has been replaced with the approved content.', 'revisionary'),
 			'classicCompareCaption' => esc_html__('Classic compare screen', 'revisionary'),
-			'settingsURL'	  => current_user_can('manage_options') ? admin_url('admin.php?page=revisionary-settings&ppr_tab=revisions') : '',
+			'settingsURL'	  => current_user_can('manage_options') ? admin_url('admin.php?page=revisionary-settings&ppr_tab=revisions&ppr_subtab=comparison') : '',
 			'settingsCaption' => current_user_can('manage_options') ? esc_html__('Visual comparison settings', 'revisionary') : '',
 		);
 
@@ -294,9 +294,10 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 	 *
 	 * @param WP_Post $post            Post object.
 	 * @param bool    $include_content Whether to process and include comparison content.
+	 * @param int|WP_Post|null $workflow_revision Workflow comparison context.
 	 * @return array
 	 */
-	public static function post_data( \WP_Post $post, $include_content = true ) {
+	public static function post_data( \WP_Post $post, $include_content = true, $workflow_revision = null ) {
 		$revision_parent_id = wp_is_post_revision($post);
 
 		$author   = get_userdata( $post->post_author );
@@ -305,6 +306,18 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 
 		$status_obj = get_post_status_object($post->post_status);
 		$mime_type_status_obj = get_post_status_object($post->post_mime_type);
+
+		$submit_url = '';
+		if ($can_edit && 'draft-revision' === rvy_in_revision_workflow($post)
+			&& !rvy_hide_submit_button($post->ID)
+			&& (is_content_administrator_rvy() || current_user_can('set_revision_pending-revision', $post->ID))
+			&& ($parent_id = rvy_post_id($post->ID))) {
+			$submit_url = add_query_arg(
+				'_wpnonce',
+				wp_create_nonce("submit-post_{$parent_id}|{$post->ID}"),
+				rvy_admin_url("admin.php?page=rvy-revisions&revision={$post->ID}&action=submit")
+			);
+		}
 
 		$_post = array(
 			'id'                  => (int) $post->ID,
@@ -326,6 +339,7 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 			'sliderPostDateTitle' => mysql2date( get_option('date_format') . ' ' . get_option('time_format'), $post->post_date, true ),
 			'canEdit'             => (bool) $can_edit,
 			'isPastRevision'      => (bool) $revision_parent_id,
+			'submitURL'           => esc_url_raw($submit_url),
 			'canApprove'		  => Visual_Post_Compare::can_apply_revision( $post ),
 			'url'                 => $url ? esc_url_raw( $url ) : '',
 			'viewURL'			  => rvy_in_revision_workflow($post->ID) ? rvy_preview_url($post->ID) : get_permalink($post),
@@ -340,7 +354,7 @@ final class Visual_Post_Compare_Dedicated_Payload_Builder {
 			'approver' => 0,
 		);
 
-		if ( $include_content ) {
+		if ( $include_content && Visual_Post_Compare::can_access_comparison_post( $post, $workflow_revision ) ) {
 			$_post['content'] = self::comparison_content( $post );
 		}
 

@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\WPML;
 
+\defined('ABSPATH') || exit;
+
 class HooksAdmin
 {
     function __construct()
@@ -25,7 +27,7 @@ class HooksAdmin
         add_filter('presspermit_section_captions', [$this, 'fltSectionCaptions'], 20);
         add_filter('presspermit_option_captions', [$this, 'fltOptionCaptions'], 20);
         add_filter('presspermit_option_sections', [$this, 'fltOptionSections'], 20);
-        add_action('presspermit_editing_options_ui', [$this, 'actOptionsUI'], 20);
+        add_action('presspermit_advanced_options_after_role_integration_ui', [$this, 'actOptionsUI'], 20);
 
         add_filter('query', [$this, 'fltForceJobRetrieval']);
         add_filter('query', [$this, 'fltPostCountQuery']);
@@ -240,7 +242,7 @@ div.wrap ul.subsubsub span.count, div.wrap #icl_subsubsub span.count, div.icl_su
 
     function fltSectionCaptions($sec_captions)
     {
-        $sec_captions['editing']['wpml_integration'] = esc_html__('WPML Integration', 'wpml_pp');
+        $sec_captions['advanced']['wpml_integration'] = esc_html__('WPML Integration', 'wpml_pp');
         return $sec_captions;
     }
 
@@ -253,14 +255,18 @@ div.wrap ul.subsubsub span.count, div.wrap #icl_subsubsub span.count, div.icl_su
 
     function fltOptionSections($sections)
     {
-        $sections['editing']['wpml_integration'] = ['mirror_post_translation_exceptions', 'mirror_term_translation_exceptions'];
+        if (!presspermit()->getOption('advanced_options')) {
+            return $sections;
+        }
+
+        $sections['advanced']['wpml_integration'] = ['mirror_post_translation_exceptions', 'mirror_term_translation_exceptions'];
         return $sections;
     }
 
     function actOptionsUI()
     {
         $ui = \PublishPress\Permissions\UI\SettingsAdmin::instance(); 
-        $tab = 'editing';
+        $tab = 'advanced';
 
         $section = 'wpml_integration';
         if (!empty($ui->form_options[$tab][$section])) :

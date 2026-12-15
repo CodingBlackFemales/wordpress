@@ -16,7 +16,7 @@ use PublishPress\WordPressEDDLicense\Container as EDDContainer;
 use PublishPress\WordPressEDDLicense\Services as EDDServices;
 use PublishPress\WordPressEDDLicense\ServicesConfig as EDDServicesConfig;
 
-defined('ABSPATH') or die('No direct script access allowed.');
+\defined('ABSPATH') || exit;
 
 /**
  * Class Services

@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 return [
     'theme_tourze_lite' => [

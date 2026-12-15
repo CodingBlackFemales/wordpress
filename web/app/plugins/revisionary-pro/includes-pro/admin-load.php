@@ -1,6 +1,12 @@
 <?php
+defined('ABSPATH') || exit;
+
+require_once(__DIR__ . '/license-screen.php');
+
 class RevisionaryProAdmin {
     function __construct() {
+        add_action('admin_init', ['RevisionaryProLicenseScreen', 'register'], 1);
+
         add_action('revisionary_load_options_ui', [$this, 'load_revisionary_pro_options_ui']);
 
         add_action('revisionary_refresh_updates', [$this, 'clear_edd_cache'], 2);
@@ -29,7 +35,7 @@ class RevisionaryProAdmin {
     function actRevisionRestoreRequireCap($referer) {
         if (0 === strpos($referer, 'restore-post_')) {
             if (!is_content_administrator_rvy() && !current_user_can('restore_revisions')) {
-                wp_die(esc_html__('Sorry, you are not allowed to restore this revision.', 'revisionary'));
+                wp_die(esc_html__('Sorry, you are not allowed to restore this revision.', 'revisionary-pro'));
             }
         }
     }

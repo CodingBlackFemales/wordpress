@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Revisions;
 
+\defined('ABSPATH') || exit;
+
 class RevisionaryMaint {
     public static function callHome($request_topic, $request_vars = [], $post_vars = false)
     {

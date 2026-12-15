@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 class RevisionaryProDeletionQueueAdmin {
     function __construct() {
         add_filter('page_row_actions', [$this, 'fltPostActionLinks'], 20);
@@ -26,7 +28,7 @@ class RevisionaryProDeletionQueueAdmin {
         if (!empty($_REQUEST['requested_deletion_count'])) {                            //phpcs:ignore WordPress.Security.NonceVerification.Recommended
             $count = intval($_REQUEST['requested_deletion_count']);                     //phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-            $bulk_messages['post']['deleted'] = sprintf(esc_html(_n( '%s deletion requested.', '%s deletions requested.', $count, 'revisionary' )), $count);
+            $bulk_messages['post']['deleted'] = sprintf(esc_html(_n( '%s deletion requested.', '%s deletions requested.', $count, 'revisionary-pro' )), $count);
             
             if (!empty($typenow)) {
                 $bulk_messages[$typenow]['deleted'] = $bulk_messages['post']['deleted'];
@@ -36,7 +38,7 @@ class RevisionaryProDeletionQueueAdmin {
         if (!empty($_REQUEST['posts_deleted'])) {                                       //phpcs:ignore WordPress.Security.NonceVerification.Recommended
             $count = intval($_REQUEST['posts_deleted']);                                //phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-            $bulk_messages['post']['deleted'] = sprintf(esc_html(_n( '%s post deleted.', '%s posts deleted.', $count, 'revisionary' )), $count);
+            $bulk_messages['post']['deleted'] = sprintf(esc_html(_n( '%s post deleted.', '%s posts deleted.', $count, 'revisionary-pro' )), $count);
 
             if (!empty($typenow)) {
                 $bulk_messages[$typenow]['deleted'] = $bulk_messages['post']['deleted'];
@@ -52,19 +54,23 @@ class RevisionaryProDeletionQueueAdmin {
         if (!empty($_REQUEST['requested_deletion_count']) && ('edit.php' == $pagenow)) {    //phpcs:ignore WordPress.Security.NonceVerification.Recommended
             $count = intval($_REQUEST['requested_deletion_count']);                         //phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-            $messages []= sprintf(esc_html(_n( '%s deletion requested.', '%s deletions requested.', $count, 'revisionary' )), $count);
+            $messages []= sprintf(esc_html(_n( '%s deletion requested.', '%s deletions requested.', $count, 'revisionary-pro' )), $count);
             echo '<div id="message" class="updated notice is-dismissible"><p>' 
             . implode( ' ', $messages )                                                     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             . '</p></div>';
         }
     }
 
+    public static function canOfferDeletionRequest($post): bool {
+        return $post && current_user_can('copy_post', $post->ID)
+            && !current_user_can('delete_post', $post->ID)
+            && !empty($GLOBALS['revisionary']->enabled_post_types[$post->post_type]);
+    }
+
     function fltPostActionLinks($actions) {
         global $post, $revisionary;
 
-        if (current_user_can('copy_post', $post->ID) && (!current_user_can('delete_post', $post->ID))
-        && in_array($post->post_type, array_keys($revisionary->enabled_post_types))
-        ) {
+        if (self::canOfferDeletionRequest($post)) {
             $redirect_arg = ( ! empty($_REQUEST['rvy_redirect']) )                          //phpcs:ignore WordPress.Security.NonceVerification.Recommended
             ? "&rvy_redirect=" . esc_url_raw(wp_unslash($_REQUEST['rvy_redirect']))                     //phpcs:ignore WordPress.Security.NonceVerification.Recommended
             : '';
@@ -109,7 +115,7 @@ class RevisionaryProDeletionQueueAdmin {
             && strpos(esc_url_raw(wp_unslash($_SERVER['HTTP_REFERER'])), 'page=revisionary-deletion')
             )
         ) {
-            add_submenu_page('revisionary-q', esc_html__('Deletion Queue', 'revisionary'), esc_html__('Deletion Queue', 'revisionary'), 'read', 'revisionary-deletion', [$this, 'deletion_queue']);
+            add_submenu_page('revisionary-q', esc_html__('Deletion Queue', 'revisionary-pro'), esc_html__('Deletion Queue', 'revisionary-pro'), 'read', 'revisionary-deletion', [$this, 'deletion_queue']);
         }
     }
 
@@ -128,6 +134,11 @@ class RevisionaryProDeletionQueueAdmin {
             $sendback = str_replace('#038;', '&', $sendback);	// @todo Proper decode
         }
 
+        return self::performDeletionAction($sendback, $doaction, $post_ids);
+    }
+
+    /** Native deletion request lifecycle, shared by authorized browser and API clients. */
+    public static function performDeletionAction($sendback, $doaction, array $post_ids) {
         switch ($doaction) {
             case 'request_deletion':
                 $requested = 0;

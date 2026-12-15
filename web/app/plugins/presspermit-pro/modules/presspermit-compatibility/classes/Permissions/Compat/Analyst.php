@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat;
 
+\defined('ABSPATH') || exit;
+
 /**
  * PP_Analyst class
  *
@@ -195,8 +197,7 @@ class Analyst
                     . " ( SELECT $wpdb->posts.ID FROM $wpdb->posts"
                     . " WHERE $wpdb->posts.post_status IN ('$status_csv')"                  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                     . " OR post_type IN ('$exc_types_csv') OR ID IN ('$exc_posts_csv') )"   // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                    . " ) ORDER BY ID DESC", 
-                    OBJECT_K
+                    . " ) ORDER BY ID DESC"
                 )
             );
 
@@ -229,10 +230,10 @@ class Analyst
                 . " WHERE $wpdb->posts.post_status IN ('$status_csv')"               // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                 . " OR post_type IN ('$exc_types_csv') OR ID IN ('$exc_posts_csv')"  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                 . " ) $attachment_clause ) ORDER BY ID DESC"                         // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-                , OBJECT_K
             )
         );
 
-        return $exc_posts;
+        return array_values(array_unique(array_map('intval', $exc_posts)));
     }
 }
+

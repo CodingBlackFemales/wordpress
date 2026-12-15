@@ -121,7 +121,7 @@ class CustomPrivacyCapsUI {
 
         $class = ($custom_privacy_edit_caps_enabled) ? '' : 'min-caps';
 
-        echo '<div id="' . esc_attr($id) . '" class="' . esc_attr($class) . '" style="display:' . esc_attr($div_display) . '">';
+        echo '<div id="' . esc_attr($id) . '" class="' . esc_attr($class) . '" role="tabpanel" aria-labelledby="ppc-tab-custom-privacy" aria-hidden="' . esc_attr('block' === $div_display ? 'false' : 'true') . '" style="display:' . esc_attr($div_display) . '">';
 
         $url = defined('PUBLISHPRESS_STATUSES_VERSION') 
         ? admin_url("admin.php?page=publishpress-statuses&status_type=visibility")

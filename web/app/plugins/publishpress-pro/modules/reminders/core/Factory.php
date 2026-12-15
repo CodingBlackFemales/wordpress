@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPress\Reminders\
  * @author      PublishPress <help@publishpress.com>

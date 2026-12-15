@@ -1,0 +1,105 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 02:28+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: bg-BG\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "Управлявайте лицензите в Hub"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Инсталирайте PublishPress Hub, за да управлявате лицензите и да "
+"актуализирате своите Pro плъгини. Този лицензен ключ ще продължи да работи "
+"в този плъгин."
+
+#: src/HubInstaller.php:152
+msgid ""
+"PublishPress Hub is required to activate a new license. It also installs "
+"and updates your Pro plugins."
+msgstr ""
+"PublishPress Hub е необходим, за да активирате нов лиценз. Той също така "
+"инсталира и актуализира вашите Pro плъгини."
+
+#: src/HubInstaller.php:169
+msgid "Install the Hub"
+msgstr "Инсталиране на Hub"
+
+#: src/HubInstaller.php:195
+#: src/HubInstaller.php:220
+msgid "Activate the Hub"
+msgstr "Активиране на Hub"
+
+#: src/HubInstaller.php:217
+msgid "Installed!"
+msgstr "Инсталирано!"
+
+#: src/HubInstaller.php:223
+msgid "The Hub could not be installed."
+msgstr "Hub не можа да бъде инсталиран."
+
+#: src/LicenseBox.php:83
+msgid "Status: "
+msgstr "Състояние: "
+
+#: src/LicenseBox.php:86
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"Въведете лицензния ключ, за да активирате актуализациите на плъгина. "
+"Въвеждането на нов ключ заменя съществуващия."
+
+#: src/LicenseBox.php:97
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "PublishPress Hub управлява лиценза за този плъгин."
+
+#: src/LicenseBox.php:125
+msgid "Activated"
+msgstr "Активиран"
+
+#: src/LicenseBox.php:127
+msgid "Your license key is expired"
+msgstr "Лицензният ви ключ е изтекъл"
+
+#: src/LicenseBox.php:129
+msgid "Your license key has been disabled"
+msgstr "Лицензният ви ключ е деактивиран"
+
+#: src/LicenseBox.php:131
+msgid "Your license is not active for this URL"
+msgstr "Лицензът ви не е активен за този URL адрес"
+
+#: src/LicenseBox.php:133
+msgid "This appears to be an invalid license key for this product"
+msgstr "Този лицензен ключ изглежда невалиден за този продукт"
+
+#: src/LicenseBox.php:138
+msgid "Your license key has reached its activation limit"
+msgstr "Лицензният ви ключ е достигнал лимита си за активиране"
+
+#: src/LicenseBox.php:146
+msgid "Invalid license"
+msgstr "Невалиден лиценз"
+
+#: src/LicenseBox.php:175
+msgid "Activate the license"
+msgstr "Активиране на лиценза"
+
+#: src/LicenseBox.php:180
+msgid "Reset license"
+msgstr "Нулиране на лиценза"

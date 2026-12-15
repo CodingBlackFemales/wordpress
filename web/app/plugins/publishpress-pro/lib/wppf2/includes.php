@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     WPPF2
  * @author      PublishPress <help@publishpress.com>
@@ -8,7 +9,7 @@
  *
  */
 
-if ( ! defined('WPPF2_FRAMEWORK_LOADED')) {
+if (! defined('WPPF2_FRAMEWORK_LOADED')) {
     require_once __DIR__ . '/defines.php';
 
     if (! class_exists('WPPF2\\Autoloader')) {

@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Revisions;
 
+\defined('ABSPATH') || exit;
+
 class NotificationDefaults {
     var $default_notification_workflows = false;
 

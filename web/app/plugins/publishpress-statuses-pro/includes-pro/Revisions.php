@@ -1,6 +1,6 @@
 <?php
 namespace PublishPress_Statuses;
-
+\defined('ABSPATH') || exit;
 class Revisions {
     private $revision_statuses;
 
@@ -327,10 +327,14 @@ class Revisions {
                     $is_revision = rvy_in_revision_workflow($post_id);
                 }
     
-                if ($is_revision) {
-                    if (!empty($args['doing_rest'])) {
-                        $rest = \PublishPress_Statuses\REST::instance();
-                        $_post_status = isset($rest->params['pp_post_mime_type']) ? sanitize_key($rest->params['pp_post_mime_type']) : false;
+                if ($is_revision && !empty($args['doing_rest'])) {
+                    $rest = \PublishPress_Statuses\REST::instance();
+                    $requested_status = isset($rest->params['pp_post_mime_type'])
+                        ? sanitize_key($rest->params['pp_post_mime_type'])
+                        : '';
+
+                    if ($requested_status && self::canSetRevisionStatus($post_id, $requested_status)) {
+                        $_post_status = $requested_status;
                     }
                 }
     
@@ -394,7 +398,7 @@ class Revisions {
                     if ($status_obj && empty($status_obj->disabled)) {
                         $decline_status = $_status;
                     }
-    
+
                     return $decline_status;
                 }
             );
@@ -860,7 +864,42 @@ class Revisions {
     }
 
     public static function updatePostMimeType( $value, $object ) {
-        return $value;
+        $post_id = is_object($object)
+            ? (int) $object->ID
+            : (!empty($object['id']) ? (int) $object['id'] : (!empty($object['ID']) ? (int) $object['ID'] : 0));
+
+        $status = sanitize_key($value);
+
+        if (!$post_id || !self::canSetRevisionStatus($post_id, $status)) {
+            return new \WP_Error(
+                'publishpress_statuses_forbidden_revision_status',
+                __('Sorry, you are not allowed to set this revision status.', 'publishpress-statuses-pro'),
+                ['status' => 403]
+            );
+        }
+
+        return true;
+    }
+
+    private static function canSetRevisionStatus($post_id, $status)
+    {
+        if (!$post_id || !$status || !rvy_in_revision_workflow($post_id) || !current_user_can('edit_post', $post_id)) {
+            return false;
+        }
+
+        $post_type = get_post_type($post_id);
+        if (!$post_type) {
+            return false;
+        }
+
+        $statuses = \PublishPress_Statuses::getPostStati(
+            ['taxonomy' => 'pp_revision_status', 'post_type' => $post_type],
+            'names'
+        );
+
+        return in_array($status, (array) $statuses, true)
+            && ($status === get_post_field('post_mime_type', $post_id)
+                || \PublishPress_Statuses::haveStatusPermission('set_status', $post_type, $status, ['internal_call' => true]));
     }
 
     /*
@@ -888,18 +927,12 @@ class Revisions {
             $set_revision_status = $this->filterPostMimeType($set_revision_status);
 
             if ($set_revision_status) {
-                $post_type = \PP_Statuses_Functions::findPostType();
-
-                $status_args = ['taxonomy' => 'pp_revision_status', 'post_type' => $post_type];
-
-                $statuses = \PublishPress_Statuses::getPostStati($status_args, 'names');
-                
-                if ($statuses && in_array($set_revision_status, $statuses)) {
+                if (self::canSetRevisionStatus($postarr['ID'], $set_revision_status)) {
                     $data['post_mime_type'] = $set_revision_status;
 
                     wp_update_post(
                         [
-                            'ID' => $postarr['ID'], 
+                            'ID' => $postarr['ID'],
                             'post_mime_type' => $set_revision_status
                         ]
                     );
@@ -924,7 +957,12 @@ class Revisions {
         }
 
         // @todo: review Classic Editor implementation
-        if (!\PP_Statuses_Functions::isBlockEditorActive()) {
+        if (
+            !\PP_Statuses_Functions::isBlockEditorActive()
+            && !empty($data['post_status'])
+            && function_exists('rvy_is_revision_status')
+            && rvy_is_revision_status($data['post_status'])
+        ) {
             $data['post_mime_type'] = $data['post_status'];
 
             switch ($data['post_status']) {
@@ -1057,3 +1095,4 @@ class Revisions {
         return $status_args;
     }
 }
+

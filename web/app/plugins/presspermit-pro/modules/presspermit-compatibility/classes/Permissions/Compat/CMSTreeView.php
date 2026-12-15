@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat;
 
+\defined('ABSPATH') || exit;
+
 class CMSTreeView 
 {
     function __construct() {
@@ -49,8 +51,8 @@ class CMSTreeView
 
     function add_pages()
     {
-        if (!$ref_post_id = PWP::empty_REQUEST('ref_post_id')) {
-            return;
+        if (!$ref_post_id = PWP::REQUEST_int('ref_post_id')) {
+            wp_die(esc_html__('Invalid reference post.', 'presspermit-pro'), '', ['response' => 403]);
         }
 
         if (current_user_can('pp_administer_content')) {
@@ -58,7 +60,7 @@ class CMSTreeView
         }
 
         if (!$ref_post = get_post($ref_post_id)) {
-            return;
+            wp_die(esc_html__('Invalid reference post.', 'presspermit-pro'), '', ['response' => 403]);
         }
 
         $parent_id = (PWP::is_REQUEST('inside', 'cms_tpv_add_type')) ? $ref_post->ID : $ref_post->post_parent;
@@ -210,3 +212,4 @@ class CMSTreeView
         <?php
     }
 }
+

@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions;
 
+\defined('ABSPATH') || exit;
+
 require_once(PRESSPERMIT_CLASSPATH . '/RESTHelper.php');
 
 class REST
@@ -32,6 +34,7 @@ class REST
     {
         add_filter('presspermit_rest_post_cap_requirement', [$this, 'fltRestPostCapRequirement'], 10, 2);
         add_filter('rest_attachment_query', [$this, 'fltRestAttachmentQuery'], 10, 2);
+        add_filter('posts_where', [$this, 'fltRestAttachmentParentWhere'], 10, 2);
 
         foreach (get_taxonomies(['show_in_rest' => true], 'names') as $taxonomy) {
             add_filter("rest_{$taxonomy}_query", [$this, 'fltRestTermQuery'], 10, 2);
@@ -138,6 +141,8 @@ class REST
 				}
 			}
 
+            $uses_request_post_id = $this->usesRequestPostId($method, $args, $handlers);
+
 			foreach ( $handlers as $handler ) {
                 if (!is_array($handler['callback']) || !isset($handler['callback'][0])) {
                     continue;
@@ -208,8 +213,10 @@ class REST
                         $this->params['post_type'] = $this->post_type;
                     }
                 
-                    if ( ! $this->post_id = (!empty($args['id'])) ? $args['id'] : 0 ) {
-                        $this->post_id = (!empty($this->params['id'])) ? $this->params['id'] : 0;
+                    if ($uses_request_post_id) {
+                        $this->post_id = (int) ($request->get_param('id') ?? $args['id']);
+                    } else {
+                        $this->post_id = !empty($args['id']) ? $args['id'] : (!empty($this->params['id']) ? $this->params['id'] : 0);
                     }
 
                     // workaround for superfluous post retrieval by Gutenberg on Parent Page query
@@ -218,7 +225,7 @@ class REST
 
                         if (!empty($params['exclude']) || !empty($params['parent_exclude'])) {
                             // Prevent Gutenberg from triggering needless post_name retrieval (for permalink generation) for each item in Page Parent dropdown
-                            if (!empty($_SERVER) && !empty($_SERVER['HTTP_REFERER']) && false !== strpos(esc_url_raw($_SERVER['HTTP_REFERER']), admin_url())) {
+                            if (!empty($_SERVER) && !empty($_SERVER['HTTP_REFERER']) && false !== strpos(esc_url_raw(wp_unslash($_SERVER['HTTP_REFERER'])), admin_url())) {
                                 global $wp_post_types;
 
                                 if (!$this->post_type) {
@@ -282,14 +289,15 @@ class REST
                     }
 
                 } elseif ($this->isRestController($handler['callback'][0], $term_endpoints)) { 
-                    if (!empty($this->referer) && strpos($this->referer, 'post-new.php') && !empty($this->endpoint_class) && ('WP_REST_Terms_Controller' == $this->endpoint_class)) {
+                    if ($this->is_view_method && 'assign' === $this->operation) {
                         $this->operation = 'assign';
-                        $this->is_view_method = false;
 
                         $required_operation = 'assign';
                     } else {
                         $required_operation = ('read' == $this->operation) ? 'read' : 'manage';
                     }
+
+                    $this->operation = $required_operation;
                     
                     $this->is_terms_request = true;
 
@@ -300,6 +308,14 @@ class REST
                     }
 
                     if (empty($this->taxonomy)) break;
+
+                    if (!$this->is_view_method && $request->has_param('parent') && presspermit()->moduleActive('collaboration')) {
+                        require_once(PRESSPERMIT_COLLAB_CLASSPATH . '/TermParent.php');
+                        $term_id = !empty($args['id']) ? (int) $args['id'] : 0;
+                        if (!Collab\TermParent::canSelect($this->taxonomy, $request->get_param('parent'), $term_id)) {
+                            return Collab\TermParent::denied();
+                        }
+                    }
 
                     if (!presspermit()->isContentAdministrator()) {
                         if (!empty($this->params['post'])) {
@@ -314,8 +330,7 @@ class REST
 
                         if (!empty($this->params['id'])) {
                             $user_terms = get_terms(
-                                $this->taxonomy, 
-                                ['required_operation' => $required_operation, 'hide_empty' => 0, 'fields' => 'ids']
+                                ['taxonomy' => $this->taxonomy, 'required_operation' => $required_operation, 'hide_empty' => 0, 'fields' => 'ids']
                             );
 
                             if (!in_array((int) $this->params['id'], array_map('intval', (array) $user_terms), true)) {
@@ -354,7 +369,7 @@ class REST
 
     public function fltRestAttachmentQuery($args, $request)
     {
-        if (!in_array($request->get_method(), [\WP_REST_Server::READABLE, 'GET'], true) || presspermit()->isContentAdministrator()) {
+        if (!in_array($request->get_method(), ['GET', 'HEAD'], true) || presspermit()->isContentAdministrator()) {
             return $args;
         }
 
@@ -369,7 +384,48 @@ class REST
         $args['required_operation'] = 'read';
         $args['presspermit_rest_attachment_query'] = true;
 
+        global $wpdb;
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Check each distinct parent only once before paginating attachments.
+        $parent_ids = $wpdb->get_col("SELECT DISTINCT post_parent FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_parent > 0");
+        if ($wpdb->last_error) {
+            $args['presspermit_rest_attachment_denied_parents'] = false;
+            return $args;
+        }
+
+        $parent_ids = array_map('intval', $parent_ids);
+        if ($parent_ids) {
+            _prime_post_caches($parent_ids, false, false);
+        }
+
+        $denied_parents = [];
+        foreach ($parent_ids as $parent_id) {
+            if (!current_user_can('read_post', $parent_id)) {
+                $denied_parents[] = $parent_id;
+            }
+        }
+        $args['presspermit_rest_attachment_denied_parents'] = $denied_parents;
+
         return $args;
+    }
+
+    public function fltRestAttachmentParentWhere($where, $query)
+    {
+        if (!$query->get('presspermit_rest_attachment_query')) {
+            return $where;
+        }
+
+        global $wpdb;
+        $denied_parents = $query->get('presspermit_rest_attachment_denied_parents');
+        if (false === $denied_parents) {
+            return $where . " AND {$wpdb->posts}.post_parent = 0";
+        }
+
+        if (is_array($denied_parents) && $denied_parents) {
+            $where .= " AND {$wpdb->posts}.post_parent NOT IN (" . implode(',', array_map('intval', $denied_parents)) . ")";
+        }
+
+        return $where;
     }
 
     public function fltRestTermQuery($args, $request)
@@ -380,12 +436,47 @@ class REST
 
         $post_id = (int) $request->get_param('post');
 
+        // Use the same exception domain for taxonomy items and collections.
+        $args['required_operation'] = ('edit' === $request->get_param('context')) ? 'manage' : $this->operation;
+
         if ($post_id && !current_user_can('read_post', $post_id)) {
             $args['post'] = 0;
             $args['object_ids'] = [0];
         }
 
         return $args;
+    }
+
+    private function usesRequestPostId($method, $args, $handlers)
+    {
+        if (!in_array($method, ['GET', 'HEAD'], true) || !isset($args['id'])) {
+            return false;
+        }
+
+        $dispatch_method = $method;
+        if ('HEAD' === $method && !array_filter($handlers, static function ($handler) {
+            return !empty($handler['methods']['HEAD']);
+        })) {
+            $dispatch_method = 'GET';
+        }
+
+        foreach ($handlers as $handler) {
+            if (empty($handler['methods'][$dispatch_method])) {
+                continue;
+            }
+
+            $callback = $handler['callback'] ?? null;
+            if (!is_array($callback) || 'get_item' !== ($callback[1] ?? null)
+                || !(($callback[0] ?? null) instanceof \WP_REST_Posts_Controller)
+            ) {
+                return false;
+            }
+
+            $get_item = new \ReflectionMethod($callback[0], 'get_item');
+            return \WP_REST_Posts_Controller::class === $get_item->getDeclaringClass()->getName();
+        }
+
+        return false;
     }
 
     private function isRestController($controller, $allowed_classes)
@@ -403,3 +494,4 @@ class REST
         return false;
     }
 }
+

@@ -2,6 +2,8 @@
 
 namespace PressShack;
 
+\defined('ABSPATH') || exit;
+
 class Ancestry
 {
     public static function getPostPath($item_id)

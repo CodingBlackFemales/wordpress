@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 function _revisionary_key_status($refresh = false) {
     $opt_val = revisionary()->getOption('edd_key');
 

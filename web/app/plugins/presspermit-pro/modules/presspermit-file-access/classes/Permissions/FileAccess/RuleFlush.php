@@ -1,35 +1,83 @@
 <?php
 namespace PublishPress\Permissions\FileAccess;
 
+\defined('ABSPATH') || exit;
+
 class RuleFlush
 {
+    const REBUILD_HOOK = 'presspermit_external_file_rules_rebuild';
+
     public static function requestedFileRuleFlush()
     {
         if (defined('PRESSPERMIT_LIMIT_HTACCESS_REQUESTED_REGEN')) {
             return;
         }
 
-        if ($key = presspermit()->getOption('file_filtering_regen_key')) {
-            if (PWP::is_GET('key', $key)) {  // user must store their own non-null key before this will work
-                self::requestedFlushAllFileRules(['echo' => true]);
-            } else
-                esc_html_e('Invalid argument.', 'presspermit');
-        } else
-            esc_html_e('Please configure File Access options!', 'presspermit');
+        require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/MaintenanceAuthorization.php');
+        MaintenanceAuthorization::check('presspermit-expire-file-rules', '_pp_file_maintenance_nonce');
+        $job_id = wp_generate_uuid4();
+        self::saveJob($job_id, 'queued', 0);
+        $scheduled = wp_schedule_single_event(time(), self::REBUILD_HOOK, [$job_id], true);
+        if (is_wp_error($scheduled) || !$scheduled) {
+            self::saveJob($job_id, 'failed', 0);
+            wp_send_json(['error' => 'file_rules_job_not_scheduled', 'job_id' => $job_id], 503);
+        }
 
-        exit(0);
+        wp_send_json(['job_id' => $job_id, 'status' => 'queued'], 202);
     }
 
-    // Handles this site synchronously (so an external cron ping gets an immediate response), then
-    // hands off the rest of the network to RuleFlushBatch instead of looping every site inline —
-    // this method is unauthenticated (gated only by a shared-secret key), so it must not block on
-    // a full-network loop. Other callers of flushAllFileRules() are unaffected.
+    private static function saveJob($job_id, $status, $attempt)
+    {
+        set_transient('presspermit_file_job_' . $job_id, compact('status', 'attempt'), WEEK_IN_SECONDS);
+    }
+
+    public static function runQueuedRebuild($job_id)
+    {
+        $job = get_transient('presspermit_file_job_' . $job_id);
+        if ($job && in_array($job['status'], ['complete', 'failed'], true)) {
+            return;
+        }
+
+        $attempt = 1 + (int) ($job['attempt'] ?? 0);
+        self::saveJob($job_id, 'running', $attempt);
+
+        // Schedule recovery before running so a terminated PHP process can be retried.
+        $retry = false;
+        if ($attempt < 3) {
+            $retry = wp_schedule_single_event(time() + 300, self::REBUILD_HOOK, [$job_id], true);
+        }
+
+        try {
+            $success = FileAccess::flushFileRules(['force' => true, 'prepare_incremental' => true]);
+        } catch (\Throwable $error) {
+            $success = false;
+        }
+
+        if (!$success && true === $retry) {
+            self::saveJob($job_id, 'queued', $attempt);
+            return;
+        }
+
+        self::saveJob($job_id, $success ? 'complete' : 'failed', $attempt);
+        if ($success) {
+            wp_clear_scheduled_hook(self::REBUILD_HOOK, [$job_id]);
+        } else {
+            error_log('PublishPress File Access rebuild did not complete. Use WP-CLI to retry. Job: ' . sanitize_key($job_id)); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+        }
+
+        do_action('presspermit_external_file_rules_rebuild_completed', $job_id, $success);
+    }
+
     public static function requestedFlushAllFileRules($args = [])
     {
-        FileAccess::flushFileRules(['regenerate_keys' => true]);
+        $updated = FileAccess::flushFileRules(['regenerate_keys' => true]);
 
         if (!empty($args['echo'])) {
-            esc_html_e("File attachment access keys and rewrite rules were regenerated for this site (" . get_bloginfo() . ")");
+            if ($updated) {
+                esc_html_e("File attachment access keys and rewrite rules were regenerated for this site (" . get_bloginfo() . ")");
+            } else {
+                esc_html_e('File attachment access rules could not be regenerated for this site.', 'presspermit');
+            }
             echo '<br /><br />';
         }
 
@@ -60,35 +108,24 @@ class RuleFlush
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
         $wpdb->query("DELETE FROM $wpdb->postmeta WHERE meta_key = '_rs_file_key'");
-        update_option('presspermit_file_rules_expired', true);
+        \PublishPress\Permissions\FileAccess::expireFileRules();
         update_option('presspermit_regenerate_file_keys', true);
     }
 
     // remove rules from every .htaccess file in the wp-MU "files" folders
     public static function clearAllFileRules()
     {
-        global $wpdb;
+        require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/RewriteRules.php');
 
-        $blog_id = get_current_blog_id();
-
-        $blog_ids = (is_multisite()) ? get_sites(['fields' => 'ids']) : [1];
-        $orig_blog_id = $blog_id;
-
-        foreach ($blog_ids as $id) {
-            if (is_multisite()) {
-                switch_to_blog($id);
+        foreach (get_sites(['fields' => 'ids', 'number' => 0]) as $id) {
+            switch_to_blog($id);
+            try {
+                if (RewriteRules::updateSiteFileRules(['include_pp_rules' => false])) {
+                    delete_option('presspermit_file_rules_expired');
+                }
+            } finally {
+                restore_current_blog();
             }
-
-            $uploads = FileAccess::getUploadInfo();
-            $htaccess_path = trailingslashit($uploads['basedir']) . '.htaccess';
-            if (file_exists($htaccess_path)) {
-                require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/RewriteRules.php');
-                RewriteRules::insertWithMarkers($htaccess_path, 'Press Permit', '');
-            }
-        }
-
-        if (is_multisite()) {
-            switch_to_blog($orig_blog_id);
         }
     }
 }

@@ -5,11 +5,11 @@
  * Description: Maintain published content with teamwork and precision using the Revisions model to submit, approve and schedule changes.
  * Author: PublishPress
  * Author URI: https://publishpress.com
- * Version: 4.2.0
+ * Version: 4.4.0
  * Text Domain: revisionary
  * Domain Path: /languages/
  * Requires at least: 5.5
- * Requires PHP: 7.2.5
+ * Requires PHP: 8.2
  * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * 
@@ -36,16 +36,16 @@
  *
  **/
 
-if (!defined('ABSPATH')) exit; // Exit if accessed directly
+defined('ABSPATH') || exit;
 
 // Temporary usage within this module only; avoids multiple instances of version string
 global $pp_revisions_version;
 
-$pp_revisions_version = '4.2.0';
+$pp_revisions_version = '4.4.0';
 
 global $wp_version;
 
-$min_php_version = '7.2.5';
+$min_php_version = '8.2';
 $min_wp_version  = '5.5';
 
 $invalid_php_version = version_compare(phpversion(), $min_php_version, '<');
@@ -170,8 +170,6 @@ if (!defined('REVISIONARY_FILE') && !$revisionary_loaded_by_pro) {
     ) {
         require_once REVISIONS_INTERNAL_VENDORPATH . '/autoload.php';
 	}
-	
-	include_once REVISIONS_INTERNAL_VENDORPATH . '/woocommerce/action-scheduler/action-scheduler.php';
 
 	include_once REVISIONS_INTERNAL_VENDORPATH . '/publishpress/wordpress-version-notices/src/include.php';
     
@@ -192,6 +190,36 @@ if (!defined('REVISIONARY_FILE') && !$revisionary_loaded_by_pro) {
 			$bundledTranslations->init();
 		}
 	}, 10);
+}
+
+if (!defined('REVISIONARY_FILE')) {
+    // Apply the compatibility query filter only when either WordPress database charset or collation setting is missing, empty or set incorrectly
+    if (!defined('DB_CHARSET') || ('WORDPRESS_DB_CHARSET' == constant('DB_CHARSET')) || !defined('DB_COLLATE') || ('WORDPRESS_DB_COLLATE' == constant('DB_COLLATE'))) {
+        include_once dirname(__FILE__).'/classes/PublishPress/Revisions/DatabaseSchemaCompatibility.php';
+        add_filter('query', [PublishPress\Revisions\DatabaseSchemaCompatibility::class, 'filterSchemaCharset']);
+    }
+    
+	$vendor_path = (defined('REVISIONS_PRO_INTERNAL_VENDORPATH')) ? REVISIONS_PRO_INTERNAL_VENDORPATH : REVISIONS_INTERNAL_VENDORPATH;
+	include_once( dirname(__FILE__).'/classes/PublishPress/Revisions/ActionSchedulerFallbackInitializer.php');
+
+	if (class_exists('PublishPress\Revisions\ActionSchedulerFallbackInitializer')) {
+		/**
+		 * Ensure Action Scheduler is initialized.
+		 */
+		add_action(
+			'plugins_loaded',
+			[PublishPress\Revisions\ActionSchedulerFallbackInitializer::class, 'ensureInitialized'],
+			2
+		);
+
+		add_action('init', [PublishPress\Revisions\ActionSchedulerFallbackInitializer::class, 'ensureTablesOnPluginsScreen'], 2);
+
+		include_once $vendor_path . '/woocommerce/action-scheduler/action-scheduler.php';
+
+		if (did_action('plugins_loaded')) {
+			PublishPress\Revisions\ActionSchedulerFallbackInitializer::ensureInitialized();
+		}
+	}
 }
 
 if (!defined('REVISIONARY_FILE') && (!$revisionary_pro_active || $revisionary_loaded_by_pro)) {
@@ -222,6 +250,9 @@ if (!defined('REVISIONARY_FILE') && (!$revisionary_pro_active || $revisionary_lo
 
 			pp_revisions_plugin_updated($pp_revisions_version);
 			pp_revisions_plugin_activation();
+
+			PublishPress\Revisions\ActionSchedulerFallbackInitializer::ensureInitialized();
+			PublishPress\Revisions\ActionSchedulerFallbackInitializer::ensureTables();
 		}
 	);
 
@@ -241,7 +272,7 @@ if (!defined('REVISIONARY_FILE') && (!$revisionary_pro_active || $revisionary_lo
 	function revisionary_load() {
 		global $pp_revisions_version;
 		
-		define('PUBLISHPRESS_REVISIONS_VERSION', '4.2.0');
+		define('PUBLISHPRESS_REVISIONS_VERSION', '4.4.0');
 
 		if ( ! defined( 'RVY_VERSION' ) ) {
 			define( 'RVY_VERSION', PUBLISHPRESS_REVISIONS_VERSION );  // back compat
@@ -276,6 +307,8 @@ if (!defined('REVISIONARY_FILE') && (!$revisionary_pro_active || $revisionary_lo
 		require_once( dirname(__FILE__).'/classes/PublishPress/Revisionary.php');
 		require_once( dirname(__FILE__).'/rvy_init.php');	// Contains activate, deactivate, init functions. Adds mod_rewrite_rules.
 		require_once( dirname(__FILE__).'/functions.php');
+		require_once __DIR__ . '/includes/PastRevisionRetention.php';
+		\PublishPress\Revisions\PastRevisionRetention::init();
 
 		// avoid lockout in case of editing plugin via wp-admin
 		if ( defined('RS_DEBUG') && is_admin() && isset($_SERVER['REQUEST_URI']) && ( strpos( urldecode(esc_url_raw(wp_unslash($_SERVER['REQUEST_URI']))), 'p-admin/plugin-editor.php' ) || strpos( urldecode(esc_url_raw(wp_unslash($_SERVER['REQUEST_URI']))), 'p-admin/plugins.php' ) ) && false === strpos( esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])), 'activate' ) )
@@ -301,6 +334,7 @@ if (!defined('REVISIONARY_FILE') && (!$revisionary_pro_active || $revisionary_lo
 		add_action('init', 'rvy_configuration_late_init', PHP_INT_MAX - 1);
 
 		revisionary();
+        require_once __DIR__ . '/includes/Mcp/bootstrap.php';
 	}
 
 	// negative priority to precede any default WP action handlers

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPressPro
  * @author      PublishPress <help@publishpress.com>

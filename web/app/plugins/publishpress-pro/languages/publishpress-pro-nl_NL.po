@@ -12,23 +12,23 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-10T09:46:29+00:00\n"
-"PO-Revision-Date: 2026-10-02 19:10+0000\n"
+"PO-Revision-Date: 2026-12-10 22:40+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: publishpress-pro\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: nl-NL\n"
 
-#: publishpress-pro.php, fuzzy
+#: publishpress-pro.php:4
 #. Plugin Name of the plugin
 msgid "PublishPress Planner Pro"
 msgstr "PublishPress Planner Pro"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:5
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:6
 #. Description of the plugin
 msgid ""
 "PublishPress Planner helps you plan and publish content inside WordPress. "
@@ -37,21 +37,21 @@ msgstr ""
 "PublishPress Planner helpt je om content te plannen en te publiceren binnen "
 "WordPress. Functies omvatten een contentkalender, kanban-bord en meldingen."
 
-#: publishpress-pro.php
+#: publishpress-pro.php:8
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:9
 #. Author URI of the plugin
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
 
-#: checkup.php:42
+#: checkup.php:41
 msgid "Warning"
 msgstr "Waarschuwing"
 
-#: checkup.php:56
+#: checkup.php:52
 msgid ""
 "Please, deactivate and remove PublishPress Slack before using PublishPress "
 "Pro."
@@ -59,7 +59,7 @@ msgstr ""
 "Deactiveer en verwijder alsjeblieft PublishPress Slack voordat je "
 "PublishPress Pro gebruikt."
 
-#: checkup.php:64
+#: checkup.php:60
 msgid ""
 "Please, deactivate and remove PublishPress Reminders before using "
 "PublishPress Pro."
@@ -67,7 +67,7 @@ msgstr ""
 "Deactiveer en verwijder alsjeblieft PublishPress Reminders voordat je "
 "PublishPress Pro gebruikt."
 
-#: checkup.php:77
+#: checkup.php:73
 msgid ""
 "It seems like you have multiple PublishPress Pro running. Please, "
 "deactivate and remove one of them."
@@ -75,192 +75,223 @@ msgstr ""
 "Het lijkt erop dat je meerdere PublishPress Pro-instanties hebt draaien. "
 "Deactiveer en verwijder alsjeblieft een van hen."
 
-#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:27
-#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:82
+#: core/Mcp/Extension.php:23
+msgid "Test the configured Planner Slack connection"
+msgstr "Test de geconfigureerde Planner Slack-verbinding"
+
+#: core/Mcp/Extension.php:24
+msgid ""
+"Send the native synthetic test message to Planner's configured Slack "
+"destination. No arbitrary destination or message is accepted. Requires "
+"active Slack and manage_options. dry_run checks configuration without "
+"sending."
+msgstr ""
+"Verzend het ingebouwde synthetische testbericht naar de geconfigureerde "
+"Slack-bestemming van Planner. Een willekeurige bestemming of bericht is "
+"niet toegestaan. Hiervoor zijn een actieve Slack-verbinding en "
+"manage_options vereist. dry_run controleert de configuratie zonder iets te "
+"verzenden."
+
+#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:28
+#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:83
 msgid "Network Administrator"
 msgstr "Netwerkbeheerder"
 
-#: modules/calendar-pro/calendar-pro.php:56
+#: modules/calendar-pro/calendar-pro.php:60
 msgid "Content Calendar Pro"
 msgstr "Contentkalender Pro"
 
-#: modules/calendar-pro/calendar-pro.php:130
-#: modules/content-board-pro/content-board-pro.php:139
-#: modules/content-overview-pro/content-overview-pro.php:139
+#: modules/calendar-pro/calendar-pro.php:131
+#: modules/content-board-pro/content-board-pro.php:141
+#: modules/content-overview-pro/content-overview-pro.php:141
 msgid "An error occured"
 msgstr "Er is een fout opgetreden"
 
-#: modules/calendar-pro/calendar-pro.php:133
-#: modules/content-board-pro/content-board-pro.php:143
-#: modules/content-overview-pro/content-overview-pro.php:143
+#: modules/calendar-pro/calendar-pro.php:134
+#: modules/content-board-pro/content-board-pro.php:145
+#: modules/content-overview-pro/content-overview-pro.php:145
 msgid "Error validating nonce. Please reload this page and try again."
 msgstr ""
 "Fout bij het valideren van nonce. Herlaad deze pagina en probeer het "
 "opnieuw."
 
-#: modules/calendar-pro/calendar-pro.php:135
-#: modules/content-board-pro/content-board-pro.php:145
-#: modules/content-overview-pro/content-overview-pro.php:145
+#: modules/calendar-pro/calendar-pro.php:136
+#: modules/content-board-pro/content-board-pro.php:147
+#: modules/content-overview-pro/content-overview-pro.php:147
 msgid "Invalid form request."
 msgstr "Ongeldig formulierverzoek."
 
-#: modules/calendar-pro/calendar-pro.php:147
-#: modules/content-board-pro/content-board-pro.php:157
-#: modules/content-overview-pro/content-overview-pro.php:157
+#: modules/calendar-pro/calendar-pro.php:152
+#: modules/content-board-pro/content-board-pro.php:163
+#: modules/content-overview-pro/content-overview-pro.php:163
 msgid "Error fetching post data."
 msgstr "Fout bij het ophalen van postgegevens."
 
-#: modules/calendar-pro/calendar-pro.php:149
-#: modules/calendar-pro/calendar-pro.php:153
-#: modules/content-board-pro/content-board-pro.php:159
-#: modules/content-board-pro/content-board-pro.php:163
-#: modules/content-overview-pro/content-overview-pro.php:159
-#: modules/content-overview-pro/content-overview-pro.php:163
+#: modules/calendar-pro/calendar-pro.php:154
+#: modules/calendar-pro/calendar-pro.php:165
+#: modules/content-board-pro/content-board-pro.php:165
+#: modules/content-board-pro/content-board-pro.php:176
+#: modules/content-overview-pro/content-overview-pro.php:165
+#: modules/content-overview-pro/content-overview-pro.php:176
 msgid "You do not have permission to edit this post."
 msgstr "Je hebt geen toestemming om deze post te bewerken."
 
-#: modules/calendar-pro/calendar-pro.php:219
-#: modules/content-board-pro/content-board-pro.php:227
-#: modules/content-overview-pro/content-overview-pro.php:228
+#: modules/calendar-pro/calendar-pro.php:222
+#: modules/content-board-pro/content-board-pro.php:231
+#: modules/content-overview-pro/content-overview-pro.php:232
 msgid "Changes saved!"
 msgstr "Wijzigingen opgeslagen!"
 
-#: modules/calendar-pro/calendar-pro.php:271
-#: modules/content-board-pro/content-board-pro.php:279
-#: modules/content-overview-pro/content-overview-pro.php:280
+#: modules/calendar-pro/calendar-pro.php:275
+#: modules/content-board-pro/content-board-pro.php:284
+#: modules/content-overview-pro/content-overview-pro.php:285
 msgid "SEO score"
 msgstr "SEO-score"
 
-#: modules/calendar-pro/calendar-pro.php:272
-#: modules/calendar-pro/calendar-pro.php:316
-#: modules/content-board-pro/content-board-pro.php:280
-#: modules/content-board-pro/content-board-pro.php:354
-#: modules/content-overview-pro/content-overview-pro.php:281
-#: modules/content-overview-pro/content-overview-pro.php:355
+#: modules/calendar-pro/calendar-pro.php:276
+#: modules/calendar-pro/calendar-pro.php:321
+#: modules/content-board-pro/content-board-pro.php:285
+#: modules/content-board-pro/content-board-pro.php:361
+#: modules/content-overview-pro/content-overview-pro.php:286
+#: modules/content-overview-pro/content-overview-pro.php:362
 msgid "Readability"
 msgstr "Leesbaarheid"
 
-#: modules/calendar-pro/calendar-pro.php:273
-#: modules/content-board-pro/content-board-pro.php:281
-#: modules/content-overview-pro/content-overview-pro.php:282
+#: modules/calendar-pro/calendar-pro.php:277
+#: modules/content-board-pro/content-board-pro.php:286
+#: modules/content-overview-pro/content-overview-pro.php:287
 msgid "SEO Title"
 msgstr "SEO-titel"
 
-#: modules/calendar-pro/calendar-pro.php:274
-#: modules/content-board-pro/content-board-pro.php:282
-#: modules/content-overview-pro/content-overview-pro.php:283
+#: modules/calendar-pro/calendar-pro.php:278
+#: modules/content-board-pro/content-board-pro.php:287
+#: modules/content-overview-pro/content-overview-pro.php:288
 msgid "Meta Description"
 msgstr "Meta Beschrijving"
 
-#: modules/calendar-pro/calendar-pro.php:275
-#: modules/content-board-pro/content-board-pro.php:283
-#: modules/content-overview-pro/content-overview-pro.php:284
+#: modules/calendar-pro/calendar-pro.php:279
+#: modules/content-board-pro/content-board-pro.php:288
+#: modules/content-overview-pro/content-overview-pro.php:289
 msgid "Focus Keywords"
 msgstr "Focus Zoekwoorden"
 
-#: modules/calendar-pro/calendar-pro.php:276
-#: modules/content-board-pro/content-board-pro.php:284
-#: modules/content-overview-pro/content-overview-pro.php:285
+#: modules/calendar-pro/calendar-pro.php:280
+#: modules/content-board-pro/content-board-pro.php:289
+#: modules/content-overview-pro/content-overview-pro.php:290
 msgid "Outgoing internal links"
 msgstr "Uitgaande interne links"
 
-#: modules/calendar-pro/calendar-pro.php:277
-#: modules/content-board-pro/content-board-pro.php:285
-#: modules/content-overview-pro/content-overview-pro.php:286
+#: modules/calendar-pro/calendar-pro.php:281
+#: modules/content-board-pro/content-board-pro.php:290
+#: modules/content-overview-pro/content-overview-pro.php:291
 msgid "Received internal links"
 msgstr "Ontvangen interne links"
 
-#: modules/calendar-pro/calendar-pro.php:278
-#: modules/content-board-pro/content-board-pro.php:286
-#: modules/content-overview-pro/content-overview-pro.php:287
+#: modules/calendar-pro/calendar-pro.php:282
+#: modules/content-board-pro/content-board-pro.php:291
+#: modules/content-overview-pro/content-overview-pro.php:292
 msgid "Facebook Title"
 msgstr "Facebook Titel"
 
-#: modules/calendar-pro/calendar-pro.php:279
-#: modules/content-board-pro/content-board-pro.php:287
-#: modules/content-overview-pro/content-overview-pro.php:288
+#: modules/calendar-pro/calendar-pro.php:283
+#: modules/content-board-pro/content-board-pro.php:292
+#: modules/content-overview-pro/content-overview-pro.php:293
 msgid "Facebook Description"
 msgstr "Facebook Beschrijving"
 
-#: modules/calendar-pro/calendar-pro.php:280
-#: modules/content-board-pro/content-board-pro.php:288
-#: modules/content-overview-pro/content-overview-pro.php:289
+#: modules/calendar-pro/calendar-pro.php:284
+#: modules/content-board-pro/content-board-pro.php:293
+#: modules/content-overview-pro/content-overview-pro.php:294
 msgid "Facebook Image"
 msgstr "Facebook Afbeelding"
 
-#: modules/calendar-pro/calendar-pro.php:281
-#: modules/content-board-pro/content-board-pro.php:289
-#: modules/content-overview-pro/content-overview-pro.php:290
+#: modules/calendar-pro/calendar-pro.php:285
+#: modules/content-board-pro/content-board-pro.php:294
+#: modules/content-overview-pro/content-overview-pro.php:295
 msgid "Twitter Title"
 msgstr "Twitter Titel"
 
-#: modules/calendar-pro/calendar-pro.php:282
-#: modules/content-board-pro/content-board-pro.php:290
-#: modules/content-overview-pro/content-overview-pro.php:291
+#: modules/calendar-pro/calendar-pro.php:286
+#: modules/content-board-pro/content-board-pro.php:295
+#: modules/content-overview-pro/content-overview-pro.php:296
 msgid "Twitter Description"
 msgstr "Twitter Beschrijving"
 
-#: modules/calendar-pro/calendar-pro.php:283
-#: modules/content-board-pro/content-board-pro.php:291
-#: modules/content-overview-pro/content-overview-pro.php:292
+#: modules/calendar-pro/calendar-pro.php:287
+#: modules/content-board-pro/content-board-pro.php:296
+#: modules/content-overview-pro/content-overview-pro.php:297
 msgid "Twitter Image"
 msgstr "Twitter Afbeelding"
 
-#: modules/calendar-pro/calendar-pro.php:304
-#: modules/content-board-pro/content-board-pro.php:311
-#: modules/content-board-pro/content-board-pro.php:342
-#: modules/content-overview-pro/content-overview-pro.php:312
-#: modules/content-overview-pro/content-overview-pro.php:343, fuzzy
+#: modules/calendar-pro/calendar-pro.php:309
+#: modules/content-board-pro/content-board-pro.php:317
+#: modules/content-board-pro/content-board-pro.php:349
+#: modules/content-overview-pro/content-overview-pro.php:318
+#: modules/content-overview-pro/content-overview-pro.php:350, fuzzy
 msgid "PublishPress Checklists"
 msgstr "PublishPress Checklists"
 
-#: modules/calendar-pro/calendar-pro.php:305
-#: modules/content-board-pro/content-board-pro.php:312
-#: modules/content-board-pro/content-board-pro.php:343
-#: modules/content-overview-pro/content-overview-pro.php:313
-#: modules/content-overview-pro/content-overview-pro.php:344
+#: modules/calendar-pro/calendar-pro.php:310
+#: modules/content-board-pro/content-board-pro.php:318
+#: modules/content-board-pro/content-board-pro.php:350
+#: modules/content-overview-pro/content-overview-pro.php:319
+#: modules/content-overview-pro/content-overview-pro.php:351
 msgid "You do not have any checklists requirement enabled."
 msgstr "Je hebt geen checklistvereisten ingeschakeld."
 
-#: modules/calendar-pro/calendar-pro.php:313
-#: modules/content-board-pro/content-board-pro.php:320
-#: modules/content-board-pro/content-board-pro.php:351
-#: modules/content-overview-pro/content-overview-pro.php:321
-#: modules/content-overview-pro/content-overview-pro.php:352, fuzzy
+#: modules/calendar-pro/calendar-pro.php:318
+#: modules/content-board-pro/content-board-pro.php:326
+#: modules/content-board-pro/content-board-pro.php:358
+#: modules/content-overview-pro/content-overview-pro.php:327
+#: modules/content-overview-pro/content-overview-pro.php:359, fuzzy
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: modules/calendar-pro/calendar-pro.php:315
-#: modules/content-board-pro/content-board-pro.php:353
-#: modules/content-overview-pro/content-overview-pro.php:354, fuzzy
+#: modules/calendar-pro/calendar-pro.php:320
+#: modules/content-board-pro/content-board-pro.php:360
+#: modules/content-overview-pro/content-overview-pro.php:361, fuzzy
 msgid "SEO Scores"
 msgstr "SEO Scores"
 
-#: modules/content-board-pro/content-board-pro.php:55, fuzzy
+#: modules/content-board-pro/content-board-pro.php:60, fuzzy
 msgid "Content Board Pro"
 msgstr "Content Board Pro"
 
-#: modules/content-overview-pro/content-overview-pro.php:55
+#: modules/content-overview-pro/content-overview-pro.php:60
 msgid "Content Overview Pro"
 msgstr "Content Overzicht Pro"
 
-#: modules/elementor/elementor.php:54
+#: modules/elementor/elementor.php:55
 msgid "Elementor Integration"
 msgstr "Elementor Integratie"
+
+#: modules/includes/class-update-post-authorization.php:249
+msgid "You do not have permission to move post to selected post status."
+msgstr ""
+"U hebt geen toestemming om het bericht naar de geselecteerde status te "
+"verplaatsen."
+
+#: modules/includes/class-update-post-authorization.php:250
+msgid "You do not have permission to change the author of this post."
+msgstr "U hebt geen toestemming om de auteur van dit bericht te wijzigen."
+
+#: modules/includes/class-update-post-authorization.php:251
+msgid "You do not have permission to assign these terms."
+msgstr "U hebt geen toestemming om deze termen toe te wijzen."
 
 #: modules/notifynetworkadmin/notifynetworkadmin.php:58
 msgid "Notify Network Admin"
 msgstr "Netwerkbeheerder Notificeren"
 
-#: modules/prosettings/prosettings.php:102
+#: modules/prosettings/prosettings.php:106
 msgid "License"
 msgstr "Licentie"
 
-#: modules/prosettings/prosettings.php:185
+#: modules/prosettings/prosettings.php:175
 msgid "License key:"
 msgstr "Licentiesleutel:"
 
-#: modules/prosettings/prosettings.php:193
+#: modules/prosettings/prosettings.php:183
 msgid "Display PublishPress branding in the admin:"
 msgstr "Toon PublishPress branding in de admin:"
 
@@ -268,68 +299,68 @@ msgstr "Toon PublishPress branding in de admin:"
 msgid "After the content is published"
 msgstr "Nadat de inhoud is gepubliceerd"
 
-#: modules/reminders/core/Workflow/Step/Event/BeforePublishing.php:30
+#: modules/reminders/core/Workflow/Step/Event/BeforePublishing.php:31
 msgid "Before the selected publish date"
 msgstr "Voor de geselecteerde publicatiedatum"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:76
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:78
 msgid "Amount"
 msgstr "Aantal"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:77
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:79
 msgid "Unit of time"
 msgstr "Tijdseenheid"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:78
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:80
 msgid "Hours"
 msgstr "Uren"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:79
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:81
 msgid "Days"
 msgstr "Dagen"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:80
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:82
 msgid "Weeks"
 msgstr "Weken"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:81
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:83
 msgid "Months"
 msgstr "Maanden"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:82
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:84
 msgid "For content in this status"
 msgstr "Voor inhoud in deze status"
 
-#: modules/reminders/reminders.php:54
+#: modules/reminders/reminders.php:55
 msgid "Reminders"
 msgstr "Herinneringen"
 
-#: modules/reminders/reminders.php:197
+#: modules/reminders/reminders.php:200
 msgid "Interval to look for scheduled posts:"
 msgstr "Interval om naar geplande berichten te zoeken:"
 
-#: modules/reminders/reminders.php:221
+#: modules/reminders/reminders.php:224
 msgid "Not scheduled"
 msgstr "Niet gepland"
 
-#: modules/reminders/reminders.php:227
+#: modules/reminders/reminders.php:230
 msgid "now"
 msgstr "nu"
 
-#: modules/reminders/reminders.php:230
+#: modules/reminders/reminders.php:233
 #, php-format
 msgid "%s seconds"
 msgstr "%s seconden"
 
-#: modules/reminders/reminders.php:241
+#: modules/reminders/reminders.php:244
 msgid "Never"
 msgstr "Nooit"
 
-#: modules/reminders/reminders.php:249
+#: modules/reminders/reminders.php:251
 msgid "Next run"
 msgstr "Volgende uitvoering"
 
-#: modules/reminders/reminders.php:251
+#: modules/reminders/reminders.php:253
 msgid ""
 "How often should we check for scheduled posts? This enables PublishPress to "
 "process notifications for scheduled content."
@@ -337,52 +368,52 @@ msgstr ""
 "Hoe vaak moeten we controleren op geplande berichten? Dit stelt "
 "PublishPress in staat om meldingen voor geplande inhoud te verwerken."
 
-#: modules/reminders/reminders.php:253
+#: modules/reminders/reminders.php:257
 msgid "Click here for more information."
 msgstr "Klik hier voor meer informatie."
 
-#: modules/reminders/reminders.php:304
+#: modules/reminders/reminders.php:312
 msgid "Every 10 minutes"
 msgstr "Elke 10 minuten"
 
-#: modules/reminders/reminders.php:305
+#: modules/reminders/reminders.php:313
 msgid "Every 15 minutes"
 msgstr "Elke 15 minuten"
 
-#: modules/reminders/reminders.php:306
+#: modules/reminders/reminders.php:314
 msgid "Every 20 minutes"
 msgstr "Elke 20 minuten"
 
-#: modules/reminders/reminders.php:307
+#: modules/reminders/reminders.php:315
 msgid "Every 30 minutes"
 msgstr "Elke 30 minuten"
 
-#: modules/reminders/reminders.php:308
+#: modules/reminders/reminders.php:316
 msgid "Every 45 minutes"
 msgstr "Elke 45 minuten"
 
-#: modules/revision-integration/revision-integration.php:56
+#: modules/revision-integration/revision-integration.php:55
 msgid "PublishPress Revision Integration"
 msgstr "PublishPress Revisie Integratie"
 
-#: modules/revision-integration/revision-integration.php:184
-#: modules/revision-integration/revision-integration.php:351
-#: modules/revision-integration/revision-integration.php:357
+#: modules/revision-integration/revision-integration.php:181
+#: modules/revision-integration/revision-integration.php:350
+#: modules/revision-integration/revision-integration.php:356
 #: modules/revision-integration/revision-integration.php:376
-#: modules/revision-integration/revision-integration.php:431
-#: modules/revision-integration/revision-integration.php:437
+#: modules/revision-integration/revision-integration.php:433
+#: modules/revision-integration/revision-integration.php:439
 msgid "Revision Status"
 msgstr "Revisiestatus"
 
-#: modules/revision-integration/revision-integration.php:188
+#: modules/revision-integration/revision-integration.php:185
 msgid "All statuses"
 msgstr "Alle statussen"
 
-#: modules/revision-integration/revision-integration.php:276, fuzzy
+#: modules/revision-integration/revision-integration.php:274, fuzzy
 msgid "[Rev]"
 msgstr "[Rev]"
 
-#: modules/revision-integration/revision-integration.php:301
+#: modules/revision-integration/revision-integration.php:299
 msgid "Show Revisions"
 msgstr "Toon Revisies"
 
@@ -391,11 +422,27 @@ msgstr "Toon Revisies"
 msgid "Slack"
 msgstr "Slack"
 
-#: modules/slack/library/Workflow/Step/Channel/Slack.php:188
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:202
+msgid "You cannot change this notification preference."
+msgstr "U kunt deze meldingsvoorkeur niet wijzigen."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:209
+msgid ""
+"Enter a Slack channel, a Slack user, an email address, or leave the field "
+"blank."
+msgstr ""
+"Voer een Slack-kanaal, een Slack-gebruiker of een e-mailadres in, of laat "
+"het veld leeg."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:215
+msgid "Preference saving could not be confirmed."
+msgstr "Het opslaan van de voorkeur kon niet worden bevestigd."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:245
 msgid "Slack channel:"
 msgstr "Slack-kanaal:"
 
-#: modules/slack/library/Workflow/Step/Channel/Slack.php:189
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:246
 msgid ""
 "Slack channel in which notification will be sent to. For example #general, "
 "@username, or user@email.com"
@@ -550,32 +597,43 @@ msgstr ""
 "Ga alsjeblieft naar PublishPress > Instellingen > Slack en verbind opnieuw "
 "met Slack"
 
-#: modules/slack/slack.php:879
+#: modules/slack/slack.php:880
 msgid "Slack OAuth token not found on PublishPress. Please, reconnect to Slack"
 msgstr ""
 "Slack OAuth-token niet gevonden op PublishPress. Verbind alsjeblieft "
 "opnieuw met Slack"
 
-#: modules/slack/slack.php:955
-#: modules/slack/slack.php:1005
-#: modules/slack/slack.php:1025
+#: modules/slack/slack.php:908
+msgid "The Slack notification body is empty or invalid."
+msgstr "De inhoud van de Slack-melding is leeg of ongeldig."
+
+#: modules/slack/slack.php:911
+msgid "The Slack notification exceeds the 50-block message limit."
+msgstr "De Slack-melding overschrijdt de limiet van 50 blokken."
+
+#: modules/slack/slack.php:965
+#: modules/slack/slack.php:983
+#: modules/slack/slack.php:1001
+#: modules/slack/slack.php:1021
 msgid "Access denied"
 msgstr "Toegang geweigerd"
 
-#: modules/slack/slack.php:964
-msgid "Invalid OAuth token"
-msgstr "Ongeldig OAuth-token"
+#: modules/slack/slack.php:968
+msgid "Connect Slack in Planner settings first."
+msgstr "Verbind eerst Slack via de Planner-instellingen."
 
-#: modules/slack/slack.php:969
+#: modules/slack/slack.php:973
 msgid "Hey, congrats! Everything looks good on PublishPress Pro's Slack settings."
 msgstr ""
 "Hé, gefeliciteerd! Alles ziet er goed uit in de Slack-instellingen van "
 "PublishPress Pro."
 
-#: modules/slack/slack.php:981
-msgid "Error from Slack: "
-msgstr "Fout van Slack: "
+#: modules/slack/slack.php:974
+msgid "Slack did not confirm delivery. Check the native connection settings."
+msgstr ""
+"Slack heeft de bezorging niet bevestigd. Controleer de instellingen van de "
+"ingebouwde verbinding."
 
-#: modules/slack/slack.php:1089
+#: modules/slack/slack.php:1085
 msgid "Error from PublshPress.com: "
 msgstr "Fout van PublshPress.com: "

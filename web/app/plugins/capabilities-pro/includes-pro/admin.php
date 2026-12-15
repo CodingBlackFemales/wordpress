@@ -168,7 +168,7 @@ class CustomStatusCapsUI {
         $id = 'cme-cap-type-tables-' . $tab_id;
         $div_display = ($id == $active_tab_id) ? 'block' : 'none';
 
-        echo '<div id="' . esc_attr($id) . '" style="display:' . esc_attr($div_display) . '">';
+        echo '<div id="' . esc_attr($id) . '" role="tabpanel" aria-labelledby="' . esc_attr('ppc-tab-' . $tab_id) . '" aria-hidden="' . esc_attr('block' === $div_display ? 'false' : 'true') . '" style="display:' . esc_attr($div_display) . '">';
 
         $url = defined('PUBLISHPRESS_STATUSES_VERSION')
         ? admin_url("admin.php?page=publishpress-statuses")

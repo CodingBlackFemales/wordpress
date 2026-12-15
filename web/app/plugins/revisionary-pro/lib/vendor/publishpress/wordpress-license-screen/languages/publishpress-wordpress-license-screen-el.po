@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 15:40+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: el\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "Διαχείριση αδειών στο Hub"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Activate PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Ενεργοποιήστε το PublishPress Hub για να διαχειρίζεστε τις άδειες χρήσης "
+"και να ενημερώνετε τα πρόσθετα Pro. Αυτό το κλειδί άδειας χρήσης "
+"εξακολουθεί να λειτουργεί σε αυτό το πρόσθετο."
+
+#: src/HubInstaller.php:152
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Εγκαταστήστε το PublishPress Hub για να διαχειρίζεστε άδειες και να "
+"ενημερώνετε τα Pro πρόσθετά σας. Αυτό το κλειδί άδειας εξακολουθεί να "
+"λειτουργεί σε αυτό το πρόσθετο."
+
+#: src/HubInstaller.php:157
+msgid ""
+"Install PublishPress Hub to activate a new license. It also installs and "
+"updates your Pro plugins."
+msgstr ""
+"Εγκαταστήστε το PublishPress Hub για να ενεργοποιήσετε μια νέα άδεια "
+"χρήσης. Εγκαθιστά και ενημερώνει επίσης τα πρόσθετα Pro."
+
+#: src/HubInstaller.php:174
+msgid "Install the Hub"
+msgstr "Εγκατάσταση του Hub"
+
+#: src/HubInstaller.php:200
+#: src/HubInstaller.php:225
+msgid "Activate the Hub"
+msgstr "Ενεργοποίηση του Hub"
+
+#: src/HubInstaller.php:222
+msgid "Installed!"
+msgstr "Εγκαταστάθηκε!"
+
+#: src/HubInstaller.php:228
+msgid "The Hub could not be installed."
+msgstr "Δεν ήταν δυνατή η εγκατάσταση του Hub."
+
+#: src/LicenseBox.php:83
+msgid "License key"
+msgstr "Κλειδί άδειας χρήσης"
+
+#: src/LicenseBox.php:87
+msgid "Status: "
+msgstr "Κατάσταση: "
+
+#: src/LicenseBox.php:91
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"Εισαγάγετε το κλειδί άδειας για να ενεργοποιήσετε τις ενημερώσεις του "
+"πρόσθετου. Η εισαγωγή νέου κλειδιού αντικαθιστά το υπάρχον."
+
+#: src/LicenseBox.php:102
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "Το PublishPress Hub διαχειρίζεται την άδεια για αυτό το πρόσθετο."
+
+#: src/LicenseBox.php:146
+msgid "Activated"
+msgstr "Ενεργοποιήθηκε"
+
+#: src/LicenseBox.php:148
+msgid "Your license key is expired"
+msgstr "Το κλειδί άδειάς σας έχει λήξει"
+
+#: src/LicenseBox.php:150
+msgid "Your license key has been disabled"
+msgstr "Το κλειδί άδειάς σας έχει απενεργοποιηθεί"
+
+#: src/LicenseBox.php:152
+msgid "Your license is not active for this URL"
+msgstr "Η άδειά σας δεν είναι ενεργή για αυτήν τη διεύθυνση URL"
+
+#: src/LicenseBox.php:154
+msgid "This appears to be an invalid license key for this product"
+msgstr "Αυτό φαίνεται να είναι μη έγκυρο κλειδί άδειας για αυτό το προϊόν"
+
+#: src/LicenseBox.php:159
+msgid "Your license key has reached its activation limit"
+msgstr "Το κλειδί άδειάς σας έχει φτάσει το όριο ενεργοποιήσεων"
+
+#: src/LicenseBox.php:167
+msgid "Invalid license"
+msgstr "Μη έγκυρη άδεια"
+
+#: src/LicenseBox.php:196
+msgid "Replace and activate the license"
+msgstr "Αντικαταστήστε και ενεργοποιήστε την άδεια χρήσης"
+
+#: src/LicenseBox.php:197
+msgid "Activate the license"
+msgstr "Ενεργοποίηση της άδειας"
+
+#: src/LicenseBox.php:204
+msgid "Reset license"
+msgstr "Επαναφορά άδειας"

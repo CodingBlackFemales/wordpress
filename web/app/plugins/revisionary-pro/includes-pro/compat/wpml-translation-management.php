@@ -1,8 +1,18 @@
 <?php
+defined('ABSPATH') || exit;
+
 class RevisionaryWPMLTM {
     function __construct() {
+        if (!defined('PP_REVISIONS_DISABLE_WPMLTM_INTEGRATION')) {
+            add_action('revision_applied', [$this, 'flagTranslationsAfterRevision']);
+        }
+
         if (is_admin()) {
             if (!empty($_REQUEST['rvy_wpml_sync_needs_update'])) {
+                if (!current_user_can('manage_options')) {
+                    wp_die('', '', ['response' => 403]);
+                }
+
                 check_admin_referer('wpml-sync-update');
                 $this->transManageSyncNeedsUpdate();
             }
@@ -49,14 +59,44 @@ class RevisionaryWPMLTM {
         $revisionary->is_revisions_query = true;
     }
 
-    // Note: WPML Translation Management sets icl_translation_status.needs_update as long as Mimic API Actions is enabled
+    public function flagTranslationsAfterRevision($post_id) {
+        // WPML handles this through save_post when Revisions runs the normal update actions.
+        if (rvy_get_option('trigger_post_update_actions') && !defined('RVY_NO_SAVE_POST_ACTION')) {
+            return;
+        }
+
+        $post_type = get_post_type($post_id);
+        if (!$post_type) {
+            return;
+        }
+
+        global $wpdb;
+
+        // Limit the fallback to existing translations of the original post just updated.
+        $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+            $wpdb->prepare(
+                "UPDATE {$wpdb->prefix}icl_translation_status st"
+                . " INNER JOIN {$wpdb->prefix}icl_translations t ON t.translation_id = st.translation_id"
+                . " INNER JOIN {$wpdb->prefix}icl_translations source_t ON source_t.trid = t.trid"
+                . " AND source_t.element_type = t.element_type AND source_t.source_language_code IS NULL"
+                . " INNER JOIN $wpdb->posts AS source_p ON source_p.ID = source_t.element_id"
+                . " INNER JOIN $wpdb->posts AS trans_p ON trans_p.ID = t.element_id"
+                . " SET st.needs_update = 1"
+                . " WHERE source_t.element_id = %d AND source_t.element_type = %s"
+                . " AND t.source_language_code IS NOT NULL AND st.needs_update = 0"
+                . " AND source_p.post_modified_gmt > trans_p.post_modified_gmt",
+                $post_id,
+                "post_{$post_type}"
+            )
+        );
+    }
+
     public function transManageSyncNeedsUpdate() {
         global $wpdb;
 
         /*
-        - select both translation_id and element_id
-        
-        - element_id is the post ID of translations. For each of those, set the needs_update flag in translation_status only if the translation post has a post_modified_gmt value older than the source post's post_modified_gmt value
+        - Find the original post through the WPML translation group.
+        - Flag each translation whose post_modified_gmt is older than the original's.
         */
 
         $new_flagged = 0;
@@ -69,19 +109,21 @@ class RevisionaryWPMLTM {
             $flagged_post_ids = [];
         }
 
-        $revision_status_csv = array_diff(
-            implode("','", array_map('sanitize_key', rvy_revision_statuses())),
-            ['draft-revision']
-        );
+        $revision_statuses = array_diff(array_map('sanitize_key', rvy_revision_statuses()), ['draft-revision']);
+        $revision_status_csv = implode("','", $revision_statuses);
 
         foreach(get_post_types(['public' => true]) as $post_type) {
             $translations = $wpdb->get_results(         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
                 $wpdb->prepare(
-                    "SELECT t.translation_id, t.element_id AS translated_post_id, t.trid as source_post_id FROM {$wpdb->prefix}icl_translations t "
-                    . " INNER JOIN $wpdb->posts AS source_p ON source_p.ID = t.trid"
+                    "SELECT t.translation_id, source_p.ID AS source_post_id FROM {$wpdb->prefix}icl_translations t"
+                    . " INNER JOIN {$wpdb->prefix}icl_translations source_t ON source_t.trid = t.trid"
+                    . " AND source_t.element_type = t.element_type AND source_t.source_language_code IS NULL"
+                    . " INNER JOIN $wpdb->posts AS source_p ON source_p.ID = source_t.element_id"
                     . " INNER JOIN $wpdb->posts AS trans_p ON trans_p.ID = t.element_id"
                     . " INNER JOIN {$wpdb->prefix}icl_translation_status st ON st.translation_id = t.translation_id "
-                    . " WHERE t.element_type = %d AND source_p.post_status NOT IN ('$revision_status_csv') AND st.needs_update != 1 AND source_p.post_date_gmt > trans_p.post_date_gmt",  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                    . " WHERE t.element_type = %s AND t.source_language_code IS NOT NULL"
+                    . " AND source_p.post_status NOT IN ('$revision_status_csv') AND st.needs_update != 1" // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- The list contains only sanitized status keys.
+                    . " AND source_p.post_modified_gmt > trans_p.post_modified_gmt",  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
                     "post_{$post_type}"
                 )
             );
@@ -105,7 +147,11 @@ class RevisionaryWPMLTM {
             update_option('_revisionary_wpml_flagged_post_ids', $flagged_post_ids);
         }
 
-        wp_redirect(wp_nonce_url(admin_url("admin.php?page=revisionary-settings&needs_update_sync_done=$new_flagged"), 'rvy-update-sync'));
+        $redirect_url = add_query_arg(
+            ['needs_update_sync_done' => $new_flagged, '_wpnonce' => wp_create_nonce('rvy-update-sync')],
+            admin_url('admin.php?page=revisionary-settings')
+        );
+        wp_safe_redirect($redirect_url);
         exit;
     }
 

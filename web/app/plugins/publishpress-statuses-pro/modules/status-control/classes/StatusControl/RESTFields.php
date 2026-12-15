@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses\StatusControl;
 
+\defined('ABSPATH') || exit;
+
 class RESTFields
 {
     static function registerRESTFields() 

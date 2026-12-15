@@ -1,15 +1,16 @@
 <?php
+
 /**
  * Plugin Name: PublishPress Planner Pro
  * Plugin URI: https://publishpress.com/
  * Description: PublishPress Planner helps you plan and publish content inside WordPress. Features include a content calendar, kanban board, and notifications.
- * Version: 4.8.2
+ * Version: 4.9.1
  * Author: PublishPress
  * Author URI: https://publishpress.com
  * Text Domain: publishpress-pro
  * Domain Path: /languages
  * Requires at least: 5.5
- * Requires PHP: 7.2.5
+ * Requires PHP: 8.2
  *
  * Copyright (c) 2024 PublishPress
  *
@@ -39,7 +40,7 @@
  * @author      PublishPress
  * @copyright   Copyright (c) 2024 PublishPress. All rights reserved.
  * @link        https://publishpress.com/
- * 
+ *
  */
 
 namespace PublishPressPro;
@@ -49,7 +50,7 @@ use PublishPressInstanceProtection;
 
 global $wp_version;
 
-$min_php_version = '7.2.5';
+$min_php_version = '8.2';
 $min_wp_version  = '5.5';
 
 $invalid_php_version = version_compare(phpversion(), $min_php_version, '<');
@@ -72,7 +73,7 @@ if (class_exists('PublishPressInstanceProtection\\Config')) {
     $pluginCheckerConfig = new PublishPressInstanceProtection\Config();
     $pluginCheckerConfig->pluginSlug     = 'publishpress-pro';
     $pluginCheckerConfig->pluginName     = 'PublishPress Planner Pro';
-    $pluginCheckerConfig->freePluginName = 'PublishPress Planner';
+    $pluginCheckerConfig->freePluginName = 'PublishPress Planner Free';
     $pluginCheckerConfig->isProPlugin    = true;
 
     $pluginChecker = new PublishPressInstanceProtection\InstanceChecker($pluginCheckerConfig);
@@ -84,6 +85,11 @@ if (! class_exists('ComposerAutoloaderInitPublishPressPlannerPro')
     && is_readable($autoloadFilePath)
 ) {
     require_once $autoloadFilePath;
+}
+
+$licenseScreenInclude = PPPRO_LIB_VENDOR_PATH . '/publishpress/wordpress-license-screen/src/include.php';
+if (is_file($licenseScreenInclude) && is_readable($licenseScreenInclude)) {
+    require_once $licenseScreenInclude;
 }
 
 if (! defined('PUBLISHPRESS_PRO_ACTION_LOAD_BASE_PLUGIN')) {
@@ -111,7 +117,7 @@ if (!function_exists('checkupRanSuccessfully')) {
 
 if (checkupRanSuccessfully() && ! defined('PUBLISHPRESS_PRO_LOADED')) {
 
-    define('PUBLISHPRESS_PRO_VERSION', '4.8.2');
+    define('PUBLISHPRESS_PRO_VERSION', '4.9.1');
 
     define('PUBLISHPRESS_PRO_FILE', __FILE__);
 
@@ -132,7 +138,7 @@ if (checkupRanSuccessfully() && ! defined('PUBLISHPRESS_PRO_LOADED')) {
     }
 
     add_action('plugins_loaded', function () {
-        
+
         // Initialize the framework
         require_once PUBLISHPRESS_PRO_DIR_PATH . '/lib/wppf2/includes.php';
 
@@ -147,6 +153,7 @@ if (checkupRanSuccessfully() && ! defined('PUBLISHPRESS_PRO_LOADED')) {
         $pluginInitializer = $container->get(ServicesAbstract::PLUGIN_INITIALIZER);
         $pluginInitializer->init();
 
+        require_once __DIR__ . '/core/Mcp/Extension.php';
         do_action('publishpress_planner_pro_loaded');
     }, -9);
 

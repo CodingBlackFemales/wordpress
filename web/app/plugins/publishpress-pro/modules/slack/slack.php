@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package PublishPress
  * @author  PublishPress
@@ -35,24 +36,23 @@ if (! class_exists('PP_Slack')) {
     #[\AllowDynamicProperties]
     class PP_Slack extends PP_Module
     {
+        public const METADATA_TAXONOMY = 'pp_slack_meta';
 
-        const METADATA_TAXONOMY = 'pp_slack_meta';
+        public const METADATA_POSTMETA_KEY = '_pp_slack_meta';
 
-        const METADATA_POSTMETA_KEY = '_pp_slack_meta';
+        public const SETTINGS_SLUG = 'pp-slack-settings';
 
-        const SETTINGS_SLUG = 'pp-slack-settings';
+        public const THEME_FULL = 'full';
 
-        const THEME_FULL = 'full';
+        public const THEME_CLEAN = 'clean';
 
-        const THEME_CLEAN = 'clean';
+        public const SLACK_API_URL = 'https://slack.com/api/';
 
-        const SLACK_API_URL = 'https://slack.com/api/';
+        public const CACHE_GROUP = 'publishpres-pro-slack';
 
-        const CACHE_GROUP = 'publishpres-pro-slack';
+        public const ONE_HOUR_IN_SECONDS = 60 * 60;
 
-        const ONE_HOUR_IN_SECONDS = 60 * 60;
-
-        const DEFAULT_SLACK_CHANNEL = '#general';
+        public const DEFAULT_SLACK_CHANNEL = '#general';
 
         public $module_name = 'slack';
 
@@ -108,15 +108,17 @@ if (! class_exists('PP_Slack')) {
 
                 add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_scripts']);
 
-                add_action('wp_ajax_publishpress_pro_send_slack_test_message', [$this, 'handle_send_slack_test_message']
+                add_action(
+                    'wp_ajax_publishpress_pro_send_slack_test_message',
+                    [$this, 'handle_send_slack_test_message'],
                 );
                 add_action(
                     'wp_ajax_publishpress_pro_collect_slack_oauth_token',
-                    [$this, 'handle_collect_slack_oauth_token']
+                    [$this, 'handle_collect_slack_oauth_token'],
                 );
                 add_action(
                     'wp_ajax_publishpress_pro_delete_slack_oauth_token',
-                    [$this, 'handle_delete_slack_oauth_token']
+                    [$this, 'handle_delete_slack_oauth_token'],
                 );
             }
 
@@ -148,18 +150,14 @@ if (! class_exists('PP_Slack')) {
          *
          * @since 0.7
          */
-        public function install()
-        {
-        }
+        public function install() {}
 
         /**
          * Upgrade our data in case we need to
          *
          * @since 0.7
          */
-        public function upgrade($previous_version)
-        {
-        }
+        public function upgrade($previous_version) {}
 
         /**
          * Filters the list of classes to be loaded at the Channel step for
@@ -198,14 +196,14 @@ if (! class_exists('PP_Slack')) {
         {
             $view = new \PublishPress\Core\View();
 
-            echo $view->render(
+            $view->display(
                 'settings-tab',
                 [
                     'form_action' => menu_page_url($this->module->settings_slug, false),
                     'options_group_name' => $this->module->options_group_name,
                     'module_name' => $this->module->slug,
                 ],
-                PUBLISHPRESS_PRO_DIR_PATH . '/views'
+                PUBLISHPRESS_PRO_DIR_PATH . '/views',
             );
         }
 
@@ -217,9 +215,10 @@ if (! class_exists('PP_Slack')) {
                 PUBLISHPRESS_PRO_PLUGIN_URL . 'modules/slack/assets/css/ppp-slack-icons.css',
                 [],
                 PUBLISHPRESS_PRO_VERSION,
-                'screen'
+                'screen',
             );
 
+            // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only page checks to choose admin assets.
             if (
                 isset($_GET['page'])
                 && $_GET['page'] === 'pp-notif-log'
@@ -233,6 +232,7 @@ if (! class_exists('PP_Slack')) {
                 && $_GET['page'] === 'pp-modules-settings'
                 && $_GET['settings_module'] === 'pp-slack-settings'
             ) {
+                // phpcs:enable WordPress.Security.NonceVerification.Recommended
                 global $wp_scripts;
 
 
@@ -241,7 +241,7 @@ if (! class_exists('PP_Slack')) {
                     PUBLISHPRESS_PRO_PLUGIN_URL . 'modules/slack/assets/css/settings.css',
                     ['publishpress-slack-icon-font'],
                     PUBLISHPRESS_PRO_VERSION,
-                    'screen'
+                    'screen',
                 );
 
 
@@ -251,14 +251,14 @@ if (! class_exists('PP_Slack')) {
                         PUBLISHPRESS_URL . 'common/js/react.min.js',
                         [],
                         PUBLISHPRESS_VERSION,
-                        true
+                        true,
                     );
                     wp_enqueue_script(
                         'react-dom',
                         PUBLISHPRESS_URL . 'common/js/react-dom.min.js',
                         ['react'],
                         PUBLISHPRESS_VERSION,
-                        true
+                        true,
                     );
                 }
 
@@ -271,11 +271,11 @@ if (! class_exists('PP_Slack')) {
                         'jquery',
                     ],
                     PUBLISHPRESS_PRO_VERSION,
-                    true
+                    true,
                 );
 
                 $token = $this->getSlackOAuthToken();
-                $legacyWebhook = isset($this->module->options->service_url) ? $this->module->options->service_url : '';
+                $legacyWebhook = $this->module->options->service_url ?? '';
 
                 $params = [
                     'ajaxUrl' => esc_url(admin_url('admin-ajax.php')),
@@ -284,7 +284,7 @@ if (! class_exists('PP_Slack')) {
                     'clientNonce' => wp_create_nonce('publishpress_pro_slack_client_nonce'),
                     'middlewareUrl' => $this->get_slack_middleware_url(
                         'request',
-                        'publishpress_pro_slack_client_nonce'
+                        'publishpress_pro_slack_client_nonce',
                     ),
                     'tokenIsStored' => ! empty($token),
                     'legacyWebhookUrlIsStored' => ! empty($legacyWebhook),
@@ -299,46 +299,46 @@ if (! class_exists('PP_Slack')) {
                         'elapsedTime' => esc_html__('Elapsed time', 'publishpress-pro'),
                         'msgIdleState' => esc_html__(
                             'Clicking to connect, a new window will open so you can authorize the PublishPress App on Slack.',
-                            'publishpress-pro'
+                            'publishpress-pro',
                         ),
                         'msgWaiting' => esc_html__(
                             'Paste below the temporary authentication code you received on the page that loaded, and click on Continue.',
-                            'publishpress-pro'
+                            'publishpress-pro',
                         ),
                         'msgTokenIsStored' => esc_html__('Slack authentication info is stored.', 'publishpress-pro'),
                         'resetButtonLabel' => esc_html__('Delete stored authentication info and cache'),
                         'confirmDeleteMsg' => esc_html__(
-                            'Are you sure you want to delete stored authentication info and cache?'
+                            'Are you sure you want to delete stored authentication info and cache?',
                         ),
                         'newAPIWarning' => esc_html__(
                             'Slack has a new API and you have a legacy configuration that might stop working soon. Please, reconnect to Slack to avoid having the notifications interrupted.',
-                            'publishpress-pro'
+                            'publishpress-pro',
                         ),
                         'msgConnectedSuccessfuly' => esc_html__(
                             'Congrats! Slack authentication info is stored.',
-                            'publishpress-pro'
+                            'publishpress-pro',
                         ),
                         'msgTokenDeletedSuccessfuly' => esc_html__(
                             'Authentication info and cache were deleted successfully.',
-                            'publishpress-pro'
+                            'publishpress-pro',
                         ),
                         'test' => [
                             'sendButtonIdle' => esc_html__(
                                 'Click for sending a test message to the default channel on Slack',
-                                'publishpress-pro'
+                                'publishpress-pro',
                             ),
                             'sendButtonLoading' => esc_html__(
                                 'Trying to send the message to Slack...',
-                                'publishpress-pro'
+                                'publishpress-pro',
                             ),
                             'generalError' => esc_html__('Unknown error found.', 'publishpress-pro'),
                             'nonceError' => esc_html__('Invalid nonce or referer.', 'publishpress-pro'),
                             'msgSuccess' => esc_html__(
                                 'Congrats! A test message was sent to the channel %s.',
-                                'publishpress-pro'
+                                'publishpress-pro',
                             ),
                         ],
-                    ]
+                    ],
                 ];
 
                 wp_localize_script('publishpress-slack-oauth', 'publishpressProSlackOAuthParams', $params);
@@ -353,7 +353,7 @@ if (! class_exists('PP_Slack')) {
                             'jquery',
                         ],
                         PUBLISHPRESS_PRO_VERSION,
-                        true
+                        true,
                     );
 
                     wp_localize_script('publishpress-slack-test', 'publishpressProSlackParams', $params);
@@ -368,7 +368,7 @@ if (! class_exists('PP_Slack')) {
                     'publishpress_slack_action' => sanitize_key($action),
                     'client_nonce' => wp_create_nonce($nonce_action),
                 ],
-                PP_SLACK_OAUTH_URL
+                PP_SLACK_OAUTH_URL,
             );
         }
 
@@ -386,9 +386,9 @@ if (! class_exists('PP_Slack')) {
 
             add_settings_section(
                 $section_id,
-                '',//__('General:', 'publishpress-pro'),
+                '',
                 '__return_false',
-                $this->module->options_group_name
+                $this->module->options_group_name,
             );
 
             add_settings_field(
@@ -396,7 +396,7 @@ if (! class_exists('PP_Slack')) {
                 __('Authentication:', 'publishpress-pro'),
                 [$this, 'settings_slack_oauth'],
                 $this->module->options_group_name,
-                $section_id
+                $section_id,
             );
 
             add_settings_field(
@@ -404,7 +404,7 @@ if (! class_exists('PP_Slack')) {
                 __('Default Slack Channel/User:', 'publishpress-pro'),
                 [$this, 'settings_slack_channel'],
                 $this->module->options_group_name,
-                $section_id
+                $section_id,
             );
 
             add_settings_field(
@@ -412,7 +412,7 @@ if (! class_exists('PP_Slack')) {
                 __('Notification theme:', 'publishpress-pro'),
                 [$this, 'settings_notification_theme'],
                 $this->module->options_group_name,
-                $section_id
+                $section_id,
             );
 
             $section_id = $this->module->options_group_name . '_slack_debug';
@@ -440,7 +440,7 @@ if (! class_exists('PP_Slack')) {
         public function settings_notification_theme($args = [])
         {
             $id = $this->module->options_group_name . '_notification_theme';
-            $selectedOption = isset($this->module->options->notification_theme) ? $this->module->options->notification_theme : self::THEME_FULL;
+            $selectedOption = $this->module->options->notification_theme ?? self::THEME_FULL;
 
             $options = [
                 self::THEME_FULL => [
@@ -455,18 +455,18 @@ if (! class_exists('PP_Slack')) {
 
             foreach ($options as $value => $option) {
                 echo '<label class="pp-slack-theme-preview" for="' . esc_attr(
-                        $id . '_' . $value
-                    ) . '"><input type="radio" '
+                    $id . '_' . $value,
+                ) . '"><input type="radio" '
                     . checked(
                         $selectedOption,
                         $value,
-                        false
+                        false,
                     ) . ' id="' . esc_attr($id . '_' . $value) . '" value="' . esc_attr($value) . '" name="' . esc_attr(
-                        $this->module->options_group_name
+                        $this->module->options_group_name,
                     ) . '[notification_theme]" />';
                 echo esc_html($option['label']) . '<img alt="Slack theme: ' . esc_attr($value) . '" src="' . esc_url(
-                        $option['preview']
-                    ) . '"></label><br>';
+                    $option['preview'],
+                ) . '"></label><br>';
             }
         }
 
@@ -479,18 +479,18 @@ if (! class_exists('PP_Slack')) {
         public function settings_slack_channel($args = [])
         {
             $id = $this->module->options_group_name . '_default_slack_channel';
-            $value = isset($this->module->options->default_slack_channel) ? $this->module->options->default_slack_channel : '';
+            $value = $this->module->options->default_slack_channel ?? '';
 
             echo '<label for="' . esc_attr($id) . '">';
             echo '<input type="text" style="min-width: 200px" value="' . esc_attr($value) . '" id="' . esc_attr(
-                    $id
-                ) . '" name="' . esc_attr(
-                    $this->module->options_group_name
-                ) . '[default_slack_channel]" placeholder="' . self::DEFAULT_SLACK_CHANNEL . '" />';
+                $id,
+            ) . '" name="' . esc_attr(
+                $this->module->options_group_name,
+            ) . '[default_slack_channel]" placeholder="' . esc_attr(self::DEFAULT_SLACK_CHANNEL) . '" />';
             echo '<div class="info">' . esc_html__(
-                    'Default Slack channel in which notifications will be sent to. For example #general, @username, user@email.com, or the channel ID. Users can override this on their profile.',
-                    'publishpress-pro'
-                ) . '</div>';
+                'Default Slack channel in which notifications will be sent to. For example #general, @username, user@email.com, or the channel ID. Users can override this on their profile.',
+                'publishpress-pro',
+            ) . '</div>';
             echo '</label>';
         }
 
@@ -563,7 +563,7 @@ if (! class_exists('PP_Slack')) {
                                 'emoji' => true,
                             ],
                             'value' => 'comment',
-                            'url' => esc_url($comment_link),
+                            'url' => esc_url_raw($comment_link),
                             'action_id' => 'add_comment',
                         ],
                         [
@@ -574,7 +574,7 @@ if (! class_exists('PP_Slack')) {
                                 'emoji' => true,
                             ],
                             'value' => 'edit',
-                            'url' => esc_url($edit_link),
+                            'url' => esc_url_raw($edit_link),
                             'action_id' => 'edit_post',
                         ],
                         [
@@ -585,7 +585,7 @@ if (! class_exists('PP_Slack')) {
                                 'emoji' => true,
                             ],
                             'value' => 'view',
-                            'url' => esc_url($view_link),
+                            'url' => esc_url_raw($view_link),
                             'action_id' => 'view_post',
                         ],
                     ],
@@ -604,7 +604,7 @@ if (! class_exists('PP_Slack')) {
                 'publishpress_slack_actions',
                 [$actions, $args],
                 '3.7.2',
-                'publishpress_slack_message_actions'
+                'publishpress_slack_message_actions',
             );
 
             /**
@@ -627,7 +627,7 @@ if (! class_exists('PP_Slack')) {
                 'publishpress_slack_text',
                 [$body, $args],
                 '3.7.2',
-                'publishpress_slack_message_text'
+                'publishpress_slack_message_text',
             );
 
             /**
@@ -669,12 +669,12 @@ if (! class_exists('PP_Slack')) {
                     $mentioned_user = $match[0];
                     $mentioned_user = '@' . str_replace(["{{", "}}"], '', $mentioned_user);
                     return ! empty($mentioned_user) ? '<@' . $this->get_slack_user_id_by_name_or_email(
-                            $mentioned_user
-                        ) . '>' : '';
+                        $mentioned_user,
+                    ) . '>' : '';
                 },
-                $text
+                $text,
             );
-            //replace {{ }} token
+            // Turn the remaining double-brace tokens into Slack angle brackets.
             $text = str_replace("{{", '<', $text);
             $text = str_replace("}}", '>', $text);
 
@@ -691,13 +691,13 @@ if (! class_exists('PP_Slack')) {
                     '',
                     esc_html__(
                         'No token found. Please, go to PublishPress > Settings > Slack and reconnect to Slack.',
-                        'publishpress-pro'
-                    )
+                        'publishpress-pro',
+                    ),
                 );
 
                 return [
                     'ok' => false,
-                    'error' => $error
+                    'error' => $error,
                 ];
             }
 
@@ -712,17 +712,17 @@ if (! class_exists('PP_Slack')) {
             $requestUrl = self::SLACK_API_URL . $endPoint;
 
             if ($method === 'POST') {
-                $requestArgs['body'] = json_encode($data);
+                $requestArgs['body'] = wp_json_encode($data);
             }
 
             if ($method === 'GET') {
                 $requestUrl = add_query_arg(
                     $data,
-                    $requestUrl
+                    $requestUrl,
                 );
             }
 
-            if ((int)ini_get('max_execution_time') < 300) {
+            if ((int) ini_get('max_execution_time') < 300) {
                 @set_time_limit(300);
             }
 
@@ -788,7 +788,7 @@ if (! class_exists('PP_Slack')) {
                     'slack_channels_by_name',
                     $channelIDsByName,
                     self::CACHE_GROUP,
-                    12 * self::ONE_HOUR_IN_SECONDS
+                    12 * HOUR_IN_SECONDS,
                 );
             }
 
@@ -841,12 +841,12 @@ if (! class_exists('PP_Slack')) {
                     }
                 }
 
-                wp_cache_set('slack_users_by_name', $userIDsByName, self::CACHE_GROUP, 12 * self::ONE_HOUR_IN_SECONDS);
+                wp_cache_set('slack_users_by_name', $userIDsByName, self::CACHE_GROUP, 12 * HOUR_IN_SECONDS);
                 wp_cache_set(
                     'slack_users_by_email',
                     $userIDsByEmail,
                     self::CACHE_GROUP,
-                    12 * self::ONE_HOUR_IN_SECONDS
+                    12 * HOUR_IN_SECONDS,
                 );
             }
 
@@ -871,12 +871,13 @@ if (! class_exists('PP_Slack')) {
                     '',
                     esc_html__(
                         'Please, go to PublishPress > Settings > Slack and reconnect to Slack',
-                        'publishpress-pro'
-                    )
+                        'publishpress-pro',
+                    ),
                 );
 
+                // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Record a failed Slack delivery for site operators.
                 error_log(
-                    __('Slack OAuth token not found on PublishPress. Please, reconnect to Slack', 'publishpress-pro')
+                    __('Slack OAuth token not found on PublishPress. Please, reconnect to Slack', 'publishpress-pro'),
                 );
 
                 return [
@@ -897,17 +898,29 @@ if (! class_exists('PP_Slack')) {
                 $channelID = $channel;
             }
 
+            if (is_wp_error($channelID)) {
+                return ['ok' => false, 'error' => $channelID];
+            }
+
+            // Slack rejects section text longer than 3,000 Unicode characters.
+            $blocks = [];
+            if (!preg_match_all('/.{1,3000}/us', $text, $sections)) {
+                return ['ok' => false, 'error' => new WP_Error('slack_empty_message', __('The Slack notification body is empty or invalid.', 'publishpress-pro'))];
+            }
+            if (count($sections[0]) > (empty($actions) ? 50 : 49)) {
+                return ['ok' => false, 'error' => new WP_Error('slack_message_too_long', __('The Slack notification exceeds the 50-block message limit.', 'publishpress-pro'))];
+            }
+            foreach ($sections[0] as $section) {
+                $blocks[] = [
+                    'type' => 'section',
+                    'text' => ['type' => 'mrkdwn', 'text' => $section],
+                ];
+            }
+
             $body = [
                 'channel' => $channelID,
-                'blocks' => [
-                    [
-                        'type' => 'section',
-                        'text' => [
-                            'type' => 'mrkdwn',
-                            'text' => $text,
-                        ]
-                    ]
-                ]
+                'text' => $text,
+                'blocks' => $blocks,
             ];
 
             if (! empty($actions)) {
@@ -937,13 +950,28 @@ if (! class_exists('PP_Slack')) {
         {
             $publishpress = publishpress();
 
-            $defaultChannel = isset($publishpress->slack->module->options->default_slack_channel) ? $publishpress->slack->module->options->default_slack_channel : '';
+            $defaultChannel = $publishpress->slack->module->options->default_slack_channel ?? '';
 
             if (empty($defaultChannel)) {
                 $defaultChannel = self::DEFAULT_SLACK_CHANNEL;
             }
 
             return $defaultChannel;
+        }
+
+        public function testConfiguredConnection($preview = false)
+        {
+            if (!current_user_can('manage_options')) {
+                return new WP_Error('planner_slack_denied', __('Access denied', 'publishpress-pro'));
+            }
+            if (!$this->getSlackOAuthToken()) {
+                return new WP_Error('planner_slack_not_connected', __('Connect Slack in Planner settings first.', 'publishpress-pro'));
+            }
+            if ($preview) {
+                return ['dry_run' => true, 'configured' => true];
+            }
+            $result = $this->send_slack_message(esc_html__('Hey, congrats! Everything looks good on PublishPress Pro\'s Slack settings.', 'publishpress-pro'), self::get_default_slack_channel(), []);
+            return !empty($result['ok']) ? ['sent' => true] : new WP_Error('planner_slack_delivery_failed', __('Slack did not confirm delivery. Check the native connection settings.', 'publishpress-pro'));
         }
 
         public function handle_send_slack_test_message()
@@ -957,43 +985,11 @@ if (! class_exists('PP_Slack')) {
                 wp_send_json_error($errors, 403);
             }
 
-            $token = $this->getSlackOAuthToken();
-
-            if (empty($token)) {
-                $errors = new WP_Error();
-                $errors->add('invalid_oauth_token', __('Invalid OAuth token', 'publishpress-pro'));
-
-                wp_send_json_error($errors, 403);
+            $result = $this->testConfiguredConnection();
+            if (is_wp_error($result)) {
+                wp_send_json_error($result, 400);
             }
-
-            $text = esc_html__(
-                'Hey, congrats! Everything looks good on PublishPress Pro\'s Slack settings.',
-                'publishpress-pro'
-            );
-
-            $slackChannel = self::get_default_slack_channel();
-
-            $result = $this->send_slack_message($text, $slackChannel, []);
-
-            if (! $result['ok']) {
-                $errors = new WP_Error();
-
-                $errorMessage = esc_html__(
-                        'Error from Slack: ',
-                        'publishpress-pro'
-                    ) . $result['error']->get_error_message();
-
-                if ($result['error']->get_error_code() === 'slack_channel_not_found') {
-                    $errorMessage .= ' Channel: ' . $slackChannel;
-                }
-
-                $errors->add('slack_error', $errorMessage);
-
-
-                wp_send_json_error($errors, 400);
-            }
-
-            wp_send_json_success(['channel' => $slackChannel]);
+            wp_send_json_success(['channel' => self::get_default_slack_channel()]);
         }
 
         public function handle_delete_slack_oauth_token()
@@ -1027,7 +1023,7 @@ if (! class_exists('PP_Slack')) {
                 wp_send_json_error($errors, 403);
             }
 
-            $collectCode = sanitize_key($_POST['collect_code']);
+            $collectCode = isset($_POST['collect_code']) ? sanitize_key(wp_unslash($_POST['collect_code'])) : '';
 
             $url = add_query_arg(
                 [
@@ -1035,7 +1031,7 @@ if (! class_exists('PP_Slack')) {
                     'client_nonce' => wp_create_nonce('publishpress_pro_slack_client_nonce'),
                     'collect_nonce' => $collectCode,
                 ],
-                PP_SLACK_OAUTH_URL
+                PP_SLACK_OAUTH_URL,
             );
 
             $args = [];
@@ -1074,7 +1070,7 @@ if (! class_exists('PP_Slack')) {
                         update_option(
                             'publishpress_pro_slack_authed_user',
                             sanitize_text_field($data['authed_user']),
-                            true
+                            true,
                         );
                         $this->removeLegacySlackServiceURL();
 
@@ -1087,10 +1083,10 @@ if (! class_exists('PP_Slack')) {
                 wp_send_json_error(
                     [
                         'error' => esc_html__(
-                                'Error from PublshPress.com: ',
-                                'publishpress-pro'
-                            ) . $result['response']->get_error_message()
-                    ]
+                            'Error from PublshPress.com: ',
+                            'publishpress-pro',
+                        ) . $result['response']->get_error_message(),
+                    ],
                 );
             }
 

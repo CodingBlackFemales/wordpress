@@ -1,6 +1,5 @@
 <?php
-if (!empty($_SERVER['SCRIPT_FILENAME']) && basename(__FILE__) == basename(esc_url_raw(wp_unslash($_SERVER['SCRIPT_FILENAME']))) )
-	die( 'This page cannot be called directly.' );
+defined('ABSPATH') || exit;
 
 /**
  * @package     PublishPress\Revisions\RevisionaryElementor
@@ -16,8 +15,10 @@ class RevisionaryElementor
     private $save_in_progress = false;
 	private $disable_filtering = false;
     private $buffered_content = [];
+    private $revision_saves = [];
 
     function __construct() {
+        if (rvy_get_option('permissions_compat_mode')) { return; }
         global $revisionary;
 
         if ( ! defined('RVY_CONTENT_ROLES') || !$revisionary->content_roles->is_direct_file_access() ) {
@@ -40,6 +41,11 @@ class RevisionaryElementor
         add_filter('revisionary_create_revision_redirect', [$this, 'fltCreateRevisionRedirect'], 10, 2);
 
         add_action('wp_print_scripts', [$this, 'frontScripts']);
+        add_action('elementor/editor/after_enqueue_scripts', [$this, 'enqueueWorkflowEditorScript']);
+        add_action('wp_ajax_revisionary_elementor_transition', [$this, 'ajaxWorkflowTransition']);
+        add_action('wp_ajax_elementor_ajax', [$this, 'prepareRevisionSave'], -100);
+        add_action('elementor/document/after_save', [$this, 'finishRevisionSave'], 1000, 2);
+        add_filter('elementor/document/save/data', [$this, 'normalizeRevisionDocument'], 1000, 2);
 
         // Server-side database update hooks
         add_action('elementor/widgets/widgets_registered', [$this, 'elementorMonitorQueries']);
@@ -47,31 +53,20 @@ class RevisionaryElementor
 
         add_filter('posts_request', [$this, 'fltPostsRequestPastRevisions'], 10, 2);
 
-        add_action('elementor/element/wp-page/document_settings/after_section_start', function() {
-            add_filter('user_has_cap', [$this, 'fltAllowRevisionSubmission'], 10, 3);
-        });
-
-        add_action('elementor/elements/categories_registered', function() {
-            add_filter('user_has_cap', [$this, 'fltAllowRevisionSubmission'], 10, 3);
-        });
-
-        add_action('elementor/document/before_save', function() {
-            add_filter('user_has_cap', [$this, 'fltAllowRevisionSubmission'], 10, 3);
-        });
-
         if (defined('WPSEO_VERSION')) { // Yoast SEO: prevent revision changes from being applied to published post without approval
             add_action('init', [$this, 'wpseoCompatWorkaround'], 11);
         }
 
+        add_filter('get_post_metadata', [$this, 'fltRevisionPageSettings'], 20, 4);
         add_filter( "get_post_metadata", [$this, 'fltPostCSSrules'], 10, 5);
 
         add_action("wp_enqueue_scripts", [$this, 'actEnqueueElementorPostCSS'], 11);
 
         add_filter('pre_option_elementor_css_print_method', [$this, 'fltCSSprintMethod']);
+        add_filter('pre_option_elementor_element_cache_ttl', [$this, 'fltPreviewElementCacheTTL']);
 
         add_filter('option_rank_math_modules', [$this, 'fltRankMathModules']);
 
-        add_action('wp_loaded', [$this, 'actSupplementRevisorCaps']);
 
         add_action('elementor/document/before_save', [$this, 'actFlagBuilderSave'], 10, 2);
         add_action('elementor/document/after_save', [$this, 'actUnflagBuilderSave'], 99, 2);
@@ -86,8 +81,6 @@ class RevisionaryElementor
         /*
         // Elementor Revision edit: action=elementor_ajax, actions={"document-29418":{"action":"get_document_config","data":{"id":29418}}}
         */
-
-        add_filter('user_has_cap', [$this, 'fltAllowDocumentConfig'], 999, 3);
 
 		add_action('admin_print_footer_scripts', function() {
             if (!empty($_REQUEST['page']) && ('revisionary-q' == $_REQUEST['page'])) {              //phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -131,6 +124,7 @@ class RevisionaryElementor
             'revision_applied', 
             function ($published_id) {
                 delete_metadata('post', $published_id, '_elementor_element_cache');
+                $this->clearPostCSS($published_id);
 
                 if (rvy_get_option('elementor_full_cache_clear')) {
                     $this->elementorClearCache();
@@ -150,6 +144,7 @@ class RevisionaryElementor
             'revision_restored', 
             function ($post_id, $revision_id) {
                 delete_metadata('post', $post_id, '_elementor_element_cache');
+                $this->clearPostCSS($post_id);
 
                 if (rvy_get_option('elementor_full_cache_clear')) {
                     $this->elementorClearCache();
@@ -175,6 +170,28 @@ class RevisionaryElementor
         // Useful hooks used in past version of Revisions:
         // 'elementor/documents/ajax_save/return_data'
         // 'elementor/editor/wp_head'
+    }
+
+    /**
+     * The published post keeps its own _elementor_css meta and post-{ID}.css file when a revision is applied,
+     * so Elementor would keep serving the pre-revision stylesheet (no rules for elements added in the revision).
+     * Drop it so Elementor regenerates it from the new _elementor_data on the next page load.
+     */
+    function clearPostCSS($post_id) {
+        $post_id = (int) $post_id;
+
+        if (!$post_id) {
+            return;
+        }
+
+        if (class_exists('\Elementor\Core\Files\CSS\Post')) {
+            try {
+                \Elementor\Core\Files\CSS\Post::create($post_id)->delete();
+            } catch (\Throwable $e) {
+            }
+        }
+
+        delete_metadata('post', $post_id, '_elementor_css');
     }
 
     function elementorClearCache() {
@@ -270,27 +287,6 @@ class RevisionaryElementor
 
         return $types;
 	}
-
-	function actSupplementRevisorCaps() {
-        global $current_user;
-
-        $can_edit_any = false;
-
-        if ($types = rvy_get_manageable_types()) {
-            foreach ($types as $_post_type) {
-                if ($type_obj = get_post_type_object($_post_type)) {
-                    if (!empty($current_user->allcaps[$type_obj->cap->edit_posts]) || (is_multisite() && is_super_admin())) {
-                        $can_edit_any = true;
-                        break;
-                    }
-                }
-            }
-        }
-
-        if ($can_edit_any) {
-            $current_user->allcaps['edit_elementor_libraries'] = true;
-        }
-    }
 
     function get_last_user_revision($post_id) {
         global $current_user, $wpdb;
@@ -447,113 +443,6 @@ class RevisionaryElementor
 		return false;
     }
 
-    function fltAllowDocumentConfig($wp_blogcaps, $reqd_caps, $args) {
-        global $revisionary, $wpdb, $current_user;
-        
-        if (!empty($_REQUEST)                                                                                           //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        && !empty($_REQUEST['action']) && ('elementor_ajax' == $_REQUEST['action']) && !empty($_REQUEST['actions'])     //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        && empty($revisionary->skip_filtering)
-        ) {
-            if (false !== strpos(sanitize_text_field($_REQUEST['actions']), 'get_document_config')) {                   //phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-				// {\"document-29418\":{\"action\":\"get_document_config\",\"data\":{\"id\":29418}}}
-                $actions = (array) json_decode($_REQUEST['actions']);                                     //phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-                if ($this_action = reset($actions)) {
-                    if (is_object($this_action) && !empty($this_action->data) && !empty($this_action->data->id)) {
-                        $request_id = $this_action->data->id;
-						
-						if (isset($args[0]) && ('edit_elementor_libraries' == $args[0])) {
-							if ('elementor_library' == get_post_field('post_type', $request_id)) {
-
-                                //phpcs:ignore Squiz.PHP.CommentedOutCode.Found
-                                /*
-								// ('builder' == get_post_meta($request_id, '_elementor_edit_mode', true))
-                                */
-								if (('page' == get_post_meta($request_id, '_elementor_template_type', true))
-								) {
-                                    if (!empty($_REQUEST['initial_document_id'])) {                                     //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                                        $post_status = get_post_field(
-                                            'post_status', 
-                                            (int) $_REQUEST['initial_document_id']                                      //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                                        );
-
-                                        if (in_array($post_status, ['draft', 'auto-draft'])
-                                        && !rvy_in_revision_workflow((int) $_REQUEST['initial_document_id'])            //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                                        ) {
-                                            return $wp_blogcaps;
-                                        }
-                                    }
-
-                                    $revision = $this->get_last_user_revision($request_id);
-
-                                    if (!$revision) {
-										$target_id = ('revision' == get_post_field('post_type', $request_id)) ? get_post_field('post_parent', $request_id) : $request_id;
-										
-                                        if ('elementor_library' == get_post_field('post_type', $target_id)) {
-                                            if (!empty($_REQUEST['initial_document_id'])                                //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                                            && ((int) $_REQUEST['initial_document_id'] != $target_id)                   //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                                            ) {
-                                                $post_status = get_post_field('post_status', $target_id);
-
-                                                if (!$post_status || (in_array($post_status, ['draft', 'auto-draft']) && !rvy_in_revision_workflow($target_id))) {
-                                                    return $wp_blogcaps;
-                                                }
-                                                
-                                                require_once( dirname(REVISIONARY_FILE).'/admin/revision-action_rvy.php');
-                                                $this->revision_id = rvy_revision_create($target_id, ['force' => true, 'suppress_redirect' => true]);
-
-                                                $wpdb->update(                                                          // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-                                                    $wpdb->posts, 
-                                                    ['post_status' => 'draft', 'post_mime_type' => 'draft-revision', 'post_author' => $current_user->ID], 
-                                                    ['ID' => $this->revision_id]
-                                                );
-                                                
-                                                add_post_meta($this->revision_id, '_rvy_revision_status', 'draft-revision');
-                                                clean_post_cache($this->revision_id);
-                                            }
-                                        }
-                                    } else {
-										$this->revision_id = $revision->ID;
-										$this->restore_revision($revision->ID);
-                                    }
-
-									$wp_blogcaps['edit_elementor_libraries'] = true;
-								}
-							}
-						}
-						
-						if (isset($args[0]) && ('edit_post' == $args[0]) && !empty($args[2]) && ($args[2] == $request_id)) {
-							$post_type = get_post_field('post_type', $request_id);
-							
-							if ('elementor_library' == get_post_field('post_type', $request_id)) {
-								$wp_blogcaps = array_merge($wp_blogcaps, array_fill_keys($reqd_caps, true));
-							}
-						}
-                    }
-                }
-            }
-
-            if (false !== strpos(sanitize_text_field($_REQUEST['actions']), 'save_builder')) {       //phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-                $request_id = rvy_detect_post_id();
-
-				if (isset($args[0]) && ('edit_elementor_libraries' == $args[0])) {
-					if ('elementor_library' == get_post_field('post_type', $request_id)) {
-						$wp_blogcaps['edit_elementor_libraries'] = true;
-					}
-				}
-				
-				if (isset($args[0]) && ('edit_post' == $args[0])) {
-					$post_type = get_post_field('post_type', $request_id);
-
-					if ('elementor_library' == get_post_field('post_type', $request_id)) {
-						$wp_blogcaps = array_merge($wp_blogcaps, array_fill_keys($reqd_caps, true));
-					}
-				}
-            }
-        }
-
-        return $wp_blogcaps;
-    }
-
     function getSaveParams() {
         if (empty($_REQUEST['actions']) || !is_string($_REQUEST['actions'])) { //phpcs:ignore WordPress.Security.NonceVerification.Recommended
             return [];
@@ -575,6 +464,96 @@ class RevisionaryElementor
         }
 
         return [];
+    }
+
+    /** Save the editable revision without asking Elementor to publish the parent. */
+    function prepareRevisionSave() {
+        $editor_id = absint($_POST['editor_post_id'] ?? $_REQUEST['editor_post_id'] ?? 0); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended -- Retain existing integration behavior per the PHPCS review scope.
+        if (!$editor_id || !is_string($_POST['actions'] ?? $_REQUEST['actions'] ?? null)) { return; } // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended -- Retain existing integration behavior per the PHPCS review scope.
+        $revision = get_post($editor_id);
+        if (!$revision || !in_array(rvy_in_revision_workflow($editor_id), ['draft-revision', 'pending-revision'], true)
+            || !current_user_can('edit_post', $editor_id)) { return; }
+        $actions = json_decode(wp_unslash($_POST['actions'] ?? $_REQUEST['actions']), true); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized,WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended -- Structured builder payload; native save handlers validate the decoded array.
+        if (!is_array($actions)) { return; }
+        $changed = false;
+        foreach ($actions as $key => &$action) {
+            if (!is_array($action) || empty($action['data']) || !is_array($action['data'])) { continue; }
+            $kind = $action['action'] ?? $key;
+            if (!in_array($kind, ['save_builder', 'save_page_settings'], true)
+                || $editor_id !== absint($action['data']['id'] ?? $editor_id)) { continue; }
+            if ('save_page_settings' === $kind) {
+                if (!isset($action['data']['data']) || !is_array($action['data']['data'])) { continue; }
+                $action['data']['data'] = $this->revisionSettings($action['data']['data'], $editor_id);
+            } else {
+                if ('autosave' !== ($action['data']['status'] ?? '')) {
+                    $action['data']['status'] = 'pending' === $revision->post_status ? 'pending' : 'draft';
+                }
+                if (isset($action['data']['settings']) && is_array($action['data']['settings'])) {
+                    $action['data']['settings'] = $this->revisionSettings($action['data']['settings'], $editor_id);
+                }
+                $this->revision_saves[$editor_id] = true;
+            }
+            $changed = true;
+        }
+        unset($action);
+        if ($changed) {
+            // Native Elementor nonce and document checks still run afterward.
+            $_POST['actions'] = $_REQUEST['actions'] = wp_slash(wp_json_encode($actions));
+        }
+    }
+
+    /** Normalize only an authorized workflow document; never grant publish_posts. */
+    function revisionSettings($settings, $id) {
+        $revision = get_post($id);
+        if (!$revision || !in_array(rvy_in_revision_workflow($id), ['draft-revision', 'pending-revision'], true)
+            || !current_user_can('edit_post', $id)) { return $settings; }
+        if (isset($settings['post_status']) && 'autosave' !== $settings['post_status']) {
+            $settings['post_status'] = 'pending' === $revision->post_status ? 'pending' : 'draft';
+        }
+        if (!array_key_exists('post_featured_image', $settings) || current_user_can('publish_posts')) { return $settings; }
+        $image = $settings['post_featured_image'];
+        // Empty values can be serialized as an empty string as well as an array.
+        if (!is_array($image) && '' !== $image && null !== $image) { return $settings; }
+        $thumbnail = is_array($image) ? absint($image['id'] ?? 0) : 0;
+        if ($thumbnail !== (int) get_post_thumbnail_id($id)) { return $settings; }
+        unset($settings['post_featured_image']);
+        return $settings;
+    }
+
+    function normalizeRevisionDocument($data, $document) {
+        $id = (int) $document->get_main_id();
+        if (isset($data['settings']) && is_array($data['settings'])) {
+            $data['settings'] = $this->revisionSettings($data['settings'], $id);
+        }
+        return $data;
+    }
+
+    /** Transition only after Elementor has persisted the layout and settings. */
+    function finishRevisionSave($document, $data) {
+        $id = (int) $document->get_main_id();
+        if (empty($this->revision_saves[$id])) { return; }
+        unset($this->revision_saves[$id]);
+        $this->revision_id = $id;
+        $this->actMirrorElementorDataToPostContent($document, $data);
+        delete_metadata('post', $id, '_elementor_element_cache');
+        $operation = sanitize_key(wp_unslash($_POST['_rvy_elementor_operation'] ?? $_REQUEST['_rvy_elementor_operation'] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended -- Retain existing integration behavior per the PHPCS review scope.
+        if (!$operation) {
+            if ('pending-revision' === rvy_in_revision_workflow($id)) { $this->actUpdatePendingRevision($document, $data); }
+            return;
+        }
+        require_once dirname(REVISIONARY_FILE) . '/admin/revision-action_rvy.php';
+        if ('submit' === $operation && 'draft-revision' === rvy_in_revision_workflow($id)
+            && (is_content_administrator_rvy() || current_user_can('set_revision_pending-revision', $id))) {
+            $result = rvy_revision_submit($id);
+        } elseif ('approve' === $operation && current_user_can('approve_revision', $id)) {
+            $result = rvy_revision_approve($id);
+            if (false !== $result && !is_wp_error($result)) { delete_post_meta($id, '_rvy_revision_status'); }
+        } else {
+            throw new \Exception(__('Your Elementor changes were saved, but you cannot perform this revision action.', 'revisionary-pro'));
+        }
+        if (false === $result || is_wp_error($result)) {
+            throw new \Exception(__('Your Elementor changes were saved, but the revision action failed. Retry the revision action.', 'revisionary-pro'));
+        }
     }
 
     function fltDefaultOptions($options) {
@@ -634,10 +613,10 @@ class RevisionaryElementor
 
         $ensure_css = rvy_get_option('elementor_revision_ensure_css_file');
 
-		$settings_ui->option_checkbox('elementor_revision_ensure_css_file', 'features', 'options', '', '');
+		$settings_ui->option_checkbox('elementor_revision_ensure_css_file', 'features', 'options', __('Ensure the original Elementor post\'s CSS rules are retained at revision creation and publication.', 'revisionary-pro'), '', ['hint_class' => 'pp-subtext']);
 
         if ($ensure_css) {
-            $settings_ui->option_checkbox('elementor_generate_template_css', 'features', 'options', '', '');
+            $settings_ui->option_checkbox('elementor_generate_template_css', 'features', 'options', __('Ensure the original Elementor post\'s CSS rules are retained when a template revision is created or published.', 'revisionary-pro'), '', ['hint_class' => 'pp-subtext']);
 
             if ('external' !== get_option('elementor_css_print_method')) {
                 $hint = esc_html__('NOTE: You will also need to enable Elementor > Settings > Advanced > CSS Print Method > External.', 'revisionary-pro');
@@ -648,23 +627,19 @@ class RevisionaryElementor
             $settings_ui->option_checkbox('elementor_published_ensure_css_file', 'features', 'options', $hint, '');
         }
 
-        $hint = esc_html__('Leave this disabled for better performance if possible.', 'revisionary-pro');
-        $settings_ui->option_checkbox('elementor_full_cache_clear', 'features', 'options', $hint, '');
+        $settings_ui->option_checkbox('elementor_full_cache_clear', 'features', 'options', __('This may resolve some compatibility issues, but leave it disabled for better performance if possible.', 'revisionary-pro'), '', ['hint_class' => 'pp-subtext']);
     }
 
     function actAutoSubmitSettingUI($settings_ui, $tab, $section) {
         echo '<h4 style="margin-top: 30px; margin-bottom:0">' . esc_html__('Elementor:', 'revisionary-pro') . '</h4>';
-        $hint = '';
-        $settings_ui->option_checkbox('elementor_auto_submit_templates', $tab, $section, $hint, '');
-
-        $hint = '';
-        $settings_ui->option_checkbox('elementor_auto_submit_template_notify', $tab, $section, $hint, '');
-        
-        $hint = '';
-		$settings_ui->option_checkbox('elementor_update_template_revision_notify', $tab, $section, $hint, '');
-
         $hint = __('Redirect to the revision preview after submission or a revision status change in Elementor. Disable this option to remain in the editor.', 'revisionary-pro');
         $settings_ui->option_checkbox('elementor_submission_redirect', $tab, $section, $hint, '');
+        $settings_ui->option_checkbox('elementor_auto_submit_templates', $tab, $section, __('When an Elementor template is opened for revision editing, automatically submit it on update.', 'revisionary-pro'), '', ['hint_class' => 'pp-subtext']);
+
+        $settings_ui->option_checkbox('elementor_auto_submit_template_notify', $tab, $section, __('When an Elementor template revision is auto-submitted, send a notification as if it was manually submitted.', 'revisionary-pro'), '', ['hint_class' => 'pp-subtext']);
+        
+		$settings_ui->option_checkbox('elementor_update_template_revision_notify', $tab, $section, __('When an Elementor template revision is updated without auto-submission, send a notification.', 'revisionary-pro'), '', ['hint_class' => 'pp-subtext']);
+
     }
 
     function fltRankMathModules($option_val) {
@@ -839,7 +814,7 @@ class RevisionaryElementor
             }
 
             if ((rvy_in_revision_workflow($revision_id) || wp_is_post_revision($revision_id))
-                && (current_user_can('read_post', $revision_id) || current_user_can('edit_post', rvy_post_id($revision_id)))) {
+                && (rvy_can_read_post($revision_id) || current_user_can('edit_post', rvy_post_id($revision_id)))) {
                 return $revision_id;
             }
         }
@@ -857,8 +832,13 @@ class RevisionaryElementor
         return $option_val;
     }
 
+    function fltPreviewElementCacheTTL($option_val) {
+        return $this->isRevisionPreview() ? 'disable' : $option_val;
+    }
+
     function actEnqueueElementorPostCSS() { 
         if ($revision_id = $this->isRevisionPreview()) {
+            if ($this->enqueueRevisionPreviewStyles($revision_id)) { return; }
             if ($parent_id = wp_is_post_revision($revision_id)) {
                 // Historical wrappers use the main document ID. Generate styles
                 // from the requested snapshot, not the current page CSS file.
@@ -888,6 +868,72 @@ class RevisionaryElementor
             // This is required for correct CSS file loading
             wp_enqueue_style('revisionary-elementor-post-css', trailingslashit($uploads_path) . "elementor/css/post-{$revision_id}.css", [], null);
         }
+    }
+
+    /** Render snapshot CSS even when uploads are read-only or a cached file is absent. */
+    private function enqueueRevisionPreviewStyles($revision_id) {
+        if (!class_exists('Elementor\\Core\\Files\\CSS\\Post')) { return false; }
+        try {
+            $css = (new \Elementor\Core\Files\CSS\Post($revision_id))->get_content();
+            $parent_id = wp_is_post_revision($revision_id);
+            if ($parent_id) { $css = str_replace('elementor-' . $revision_id, 'elementor-' . $parent_id, $css); }
+            if (class_exists('Elementor\\Plugin') && !empty(\Elementor\Plugin::$instance)) {
+                $plugin = \Elementor\Plugin::$instance;
+                if (!empty($plugin->frontend)) {
+                    $plugin->frontend->enqueue_styles();
+                    $plugin->frontend->enqueue_scripts();
+                }
+                if (!empty($plugin->kits_manager)) {
+                    $kit = $plugin->kits_manager->get_active_kit();
+                    if ($kit && $kit->get_id()) {
+                        $css = (new \Elementor\Core\Files\CSS\Post($kit->get_id()))->get_content() . $css;
+                    }
+                }
+            }
+            if (!is_string($css) || '' === trim($css)) { return false; }
+            $handle = 'revisionary-elementor-snapshot-preview';
+            wp_enqueue_style('elementor-frontend');
+            wp_register_style($handle, false, ['elementor-frontend']);
+            wp_add_inline_style($handle, $css);
+            wp_enqueue_style($handle);
+            add_action('wp_head', static function () use ($handle) { wp_print_styles($handle); }, 100);
+            return true;
+        } catch (\Throwable $error) {
+            // Retain the existing external-file fallback for older Elementor APIs.
+            return false;
+        }
+    }
+
+    function fltRevisionPageSettings($value, $post_id, $meta_key, $single) {
+        static $reading = false;
+
+        if (null !== $value || !$single || '_elementor_page_settings' !== $meta_key
+            || $reading || !rvy_in_revision_workflow($post_id)) {
+            return $value;
+        }
+
+        $reading = true;
+        try {
+            $settings = get_post_meta($post_id, $meta_key, true);
+        } finally {
+            $reading = false;
+        }
+
+        if (!is_string($settings)) {
+            return $value;
+        }
+
+        $settings = trim($settings);
+        if (0 !== strpos($settings, 'a:') || !is_serialized($settings)) {
+            return $value;
+        }
+
+        $decoded = @unserialize($settings, ['allowed_classes' => false, 'max_depth' => 64]); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize, WordPress.PHP.NoSilencedErrors.Discouraged -- Recover legacy array data without instantiating classes.
+        if (!is_array($decoded) || !rvy_revision_metadata_values_are_safe([$decoded])) {
+            return $value;
+        }
+
+        return [$decoded];
     }
 
     function fltPostCSSrules($rules, $object_id, $meta_key, $single, $meta_type) {
@@ -927,7 +973,17 @@ class RevisionaryElementor
 
         if (!empty($_REQUEST['editor_post_id']) && !empty($_REQUEST['action']) && ('elementor_ajax' == $_REQUEST['action'])     //phpcs:ignore WordPress.Security.NonceVerification.Recommended
         ) {
+            // Ordinary Elementor saves must still refresh Yoast's published-post indexable.
+            $post_id = (int) $_REQUEST['editor_post_id']; //phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            if (!rvy_in_revision_workflow($post_id)) {
+                return;
+            }
+
             foreach(['wp_insert_post', 'delete_post'] as $action) {
+                if (empty($wp_filter[$action]->callbacks)) {
+                    continue;
+                }
+
                 foreach(array_keys($wp_filter[$action]->callbacks) as $priority) {
                     foreach(array_keys($wp_filter[$action]->callbacks[$priority]) as $wpseo_filter_key) {
                         if (false !== strpos($wpseo_filter_key, 'build_indexable')) {
@@ -939,48 +995,6 @@ class RevisionaryElementor
         }
     }
 
-    function fltAllowRevisionSubmission($wp_blogcaps, $reqd_caps, $args) {
-        global $current_user;
-
-        if (empty($current_user->ID) || empty($_REQUEST['action']) || ('elementor_ajax' != $_REQUEST['action']) || empty($_REQUEST['editor_post_id'])) { //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-            return $wp_blogcaps;
-        }
-
-        $revision_id = rvy_detect_post_id();
-        if (!$revision_id || !rvy_in_revision_workflow($revision_id)) {
-            $revision_id = (int) $_REQUEST['editor_post_id']; //phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        }
-
-        if (!$revision_id) {
-            return $wp_blogcaps;
-        }
-
-        if (!rvy_in_revision_workflow($revision_id)) {
-            return $wp_blogcaps;
-        }
-
-        $parent_id = rvy_post_id($revision_id);
-        $parent_post = get_post($parent_id);
-        $type_obj = $parent_post ? get_post_type_object($parent_post->post_type) : false;
-
-        if (!$type_obj || empty($type_obj->cap->publish_posts) || !in_array($type_obj->cap->publish_posts, $reqd_caps, true)) {
-            return $wp_blogcaps;
-        }
-
-        // Check the exact parent edit capability without recursively invoking
-        // this user_has_cap filter.
-        $edit_caps = map_meta_cap('edit_post', $current_user->ID, $parent_id);
-        $user_caps = array_keys(array_filter((array) $current_user->allcaps));
-
-        if (in_array('do_not_allow', $edit_caps, true) || array_diff($edit_caps, $user_caps)) {
-            return $wp_blogcaps;
-        }
-
-        $wp_blogcaps[$type_obj->cap->publish_posts] = true;
-        remove_filter('user_has_cap', [$this, 'fltAllowRevisionSubmission'], 10, 3);
-
-        return $wp_blogcaps;
-    }
 
     function fltCreateRevisionRedirect($url, $post_id) {
         if (!empty($_REQUEST['front']) && !defined('PP_REVISIONS_ELEMENTOR_NO_REDIRECT')) {         //phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -1036,13 +1050,9 @@ class RevisionaryElementor
         }
 
         if ($revision_status = rvy_in_revision_workflow($post_id)) {
-            if ('draft-revision' == $revision_status) {
-                $config['panel']['messages']['publish_notification'] = pp_revisions_status_label('pending-revision', 'submitted');
-            } elseif (current_user_can('edit_post', rvy_post_id($post_id)) && ('future-revision' != $revision_status)) {
-                $config['panel']['messages']['publish_notification'] = esc_html__('Approval done.', 'revisionary-pro');
-            } else {
-                $config['panel']['messages']['publish_notification'] = esc_html__('Revision updated.', 'revisionary-pro');
-            }
+            // A native Elementor save updates content; workflow actions have
+            // their own explicit Submit / Approve controls.
+            $config['panel']['messages']['publish_notification'] = esc_html__('Revision updated.', 'revisionary-pro');
 
             // @todo: generic revisions top bar ?
             $config['urls']['preview'] = add_query_arg('rvy_embed', 1, add_query_arg('elementor-preview', $post_id, rvy_preview_url($post_id)));
@@ -1078,75 +1088,106 @@ class RevisionaryElementor
         return $actions;
     }
 
+    /** Load workflow controls in Elementor's editor shell, after its own scripts. */
+    function enqueueWorkflowEditorScript() {
+        if (!$post_id = rvy_detect_post_id()) {
+            return;
+        }
+
+        $post = get_post($post_id);
+        if (!$post || !rvy_in_revision_workflow($post)) {
+            return;
+        }
+
+        $can_approve = in_array($post->post_mime_type, ['draft-revision', 'pending-revision'], true)
+            && current_user_can('approve_revision', $post_id);
+        $can_submit = 'draft-revision' === $post->post_mime_type && !rvy_hide_submit_button($post_id)
+            && (is_content_administrator_rvy() || current_user_can('set_revision_pending-revision', $post_id));
+        $buttons = [];
+        if ($can_submit) {
+            $buttons[] = ['operation' => 'submit', 'label' => __('Submit Revision', 'revisionary-pro')];
+        }
+        if ($can_approve) {
+            $buttons[] = ['operation' => 'approve', 'label' => rvy_approval_will_schedule($post) ? __('Schedule Revision', 'revisionary-pro') : __('Approve Revision', 'revisionary-pro')];
+        }
+
+        $handle = 'rvy-elementor-revision-workflow';
+        wp_enqueue_script(
+            $handle,
+            plugins_url('includes-pro/compat/elementor-workflow.js', REVISIONARY_PRO_FILE),
+            ['jquery', 'wp-i18n', RevisionaryBuilderWorkflow::noticeScript()],
+            PUBLISHPRESS_REVISIONS_PRO_VERSION,
+            true
+        );
+        wp_set_script_translations($handle, 'revisionary-pro', REVISIONARY_PRO_ABSPATH . '/languages');
+        wp_add_inline_script(
+            $handle,
+            'window.RevisionaryElementorWorkflow = ' . wp_json_encode([
+                'id' => $post_id,
+                'buttons' => $buttons,
+                'updateLabel' => __('Update', 'revisionary-pro'),
+                'nativeSaveLabels' => array_values(array_unique([__('Publish', 'elementor'), __('Submit', 'elementor'), __('Publish'), __('Submit'), __('Update', 'elementor'), __('Publish Changes', 'elementor')])),
+                'transitionUrl' => admin_url('admin-ajax.php'),
+                'transitionNonce' => wp_create_nonce('rvy-elementor-transition:' . $post_id),
+            ]) . ';',
+            'before'
+        );
+    }
+
+    /** Run a workflow action when Elementor has no unsaved changes to save. */
+    function ajaxWorkflowTransition() {
+        $revision_id = absint($_POST['revision_id'] ?? 0);
+        $nonce = sanitize_text_field(wp_unslash($_POST['nonce'] ?? ''));
+        if (!$revision_id || !wp_verify_nonce($nonce, 'rvy-elementor-transition:' . $revision_id)) {
+            wp_send_json_error(['message' => __('Invalid revision editing session.', 'revisionary-pro')], 403);
+        }
+
+        $revision = get_post($revision_id);
+        if (!$revision || !rvy_in_revision_workflow($revision_id)
+            || !in_array($revision->post_mime_type, ['draft-revision', 'pending-revision'], true)
+            || !current_user_can('edit_post', $revision_id)) {
+            wp_send_json_error(['message' => __('You cannot edit this revision.', 'revisionary-pro')], 403);
+        }
+
+        $operation = sanitize_key(wp_unslash($_POST['operation'] ?? ''));
+        require_once dirname(REVISIONARY_FILE) . '/admin/revision-action_rvy.php';
+        if ('submit' === $operation && 'draft-revision' === $revision->post_mime_type
+            && (is_content_administrator_rvy() || current_user_can('set_revision_pending-revision', $revision_id))) {
+            $result = rvy_revision_submit($revision_id);
+        } elseif ('approve' === $operation && current_user_can('approve_revision', $revision_id)) {
+            // Approval may convert the revision to a Past Revision. Resolve
+            // its published parent while the workflow relationship is intact.
+            $approval_url = add_query_arg('rvy_approval', 1, get_permalink(rvy_post_id($revision_id)));
+            $result = rvy_revision_approve($revision_id);
+        } else {
+            wp_send_json_error(['message' => __('You cannot perform this action.', 'revisionary-pro')], 403);
+        }
+
+        if (false === $result || is_wp_error($result)) {
+            wp_send_json_error(['message' => __('The revision action failed.', 'revisionary-pro')], 400);
+        }
+
+        if ('approve' === $operation && 'future-revision' === rvy_in_revision_workflow($revision_id)) {
+            $approval_url = rvy_preview_url($revision_id)
+                ?: (get_edit_post_link($revision_id, 'raw') ?: rvy_compare_url($revision_id));
+        }
+
+        wp_send_json_success(['url' => 'approve' === $operation ? $approval_url : rvy_preview_url($revision_id)]);
+    }
+
     // @todo: migrate to .js file with localize_script()
     function frontScripts() {
         if ($post_id = rvy_detect_post_id()) {
             if ($revision_status = rvy_in_revision_workflow($post_id)) {
-                $can_publish = current_user_can('edit_post', rvy_post_id($post_id));
-                
-                switch ($revision_status) {
-                    case 'draft-revision' :
-                        if (current_user_can('set_revision_pending-revision', $post_id)) {
-                            $label_caption = __('Submit', 'revisionary-pro');
-                        } else {
-                            $label_caption = __('Update', 'revisionary-pro');
-                        }
-
-                        break;
-
-                    case 'pending-revision' :
-                        if ($can_publish) {
-                            $post = get_post($post_id);
-                            $label_caption = ( strtotime( $post->post_date_gmt ) > agp_time_gmt() ) ? __('Approve', 'revisionary-pro') : __('Publish', 'revisionary-pro');
-                        } else {
-                            $label_caption = __('Update', 'revisionary-pro');
-                        }
-
-                        break;
-
-                    case 'future-revision' :
-                        $label_caption = __('Update', 'revisionary-pro');
-                        break;
-
-                    default :
-                        $label_caption = __('Update', 'revisionary-pro');
-                        break;
-                }
+                $post = get_post($post_id);
+                $can_approve = $post && in_array($post->post_mime_type, ['draft-revision', 'pending-revision'], true)
+                    && current_user_can('approve_revision', $post_id);
+                $can_publish = $can_approve;
                 ?>
 
                 <script type="text/javascript">
                 /* <![CDATA[ */
-                var ppRevisionsPublishCaption = '<?php echo esc_html($label_caption);?>';
-
-                <?php /* Label Publish button for next Revision workflow progression */ ?>
-                var rvyIntLabelPublishButton = setInterval(function() {
-                    var publishButtonLabel = document.getElementById("elementor-panel-saver-button-publish-label");
-
-                    if (publishButtonLabel !== null) {
-                        publishButtonLabel.innerHTML = ppRevisionsPublishCaption;
-
-                        <?php /* Also enable submit / approval without changes */?>
-                        var publishButton = document.getElementById("elementor-panel-saver-button-publish");
-
-                        if (publishButton !== null) {
-                            if (publishButton.classList.contains("elementor-button-success") && publishButton.classList.contains("elementor-disabled")) {
-                                publishButton.classList.remove("elementor-disabled");
-                            }
-                        }
-                    }
-
-                    // Top bar UI
-                    var collection = document.getElementsByClassName("MuiButtonGroup-firstButton");
-
-                    if (collection !== null) {
-                        for (let i = 0; i < collection.length; i++) {
-                            if ((collection[i].innerHTML != ppRevisionsPublishCaption) && (-1 == collection[i].innerHTML.indexOf('<'))) {
-                                collection[i].innerHTML = ppRevisionsPublishCaption;
-                                break;
-                            }
-                        }
-                    }
-                }, 100);
+                window.__rvyElementorWorkflowIntent = '';
 
                 <?php /* Redirect to Revisions preview screen after revision status change */
                 
@@ -1165,6 +1206,7 @@ class RevisionaryElementor
                 var rvyRedirectToastCaption = <?php echo wp_json_encode($redirect_toast_caption);?>;
                 var rvyRedirectScheduled = false;
                 var rvyRedirectSaveStatus = null;
+                var rvyRedirectOperation = null;
                 var rvyRedirectElementor;
                 var rvyRedirectSaver;
                 var rvyRedirectChannel;
@@ -1173,7 +1215,7 @@ class RevisionaryElementor
                 var rvyRedirectStatusObserver;
 
                 var rvyRedirectAfterStatusChange = function() {
-                    if (rvyRedirectScheduled) {
+                    if (window.__rvyElementorWorkflowControls || !rvyRedirectOperation || rvyRedirectScheduled || window.__rvyElementorWorkflowSaveFailed) {
                         return;
                     }
                     rvyRedirectScheduled = true;
@@ -1183,8 +1225,11 @@ class RevisionaryElementor
                     if (rvyRedirectStatusObserver) {
                         rvyRedirectStatusObserver.disconnect();
                     }
+                    var redirectUrl = rvyRedirectOperation === 'approve'
+                        ? <?php echo wp_json_encode(add_query_arg('rvy_approval', 1, get_permalink(rvy_post_id($post_id))));?>
+                        : <?php echo wp_json_encode(add_query_arg('base_post', rvy_post_id($post_id), rvy_preview_url($post_id)));?>;
                     setTimeout(function() {
-                        window.location = '<?php echo esc_url_raw(add_query_arg('base_post', rvy_post_id($post_id), rvy_preview_url($post_id)));?>';
+                        window.location = redirectUrl;
                     }, 500);
                 };
 
@@ -1207,13 +1252,22 @@ class RevisionaryElementor
                     if (editor.saver && rvyRedirectSaver !== editor.saver && typeof editor.saver.on === 'function') {
                         rvyRedirectSaver = editor.saver;
                         editor.saver.on('before:save', function(args) {
+                            // The explicit workflow owns save -> transition -> redirect.
+                            if (window.__rvyElementorWorkflowControls) {
+                                rvyRedirectOperation = null; rvyRedirectSaveStatus = null;
+                                return;
+                            }
                             // Do not redirect for a secondary document (such as a site kit).
                             var saveDocument = args && args.document;
-                            rvyRedirectSaveStatus = saveDocument && Number(saveDocument.id) !== <?php echo (int) $post_id;?>
-                                ? null : (args && args.status) || 'draft';
+                            var operation = window.__rvyElementorWorkflowIntent;
+                            rvyRedirectOperation = saveDocument && Number(saveDocument.id) !== <?php echo (int) $post_id;?>
+                                || (args && args.status === 'autosave')
+                                || ['submit', 'approve'].indexOf(operation) === -1 ? null : operation;
+                            rvyRedirectSaveStatus = rvyRedirectOperation ? (args && args.status) || 'publish' : null;
                         });
                         editor.saver.on('after:save', rvyRedirectOnSaveSuccess);
-                        editor.saver.on('after:saveError', function() { rvyRedirectSaveStatus = null; });
+                        editor.saver.on('after:save', function() { window.setTimeout(function() { window.__rvyElementorWorkflowIntent = ''; }, 0); });
+                        editor.saver.on('after:saveError', function() { rvyRedirectSaveStatus = null; rvyRedirectOperation = null; window.__rvyElementorWorkflowIntent = ''; });
                         editor.saver.on('page:status:change', function(status, oldStatus) {
                             if (status !== oldStatus && status !== 'autosave' && rvyRedirectSaveStatus !== null) {
                                 rvyRedirectAfterStatusChange();
@@ -1226,6 +1280,24 @@ class RevisionaryElementor
                         channel.on('saved', rvyRedirectOnSaveSuccess);
                     }
                 };
+
+                if (window.jQuery && !window.__rvyElementorWorkflowAjaxHook) {
+                    window.__rvyElementorWorkflowAjaxHook = true;
+                    window.jQuery.ajaxPrefilter(function(options) {
+                        var operation = window.__rvyElementorWorkflowIntent;
+                        if (window.__rvyElementorWorkflowControls || !operation || String(options.url || '').indexOf('admin-ajax.php') === -1) return;
+                        var data = options.data;
+                        var actionData = data && (typeof data === 'string' ? decodeURIComponent(data.replace(/\+/g, ' ')) : data.actions || '');
+                        if (String(actionData).indexOf('save_builder') === -1) return;
+                        // Older savers use this AJAX path instead of before:save.
+                        if (!rvyRedirectSaver) {
+                            rvyRedirectOperation = ['submit', 'approve'].indexOf(operation) !== -1 ? operation : null;
+                        }
+                        if (typeof data === 'string') options.data += '&_rvy_elementor_operation=' + encodeURIComponent(operation);
+                        else if (data && typeof data.append === 'function') data.append('_rvy_elementor_operation', operation);
+                        else if (data && typeof data === 'object') data._rvy_elementor_operation = operation;
+                    });
+                }
 
                 var rvyStartRedirectMonitoring = function(previewLoaded) {
                     rvyBindRedirectEvents();
@@ -1391,8 +1463,14 @@ class RevisionaryElementor
                                 !empty($save_params) && !empty($save_params['save_builder']) && !empty($save_params['save_builder']['data']) 
                                 && !empty($save_params['save_builder']['data']['status']) && ('publish' == $save_params['save_builder']['data']['status'])
                             ) {
-                                if ('pending-revision' != $revision->post_mime_type) {
-                                    if (('elementor_library' != $revision->post_type) || rvy_get_option('elementor_auto_submit_templates')) {
+                                $operation = sanitize_key(wp_unslash($_REQUEST['_rvy_elementor_operation'] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Retain existing integration behavior per the PHPCS review scope.
+                                $can_approve = in_array($revision->post_mime_type, ['draft-revision', 'pending-revision'], true)
+                                    && current_user_can('approve_revision', $revision->ID);
+                                $can_submit = 'draft-revision' === $revision->post_mime_type
+                                    && (is_content_administrator_rvy() || current_user_can('set_revision_pending-revision', $revision->ID));
+                                $template_workflow_enabled = ('elementor_library' != $revision->post_type) || rvy_get_option('elementor_auto_submit_templates');
+
+                                if ('submit' === $operation && $can_submit && $template_workflow_enabled) {
                                         $update_prefix = '/^(UPDATE\\s+`?' . preg_quote($wpdb->posts, '/') . '`?\\s+SET\\s+)/i';
                                         $replacements = 0;
                                         $updated_query = preg_replace(
@@ -1408,19 +1486,34 @@ class RevisionaryElementor
                                         }
 
                                         $qry = $updated_query;
-
-                                        if (rvy_get_option('elementor_auto_submit_template_notify')) {
-                                            $this->revision_id = $revision->ID;
-                                            add_action('elementor/document/after_save', [$this, 'actSubmitPendingRevision'], 10, 2);
-                                        }
-                                    }
-                                } else {
-                                    if (('elementor_library' != $revision->post_type) || rvy_get_option('elementor_auto_submit_templates')) {
+                                        update_post_meta($revision->ID, '_rvy_revision_status', 'pending-revision');
                                         $this->revision_id = $revision->ID;
-                                        add_action('elementor/document/after_save', [$this, 'actUpdatePendingRevision'], 10, 2);
+                                        add_action('elementor/document/after_save', [$this, 'actSubmitPendingRevision'], 10, 2);
+                                } elseif ('approve' === $operation && $can_approve && $template_workflow_enabled) {
+                                    if ('draft-revision' === $revision->post_mime_type) {
+                                        $update_prefix = '/^(UPDATE\\s+`?' . preg_quote($wpdb->posts, '/') . '`?\\s+SET\\s+)/i';
+                                        $replacements = 0;
+                                        $updated_query = preg_replace(
+                                            $update_prefix,
+                                            '${1}`post_status` = \'pending\', `post_mime_type` = \'pending-revision\', ',
+                                            $qry,
+                                            1,
+                                            $replacements
+                                        );
+                                        if (1 !== $replacements || !is_string($updated_query)) {
+                                            return $this->safeNoopPostsUpdateQuery();
+                                        }
+                                        $qry = $updated_query;
+                                        update_post_meta($revision->ID, '_rvy_revision_status', 'pending-revision');
                                     }
+                                    $this->revision_id = $revision->ID;
+                                    add_action('elementor/document/after_save', [$this, 'actApprovePendingRevision'], 10, 2);
+                                } elseif ('pending-revision' === $revision->post_mime_type && !$operation && $template_workflow_enabled) {
+                                    $this->revision_id = $revision->ID;
+                                    add_action('elementor/document/after_save', [$this, 'actUpdatePendingRevision'], 10, 2);
                                 }
 
+                                $this->revision_id = $revision->ID;
                                 add_action('elementor/document/after_save', [$this, 'actMirrorElementorDataToPostContent'], 5, 2);
                             }
                         }
@@ -1487,7 +1580,7 @@ class RevisionaryElementor
             $save_params = $this->getSaveParams();
             $save_status = $save_params['save_builder']['data']['status'] ?? '';
 
-            if (in_array($save_status, ['publish', 'future'], true)) {
+                                if (in_array($save_status, ['publish', 'future'], true)) {
                     if (empty($revision_id)) {
                         $post_id = (isset($_REQUEST['editor_post_id'])) ? (int) $_REQUEST['editor_post_id'] : 0;    //phpcs:ignore WordPress.Security.NonceVerification.Recommended
                     } else {
@@ -1497,34 +1590,45 @@ class RevisionaryElementor
 					$this->revision_id = $post_id;
 
                     if ($revision_status = rvy_in_revision_workflow($post_id)) {
-                        switch($revision_status) {
-                            case 'draft-revision':
+                        $operation = sanitize_key(wp_unslash($_REQUEST['_rvy_elementor_operation'] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Retain existing integration behavior per the PHPCS review scope.
+                        $can_approve = in_array($revision_status, ['draft-revision', 'pending-revision'], true)
+                            && current_user_can('approve_revision', $post_id);
+                        $can_submit = 'draft-revision' === $revision_status
+                            && (is_content_administrator_rvy() || current_user_can('set_revision_pending-revision', $post_id));
+
+                        // The native Publish button is an Update in revision editing.
+                        // Only explicit extension buttons carry a workflow operation.
+                        if ('submit' === $operation && $can_submit) {
+                            $qry = str_replace("`post_mime_type` = 'draft-revision'", "`post_mime_type` = 'pending-revision'", $qry);
+                            $qry = str_replace("`post_status` = 'draft'", "`post_mime_type` = 'pending-revision'", $qry);
+                            $qry = str_replace("`post_status` = 'publish'", "`post_mime_type` = 'pending-revision'", $qry);
+                            $qry = str_replace("`post_author` = 1'", "`post_author` = " . intval($current_user->ID), $qry);
+                            update_post_meta($post_id, '_rvy_revision_status', 'pending-revision');
+                            $this->revision_id = $post_id;
+                            add_action('elementor/document/after_save', [$this, 'actSubmitPendingRevision'], 10, 2);
+                            clean_post_cache($this->revision_id);
+                        } elseif ('approve' === $operation && $can_approve) {
+                            if ('draft-revision' === $revision_status) {
                                 $qry = str_replace("`post_mime_type` = 'draft-revision'", "`post_mime_type` = 'pending-revision'", $qry);
                                 $qry = str_replace("`post_status` = 'draft'", "`post_mime_type` = 'pending-revision'", $qry);
                                 $qry = str_replace("`post_status` = 'publish'", "`post_mime_type` = 'pending-revision'", $qry);
-								$qry = str_replace("`post_author` = 1'", "`post_author` = " . intval($current_user->ID), $qry);
+                                update_post_meta($post_id, '_rvy_revision_status', 'pending-revision');
+                                clean_post_cache($post_id);
+                            } else {
+                                $qry = str_replace("`post_status` = 'publish'", "`post_mime_type` = 'pending-revision'", $qry);
+                            }
+                            $qry = str_replace("`post_author` = 1'", "`post_author` = " . intval($current_user->ID), $qry);
+                            $this->revision_id = $post_id;
+                            add_action('elementor/document/after_save', [$this, 'actApprovePendingRevision'], 10, 2);
+                        } elseif ('pending-revision' === $revision_status && !$operation) {
+                            // Preserve the existing update notification behavior without approving.
+                            $this->revision_id = $post_id;
+                            add_action('elementor/document/after_save', [$this, 'actUpdatePendingRevision'], 10, 2);
+                        }
 
-								update_post_meta($post_id, '_rvy_revision_status', 'pending-revision');
-
-                                $this->revision_id = $post_id;
-                                add_action('elementor/document/after_save', [$this, 'actSubmitPendingRevision'], 10, 2);
-
-                                clean_post_cache($this->revision_id);
-
-                                break;
-
-                            case 'pending-revision':
-                                $qry = str_replace("`post_status` = 'publish'", "`post_mime_type` = 'pending-revision'", $qry); // don't allow the revision itself to be set published
-								$qry = str_replace("`post_author` = 1'", "`post_author` = " . intval($current_user->ID), $qry);
-								
-                                $this->revision_id = $post_id;
-                                add_action('elementor/document/after_save', [$this, 'actApprovePendingRevision'], 10, 2);
-                                break;
-
-                            case 'future-revision':
-                                break;
-
-                            default:
+                        if (in_array($revision_status, ['draft-revision', 'pending-revision', 'future-revision'], true)) {
+                            $this->revision_id = $post_id;
+                            add_action('elementor/document/after_save', [$this, 'actMirrorElementorDataToPostContent'], 5, 2);
                         }
                     }
             }
@@ -1554,7 +1658,7 @@ class RevisionaryElementor
 		
 		$revisionary->skip_filtering = true;
 		
-        if (current_user_can('edit_post', rvy_post_id($this->revision_id))) {
+        if (current_user_can('approve_revision', $this->revision_id)) {
             require_once(dirname(REVISIONARY_FILE) . '/admin/revision-action_rvy.php');	
             rvy_revision_approve($this->revision_id, ['force_notify' => true]);
 			delete_post_meta($this->revision_id, '_rvy_revision_status');

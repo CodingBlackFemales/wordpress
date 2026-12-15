@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Membership\DB;
 
+\defined('ABSPATH') || exit;
+
 class GroupUpdate
 {
     public static function updateGroup($agent_type, $group_id, $selected)

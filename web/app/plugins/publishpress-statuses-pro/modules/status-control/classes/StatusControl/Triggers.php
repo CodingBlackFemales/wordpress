@@ -1,6 +1,6 @@
 <?php
 namespace PublishPress\Statuses\StatusControl;
-
+\defined('ABSPATH') || exit;
 /**
  * Triggers class
  *
@@ -22,6 +22,7 @@ class Triggers
         add_action('delete_post', [$this, 'actDeletePost'], 10, 3);
 
         add_filter('wp_insert_post_data', [$this, 'fltPostData'], 50, 2);
+        add_filter('publishpress_statuses_trusted_privacy_rule', [$this, 'trustedPrivacyRule'], 10, 5);
     }
 
     function actSavePost($post_id, $object)
@@ -86,10 +87,44 @@ class Triggers
             if (false !== $set_subpost_visibility) {
                 $set_subpost_visibility = sanitize_key($set_subpost_visibility);
 
+                $stored_rule = PPS::attributes()->getItemCondition('post', $post_id, 'force_visibility', ['assign_for' => 'children']);
+                if ($set_subpost_visibility !== (string) $stored_rule) {
+                    $authorization_status = $set_subpost_visibility ?: $stored_rule;
+                    if (!get_post_status_object($authorization_status)
+                    || !PPS::haveStatusPermission('set_status', $object->post_type, $authorization_status, ['internal_call' => true])
+                    ) {
+                        return;
+                    }
+                }
+
                 require_once(PP_STATUS_CONTROL_CLASSPATH . '/ItemSave.php');
                 ItemSave::post_update_force_visibility($object, ['children' => $set_subpost_visibility]);
             }
         }
+    }
+
+    /**
+     * Authorize enforcement of a stored parent rule, without granting manual
+     * assignment capabilities to the editor.
+     */
+    function trustedPrivacyRule($trusted, $status, $post_type, $post_id, $postarr)
+    {
+        if ($trusted) {
+            return true;
+        }
+        $post = $post_id ? get_post($post_id) : null;
+        if ($post_id && (!$post || !current_user_can('edit_post', $post_id))) {
+            return false;
+        }
+        $parent_id = isset($postarr['post_parent'])
+            ? absint($postarr['post_parent']) : ($post ? (int) $post->post_parent : 0);
+        $parent = $parent_id ? get_post($parent_id) : null;
+        $status_obj = get_post_status_object($status);
+        if (!$parent || $parent->post_type !== $post_type || !$status_obj || empty($status_obj->private)) {
+            return false;
+        }
+        $rule = PPS::attributes()->getItemCondition('post', $parent_id, 'force_visibility', ['assign_for' => 'children']);
+        return is_string($rule) && $rule !== '' && $status === $rule;
     }
 
     function actDeletePost($object_id)

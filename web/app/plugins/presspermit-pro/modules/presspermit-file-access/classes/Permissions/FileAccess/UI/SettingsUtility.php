@@ -3,6 +3,8 @@ namespace PublishPress\Permissions\FileAccess\UI;
 
 use \PublishPress\Permissions\UI\SettingsAdmin as SettingsAdmin;
 
+\defined('ABSPATH') || exit;
+
 class SettingsUtility
 {
     public static function requestedAttachFiles()
@@ -11,31 +13,25 @@ class SettingsUtility
             return;
         }
 
-        if ($key = presspermit()->getOption('file_filtering_regen_key')) {
-            if (PWP::is_GET('key', $key)) {  // user must store their own non-null key before this will work
-                http_response_code(200);
-                self::attachLinkedUploads(!PWP::empty_GET('echo'));
-            } else {
-                http_response_code(403);
-                SettingsAdmin::echoStr('attachments_util_invalid_regen_key');
-            }
-        } else {
-            http_response_code(401);
-            SettingsAdmin::echoStr('attachments_util_no_regen_key');
-        }
+        require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/MaintenanceAuthorization.php');
+        \PublishPress\Permissions\FileAccess\MaintenanceAuthorization::check('presspermit-attachment-utility');
+        self::attachLinkedUploads(!PWP::empty_POST('echo'));
 
         exit(0);
     }
 
     public static function display()
     {
+        if (!empty($_POST['pp_register_orphan'])) {
+            self::registerOrphan();
+        }
         $uploads = \PublishPress\Permissions\FileAccess::getUploadInfo();
         $upload_path = $uploads['baseurl'];
         $search_replace_url = function_exists('pp_plugin_search_url')
             ? pp_plugin_search_url('replace')
             : (get_option('siteurl') . "/wp-admin/plugin-install.php?tab=search&type=tag&s=replace");
         $regen_key = get_option("presspermit_file_filtering_regen_key");
-        $utility_url = $regen_key ? site_url("index.php?action=presspermit-attachment-utility&key=$regen_key") : '';
+        $utility_url = $regen_key ? site_url("index.php?action=presspermit-attachment-utility") : '';
         $back_url = "admin.php?page=presspermit-settings&pp_tab=file_access";
         ?>
         <style>
@@ -186,10 +182,57 @@ class SettingsUtility
         <?php
     }
 
-    public static function attachLinkedUploads($echo = false, $network_wide = true)
+    private static function registerOrphan()
+    {
+        global $wpdb;
+        $relative = isset($_POST['pp_orphan_file']) && is_string($_POST['pp_orphan_file']) ? wp_unslash($_POST['pp_orphan_file']) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Preserve exact path bytes for nonce binding; relativePath and realpath validate uploads-root confinement before use.
+        $parent = isset($_POST['pp_orphan_parent']) ? absint($_POST['pp_orphan_parent']) : 0;
+        check_admin_referer('pp-register-orphan_' . hash('sha256', $relative) . '_' . $parent);
+        if (!current_user_can('manage_options') || !current_user_can('upload_files') || !$parent || !current_user_can('edit_post', $parent)) {
+            wp_die('Permission denied.', '', ['response' => 403]);
+        }
+        require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/AttachmentFiles.php');
+        $relative = \PublishPress\Permissions\FileAccess\AttachmentFiles::relativePath($relative);
+        $uploads = \PublishPress\Permissions\FileAccess::getUploadInfo();
+        $root = realpath($uploads['basedir']);
+        $path = $relative && $root ? realpath($root . '/' . $relative) : false;
+        if (!$path || 0 !== strpos($path, $root . DIRECTORY_SEPARATOR) || !is_file($path)) {
+            wp_die('Invalid upload.', '', ['response' => 400]);
+        }
+        // One atomic lock prevents concurrent confirmations creating duplicate owners.
+        $lock = 'presspermit_orphan_' . hash('sha256', $path);
+        if (!add_option($lock, time(), '', false)) {
+            wp_die('File registration already pending.', '', ['response' => 409]);
+        }
+        try {
+            foreach ($wpdb->get_results("SELECT ID, guid FROM $wpdb->posts WHERE post_type = 'attachment'") as $attachment) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Read current attachment ownership while holding the registration lock; stale cached results could allow duplicate owners.
+                if (in_array($relative, \PublishPress\Permissions\FileAccess\AttachmentFiles::paths($attachment->ID, $attachment->guid), true)) {
+                    delete_option($lock);
+                    wp_die('This upload already has an attachment owner.', '', ['response' => 409]);
+                }
+            }
+            $type = wp_check_filetype($path);
+            if (!$type['type']) {
+                delete_option($lock);
+                wp_die('Unsupported upload type.', '', ['response' => 400]);
+            }
+            wp_insert_attachment([
+                'post_title' => pathinfo($path, PATHINFO_FILENAME),
+                'post_parent' => $parent,
+                'post_author' => get_current_user_id(),
+                'post_mime_type' => $type['type'],
+                'guid' => trailingslashit($uploads['baseurl']) . $relative,
+            ], $path, $parent, true);
+        } finally {
+            delete_option($lock);
+        }
+    }
+
+    public static function attachLinkedUploads($echo = false, $network_wide = true, $args = [])
     {
         global $wpdb;
 
+        $totals = ['found' => 0, 'created' => 0, 'failed' => 0];
         $blog_id = get_current_blog_id();
 
         if ($network_wide && is_multisite() && is_super_admin() && PWP::isNetworkActivated()) {
@@ -244,9 +287,12 @@ class SettingsUtility
                 // phpcs Note: Direct query on posts table during admin operation to query to retrieve posts without further filtering
 
                 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-                if ($results = $wpdb->get_results("SELECT post_parent, guid FROM $wpdb->posts WHERE post_type = 'attachment'")) {
+                if ($results = $wpdb->get_results("SELECT ID, post_parent, guid FROM $wpdb->posts WHERE post_type = 'attachment'")) {
                     foreach ($results as $row) {
-                        $stored_attachments[$row->post_parent][$row->guid] = true;
+                        require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/AttachmentFiles.php');
+                        foreach (\PublishPress\Permissions\FileAccess\AttachmentFiles::paths($row->ID, $row->guid) as $file) {
+                            $stored_attachments[trailingslashit($upload_path) . $file] = true;
+                        }
                     }
                 }
 
@@ -321,7 +367,7 @@ class SettingsUtility
                                 }
 
                                 // links can't be registered as attachments unless they're in the WP uploads path
-                                if (false === strpos($file_url, $upload_path)) {
+                                if (0 !== strpos($file_url, trailingslashit($upload_path))) {
                                     if ($echo) {
                                         printf( // '%1$s skipping unfilterable file in %2$s "%3$s":%4$s %5$s'
                                             esc_html(SettingsAdmin::getStr('attachments_util_skipping_unfilterable')),
@@ -336,6 +382,10 @@ class SettingsUtility
                                     }
 
                                     continue;
+                                }
+
+                                if (!empty($args['before_file']) && is_callable($args['before_file'])) {
+                                    call_user_func($args['before_file'], ['guid' => $file_url, 'post_parent' => $row->ID, 'post_author' => $row->post_author]);
                                 }
 
                                 // make sure the linked file actually exists
@@ -368,13 +418,15 @@ class SettingsUtility
                         } // end foreach loop on 'img' and 'a'
 
                         if (!$linked_uploads) continue;
-                        echo '<div class="results-container">';
+                        if ($echo) {
+                            echo '<div class="results-container">';
+                        }
                         foreach ($linked_uploads as $file_url => $caption) {
                             $unsuffixed_file_url = preg_replace("/-[0-9]{2,4}x[0-9]{2,4}./", '.', $file_url);
 
                             $file_info = wp_check_filetype($unsuffixed_file_url);
 
-                            if (!isset($stored_attachments[$row->ID][$unsuffixed_file_url])) {
+                            if (!isset($stored_attachments[$unsuffixed_file_url])) {
                                 $att = [];
                                 $att['guid'] = $unsuffixed_file_url;
 
@@ -394,7 +446,7 @@ class SettingsUtility
                                     $att['post_mime_type'] = $file_info['type'];
                                 }
 
-                                $num_inserted++;
+                                // Discovery alone never changes attachment ownership.
 
                                 if ($echo) {
                                     printf( // '%1$s attachment OK in %2$s "%3$s":%4$s %5$s'
@@ -414,7 +466,24 @@ class SettingsUtility
                                     );
                                 }
 
-                                wp_insert_attachment($att);
+                                ++$totals['found'];
+                                if (!empty($args['before_insert']) && is_callable($args['before_insert'])) {
+                                    call_user_func($args['before_insert'], $att);
+                                }
+                                if (empty($args['dry_run'])) {
+                                    $inserted = wp_insert_attachment($att, false, 0, true);
+                                    ++$totals[is_wp_error($inserted) || !$inserted ? 'failed' : 'created'];
+                                }
+                                if ($echo && current_user_can('manage_options') && current_user_can('upload_files')
+                                    && current_user_can('edit_post', $row->ID)) {
+                                    $relative = substr($unsuffixed_file_url, strlen(trailingslashit($upload_path)));
+                                    echo '<form method="post">';
+                                    wp_nonce_field('pp-register-orphan_' . hash('sha256', $relative) . '_' . $row->ID);
+                                    echo '<input type="hidden" name="pp_register_orphan" value="1">';
+                                    echo '<input type="hidden" name="pp_orphan_file" value="' . esc_attr($relative) . '">';
+                                    echo '<input type="hidden" name="pp_orphan_parent" value="' . (int) $row->ID . '">';
+                                    echo '<button type="submit" class="button">' . esc_html__('Confirm file ownership and attach to this post', 'presspermit-pro') . '</button></form>';
+                                }
                             } else {
                                 if ($echo) {
                                     printf( // '%1$s attachment OK in %2$s "%3$s":%4$s %5$s'
@@ -435,7 +504,9 @@ class SettingsUtility
                                 }
                             }
                         } // end foreach linked_uploads
-                        echo '</div>'; // close results-container
+                        if ($echo) {
+                            echo '</div>'; // close results-container
+                        }
                     } // end foreach post in this bite
 
                 } // endif for each 10-post bite
@@ -485,6 +556,7 @@ class SettingsUtility
             switch_to_blog($blog_id);
         }
 
-        return true;
+        return !empty($args['return_result']) ? $totals : true;
     }
 }
+

@@ -2,9 +2,13 @@
 
 namespace PublishPress\Permissions\Collab;
 
+\defined('ABSPATH') || exit;
+
 class AdminFilters
 {
     private $inserting_post = false;
+    private $revision_copy = null;
+    private $revision_source_id = 0;
 
     // Backend filtering which is generally enabled for all requests 
     //
@@ -17,6 +21,10 @@ class AdminFilters
         add_filter('wp_dropdown_pages', [$this, 'fltDropdownPages']);
 
         add_filter('pre_post_parent', [$this, 'fltPageParent'], 50, 1);
+        add_filter('_wp_post_revision_fields', [$this, 'fltLogRevisionSource'], 999, 2);
+        add_action('_wp_put_post_revision', [$this, 'actClearRevisionSource']);
+        add_filter('wp_insert_post_data', [$this, 'fltAuthorizeParent'], 50, 4);
+        add_action('revisionary_pre_insert_revision', [$this, 'authorizeRevisionCopy'], 10, 2);
         add_filter('pre_post_status', [$this, 'fltPostStatus'], 50, 1);
 
         add_filter('user_has_cap', [$this, 'fltHasEditUserCap'], 99, 3);
@@ -410,19 +418,132 @@ class AdminFilters
         return $wp_sitecaps;
     }
 
+    // WordPress builds each revision from its source post right before it inserts the revision.
+    // Log the source post ID so fltPageParent() keeps the revision's parent link.
+    function fltLogRevisionSource($fields, $post = [])
+    {
+        if (is_object($post)) {
+            $post = get_object_vars($post);
+        }
+
+        $this->revision_source_id = (is_array($post) && !empty($post['ID'])) ? (int) $post['ID'] : 0;
+
+        return $fields;
+    }
+
+    function actClearRevisionSource()
+    {
+        $this->revision_source_id = 0;
+    }
+
     function fltLogInsertPost($maybe_empty, $postarr)
     {
-        $this->inserting_post = true;
+        $this->inserting_post = empty($postarr['ID']);
         return $maybe_empty;
+    }
+
+    public function authorizeRevisionCopy($source_id, $data)
+    {
+        $this->revision_copy = null;
+        $source = get_post($source_id);
+        if (!get_current_user_id() || !$source || !is_array($data)
+            || !in_array($data['post_mime_type'] ?? '', ['draft-revision', 'pending-revision', 'future-revision'], true)
+            || $source->post_type !== ($data['post_type'] ?? '')
+            || (int) $source->post_parent !== (int) ($data['post_parent'] ?? 0)
+            || (int) $source_id !== (int) ($data['comment_count'] ?? 0)
+            || (int) ($data['post_author'] ?? 0) !== get_current_user_id()
+            || !current_user_can('copy_post', $source_id)
+            || !(function_exists('rvy_can_read_post') ? rvy_can_read_post($source_id) : current_user_can('read_post', $source_id))
+        ) {
+            return;
+        }
+        // Only a trusted Revisions creation hook can establish this single-insert context.
+        $this->revision_copy = [
+            'source' => (int) $source_id,
+            'user' => get_current_user_id(),
+            'blog' => get_current_blog_id(),
+            'identity' => array_intersect_key($data, array_flip(['post_type', 'post_parent', 'post_status', 'post_mime_type', 'post_author'])),  // comment_count (the source ID) is verified above. wp_insert_post() never passes it to wp_insert_post_data, so it can't be part of the identity compared there.
+        ];
+    }
+
+    public function fltAuthorizeParent($data, $postarr, $unsanitized_postarr, $update)
+    {
+        $copy = $this->revision_copy;
+        $this->revision_copy = null;
+
+        if ('revision' === ($data['post_type'] ?? '')) {
+            $this->revision_source_id = 0;
+        }
+
+        $pp = presspermit();
+        if (!$pp->filteringEnabled() || $pp->isUserUnfiltered()
+            || !in_array($data['post_type'], $pp->getEnabledPostTypes(), true)
+            || !is_post_type_hierarchical($data['post_type']) || 'attachment' === $data['post_type']
+        ) {
+            return $data;
+        }
+
+        // The final insert data supplies identity for XML-RPC, REST and every bulk item.
+        // No request-global insertion flag or client-supplied editor hint can bypass this.
+        $post_id = $update && !empty($postarr['ID']) ? (int) $postarr['ID'] : 0;
+        $parent = (int) $data['post_parent'];
+        $stored = $post_id ? get_post($post_id) : null;
+        if (!$update && $copy && $copy['user'] === get_current_user_id() && $copy['blog'] === get_current_blog_id()) {
+            $identity_matches = true;
+            foreach ($copy['identity'] as $key => $value) {
+                if (!isset($data[$key]) || (string) $data[$key] !== (string) $value) {
+                    $identity_matches = false;
+                    break;
+                }
+            }
+            $source = get_post($copy['source']);
+            if ($identity_matches && $source && $source->post_type === $data['post_type']
+                && (int) $source->post_parent === $parent
+                && current_user_can('copy_post', $copy['source'])
+                && (function_exists('rvy_can_read_post') ? rvy_can_read_post($copy['source']) : current_user_can('read_post', $copy['source']))) {
+                return $data;
+            }
+        }
+        // Site code can create a top-level post for a visitor or subscriber.
+        // A nonzero parent still requires authorization, including on custom form submissions.
+        if (!$update && 0 === $parent) {
+            $type = get_post_type_object($data['post_type']);
+            if (!empty($type->cap->create_posts) && !current_user_can($type->cap->create_posts)) {
+                return $data;
+            }
+        }
+
+        // WordPress creates an empty auto-draft before the editor can select a parent.
+        if (!$post_id && !$parent && 'auto-draft' === $data['post_status']) {
+            return $data;
+        }
+        if ($stored && (int) $stored->post_parent === $parent
+            && ('auto-draft' !== $stored->post_status || 'auto-draft' === $data['post_status'])
+        ) {
+            return $data;
+        }
+
+        require_once(PRESSPERMIT_COLLAB_CLASSPATH . '/PostSaveHierarchical.php');
+        if (!PostSaveHierarchical::canAssociateParent($post_id, $data['post_type'], $parent)) {
+            // The WP_Error contains an escaped translated message; wp_die handles the error object.
+            wp_die(new \WP_Error('presspermit_parent_forbidden', esc_html__('You do not have permission to select that Parent', 'press-permit-core'), ['status' => 403]), '', ['response' => 403]); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WP_Error message is already escaped.
+        }
+        return $data;
     }
 
     function fltPageParent($parent_id, $args = [])
     {
+        // A revision's parent is its source post, set by WordPress. It is not a page parent selection.
+        if ($this->revision_source_id && ((int) $parent_id === $this->revision_source_id)) {
+            return $parent_id;
+        }
+
         if ((defined('DOING_AUTOSAVE') && DOING_AUTOSAVE)
             || !presspermit()->filteringEnabled() || ('revision' == PWP::findPostType()) || did_action('pp_disable_page_parent_filter') || ($this->inserting_post)
             || (
                 defined('ELEMENTOR_VERSION') && !empty($_REQUEST['actions'])                                     // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
-                && strpos($_REQUEST['actions'], '"action\":\"save_builder\",\"data\":{\"status\":\"autosave\"')  // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+                // Inspect the slashed payload literally to detect Elementor autosaves; it is not stored or rendered.
+                && strpos($_REQUEST['actions'], '"action\":\"save_builder\",\"data\":{\"status\":\"autosave\"')  // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
             )
         ) {
             return $parent_id;
@@ -453,9 +574,9 @@ class AdminFilters
         if (
             !$parent_id && $orig_parent_id
             && (
-                (isset($_SERVER['SCRIPT_NAME']) && false !== strpos(sanitize_text_field($_SERVER['SCRIPT_NAME']), 'async-upload.php'))
+                (isset($_SERVER['SCRIPT_NAME']) && false !== strpos(sanitize_text_field(wp_unslash($_SERVER['SCRIPT_NAME'])), 'async-upload.php'))
                 || ('attachment' == PWP::findPostType())
-                || (isset($_SERVER['SCRIPT_NAME']) && false !== strpos(sanitize_text_field($_SERVER['SCRIPT_NAME']), 'admin-ajax.php') && PWP::is_REQUEST('action', ['save-attachment', 'save-attachment-compat']))
+                || (isset($_SERVER['SCRIPT_NAME']) && false !== strpos(sanitize_text_field(wp_unslash($_SERVER['SCRIPT_NAME'])), 'admin-ajax.php') && PWP::is_REQUEST('action', ['save-attachment', 'save-attachment-compat']))
             )
         ) {
             if (current_user_can('edit_post', $orig_parent_id)) {
@@ -484,7 +605,7 @@ class AdminFilters
 
     function fltPostStatus($status)
     {
-        if (presspermit()->isUserUnfiltered() || ('auto-draft' == $status) || (!empty($_SERVER['REQUEST_URI']) && strpos(sanitize_text_field($_SERVER['REQUEST_URI']), 'nav-menus.php'))) {
+        if (presspermit()->isUserUnfiltered() || ('auto-draft' == $status) || (!empty($_SERVER['REQUEST_URI']) && strpos(sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])), 'nav-menus.php'))) {
             return $status;
         }
 
@@ -515,3 +636,4 @@ class AdminFilters
         return Users::editableRoles($roles, $editing_limitation);
     }
 }
+

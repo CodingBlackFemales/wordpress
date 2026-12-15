@@ -1,7 +1,5 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
+defined('ABSPATH') || exit;
 
 /**
  * @package     PublishPress\Revisions\RevisionaryOptions
@@ -16,6 +14,7 @@ function rvy_default_options_sitewide() {
 	$def = array(
 		'revision_queue_capability' => true,
 		'manage_unsubmitted_capability' => true,
+		'duplicate_posts_capability' => true,
 		'copy_posts_capability' => true,
 		'revision_statuses_noun_labels' => true,
 		'caption_copy_as_edit' => true,
@@ -104,6 +103,7 @@ function rvy_default_options() {
 	$def = array(
 		'revision_queue_capability' => 0,
 		'manage_unsubmitted_capability' => 0,
+		'duplicate_posts_capability' => 0,
 		'copy_posts_capability' => 0,
 		'revision_statuses_noun_labels' => 0,
 		'caption_copy_as_edit' => 0,
@@ -140,10 +140,12 @@ function rvy_default_options() {
 		'scheduled_revision_update_modified_date' => 1,
 		'pending_revision_update_modified_date' => 0,
 		'edd_key' => '',
+		'revision_editor_bg_color' => '',
 		'revision_preview_links' => 1,
 		'preview_link_type' => 'published_slug',
 		'preview_link_alternate_preview_arg' => 1,
 		'home_preview_set_home_flag' => 0,
+		'hide_submit_if_can_approve' => 0,
 		'compare_revisions_direct_approval' => 0,
 		'revision_update_notifications' => 0,
 		'trigger_post_update_actions' => 0,
@@ -155,6 +157,7 @@ function rvy_default_options() {
 		'revision_archive_deletion' => 0,
 		'revision_restore_require_cap' => 0,
 		'revision_limit_per_post' => 0,
+		'create_revision_reuse_unsubmitted' => 0,
 		'revision_unfiltered_html_check' => 0,
 		'revision_limit_compat_mode' => 0,
 		'permissions_compat_mode' => 0,
@@ -179,7 +182,9 @@ function rvy_default_options() {
 		'visual_compare' => 1,
         'visual_compare_javascript' => 1,
         'builder_compare_external_requests' => 1,
+        'divi4_revisor_backend_workaround' => 0,
 		'rvy_compare_other_internal_fields' => 1,
+		'revision_excluded_terms' => [],
 	);
 
 	return $def;

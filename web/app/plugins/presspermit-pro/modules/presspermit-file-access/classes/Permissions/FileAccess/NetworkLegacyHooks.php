@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\FileAccess;
 
+\defined('ABSPATH') || exit;
+
 class NetworkLegacyHooks 
 {
     function __construct() {

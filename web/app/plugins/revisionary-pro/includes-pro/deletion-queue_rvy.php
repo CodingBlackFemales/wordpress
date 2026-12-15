@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 /**
  * @global string       $post_type
  * @global WP_Post_Type $post_type_object
@@ -6,7 +8,7 @@
 global $post_type, $post_type_object, $wpdb;
 
 if ( ! $post_types = rvy_get_manageable_types() ) {
-	wp_die( esc_html__( 'You are not allowed to manage deletion requests.', 'revisionary' ) );
+	wp_die( esc_html__( 'You are not allowed to manage deletion requests.', 'revisionary-pro' ) );
 }
 
 set_current_screen( 'revisionary-deletion' );
@@ -28,9 +30,9 @@ $bulk_counts = array(
 
 $bulk_messages = [];
 $bulk_messages['post'] = array(
-	'requested_deletion_count'   => sprintf(esc_html(_n( '%s revision submitted.', '%s revisions submitted.', $bulk_counts['requested_deletion_count'], 'revisionary' )), $bulk_counts['requested_deletion_count']),
-	'request_cleared_count'   => sprintf(esc_html(_n( '%s deletion request cleared.', '%s deletion requests cleared.', $bulk_counts['request_cleared_count'], 'revisionary' )), $bulk_counts['request_cleared_count']),
-	'deleted'   => sprintf(esc_html(_n( '%s post deleted.', '%s posts deleted.', $bulk_counts['deleted'], 'revisionary' )), $bulk_counts['deleted']),
+	'requested_deletion_count'   => sprintf(esc_html(_n( '%s revision submitted.', '%s revisions submitted.', $bulk_counts['requested_deletion_count'], 'revisionary-pro' )), $bulk_counts['requested_deletion_count']),
+	'request_cleared_count'   => sprintf(esc_html(_n( '%s deletion request cleared.', '%s deletion requests cleared.', $bulk_counts['request_cleared_count'], 'revisionary-pro' )), $bulk_counts['request_cleared_count']),
+	'deleted'   => sprintf(esc_html(_n( '%s post deleted.', '%s posts deleted.', $bulk_counts['deleted'], 'revisionary-pro' )), $bulk_counts['deleted']),
 );
 
 $bulk_messages['page'] = $bulk_messages['post'];
@@ -76,14 +78,14 @@ if (!empty($_REQUEST['type']) && empty($published_title)) {					//phpcs:ignore W
 if (!empty($_REQUEST['post_author']) && empty($published_title)) {			//phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ($_user = new WP_User((int) $_REQUEST['post_author'])) {				//phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$filters['post_author'] = $filters 
-		? sprintf(esc_html__('%sPost Author: %s', 'revisionary'), ' - ', $_user->display_name) 
-		: sprintf(esc_html__('%sPost Author: %s', 'revisionary'), '', $_user->display_name);
+		? sprintf(esc_html__('%sPost Author: %s', 'revisionary-pro'), ' - ', $_user->display_name) 
+		: sprintf(esc_html__('%sPost Author: %s', 'revisionary-pro'), '', $_user->display_name);
 	}
 }
 
 $filter_csv = ($filters) ? ' (' . implode(" ", $filters) . ')' : '';
 
-printf( esc_html__('Deletion Queue %s', 'revisionary' ), esc_html($filter_csv));
+printf( esc_html__('Deletion Queue %s', 'revisionary-pro' ), esc_html($filter_csv));
 ?></h1>
 
 <?php

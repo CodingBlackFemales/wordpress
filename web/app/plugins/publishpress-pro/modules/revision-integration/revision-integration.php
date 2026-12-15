@@ -35,8 +35,7 @@ if (!class_exists('PP_Revision_Integration')) {
     #[\AllowDynamicProperties]
     class PP_Revision_Integration extends PP_Module
     {
-
-        const SETTINGS_SLUG = 'pp-revision-integration-settings';
+        public const SETTINGS_SLUG = 'pp-revision-integration-settings';
 
         public $module_name = 'revision_integration';
 
@@ -69,7 +68,7 @@ if (!class_exists('PP_Revision_Integration')) {
             // Apply a filter to the default options
             $args['default_options'] = apply_filters(
                 'pp_revision_integration_default_options',
-                $args['default_options']
+                $args['default_options'],
             );
 
             $this->module = PublishPress()->register_module($this->module_name, $args);
@@ -132,22 +131,19 @@ if (!class_exists('PP_Revision_Integration')) {
          *
          * @since 0.7
          */
-        public function install()
-        {
-        }
+        public function install() {}
 
         /**
          * Upgrade our data in case we need to
          *
          * @since 0.7
          */
-        public function upgrade($previous_version)
-        {
-        }
+        public function upgrade($previous_version) {}
 
 
         // Used by Content Calendar and Content Overview
-        public function fltRevisionStatusFilterOptionsArgs ($args) {
+        public function fltRevisionStatusFilterOptionsArgs($args)
+        {
             $select_id = (isset($args['select_id'])) ? $args['select_id'] : '';
 
             switch ($select_id) {
@@ -176,7 +172,8 @@ if (!class_exists('PP_Revision_Integration')) {
         }
 
         // Used by Content Calendar and Content Overview
-        public function fltRevisionStatusCustomFilterUI ($custom_filter_set, $select_id, $args) {
+        public function fltRevisionStatusCustomFilterUI($custom_filter_set, $select_id, $args)
+        {
             if ('revision_status' == $select_id) {
                 $filters = (isset($args['user_filters'])) ? $args['user_filters'] : [];
                 $revision_statuses = (isset($args['revision_statuses'])) ? $args['revision_statuses'] : [];
@@ -188,16 +185,16 @@ if (!class_exists('PP_Revision_Integration')) {
                         _e('All statuses', 'publishpress-pro'); ?></option>
                     <?php
                     $selected_value = '';
-                    foreach ($revision_statuses as $post_status) {
-                        if ($post_status->name == $filters['revision_status']) {
-                            $selected_value = $post_status->label;
-                        }
-                        echo "<option value='" . esc_attr($post_status->name) . "' " . selected(
-                                $post_status->name,
-                                $filters['revision_status']
-                            ) . ">" . esc_html($post_status->label) . "</option>";
+                foreach ($revision_statuses as $post_status) {
+                    if ($post_status->name == $filters['revision_status']) {
+                        $selected_value = $post_status->label;
                     }
-                    ?>
+                    echo "<option value='" . esc_attr($post_status->name) . "' " . selected(
+                        $post_status->name,
+                        $filters['revision_status'],
+                    ) . ">" . esc_html($post_status->label) . "</option>";
+                }
+                ?>
                 </select>
                 <?php
 
@@ -213,29 +210,30 @@ if (!class_exists('PP_Revision_Integration')) {
          */
         public function enqueueAdminScripts()
         {
-            if (isset($_GET['page']) && in_array($_GET['page'], ['pp-content-board', 'pp-content-overview', 'pp-calendar'])) {
+            if (isset($_GET['page']) && in_array($_GET['page'], ['pp-content-board', 'pp-content-overview', 'pp-calendar'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page check to choose admin assets.
                 wp_enqueue_script(
                     'publishpress-revision-integration',
                     PUBLISHPRESS_PRO_PLUGIN_URL . 'modules/revision-integration/assets/js/revision-integration.js',
                     ['jquery'],
                     PUBLISHPRESS_PRO_VERSION,
-                    true
+                    true,
                 );
             }
         }
 
         /**
-         * Check if revision settings is checked/enabled 
-         * 
-         * 
+         * Check if revision settings is checked/enabled
+         *
+         *
          * @param array $user_filters
-         * 
+         *
          * @return bool
          */
-        private function hideRevision($user_filters) {
+        private function hideRevision($user_filters)
+        {
             $hide_revision = false;
-            
-            if ( isset($user_filters['hide_revision']) && (int)$user_filters['hide_revision'] > 0 ) {
+
+            if (isset($user_filters['hide_revision']) && (int) $user_filters['hide_revision'] > 0) {
                 // default state
                 $hide_revision = true;
             }
@@ -250,7 +248,7 @@ if (!class_exists('PP_Revision_Integration')) {
          * @param string $context
          * @param array $enabled_filters
          * @param array $user_filters
-         * 
+         *
          * @return array
          */
         public function addRevisionQuery($args, $context, $enabled_filters, $user_filters)
@@ -258,7 +256,7 @@ if (!class_exists('PP_Revision_Integration')) {
             if (!$this->hideRevision($user_filters)) {
                 $args['is_revisions_query'] = true;
             }
-            
+
             return $args;
         }
 
@@ -267,22 +265,22 @@ if (!class_exists('PP_Revision_Integration')) {
          *
          * @param string $post_title
          * @param object $post
-         * 
+         *
          * @return string
          */
         public function filterRevisionPostTitle($post_title, $post)
         {
             if (!empty($post->post_mime_type) && in_array($post->post_mime_type, apply_filters('publishpress_calendar_revision_statuses', ['draft-revision','pending-revision','future-revision']))) {
                 $revision_prefix = (defined('PUBLISHPRESS_CALENDAR_REVISION_PREFIX')) ? PUBLISHPRESS_CALENDAR_REVISION_PREFIX : __('[Rev]', 'publishpress-pro');
-                
+
                 $revision_title = pp_revisions_status_label($post->post_mime_type, 'name');
-                $post_title = '<span class="title-tag pp-title-tooltip" title="'. $revision_title .'">' . $revision_prefix . '</span> ' . $post_title;
+                $post_title = '<span class="title-tag pp-title-tooltip" title="' . $revision_title . '">' . $revision_prefix . '</span> ' . $post_title;
             } else {
                 $status_obj = get_post_status_object($post->post_status);
                 $status_label = (!empty($status_obj)) ? $status_obj->label : $post->post_status;
-                $post_title = '<span class="title-tag pp-title-tooltip" title="'. $status_label .'">' . $post_title . '</span>';
+                $post_title = '<span class="title-tag pp-title-tooltip" title="' . $status_label . '">' . $post_title . '</span>';
             }
-            
+
             return $post_title;
         }
 
@@ -290,7 +288,7 @@ if (!class_exists('PP_Revision_Integration')) {
          * Add show revision button
          *
          * @param array $user_filters
-         * 
+         *
          * @return void
          */
         public function addShowRevisionButton($user_filters)
@@ -307,7 +305,7 @@ if (!class_exists('PP_Revision_Integration')) {
          * Add show revision button
          *
          * @param array $user_filters
-         * 
+         *
          * @return void
          */
         public function addFilterInpput($user_filters)
@@ -324,7 +322,7 @@ if (!class_exists('PP_Revision_Integration')) {
          * Add reset input
          *
          * @param array $user_filters
-         * 
+         *
          * @return void
          */
         public function addFilterResetInpput($user_filters)
@@ -337,12 +335,13 @@ if (!class_exists('PP_Revision_Integration')) {
 
         /**
          * Add revision to calendar datas
-         * 
+         *
          * @param array $datas
-         * 
+         *
          * @return array
          */
-        public function revisionCalendarData($datas) {
+        public function revisionCalendarData($datas)
+        {
             if (!function_exists('rvy_in_revision_workflow')) {
                 unset($datas['content_calendar_filters']['revision_status']);
                 unset($datas['content_calendar_custom_filters']['revision_status']);
@@ -352,7 +351,7 @@ if (!class_exists('PP_Revision_Integration')) {
                 } else {
                     unset($datas['content_calendar_filters']['revision_status']);
                 }
-                
+
                 if (isset($datas['content_calendar_custom_filters']['post_status'])) {
                     $datas['content_calendar_custom_filters']['revision_status'] = esc_html__('Revision Status', 'publishpress-pro');
                 } else {
@@ -365,18 +364,19 @@ if (!class_exists('PP_Revision_Integration')) {
 
         /**
          * Add revision to calendar form
-         * 
+         *
          * @param array $fields
          * @param array $post_status_options
-         * 
+         *
          * @return array
          */
-        public function revisionCalendarFormField ($fields, $post_status_options) {
+        public function revisionCalendarFormField($fields, $post_status_options)
+        {
             $fields['revision_status'] = [
                 'label' => __('Revision Status', 'publishpress-pro'),
                 'value' => 'draft',
                 'type' => 'status',
-                'options' => $post_status_options
+                'options' => $post_status_options,
             ];
 
             return $fields;
@@ -384,13 +384,14 @@ if (!class_exists('PP_Revision_Integration')) {
 
         /**
          * Filter Calendar filter get
-         * 
+         *
          * @param array $calendar_filters
          * @param array $args
-         * 
+         *
          * @return array
          */
-        public function fltCalendarFilterResult($calendar_filters, $args) {
+        public function fltCalendarFilterResult($calendar_filters, $args)
+        {
             // force Revision Status selector to display right after Post Status
             if (isset($calendar_filters['revision_status'])) {
                 $revision_status_filter = $calendar_filters['revision_status'];
@@ -417,12 +418,13 @@ if (!class_exists('PP_Revision_Integration')) {
 
         /**
          * Filter Content Overview datas
-         * 
+         *
          * @param array $datas
-         * 
+         *
          * @return array
          */
-        public function fltContentOverviewDatas($datas) {
+        public function fltContentOverviewDatas($datas)
+        {
             if (!function_exists('rvy_in_revision_workflow')) {
                 unset($datas['content_overview_filters']['revision_status']);
                 unset($datas['content_overview_custom_filters']['revision_status']);
@@ -432,7 +434,7 @@ if (!class_exists('PP_Revision_Integration')) {
                 } else {
                     unset($datas['content_overview_filters']['revision_status']);
                 }
-                
+
                 if (isset($datas['content_overview_custom_filters']['post_status'])) {
                     $datas['content_overview_custom_filters']['revision_status'] = esc_html__('Revision Status', 'publishpress-pro');
                 } else {
@@ -445,16 +447,17 @@ if (!class_exists('PP_Revision_Integration')) {
 
         /**
          * Filter content overview custom filter
-         * 
+         *
          * @param mixed $custom_filter_set
          * @param string $select_id
          * @param array $args
-         * 
+         *
          * @return array
          */
-        public function filterContentOverviewCustomFilter($custom_filter_set, $select_id, $args) {
+        public function filterContentOverviewCustomFilter($custom_filter_set, $select_id, $args)
+        {
             // Don't add the Revision Status UI if not dispalying revisions
-            if (!empty($_REQUEST['hide_revision'])) {
+            if (!empty($_REQUEST['hide_revision'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only view filter; no state changes.
                 if (apply_filters('publishpress_content_overview_suppressing_revisions_ui', true, $args)) {
                     return $custom_filter_set;
                 }
@@ -463,11 +466,11 @@ if (!class_exists('PP_Revision_Integration')) {
                 global $current_user;
 
                 $user_filters = apply_filters(
-                    'pp_get_user_meta', 
-                    get_user_meta($current_user->ID, 'PP_Content_Overview_filters', true), 
-                    $current_user->ID, 
-                    'PP_Content_Overview_filters', 
-                    true
+                    'pp_get_user_meta',
+                    get_user_meta($current_user->ID, 'PP_Content_Overview_filters', true),
+                    $current_user->ID,
+                    'PP_Content_Overview_filters',
+                    true,
                 );
 
                 if (!empty($user_filters['hide_revision'])) {

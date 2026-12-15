@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     WPPF2
  * @author      PublishPress <help@publishpress.com>
@@ -9,12 +10,11 @@
 
 namespace WPPF2\WP;
 
-
 abstract class HooksAbstract
 {
-    const ACTION_INIT = 'init';
+    public const ACTION_INIT = 'init';
 
-    const ACTION_PLUGINS_LOADED = 'plugins_loaded';
+    public const ACTION_PLUGINS_LOADED = 'plugins_loaded';
 
-    const ACTION_ADMIN_INIT = 'admin_init';
+    public const ACTION_ADMIN_INIT = 'admin_init';
 }

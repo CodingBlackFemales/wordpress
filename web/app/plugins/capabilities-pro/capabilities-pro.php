@@ -3,13 +3,13 @@
  * Plugin Name: PublishPress Capabilities Pro
  * Plugin URI: https://publishpress.com/
  * Description: PublishPress Capabilities is the access control plugin for WordPress. You can manage all your WordPress user roles, from Administrators to Subscribers.
- * Version: 2.53.0
+ * Version: 2.55.1
  * Author: PublishPress
  * Author URI: https://publishpress.com/
  * Text Domain: capabilities-pro
  * Domain Path: /languages/
  * Requires at least: 5.5
- * Requires PHP: 7.2.5
+ * Requires PHP: 8.2
  * License: GPLv3
  *
  * Copyright (c) 2024 PublishPress
@@ -28,13 +28,14 @@
  */
 global $wp_version;
 
-$min_php_version = '7.2.5';
+$min_php_version = '8.2';
 $min_wp_version  = '5.5';
 
-$invalid_php_version = version_compare(phpversion(), $min_php_version, '<');
-$invalid_wp_version = version_compare($wp_version, $min_wp_version, '<');
+if (version_compare(PHP_VERSION, $min_php_version, '<')) {
+	return;
+}
 
-if ($invalid_php_version || $invalid_wp_version) {
+if (version_compare($wp_version, $min_wp_version, '<')) {
 	return;
 }
 
@@ -58,6 +59,15 @@ if (!defined('PP_CAPABILITIES_PRO_LOADED')) {
 	if (!defined('PP_CAPABILITIES_PRO_LIB_VENDOR_PATH')) {
 		define('PP_CAPABILITIES_PRO_LIB_VENDOR_PATH', __DIR__ . '/lib/vendor');
 	}
+
+	$bundledTranslationsInclude = PP_CAPABILITIES_PRO_LIB_VENDOR_PATH . '/publishpress/bundled-translations/core/include.php';
+	if (is_readable($bundledTranslationsInclude)) {
+		require_once $bundledTranslationsInclude;
+	}
+
+	require_once __DIR__ . '/includes-pro/language-packs.php';
+	require_once __DIR__ . '/includes-pro/hub-usage.php';
+	add_action('plugins_loaded', 'pp_capabilities_pro_init_translations');
 
 	$instanceProtectionIncPath = PP_CAPABILITIES_PRO_LIB_VENDOR_PATH . '/publishpress/instance-protection/include.php';
 	if (is_file($instanceProtectionIncPath) && is_readable($instanceProtectionIncPath)) {
@@ -99,7 +109,7 @@ if (!defined('PP_CAPABILITIES_PRO_LOADED')) {
 	}
 
 	if (!defined('PUBLISHPRESS_CAPS_PRO_VERSION')) {
-		define('PUBLISHPRESS_CAPS_PRO_VERSION', '2.53.0');
+		define('PUBLISHPRESS_CAPS_PRO_VERSION', '2.55.1');
 	}
 
 	if (!defined('PUBLISHPRESS_CAPS_EDD_ITEM_ID')) {

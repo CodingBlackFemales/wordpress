@@ -11,6 +11,7 @@ class ComposerStaticInitPressPermitPro
         '24b27b1b9a32bf58eda571c3e5ae3480' => __DIR__ . '/..' . '/publishpress/pimple-pimple/lib/include.php',
         'c92bf23a32412037ecdc51806b458c36' => __DIR__ . '/..' . '/alledia/edd-sl-plugin-updater/EDD_SL_Plugin_Updater.php',
         '9c8ea886233d3b80c33afe505e877a57' => __DIR__ . '/..' . '/publishpress/wordpress-edd-license/src/include.php',
+        'f93e90c0b38168392aad5a9075fa619e' => __DIR__ . '/..' . '/publishpress/wordpress-license-screen/src/include.php',
         '41c664bd04a95c2d6a2f2a3e00f06593' => __DIR__ . '/..' . '/publishpress/wordpress-reviews/ReviewsController.php',
         'a61bc28a742b9f9f2fd5ef4d2d1e2037' => __DIR__ . '/..' . '/publishpress/wordpress-version-notices/src/include.php',
     );

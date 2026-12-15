@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses\StatusControl\UI;
 
+\defined('ABSPATH') || exit;
+
 class PermissionsAjax
 {
     public static function actExceptionsStatusUi($for_type, $args = [])

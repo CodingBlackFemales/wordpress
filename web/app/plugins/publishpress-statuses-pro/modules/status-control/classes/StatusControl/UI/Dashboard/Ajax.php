@@ -1,6 +1,6 @@
 <?php
 namespace PublishPress\Statuses\StatusControl\UI\Dashboard;
-
+\defined('ABSPATH') || exit;
 class Ajax
 {
     // ported out due to PHP Warning and "headers already sent" when custom statuses are present
@@ -19,11 +19,20 @@ class Ajax
             'post_type' => array_keys($post_types),
             'post_status' => 'any',
             'posts_per_page' => 50,
+            'perm' => 'readable',
+            // Let Permissions filter the candidate query before its result limit.
+            'suppress_filters' => false,
         ];
         if ('' !== $s)
             $args['s'] = $s;
 
         $posts = get_posts($args);
+
+        // Core's find-posts nonce authenticates the request but does not authorize
+        // disclosure of each returned draft/private post.
+        $posts = array_values(array_filter($posts, static function ($post) {
+            return !empty($post->ID) && current_user_can('read_post', $post->ID);
+        }));
 
         if (!$posts)
             wp_die(esc_html__('No items found.'));
@@ -80,3 +89,4 @@ class Ajax
         wp_send_json_success($html);
     }
 }
+

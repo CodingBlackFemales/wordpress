@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package PublishPress
  * @author  PublishPress
@@ -28,6 +29,9 @@
  * along with PublishPress.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+require_once dirname(__DIR__) . '/includes/class-update-post-authorization.php';
+require_once dirname(__DIR__) . '/includes/class-yoast-column-value.php';
+
 if (!class_exists('PP_Content_Board_Pro')) {
     /**
      * class PP_Content_Board_Pro
@@ -35,8 +39,9 @@ if (!class_exists('PP_Content_Board_Pro')) {
     #[\AllowDynamicProperties]
     class PP_Content_Board_Pro extends PP_Module
     {
+        use PP_Pro_Update_Post_Guard;
 
-        const SETTINGS_SLUG = 'pp-content-board-pro-settings';
+        public const SETTINGS_SLUG = 'pp-content-board-pro-settings';
 
         public $module_name = 'content_board_pro';
 
@@ -68,7 +73,7 @@ if (!class_exists('PP_Content_Board_Pro')) {
             // Apply a filter to the default options
             $args['default_options'] = apply_filters(
                 'pp_content_board_pro_default_options',
-                $args['default_options']
+                $args['default_options'],
             );
 
             $this->module = PublishPress()->register_module($this->module_name, $args);
@@ -94,62 +99,63 @@ if (!class_exists('PP_Content_Board_Pro')) {
          *
          * @since 0.7
          */
-        public function install()
-        {
-        }
+        public function install() {}
 
         /**
          * Upgrade our data in case we need to
          *
          * @since 0.7
          */
-        public function upgrade($previous_version)
-        {
-        }
+        public function upgrade($previous_version) {}
 
         /**
          * Enqueue scripts and stylesheets for the admin pages.
          */
         public function enqueueAdminScripts()
         {
-            if (isset($_GET['page']) && $_GET['page'] === 'pp-content-board') {
+            if (isset($_GET['page']) && $_GET['page'] === 'pp-content-board') { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page check to choose admin assets.
                 wp_enqueue_style(
                     'publishpress-content_board-pro',
                     PUBLISHPRESS_PRO_PLUGIN_URL . 'modules/content-board-pro/assets/css/content-board-pro.css',
                     [],
-                    PUBLISHPRESS_PRO_VERSION
+                    PUBLISHPRESS_PRO_VERSION,
                 );
 
                 add_thickbox();
-            
+
                 wp_enqueue_script(
                     'publishpress-content_board-pro',
                     PUBLISHPRESS_PRO_PLUGIN_URL . 'modules/content-board-pro/assets/js/content-board-pro.js',
                     ['jquery'],
                     PUBLISHPRESS_PRO_VERSION,
-                    true
+                    true,
                 );
             }
         }
 
-        public function updatePost() {
+        public function updatePost()
+        {
             global $publishpress;
-    
+
             $response['status']  = 'error';
             $response['content'] = esc_html__('An error occured', 'publishpress-pro');
-    
-    
-            if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_key($_POST['nonce']), 'content_board_action_nonce')) {
+
+
+            if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_key(wp_unslash($_POST['nonce'])), 'content_board_action_nonce')) {
                 $response['content'] = esc_html__('Error validating nonce. Please reload this page and try again.', 'publishpress-pro');
             } elseif (empty($_POST['post_id'])) {
                 $response['content'] = esc_html__('Invalid form request.', 'publishpress-pro');
             } else {
                 $post_id            = (int) $_POST['post_id'];
-                $post_title         = sanitize_text_field($_POST['post_title']);
-                $post_date          = sanitize_text_field($_POST['post_date']);
-                $post_author        = (is_array($_POST['post_author'])) ? array_map('sanitize_text_field', $_POST['post_author']) : sanitize_text_field($_POST['post_author']);
-                $post_status        = sanitize_text_field($_POST['post_status']);
-                $post_taxonomies    = map_deep($_POST['post_taxonomies'], 'sanitize_text_field');
+                $post_title         = isset($_POST['post_title']) ? sanitize_text_field(wp_unslash($_POST['post_title'])) : '';
+                $post_date          = isset($_POST['post_date']) ? sanitize_text_field(wp_unslash($_POST['post_date'])) : '';
+                $post_author        = isset($_POST['post_author']) ? map_deep(wp_unslash($_POST['post_author']), 'sanitize_text_field') : '';
+                $post_status        = isset($_POST['post_status']) ? sanitize_text_field(wp_unslash($_POST['post_status'])) : '';
+                $post_taxonomies    = PP_Pro_Update_Post_Authorization::normalize_taxonomies(
+                    (isset($_POST['post_taxonomies']) && is_array($_POST['post_taxonomies']))
+                        ? map_deep($_POST['post_taxonomies'], 'sanitize_text_field')
+                        : [],
+                );
 
                 $post_data          = get_post($post_id);
 
@@ -159,33 +165,31 @@ if (!class_exists('PP_Content_Board_Pro')) {
                     $response['content'] = esc_html__('You do not have permission to edit this post.', 'publishpress-pro');
                 } else {
                     $post_type_object = get_post_type_object($post_data->post_type);
-                    if (empty($post_type_object->cap->edit_posts) || !current_user_can($post_type_object->cap->edit_posts)) {
+                    $can_edit_posts = $post_type_object
+                        && ! empty($post_type_object->cap->edit_posts)
+                        && current_user_can($post_type_object->cap->edit_posts);
+                    $update_auth = $can_edit_posts
+                        ? $this->pro_update_post_authorization($post_data, $post_status, $post_author, $post_taxonomies)
+                        : ['error' => null, 'author_id' => 0];
+
+                    if (! $can_edit_posts) {
                         $response['content'] = esc_html__('You do not have permission to edit this post.', 'publishpress-pro');
+                    } elseif ($update_auth['error'] !== null) {
+                        $response['content'] = esc_html($update_auth['error']);
                     } else {
                         // there seems to be a bug with the date time picker
                         $post_date = str_replace('H:i:s ', '', $post_date);
-                        $post_date = date('Y-m-d H:i:s', strtotime($post_date));
-
-                        if (! is_array($post_author)) {
-                            $post_author = [$post_author];
-                        }
-
-                        $real_author = false;
-                        foreach ($post_author as $author_id) {
-                            if ($author_id > 0) {
-                                $real_author = $author_id;
-                            }
-                        }
+                        $post_date = gmdate('Y-m-d H:i:s', strtotime($post_date));
 
                         $post_args = [
                             'ID'          => $post_id,
                             'post_status' => $post_status,
-                            'post_title'  => $post_title,
+                            'post_title'  => wp_slash($post_title),
                             'post_date'  => $post_date,
-                            'post_date_gmt'  => get_gmt_from_date($post_date)
+                            'post_date_gmt'  => get_gmt_from_date($post_date),
                         ];
-                        if ($real_author) {
-                            $post_args['post_author'] = $real_author;
+                        if (! empty($update_auth['author_id'])) {
+                            $post_args['post_author'] = (int) $update_auth['author_id'];
                         }
                         // update post
                         wp_update_post($post_args);
@@ -215,10 +219,10 @@ if (!class_exists('PP_Content_Board_Pro')) {
                         $post_author = get_userdata($post_data->post_author);
                         $author_name = is_object($post_author) ? $post_author->display_name : '';
                         $author_name = apply_filters('the_author', $author_name);
-        
+
                         $author_name = apply_filters('publishpress_content_overview_author_column', $author_name, $post_data);
-                        
-                        $response['author_markup']  = $this->get_author_markup($post_data,true);
+
+                        $response['author_markup']  = $this->get_author_markup($post_data, true);
                         $response['author_name']    = $author_name;
                         $response['date_markup']    = $this->get_date_markup($post_data);
                         $response['taxonomy_terms'] = $taxonomy_terms;
@@ -227,21 +231,22 @@ if (!class_exists('PP_Content_Board_Pro')) {
                         $response['content'] = esc_html__('Changes saved!', 'publishpress-pro');
                     }
                 }
-    
+
             }
-            
+
             wp_send_json($response);
         }
 
         /**
          * Filter content board data to include pro datas
-         * 
+         *
          * @param array $datas
-         * 
+         *
          * @return array $datas
          */
-        public function filterContentBoardData($datas) {
-            
+        public function filterContentBoardData($datas)
+        {
+
             // add checklists
             if (defined('PPCH_VERSION')) {
                 $CheckListlegacyPlugin  = PublishPress\Checklists\Core\Factory::getLegacyPlugin();
@@ -250,9 +255,9 @@ if (!class_exists('PP_Content_Board_Pro')) {
                 foreach ($postTypeSlugs as $postTypeSlug) {
                     $ppch_args = [
                         'post_type' => $postTypeSlug,
-                        'posts_per_page' => 1
+                        'posts_per_page' => 1,
                     ];
-                
+
                     $ppch_posts = get_posts($ppch_args);
                     if (!empty($ppch_posts)) {
                         $post_requirements = apply_filters('publishpress_checklists_requirement_list', [], $ppch_posts[0]);
@@ -261,14 +266,14 @@ if (!class_exists('PP_Content_Board_Pro')) {
                         }
                     }
                 }
-                
+
                 $checklists_items = [];
                 if (!empty($ppch_requirements)) {
                     foreach ($ppch_requirements as $ppch_requirement_key => $ppch_requirement_option) {
                         $checklists_items['ppch_co_checklist_' . $ppch_requirement_key] = $ppch_requirement_option['label'];
                     }
                 }
-            
+
                 $datas['checklists'] = $checklists_items;
             }
 
@@ -288,29 +293,30 @@ if (!class_exists('PP_Content_Board_Pro')) {
                     $prefix . '_yoast_wpseo_opengraph-image' => esc_html__('Facebook Image', 'publishpress-pro'),
                     $prefix . '_yoast_wpseo_twitter-title' => esc_html__('Twitter Title', 'publishpress-pro'),
                     $prefix . '_yoast_wpseo_twitter-description' => esc_html__('Twitter Description', 'publishpress-pro'),
-                    $prefix . '_yoast_wpseo_twitter-image' => esc_html__('Twitter Image', 'publishpress-pro')
+                    $prefix . '_yoast_wpseo_twitter-image' => esc_html__('Twitter Image', 'publishpress-pro'),
                 ];
             }
-            
+
             return $datas;
         }
 
         /**
          * Filter content board column form
-         * 
+         *
          * @param array $columns
          * @param array $content_board_datas
-         * 
+         *
          * @return array $columns
          */
-        public function filterContentBoardColumnForm($columns, $content_board_datas) {
+        public function filterContentBoardColumnForm($columns, $content_board_datas)
+        {
 
             // checklists column
             if (isset($content_board_datas['checklists'])) {
                 $columns['checklists'] = [
                     'title'     => esc_html__('PublishPress Checklists', 'publishpress-pro'),
                     'message'   => esc_html__('You do not have any checklists requirement enabled.', 'publishpress-pro'),
-                    'columns'   => $content_board_datas['checklists']
+                    'columns'   => $content_board_datas['checklists'],
                 ];
             }
 
@@ -318,7 +324,7 @@ if (!class_exists('PP_Content_Board_Pro')) {
             if (isset($content_board_datas['yoast_seo'])) {
                 $columns['yoast_seo'] = [
                     'title'     => esc_html__('Yoast SEO', 'publishpress-pro'),
-                    'columns'   => $content_board_datas['yoast_seo']
+                    'columns'   => $content_board_datas['yoast_seo'],
                 ];
             }
 
@@ -328,20 +334,21 @@ if (!class_exists('PP_Content_Board_Pro')) {
 
         /**
          * Filter content board filter form
-         * 
+         *
          * @param array $filters
          * @param array $content_board_datas
-         * 
+         *
          * @return array $filters
          */
-        public function filterContentBoardFilterForm($filters, $content_board_datas) {
+        public function filterContentBoardFilterForm($filters, $content_board_datas)
+        {
 
             // checklists filter
             if (isset($content_board_datas['checklists'])) {
                 $filters['checklists'] = [
                     'title'     => esc_html__('PublishPress Checklists', 'publishpress-pro'),
                     'message'   => esc_html__('You do not have any checklists requirement enabled.', 'publishpress-pro'),
-                    'filters'   => $content_board_datas['checklists']
+                    'filters'   => $content_board_datas['checklists'],
                 ];
             }
 
@@ -352,7 +359,7 @@ if (!class_exists('PP_Content_Board_Pro')) {
                     'filters'   => [
                         'ppch_co_yoast_seo__yoast_wpseo_linkdex' => esc_html__('SEO Scores', 'publishpress-pro'),
                         'ppch_co_yoast_seo__yoast_wpseo_content_score' => esc_html__('Readability', 'publishpress-pro'),
-                    ]
+                    ],
                 ];
             }
 
@@ -365,12 +372,13 @@ if (!class_exists('PP_Content_Board_Pro')) {
          * @param string $column_name
          * @param object $post
          * @param string $module_url
-         * 
+         *
          * @return mixed
          */
-        public function filterContentBoardColumnValue($column_name, $post, $module_url) {
+        public function filterContentBoardColumnValue($column_name, $post, $module_url)
+        {
             global $pp_co_checklists_req;
-    
+
             if (!is_array($pp_co_checklists_req)) {
                 $pp_co_checklists_req = [];
             }
@@ -381,7 +389,7 @@ if (!class_exists('PP_Content_Board_Pro')) {
                 if (!array_key_exists($post->ID, $pp_co_checklists_req)) {
                     $pp_co_checklists_req[$post->ID] = apply_filters('publishpress_checklists_requirement_list', [], $post);
                 }
-                
+
                 if (!array_key_exists($real_meta_key, $pp_co_checklists_req[$post->ID])) {
                     // this post doesn't have the requirement enabled
                     return '<div class="column-icon black"><span class="dashicons dashicons-no-alt"></span></div>';
@@ -389,13 +397,13 @@ if (!class_exists('PP_Content_Board_Pro')) {
                     return '<div class="column-icon green"><span class="dashicons dashicons-yes-alt"></span></div>';
                 } else {
                     return '<div class="column-icon red"><span class="dashicons dashicons-no-alt"></span></div>';
-                }   
+                }
             }
 
             if (strpos($column_name, "ppch_co_yoast_seo_") === 0 && class_exists('WPSEO_Meta')) {
                 // yoast seo
                 $column_name = str_replace('ppch_co_yoast_seo__yoast_wpseo_', '', $column_name);
-    
+
                 switch ($column_name) {
                     case 'title':
                         $meta = $this->get_wpseo_meta($post->ID);
@@ -446,22 +454,19 @@ if (!class_exists('PP_Content_Board_Pro')) {
                         }
                         return $yoast_meta_value;
                 }
-    
+
                 $yoast_meta_value = \WPSEO_Meta::get_value($column_name, $post->ID);
-    
-                if (in_array($column_name, ['opengraph-image', 'twitter-image']) && !empty($yoast_meta_value)) {
-                    $yoast_meta_value = '<a target="_blank" href="'. $yoast_meta_value .'">'. $yoast_meta_value .'</a>';
-                }
-    
-                return $yoast_meta_value;
+
+                return PP_Pro_Yoast_Column_Value::format($column_name, $yoast_meta_value);
             }
 
             return null;
         }
 
-        private function get_wpseo_meta($post_id) {
+        private function get_wpseo_meta($post_id)
+        {
             $admin_columns_cache = YoastSEO()->classes->get(Yoast\WP\SEO\Integrations\Admin\Admin_Columns_Cache_Integration::class);
-            
+
             $indexable = $admin_columns_cache->get_indexable($post_id);
 
             return YoastSEO()->meta->for_indexable($indexable, 'Post_Type');

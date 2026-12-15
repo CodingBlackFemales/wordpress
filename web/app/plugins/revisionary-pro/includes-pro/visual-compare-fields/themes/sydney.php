@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 $toggle = ['1' => 'Enabled', '0' => 'Disabled', 'on' => 'Enabled', 'off' => 'Disabled'];
 

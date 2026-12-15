@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     WPPF2
  * @author      PublishPress <help@publishpress.com>
@@ -69,7 +70,7 @@ class TemplateLoader implements TemplateLoaderInterface
         $pluginName,
         $modulesPath,
         $activeThemeStylesheetPath,
-        $activeThemePath
+        $activeThemePath,
     ) {
         $this->filesystem                = $filesystem;
         $this->buffer                    = $buffer;
@@ -94,9 +95,9 @@ class TemplateLoader implements TemplateLoaderInterface
     private function load($moduleName, $templateName, $context = [], $return = false)
     {
         $templatePath = $this->locateTemplateFileForModule($moduleName, $templateName);
-        $context      = (array)$context;
+        $context      = (array) $context;
 
-        if ( ! empty($templatePath)) {
+        if (! empty($templatePath)) {
             if ($return) {
                 $this->buffer->start();
             }
@@ -157,7 +158,7 @@ class TemplateLoader implements TemplateLoaderInterface
      */
     public function displayOutput($moduleName, $templateName, $context = [])
     {
-        echo $this->load($moduleName, $templateName, $context, false);
+        echo $this->load($moduleName, $templateName, $context, false); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaping belongs to each template's output context.
     }
 
     /**
@@ -173,6 +174,6 @@ class TemplateLoader implements TemplateLoaderInterface
      */
     public function returnOutput($moduleName, $templateName, $context = [])
     {
-        echo $this->load($moduleName, $templateName, $context, true);
+        echo $this->load($moduleName, $templateName, $context, true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaping belongs to each template's output context.
     }
 }

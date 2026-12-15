@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Circles\DB;
 
+\defined('ABSPATH') || exit;
+
 class DatabaseSetup
 {
     public function __construct($last_db_ver)

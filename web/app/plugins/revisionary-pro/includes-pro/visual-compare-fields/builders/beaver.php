@@ -1,7 +1,5 @@
 <?php
-if (!defined('ABSPATH')) {
-    exit;
-}
+defined('ABSPATH') || exit;
 
 return new class {
     public function available() {
@@ -13,35 +11,15 @@ return new class {
         add_filter('revisionary_compare_meta_from', [$this, 'comparisonMetadata'], 20, 2);
     }
     public function comparisonMetadata($meta, $post_id) {
-        // The native Content canvas renders these snapshots directly. Do not
-        // repeat them as fields or remove them from storage/revision triggers.
-        unset($meta['_fl_builder_data'], $meta['_fl_builder_draft']);
-        if (rvy_in_revision_workflow($post_id) && isset($meta['_fl_builder_draft_settings'])) {
-            $meta['_fl_builder_data_settings'] = $meta['_fl_builder_draft_settings'];
-        }
-        foreach (['_fl_builder_data_settings', '_fl_builder_draft_settings'] as $key) {
-            if (!isset($meta[$key])) {
-                continue;
-            }
-            $meta[$key] = array_map(function ($value) {
-                return $this->normalize(maybe_unserialize($value));
-            }, (array) $meta[$key]);
-        }
+        // The native Content canvas renders these snapshots and settings
+        // directly. Keep them out of Field Changes without changing storage.
+        unset(
+            $meta['_fl_builder_data'],
+            $meta['_fl_builder_draft'],
+            $meta['_fl_builder_data_settings'],
+            $meta['_fl_builder_draft_settings']
+        );
         return $meta;
-    }
-    private function normalize($value, $depth = 0) {
-        if (20 < $depth) {
-            return '[Nested layout]';
-        }
-        if (is_object($value)) {
-            $value = get_object_vars($value);
-        }
-        if (is_array($value)) {
-            foreach ($value as $key => $item) {
-                $value[$key] = $this->normalize($item, $depth + 1);
-            }
-        }
-        return $value;
     }
     public function uses($post) {
         return (bool) get_post_meta($post->ID, '_fl_builder_enabled', true);

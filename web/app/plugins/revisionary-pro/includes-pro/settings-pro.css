@@ -4,31 +4,10 @@
     font-weight: bold
 }
 
-#rvy-features #edd_key {
-    width: 520px
-}
-
-#rvy-features  #edd_key::-webkit-input-placeholder {color: #aaa;}
-#rvy-features  #edd_key::-moz-placeholder {color: #aaa;}
-#rvy-features  #edd_key::-moz-placeholder {color: #aaa;}
-#rvy-features  #edd_key::-ms-input-placeholder {color: #aaa;}
-
-
-#rvy-features #activation-button {
-    vertical-align: top
-}
-
 #rvy-features .pp-key-label {
     padding-top:5px;
     padding-left:10px;
     padding-right:10px;
-}
-
-#rvy-features .pp-key-active {
-    font-weight: bold;
-    color: #070;
-    vertical-align: bottom;
-    margin-right: 0.5em
 }
 
 #rvy-features .pp-key-inactive {
@@ -37,29 +16,13 @@
     margin-right: 0.5em
 }
 
-#rvy-features span.pp-key-warning {
-    color: #c00;
-    font-weight: normal
+#rvy-features .rvy-hub-managed-license label[for="edd_key_field"] {
+    padding-left: 20px;
 }
 
-#rvy-features div.pp-key-wrap {
-    white-space: nowrap;
-}
-
-#rvy-features div.pp-key-refresh {
-    white-space: nowrap;
-    padding-left: 10px;
-    vertical-align:bottom;
-}
-
-#rvy-features div.pp-key-hint {
-    margin-left: 120px;
-    margin-top: 10px;
-}
-
-#rvy-features div.pp-key-hint-expired {
+#rvy-features .rvy-hub-managed-license #edd_key {
     margin-left: 5px;
-    margin-top: 5px;
+    padding-top: 5px;
 }
 
 #rvy-features .pp-install-list {
@@ -68,11 +31,6 @@
 
 #rvy-features .pp-install-list li {
     padding-left: 1em
-}
-
-#rvy-features #activation-status {
-    margin-bottom: 10px;
-    margin: 10px 0 0 110px;
 }
 
 #rvy-features .pp-feature-list-caption {
@@ -84,36 +42,8 @@
     padding-left: 15px;
 }
 
-div.pp-key-wrap {
-    white-space: nowrap;
-}
-
-div.pp-key-refresh, span.pp-key-refresh a {
-    white-space: nowrap;
-    padding-left: 10px;
-    vertical-align:middle;
-}
-
-div.pp-key-hint {
-    margin-left: 110px;
-    margin-top: 10px;
-}
-
-div.pp-key-hint-expired {
-    margin-left: 5px;
-    margin-top: 5px;
-}
-
 #rvy-features_table h4 {
     margin-bottom: 2px;
-}
-
-#pp_settings_form #activation-status {
-    margin-top: 20px;
-}
-
-#pp_settings_form #activation-error {
-    margin-top: 20px;
 }
 
 #plugin-information-footer {
@@ -206,4 +136,11 @@ div.pp-key-hint-expired {
 }
 @media (max-width: 782px) {
 	.revisionary-ignored-fields-modal__columns { flex-direction: column; }
+}
+
+/* The License tab uses Activate and Reset. Save and Revert stay on the other tabs. */
+body.revisionary-settings.rvy-settings-license-tab .pressshack-admin-wrapper p.submit,
+form:has(#publishpress-revisions-settings-tabs .nav-tab-license.nav-tab-active) p.submit,
+form:has(#ppr-tab-license:not([style*="display:none"]):not([style*="display: none"])) p.submit {
+    display: none !important;
 }

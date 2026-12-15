@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\BuddyPress\PermissionGroups;
 
+\defined('ABSPATH') || exit;
+
 require_once(PRESSPERMIT_CLASSPATH . '/UI/GroupsListTableBase.php');
 
 // wrapper class to allow multi-purpose calling of single_row_role_column() outside groups table context 

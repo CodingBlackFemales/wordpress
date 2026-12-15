@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\BuddyPress\PermissionGroups;
 
+\defined('ABSPATH') || exit;
+
 require_once(PRESSPERMIT_CLASSPATH . '/UI/GroupsListTableBase.php');
 
 require_once(PRESSPERMIT_COMPAT_CLASSPATH . '/BuddyPress/PermissionGroups/GroupsQuery.php');
@@ -39,7 +41,7 @@ class GroupsListTable extends \PublishPress\Permissions\UI\GroupsListTableBase
         // phpcs Note: Nonce verification unnecessary for search parameter of Groups listing
 
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
-        $groupsearch = !empty($_REQUEST['s']) ? sanitize_text_field($_REQUEST['s']) : '';
+        $groupsearch = !empty($_REQUEST['s']) ? sanitize_text_field(wp_unslash($_REQUEST['s'])) : '';
 
         $groups_per_page = $this->get_items_per_page('groups_per_page');
 

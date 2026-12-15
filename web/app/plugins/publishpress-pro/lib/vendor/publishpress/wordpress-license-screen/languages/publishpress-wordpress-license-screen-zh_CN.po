@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 02:28+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: zh-CN\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "在 Hub 中管理许可证"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr "安装 PublishPress Hub，以管理许可证并更新 Pro 插件。此许可证密钥在此插件中仍可继续使用。"
+
+#: src/HubInstaller.php:152
+msgid ""
+"PublishPress Hub is required to activate a new license. It also installs "
+"and updates your Pro plugins."
+msgstr "激活新许可证需要 PublishPress Hub。它还可以安装和更新 Pro 插件。"
+
+#: src/HubInstaller.php:169
+msgid "Install the Hub"
+msgstr "安装 Hub"
+
+#: src/HubInstaller.php:195
+#: src/HubInstaller.php:220
+msgid "Activate the Hub"
+msgstr "激活 Hub"
+
+#: src/HubInstaller.php:217
+msgid "Installed!"
+msgstr "已安装！"
+
+#: src/HubInstaller.php:223
+msgid "The Hub could not be installed."
+msgstr "无法安装 Hub。"
+
+#: src/LicenseBox.php:83
+msgid "Status: "
+msgstr "状态："
+
+#: src/LicenseBox.php:86
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr "输入许可证密钥以启用插件更新。输入新密钥将替换现有密钥。"
+
+#: src/LicenseBox.php:97
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "PublishPress Hub 管理此插件的许可证。"
+
+#: src/LicenseBox.php:125
+msgid "Activated"
+msgstr "已激活"
+
+#: src/LicenseBox.php:127
+msgid "Your license key is expired"
+msgstr "您的许可证密钥已过期"
+
+#: src/LicenseBox.php:129
+msgid "Your license key has been disabled"
+msgstr "您的许可证密钥已被禁用"
+
+#: src/LicenseBox.php:131
+msgid "Your license is not active for this URL"
+msgstr "您的许可证未在此 URL 上激活"
+
+#: src/LicenseBox.php:133
+msgid "This appears to be an invalid license key for this product"
+msgstr "此产品的许可证密钥似乎无效"
+
+#: src/LicenseBox.php:138
+msgid "Your license key has reached its activation limit"
+msgstr "您的许可证密钥已达到激活次数上限"
+
+#: src/LicenseBox.php:146
+msgid "Invalid license"
+msgstr "许可证无效"
+
+#: src/LicenseBox.php:175
+msgid "Activate the license"
+msgstr "激活许可证"
+
+#: src/LicenseBox.php:180
+msgid "Reset license"
+msgstr "重置许可证"

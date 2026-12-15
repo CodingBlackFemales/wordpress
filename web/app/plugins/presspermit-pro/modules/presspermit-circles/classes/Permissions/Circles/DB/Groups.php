@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Circles\DB;
 
+\defined('ABSPATH') || exit;
+
 /**
  * Groups class
  *
@@ -186,4 +188,38 @@ class Groups
 
         return $cfg[$user->ID][$circle_type];
     }
+    /** Native circle persistence shared by the group form and authorized API clients. */
+    public static function applyChanges($group_type, $group_id, array $delete_circles, array $add_circles)
+    {
+        global $wpdb;
+        if ($delete_circles) {
+            $id_csv = implode("','", array_map('intval', $delete_circles));
+
+            // phpcs Note: Direct query on plugin table, used for plugin admin queries
+
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+            $wpdb->query(
+                "DELETE FROM $wpdb->pp_circles WHERE ID IN ('$id_csv')"  // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            );
+        }
+
+        if ($add_circles) {
+            foreach (array_keys($add_circles) as $circle_type) {
+                foreach ($add_circles[$circle_type] as $post_type) {
+                    // phpcs Note: Direct query on plugin table, used for plugin admin queries
+
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+                    $wpdb->query(
+                        $wpdb->prepare(
+                            "INSERT INTO $wpdb->pp_circles"
+                            . " (group_type,group_id,circle_type,post_type) VALUES (%s,%d,%s,%s)",
+
+                            $group_type, $group_id, $circle_type, $post_type
+                        )
+                    );
+                }
+            }
+        }
+    }
+
 }

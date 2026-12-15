@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\StatusCapabilities;
 
+\defined('ABSPATH') || exit;
+
 class AdminPro {
     function __construct() {
         add_action('publishpress_statuses_list_table_init', [$this, 'actStatusesListTable']);

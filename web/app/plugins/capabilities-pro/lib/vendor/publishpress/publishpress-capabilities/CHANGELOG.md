@@ -1,5 +1,62 @@
-The format is based on [Keep a Changelog](http://keepachangelog.com/)
-and this project adheres to [Semantic Versioning](http://semver.org/).
+The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
+
+[2.55.1] - 8 December, 2026
+
+- Added local counts for roles, restrictions, custom admin menus, and custom rules to the PublishPress Hub Usage screen
+- Fixed : Redirect users to the first admin screen they can access when the Dashboard is restricted, #1966
+- Fixed : Let administrators test users with custom capabilities from PublishPress Statuses and Permissions, #1963
+- Fixed : Restore User Testing for Editors when the WordPress Link Manager is disabled, #1961
+- Fixed : Reorder Profile Features using the keyboard, #1853
+- Fixed : Improve screen reader labels, status announcements, and text contrast on feature restriction screens, #1854
+- Fixed : Improve keyboard access to controls on feature restriction screens, #1855
+- Fixed : Improve keyboard navigation, screen reader announcements, and contrast in Admin Notices, #1856
+- Fixed : Improve keyboard navigation, focus, and contrast on the Roles list and role editor, #1857
+- Fixed : Improve keyboard and screen reader access in the Capabilities editor, #1858
+- Fixed : Improve focus, field labels, error feedback, and tab accessibility in Admin Styles, #1859
+- Fixed : Prevent broken and duplicate custom Admin Menus links and allow deletion of previously saved links, #1970
+
+[2.55.0] - 30 November, 2026
+
+- Added : Delete automatic backups from the Backup screen, #1952
+- Update : Deliver translation updates for Capabilities Free and Pro via Hub, #1931
+- Fixed : Register the installed Free version with Hub and prefer matching downloaded PHP and script catalogs, while preserving bundled fallbacks, Loco overrides and cached packs after Hub is deactivated, #1931
+- Update : Clean up the Free plugin's header, #1909
+- Fixed : Show all manual backups in the Restore list, #1950
+- Fixed : Prevent a startup error in Capabilities Pro when checking whether a feature is enabled, #1946
+- Fixed : Keep capability tooltips visible on the Admin Menus screen, #1904
+- Fixed : Keep Admin Menus restrictions effective across equivalent URLs, including links with query parameters, #1934, #1945
+- Fixed : Keep restricted custom links hidden in Navigation Menus across equivalent URLs, #1935
+- Fixed : Apply feature and role permissions when importing or restoring backups, including Admin Menus settings and privileged roles, #1933, #1938, #1944
+- Fixed : Limit Admin Menus, Editor Features, Profile Features, Frontend Features, Redirects, Navigation Menus, and Roles changes to roles the current user can manage, #1932, #1940, #1941, #1942, #1943
+- Fixed : Prevent new role slugs from conflicting with existing capabilities, #1939
+- Fixed : Check whether the current user is allowed to test the selected account, #1937
+- Fixed : Require permission to grant capabilities from the Add Capability form, #1936
+- Fixed : Hide the User Capabilities submenu under Profile for users who cannot edit users, #1929
+- Fixed : Find Profile Features using an eligible user in the selected role, including the current administrator when needed, #1883, #1885
+- Fixed : Improve text contrast in Admin Styles templates, #1862
+- Fixed : Let keyboard users choose a role before navigating away, #1861
+- Fixed : Improve accessibility on the Dashboard, Settings, and Backup screens and in User Testing, #1860
+
+[2.54.0] - 18 November, 2026
+
+- Feature : Allow compatible AI tools to manage roles, capabilities, menus, feature restrictions, settings, and backups through the WordPress Abilities API, #1898
+- Update : Require PHP 8.2 or newer, #1902
+- Update : Show the selected role in Admin Menus save buttons, #1905
+- Update : Clarify permission links on the User Capabilities screen, #1897
+- Update : Make inherited group permissions easier to scan, #1896
+- Update : Clarify descriptions on the User Capabilities screen, #1895
+- Update : Clarify the options for resetting admin menu names, icons, order, and cache, #1893
+- Fixed : Apply Frontend Features and Navigation Menus restrictions to WPML translations and prevent direct access to restricted pages in classic themes, #1913
+- Fixed : Check administrator permissions when capturing Profile Features and safely apply profile restriction styles, #1906
+- Fixed : Apply unique and detailed capabilities to non-public taxonomies that have an admin interface, #1899
+- Fixed : Provide a link back to a fresh screen when a role form or link expires, #1889
+- Fixed : Show an error and clear the pending highlight when a role cannot be deleted, #1887
+- Fixed : Show a warning instead of switching users when Profile Features capture is blocked by dashboard access restrictions, #1881
+- Fixed : Replace deprecated jQuery calls in Pro license settings, #1891
+- Fixed : Correct an apostrophe in the user group capabilities description, #1894
+- Fixed : Keep the changelog introduction on one line for correct display on the website, #1880
+- Fixed : Preserve custom admin menu orders when plugins add new submenu entries and refresh menu discovery after plugin changes, #1898
+- Fixed : Prevent Admin Menus errors when menu cache entries are missing or invalid, #1898
 
 [2.53.0] - 14 October, 2026
 

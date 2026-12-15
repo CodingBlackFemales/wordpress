@@ -78,20 +78,12 @@ color: #6f1b1b;
 box-shadow: inset 0 0 0 1px #6f1b1b;
 }
 
-span.revision-submitting {
-font-weight: bold;
-}
-
 div.edit-post-post-status h2 {
 margin-top: 10px !important;
 }
 
 div.gutenberg-18-5 {
 padding-left: 12px;
-}
-
-div.rvy-author-selection {
-padding-top: 15px;
 }
 
 .rvy-creation-ui .rvy-save-revision-tip {

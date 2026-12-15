@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPressPro
  * @author      PublishPress <help@publishpress.com>
@@ -111,7 +112,7 @@ class PluginServiceProvider implements ServiceProviderInterface
             return new Translator(
                 $c[ServicesAbstract::TEXT_DOMAIN],
                 basename($c[ServicesAbstract::PLUGIN_DIR_PATH]) . '/languages',
-                $c[ServicesAbstract::HOOKS_HANDLER]
+                $c[ServicesAbstract::HOOKS_HANDLER],
             );
         };
 
@@ -131,7 +132,7 @@ class PluginServiceProvider implements ServiceProviderInterface
             return new PluginInitializer(
                 $c[ServicesAbstract::HOOKS_HANDLER],
                 $c[ServicesAbstract::TRANSLATOR],
-                $c[ServicesAbstract::MODULES_DIR_PATH]
+                $c[ServicesAbstract::MODULES_DIR_PATH],
             );
         };
 
@@ -139,14 +140,14 @@ class PluginServiceProvider implements ServiceProviderInterface
          * @return string
          */
         $container[ServicesAbstract::ACTIVE_STYLE_SHEET_PATH] = static function () {
-            return STYLESHEETPATH;
+            return get_stylesheet_directory();
         };
 
         /**
          * @return string
          */
         $container[ServicesAbstract::ACTIVE_THEME_PATH] = static function () {
-            return TEMPLATEPATH;
+            return get_template_directory();
         };
 
         /**
@@ -176,7 +177,7 @@ class PluginServiceProvider implements ServiceProviderInterface
                 $c[ServicesAbstract::PLUGIN_NAME],
                 $c[ServicesAbstract::MODULES_DIR_PATH],
                 $c[ServicesAbstract::ACTIVE_STYLE_SHEET_PATH],
-                $c[ServicesAbstract::ACTIVE_THEME_PATH]
+                $c[ServicesAbstract::ACTIVE_THEME_PATH],
             );
         };
 
@@ -192,7 +193,7 @@ class PluginServiceProvider implements ServiceProviderInterface
         $container[ServicesAbstract::LICENSE_KEY] = static function (Container $c) {
             $options = $c[ServicesAbstract::SETTINGS];
 
-            return isset($options->license_key) ? $options->license_key : '';
+            return $options->license_key ?? '';
         };
 
         /**
@@ -203,7 +204,7 @@ class PluginServiceProvider implements ServiceProviderInterface
         $container[ServicesAbstract::LICENSE_STATUS] = static function (Container $c) {
             $options = $c[ServicesAbstract::SETTINGS];
 
-            return isset($options->license_status) ? $options->license_status : '';
+            return $options->license_status ?? '';
         };
 
         /**

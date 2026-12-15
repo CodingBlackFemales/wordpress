@@ -235,9 +235,21 @@
         });
 
         // Bulk Actions: Individual checkbox change
+        var bulkActionHintShown = false;
         $(document).on('change', '.pp-item-checkbox', function() {
             var $checkbox = $(this);
             var $card = $checkbox.closest('.pp-permission-card');
+
+            if (!bulkActionHintShown && $checkbox.is('div.item-checkbox input:checked')) {
+                var $hint = $card.find('.pp-bulk-action-hint');
+                if ($hint.length) {
+                    bulkActionHintShown = true;
+                    $hint.addClass('is-active');
+                    setTimeout(function() {
+                        $hint.removeClass('is-active');
+                    }, 6000);
+                }
+            }
             
             // Update select all checkbox state (only consider visible items)
             var totalCheckboxes = $card.find('.pp-permission-list-item:visible .pp-item-checkbox:not(:disabled)').length;
@@ -341,6 +353,7 @@
                         // Create warning element
                         var $warning = $('<div>')
                             .addClass('pp-bulk-action-warning')
+                            .attr('role', 'alert')
                             .append($('<span>').addClass('dashicons dashicons-warning'))
                             .append($('<span>').addClass('pp-warning-text').text(warningMessage));
                         
@@ -418,9 +431,15 @@
             // Uncheck if checked (to update counter)
             $item.find('.pp-item-checkbox').prop('checked', false);
             
+            if ($item.data('agent-type') === 'pp_group') {
+                $item.data('pp-previous-permissions', $item.find('select').map(function() {
+                    return $(this).val();
+                }).get());
+            }
+
             // Set permission select to empty value (tells backend to remove exception)
             // NOTE: Do NOT disable the select - disabled fields are not submitted in forms!
-            $item.find('select').val('');
+            $item.find('select').val('').trigger('change');
             
             // Add removed class and animate fadeout
             $item.addClass('pp-item-removed');
@@ -437,6 +456,7 @@
                     
                     // Show empty state message
                     var $emptyState = $('<div>').addClass('pp-empty-state')
+                        .attr({ role: 'status', 'aria-live': 'polite' })
                         .append($('<span>').addClass('dashicons dashicons-info'))
                         .append($('<p>').text(emptyMessage));
 
@@ -630,6 +650,8 @@
             var op = $select.data('op');
             var forItemType = $select.data('for-item-type');
             var agentType = $select.data('agent-type');
+            var groupPicker = agentType === 'pp_group';
+            var batchGroups = groupPicker && $select.prop('multiple');
             var ajaxUrl = typeof PPAgentSelect !== 'undefined' ? PPAgentSelect.ajaxurl : (typeof ajaxurl !== 'undefined' ? ajaxurl : '');
 
             if (!ajaxUrl) {
@@ -642,6 +664,7 @@
             $select.select2({
                 placeholder: placeholderText,
                 allowClear: true,
+                closeOnSelect: !batchGroups,
                 minimumInputLength: 0,
                 width: '100%',
                 dropdownParent: $select.closest('.pp-search-box-select2'),
@@ -655,6 +678,9 @@
                             pp_agent_type: agentType,
                             pp_topic: op + ':' + forItemType + ':' + agentType,
                             pp_operation: op,
+                            pp_exception_post: $select.data('exception-post') || 0,
+                            pp_exception_term: $select.data('exception-term') || 0,
+                            pp_search_page: params.page || 1,
                             pp_omit_admins: typeof ppListbox !== 'undefined' ? ppListbox.omit_admins : '0',
                             pp_metagroups: '0'
                         };
@@ -665,6 +691,9 @@
 
                         // Get currently configured users
                         $select.closest('.pp-agent-type-content').find('.pp-permission-list-item').each(function() {
+                            if ($(this).data('agent-type') !== agentType || (batchGroups && $(this).hasClass('pp-item-removed'))) {
+                                return;
+                            }
                             var userId = $(this).data('agent-id');
                             if (userId) {
                                 currentValues.push(userId.toString());
@@ -677,19 +706,38 @@
                             if (!currentValues.includes(id)) {
                                 options.push({
                                     id: id,
-                                    text: $(this).text()
+                                    text: $(this).text(),
+                                    userCount: $(this).data('user-count')
                                 });
                             }
                         });
 
-                        return { results: options };
+                        return { results: options, pagination: { more: groupPicker && $(data).filter('.pp-search-page').attr('data-more') === '1' } };
                     },
                     cache: true
                 }
             });
 
-            // Handle user selection
+            if (batchGroups) {
+                var $addGroups = $select.siblings('.pp-add-selected-groups');
+                $select.on('change', function() {
+                    $addGroups.prop('disabled', !$select.select2('data').length);
+                });
+
+                $addGroups.on('click', function() {
+                    $select.select2('data').forEach(function(group) {
+                        addUserToList(group.id, group.text, op, forItemType, agentType, $select, group.userCount);
+                    });
+                    $select.val(null).trigger('change').select2('close');
+                    markFormAsChanged();
+                });
+            }
+
+            // Handle immediate selection for the single-item pickers.
             $select.on('select2:select', function(e) {
+                if (batchGroups) {
+                    return;
+                }
                 var userId = e.params.data.id;
                 var userName = e.params.data.text;
 
@@ -719,20 +767,28 @@
      * If a user was previously removed (hidden but still in DOM),
      * we restore it instead of creating a duplicate.
      */
-    function addUserToList(userId, userName, op, forItemType, agentType, $select) {
+    function addUserToList(userId, userName, op, forItemType, agentType, $select, userCount) {
         var $agentContent = $select.closest('.pp-agent-type-content');
         var $list = $agentContent.find('.pp-permission-list');
-        var itemIdAttr = agentType + '-' + userId;
-        var defaultValue = '2'; // Enable by default
-        var cssClass = 'pp-yes2'; // CSS class for enabled state
+        var itemIdAttr = agentType + '-' + userId + '-' + op + '-' + forItemType;
+        var defaultValue = agentType === 'pp_group' ? '' : '2'; // Enable by default
+        var cssClass = agentType === 'pp_group' ? 'pp-def' : 'pp-yes2'; // CSS class for enabled state
 
         // Check if this user already exists in the list (possibly marked as removed)
         var $existingItem = $list.find('.pp-permission-list-item[data-agent-type="' + agentType + '"][data-agent-id="' + userId + '"]');
         
         if ($existingItem.length > 0) {
             // User exists - restore it if it was removed
-            $existingItem.removeClass('pp-item-removed');
-            $existingItem.find('select').val(defaultValue).removeClass().addClass(cssClass);
+            var previousPermissions = $existingItem.data('pp-previous-permissions');
+            $existingItem.stop(true, true).removeClass('pp-item-removed');
+            if (previousPermissions) {
+                $existingItem.find('select').each(function(index) {
+                    $(this).val(previousPermissions[index]).trigger('change');
+                });
+                $existingItem.removeData('pp-previous-permissions');
+            } else {
+                $existingItem.find('select').val(defaultValue).removeClass().addClass(cssClass);
+            }
             $existingItem.find('.pp-item-checkbox').prop('checked', false);
             
             // Remove empty state if present
@@ -768,6 +824,7 @@
             .removeAttr('aria-hidden')
             .attr('data-agent-type', agentType)
             .attr('data-agent-id', userId)
+            .attr('data-user-count', userCount || 0)
             .attr('data-item-name', String(userName).toLowerCase())
             .css('display', 'none');
 
@@ -783,7 +840,7 @@
 
         // Update item select: assign name, enable, and set to default enabled value
         var $itemSelectEl = $newItem.find('.pp-item-select select');
-        var selectNameItem = 'pp_exceptions[' + forItemType + '][' + op + '][' + agentType + '][item][' + userId + ']';
+        var selectNameItem = 'pp_exceptions[' + (forItemType || '(all)') + '][' + op + '][' + agentType + '][item][' + userId + ']';
         $itemSelectEl
             .attr('name', selectNameItem)
             .prop('disabled', false)
@@ -794,7 +851,7 @@
         // Update children select: assign name, enable, reset to no-setting
         var $childrenSelectEl = $newItem.find('.pp-children-select select');
         if ($childrenSelectEl.length) {
-            var selectNameChildren = 'pp_exceptions[' + forItemType + '][' + op + '][' + agentType + '][children][' + userId + ']';
+            var selectNameChildren = 'pp_exceptions[' + (forItemType || '(all)') + '][' + op + '][' + agentType + '][children][' + userId + ']';
             $childrenSelectEl
                 .attr('name', selectNameChildren)
                 .prop('disabled', false)
@@ -840,7 +897,7 @@
         var $existingNotice = $select.closest('.pp-agent-type-content').find('.pp-user-added-notice');
         $existingNotice.remove();
 
-        var $notice = $('<div>').addClass('pp-user-added-notice').hide();
+        var $notice = $('<div>').addClass('pp-user-added-notice').attr({ role: 'status', 'aria-live': 'polite' }).hide();
 
         $notice
             .append($('<span>').addClass('dashicons dashicons-yes'))
@@ -1434,3 +1491,135 @@
     }
 
 })(jQuery);
+
+// Keep the priority explanation in sync with each operation's Blocked selections.
+jQuery(function ($) {
+    function updateBlockedSelectHelp($content) {
+        $content.find('.pp-permission-select select[name^="pp_exceptions["]').each(function () {
+            // Limit-to permissions also display Blocked with an empty value.
+            var $option = $(this).find('option:selected');
+            var blocked = $(this).val() === '0' || $option.hasClass('pp-no') || $option.hasClass('pp-no2');
+            blocked = blocked && !$(this).closest('.pp-item-removed').length;
+            var $box = $(this).closest('.pp-permission-select');
+            var $wrapper = $box.parent('.pp-select-with-blocked-help');
+            var $help = $wrapper.children('.pp-blocked-select-help');
+            if (blocked && !$help.length) {
+                var hint = $content.attr('data-blocked-permission-hint');
+                if (!$wrapper.length) {
+                    $box.wrap($('<div>').addClass('pp-select-with-blocked-help'));
+                    $wrapper = $box.parent();
+                }
+                $help = $('<span>').addClass('pp-blocked-select-help')
+                    .append($('<button>').attr({'type': 'button', 'aria-label': hint})
+                        .addClass('button-link').css({'color': 'inherit', 'text-decoration': 'none'})
+                        .append($('<span>').addClass('dashicons dashicons-info-outline').attr('aria-hidden', 'true')));
+                $wrapper.append($help);
+            }
+            $help.toggle(blocked);
+            if (!blocked && $activeHelp && $activeHelp[0] === $help[0]) {
+                closeHelp();
+            }
+        });
+    }
+
+    // Render outside the metabox's overflow containers so help never adds scrollbars.
+    var $activeHelp = null;
+    var $tooltip = $('<div>').addClass('pp-blocked-tooltip-layer')
+        .attr({'data-toggle': 'tooltip', 'id': 'pp-blocked-permission-tooltip', 'role': 'tooltip'})
+        .append($('<span>').addClass('tooltip-text'))
+        .append($('<i>').attr('aria-hidden', 'true')).hide().appendTo(document.body);
+    var pinned = false;
+    var closeTimer;
+
+    function closeHelp() {
+        clearTimeout(closeTimer);
+        if ($activeHelp) {
+            $activeHelp.find('button').removeAttr('aria-describedby').attr('aria-expanded', 'false');
+        }
+        $activeHelp = null;
+        pinned = false;
+        $tooltip.hide();
+    }
+
+    function positionHelp() {
+        if (!$activeHelp) {
+            return;
+        }
+        var anchor = $activeHelp[0];
+        var rect = anchor.getBoundingClientRect();
+        var width = document.documentElement.clientWidth;
+        var height = window.innerHeight;
+        if (!anchor.isConnected || !anchor.getClientRects().length || rect.bottom < 0 || rect.top > height) {
+            closeHelp();
+            return;
+        }
+        var tooltipWidth = $tooltip.outerWidth();
+        var tooltipHeight = $tooltip.outerHeight();
+        var left = rect.left - tooltipWidth - 8;
+        var side = 'left';
+        if (left < 12) {
+            left = rect.right + 8;
+            side = 'right';
+        }
+        left = Math.max(12, Math.min(left, width - tooltipWidth - 12));
+        var top = Math.max(12, Math.min(rect.top + rect.height / 2 - tooltipHeight / 2, height - tooltipHeight - 12));
+        $tooltip.attr('data-side', side).css({'left': left, 'top': top});
+        var pointerTop = Math.max(12, Math.min(rect.top + rect.height / 2 - top, tooltipHeight - 12));
+        $tooltip.children('i').css('top', pointerTop).css('left', side === 'left' ? tooltipWidth - 1 : -7);
+    }
+
+    function openHelp($help) {
+        clearTimeout(closeTimer);
+        if (!$activeHelp || $activeHelp[0] !== $help[0]) {
+            closeHelp();
+            $activeHelp = $help;
+        }
+        var $button = $help.find('button');
+        $button.attr({'aria-describedby': 'pp-blocked-permission-tooltip', 'aria-expanded': 'true'});
+        $tooltip.find('.tooltip-text').text($button.attr('aria-label'));
+        $tooltip.show();
+        positionHelp();
+    }
+
+    function scheduleClose() {
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(function () {
+            if (!pinned && (!$activeHelp || !$activeHelp[0].contains(document.activeElement))) {
+                closeHelp();
+            }
+        }, 150);
+    }
+
+    $(document).on('mouseenter focusin', '.pp-blocked-select-help', function () {
+        openHelp($(this));
+    }).on('mouseleave focusout', '.pp-blocked-select-help', scheduleClose);
+    $tooltip.on('mouseenter', function () {
+        clearTimeout(closeTimer);
+    }).on('mouseleave', scheduleClose);
+    $(document).on('click', '.pp-blocked-select-help button', function () {
+        var $help = $(this).closest('.pp-blocked-select-help');
+        if (pinned && $activeHelp && $activeHelp[0] === $help[0]) {
+            closeHelp();
+        } else {
+            openHelp($help);
+            pinned = true;
+        }
+    }).on('mousedown', function (event) {
+        if (!$(event.target).closest('.pp-blocked-select-help, .pp-blocked-tooltip-layer').length) {
+            closeHelp();
+        }
+    }).on('keydown', function (event) {
+        if (event.key === 'Escape' || event.which === 27) {
+            closeHelp();
+        }
+    }).on('click', '.pp-operation-tab, .pp-agent-type-tab', closeHelp);
+    document.addEventListener('scroll', positionHelp, true);
+    $(window).on('resize', positionHelp);
+
+    $('.pp-operation-content').each(function () {
+        updateBlockedSelectHelp($(this));
+    });
+    $(document).on('change', '.pp-permission-select select', function () {
+        updateBlockedSelectHelp($(this).closest('.pp-operation-content'));
+    });
+});

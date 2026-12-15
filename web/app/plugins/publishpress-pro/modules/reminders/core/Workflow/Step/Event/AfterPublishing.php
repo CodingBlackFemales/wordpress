@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPress\Reminders
  * @author      PublishPress <help@publishpress.com>
@@ -15,10 +16,9 @@ use WP_Post;
 
 class AfterPublishing extends Base
 {
+    public const META_KEY_SELECTED = '_psppno_evtafterpublishing';
 
-    const META_KEY_SELECTED = '_psppno_evtafterpublishing';
-
-    const META_VALUE_SELECTED = 'afterpublishing';
+    public const META_VALUE_SELECTED = 'afterpublishing';
 
     /**
      * The constructor
@@ -133,7 +133,7 @@ class AfterPublishing extends Base
         $subject,
         $body,
         $deliveryResult,
-        $async
+        $async,
     ) {
         if ($workflow->event_args['event'] !== 'after_publishing_reminder') {
             return;
@@ -174,7 +174,7 @@ class AfterPublishing extends Base
             'event_key' => static::META_KEY_SELECTED,
             'user_id' => get_current_user_id(),
             'params'  => [
-                'post_id'    => (int)$post->ID,
+                'post_id'    => (int) $post->ID,
                 'new_status' => $new_status,
                 'old_status' => $old_status,
             ],

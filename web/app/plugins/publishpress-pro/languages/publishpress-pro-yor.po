@@ -2,457 +2,501 @@
 # This file is distributed under the same license as the PublishPress Planner Pro plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: PublishPress Planner Pro 4.7.3-beta3\n"
+"Project-Id-Version: PublishPress Planner Pro 4.9.2-beta.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/project\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: Yoruba "
-"<https://weblate.publishpress.com/projects/publishpress-planner-pro/"
-"publishpress-pro/yo/>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-10T09:46:29+00:00\n"
-"PO-Revision-Date: 2026-10-02 19:10+0000\n"
-"X-Generator: Weblate 2026.6.1\n"
+"POT-Creation-Date: 2026-11-20T15:18:34+00:00\n"
+"PO-Revision-Date: 2026-11-20 15:36+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: publishpress-pro\n"
-"Language: yor\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: yo\n"
 
-#: publishpress-pro.php, fuzzy
+#: publishpress-pro.php:4
 #. Plugin Name of the plugin
 msgid "PublishPress Planner Pro"
 msgstr "PublishPress Planner Pro"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:5
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:6
 #. Description of the plugin
 msgid ""
 "PublishPress Planner helps you plan and publish content inside WordPress. "
 "Features include a content calendar, kanban board, and notifications."
 msgstr ""
-"PublishPress Planner n ṣe iranlọwọ fun ọ lati gbero ati tẹjade akoonu inu "
-"WordPress. Awọn ẹya ara ẹrọ pẹlu kalẹnda akoonu, igbimọ kanban, ati awọn "
-"iwifunni."
+"PublishPress Planner ṣe iranlọwọ fun ọ lati gbero ati tẹ akoonu jáde ninu "
+"WordPress. Àwọn ẹya rẹ̀ ni kalẹ́ńdà akoonu, pátákó kanban, àti àwọn "
+"ìfitónilétí."
 
-#: publishpress-pro.php
+#: publishpress-pro.php:8
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: publishpress-pro.php
+#: publishpress-pro.php:9
 #. Author URI of the plugin
 msgid "https://publishpress.com"
 msgstr "https://publishpress.com"
 
-#: checkup.php:42
+#: checkup.php:41
 msgid "Warning"
-msgstr "Ikilọ"
+msgstr "Ìkìlọ̀"
 
-#: checkup.php:56
+#: checkup.php:52
 msgid ""
 "Please, deactivate and remove PublishPress Slack before using PublishPress "
 "Pro."
-msgstr "Jọwọ, pa ati yọ PublishPress Slack kuro ṣaaju ki o to lo PublishPress Pro."
+msgstr ""
+"Jọ̀wọ́, mú PublishPress Slack ṣiṣẹ́ kúrò, kí o sì yọ ọ́ kúrò kí o tó lo "
+"PublishPress Pro."
 
-#: checkup.php:64
+#: checkup.php:60
 msgid ""
 "Please, deactivate and remove PublishPress Reminders before using "
 "PublishPress Pro."
 msgstr ""
-"Jọwọ, pa ati yọ PublishPress Reminders kuro ṣaaju ki o to lo PublishPress "
-"Pro."
+"Jọ̀wọ́, mú PublishPress Reminders ṣiṣẹ́ kúrò, kí o sì yọ ọ́ kúrò kí o tó lo "
+"PublishPress Pro."
 
-#: checkup.php:77
+#: checkup.php:73
 msgid ""
 "It seems like you have multiple PublishPress Pro running. Please, "
 "deactivate and remove one of them."
 msgstr ""
-"O dabi pe o ni PublishPress Pro pupọ ti n ṣiṣẹ. Jọwọ, pa ati yọ ọkan ninu "
-"wọn kuro."
+"Ó dà bíi pé o ní PublishPress Pro púpọ̀ tí ń ṣiṣẹ́. Jọ̀wọ́, mú ọ̀kan ṣiṣẹ́ "
+"kúrò, kí o sì yọ ọ́ kúrò."
 
-#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:27
-#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:82
-msgid "Network Administrator"
-msgstr "Oludari Nẹtiwọọki"
+#: core/Mcp/Extension.php:23
+msgid "Test the configured Planner Slack connection"
+msgstr "Dán ìsopọ̀ Planner Slack tí a ṣètò wò"
 
-#: modules/calendar-pro/calendar-pro.php:56
-msgid "Content Calendar Pro"
-msgstr "Kalẹnda Akoonu Pro"
-
-#: modules/calendar-pro/calendar-pro.php:130
-#: modules/content-board-pro/content-board-pro.php:139
-#: modules/content-overview-pro/content-overview-pro.php:139
-msgid "An error occured"
-msgstr "Aṣiṣe kan ṣẹlẹ"
-
-#: modules/calendar-pro/calendar-pro.php:133
-#: modules/content-board-pro/content-board-pro.php:143
-#: modules/content-overview-pro/content-overview-pro.php:143
-msgid "Error validating nonce. Please reload this page and try again."
+#: core/Mcp/Extension.php:24
+msgid ""
+"Send the native synthetic test message to Planner's configured Slack "
+"destination. No arbitrary destination or message is accepted. Requires "
+"active Slack and manage_options. dry_run checks configuration without "
+"sending."
 msgstr ""
-"Aṣiṣe ni idanwo nonce. Jọwọ tun ṣe igbasilẹ oju-iwe yii ki o si gbiyanju "
-"lẹẹkansi."
+"Fi ìfiránṣẹ́ ìdánwò àtọwọ́dá abinibi ránṣẹ́ sí ibi tí a ṣètò fún Slack "
+"Planner. A kò gba ibi ìfiránṣẹ́ tàbí ìfiránṣẹ́ aláìdánilójú. Ó nílò Slack "
+"tó ń ṣiṣẹ́ àti manage_options. dry_run máa ń ṣàyẹ̀wò ìṣètò láìfi ìfiránṣẹ́ "
+"ránṣẹ́."
 
-#: modules/calendar-pro/calendar-pro.php:135
+#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:28
+#: core/Notifications/Workflow/Step/Receiver/Network_Admin.php:83
+msgid "Network Administrator"
+msgstr "Alákòóso Nẹ́tíwọ́ọ̀kì"
+
+#: modules/calendar-pro/calendar-pro.php:60, fuzzy
+msgid "Content Calendar Pro"
+msgstr "Content Calendar Pro"
+
+#: modules/calendar-pro/calendar-pro.php:131
+#: modules/content-board-pro/content-board-pro.php:141
+#: modules/content-overview-pro/content-overview-pro.php:141
+msgid "An error occured"
+msgstr "Àṣìṣe kan ṣẹlẹ̀"
+
+#: modules/calendar-pro/calendar-pro.php:134
 #: modules/content-board-pro/content-board-pro.php:145
 #: modules/content-overview-pro/content-overview-pro.php:145
+msgid "Error validating nonce. Please reload this page and try again."
+msgstr ""
+"Àṣìṣe ṣẹlẹ̀ nígbà tí a ń fọwọ́sí nonce. Jọ̀wọ́ tún ojú-ewé yìí gbee, kí o "
+"sì tún gbìyànjú."
+
+#: modules/calendar-pro/calendar-pro.php:136
+#: modules/content-board-pro/content-board-pro.php:147
+#: modules/content-overview-pro/content-overview-pro.php:147
 msgid "Invalid form request."
-msgstr "Ibéèrè fọọmu ti ko tọ."
+msgstr "Ìbéèrè fọ́ọ̀mù kò bófin mu."
 
-#: modules/calendar-pro/calendar-pro.php:147
-#: modules/content-board-pro/content-board-pro.php:157
-#: modules/content-overview-pro/content-overview-pro.php:157
-msgid "Error fetching post data."
-msgstr "Aṣiṣe ni gbigba data ifiweranṣẹ."
-
-#: modules/calendar-pro/calendar-pro.php:149
-#: modules/calendar-pro/calendar-pro.php:153
-#: modules/content-board-pro/content-board-pro.php:159
+#: modules/calendar-pro/calendar-pro.php:152
 #: modules/content-board-pro/content-board-pro.php:163
-#: modules/content-overview-pro/content-overview-pro.php:159
 #: modules/content-overview-pro/content-overview-pro.php:163
+msgid "Error fetching post data."
+msgstr "Àṣìṣe ṣẹlẹ̀ nígbà tí a ń gba dátà ìfìlẹ̀jáde."
+
+#: modules/calendar-pro/calendar-pro.php:154
+#: modules/calendar-pro/calendar-pro.php:165
+#: modules/content-board-pro/content-board-pro.php:165
+#: modules/content-board-pro/content-board-pro.php:176
+#: modules/content-overview-pro/content-overview-pro.php:165
+#: modules/content-overview-pro/content-overview-pro.php:176
 msgid "You do not have permission to edit this post."
-msgstr "O ko ni aṣẹ lati ṣe atunṣe ifiweranṣẹ yii."
+msgstr "O kò ní àṣẹ láti ṣàtúnṣe ìfìlẹ̀jáde yìí."
 
-#: modules/calendar-pro/calendar-pro.php:219
-#: modules/content-board-pro/content-board-pro.php:227
-#: modules/content-overview-pro/content-overview-pro.php:228
+#: modules/calendar-pro/calendar-pro.php:222
+#: modules/content-board-pro/content-board-pro.php:231
+#: modules/content-overview-pro/content-overview-pro.php:232
 msgid "Changes saved!"
-msgstr "Awọn ayipada ti fipamọ!"
-
-#: modules/calendar-pro/calendar-pro.php:271
-#: modules/content-board-pro/content-board-pro.php:279
-#: modules/content-overview-pro/content-overview-pro.php:280
-msgid "SEO score"
-msgstr "Iwọn SEO"
-
-#: modules/calendar-pro/calendar-pro.php:272
-#: modules/calendar-pro/calendar-pro.php:316
-#: modules/content-board-pro/content-board-pro.php:280
-#: modules/content-board-pro/content-board-pro.php:354
-#: modules/content-overview-pro/content-overview-pro.php:281
-#: modules/content-overview-pro/content-overview-pro.php:355
-msgid "Readability"
-msgstr "Ikawe"
-
-#: modules/calendar-pro/calendar-pro.php:273
-#: modules/content-board-pro/content-board-pro.php:281
-#: modules/content-overview-pro/content-overview-pro.php:282
-msgid "SEO Title"
-msgstr "SEO Akọle"
-
-#: modules/calendar-pro/calendar-pro.php:274
-#: modules/content-board-pro/content-board-pro.php:282
-#: modules/content-overview-pro/content-overview-pro.php:283
-msgid "Meta Description"
-msgstr "Apejuwe Meta"
+msgstr "A ti fi àwọn àyípadà pamọ́!"
 
 #: modules/calendar-pro/calendar-pro.php:275
-#: modules/content-board-pro/content-board-pro.php:283
-#: modules/content-overview-pro/content-overview-pro.php:284
-msgid "Focus Keywords"
-msgstr "Koko-ọrọ Idojukọ"
-
-#: modules/calendar-pro/calendar-pro.php:276
 #: modules/content-board-pro/content-board-pro.php:284
 #: modules/content-overview-pro/content-overview-pro.php:285
-msgid "Outgoing internal links"
-msgstr "Awọn ọna asopọ inu ti n jade"
+msgid "SEO score"
+msgstr "Dídára SEO"
+
+#: modules/calendar-pro/calendar-pro.php:276
+#: modules/calendar-pro/calendar-pro.php:321
+#: modules/content-board-pro/content-board-pro.php:285
+#: modules/content-board-pro/content-board-pro.php:361
+#: modules/content-overview-pro/content-overview-pro.php:286
+#: modules/content-overview-pro/content-overview-pro.php:362
+msgid "Readability"
+msgstr "Ìrọ̀rùn láti kà"
 
 #: modules/calendar-pro/calendar-pro.php:277
-#: modules/content-board-pro/content-board-pro.php:285
-#: modules/content-overview-pro/content-overview-pro.php:286
-msgid "Received internal links"
-msgstr "Awọn ọna asopọ inu ti a gba"
-
-#: modules/calendar-pro/calendar-pro.php:278
 #: modules/content-board-pro/content-board-pro.php:286
 #: modules/content-overview-pro/content-overview-pro.php:287
-msgid "Facebook Title"
-msgstr "Akole Facebook"
+msgid "SEO Title"
+msgstr "Àkọlé SEO"
 
-#: modules/calendar-pro/calendar-pro.php:279
+#: modules/calendar-pro/calendar-pro.php:278
 #: modules/content-board-pro/content-board-pro.php:287
 #: modules/content-overview-pro/content-overview-pro.php:288
-msgid "Facebook Description"
-msgstr "Apejuwe Facebook"
+msgid "Meta Description"
+msgstr "Àpèjúwe Meta"
 
-#: modules/calendar-pro/calendar-pro.php:280
+#: modules/calendar-pro/calendar-pro.php:279
 #: modules/content-board-pro/content-board-pro.php:288
 #: modules/content-overview-pro/content-overview-pro.php:289
-msgid "Facebook Image"
-msgstr "Aworan Facebook"
+msgid "Focus Keywords"
+msgstr "Àwọn Ọ̀rọ̀ Kókó-Akíyèsí"
 
-#: modules/calendar-pro/calendar-pro.php:281
+#: modules/calendar-pro/calendar-pro.php:280
 #: modules/content-board-pro/content-board-pro.php:289
 #: modules/content-overview-pro/content-overview-pro.php:290
-msgid "Twitter Title"
-msgstr "Akole Twitter"
+msgid "Outgoing internal links"
+msgstr "Àwọn ìjápọ̀ inú tó jáde"
 
-#: modules/calendar-pro/calendar-pro.php:282
+#: modules/calendar-pro/calendar-pro.php:281
 #: modules/content-board-pro/content-board-pro.php:290
 #: modules/content-overview-pro/content-overview-pro.php:291
-msgid "Twitter Description"
-msgstr "Apejuwe Twitter"
+msgid "Received internal links"
+msgstr "Àwọn ìjápọ̀ inú tó dé"
 
-#: modules/calendar-pro/calendar-pro.php:283
+#: modules/calendar-pro/calendar-pro.php:282
 #: modules/content-board-pro/content-board-pro.php:291
 #: modules/content-overview-pro/content-overview-pro.php:292
+msgid "Facebook Title"
+msgstr "Àkọlé Facebook"
+
+#: modules/calendar-pro/calendar-pro.php:283
+#: modules/content-board-pro/content-board-pro.php:292
+#: modules/content-overview-pro/content-overview-pro.php:293
+msgid "Facebook Description"
+msgstr "Àpèjúwe Facebook"
+
+#: modules/calendar-pro/calendar-pro.php:284
+#: modules/content-board-pro/content-board-pro.php:293
+#: modules/content-overview-pro/content-overview-pro.php:294
+msgid "Facebook Image"
+msgstr "Àwòrán Facebook"
+
+#: modules/calendar-pro/calendar-pro.php:285
+#: modules/content-board-pro/content-board-pro.php:294
+#: modules/content-overview-pro/content-overview-pro.php:295
+msgid "Twitter Title"
+msgstr "Àkọlé Twitter"
+
+#: modules/calendar-pro/calendar-pro.php:286
+#: modules/content-board-pro/content-board-pro.php:295
+#: modules/content-overview-pro/content-overview-pro.php:296
+msgid "Twitter Description"
+msgstr "Àpèjúwe Twitter"
+
+#: modules/calendar-pro/calendar-pro.php:287
+#: modules/content-board-pro/content-board-pro.php:296
+#: modules/content-overview-pro/content-overview-pro.php:297
 msgid "Twitter Image"
-msgstr "Aworan Twitter"
+msgstr "Àwòrán Twitter"
 
-#: modules/calendar-pro/calendar-pro.php:304
-#: modules/content-board-pro/content-board-pro.php:311
-#: modules/content-board-pro/content-board-pro.php:342
-#: modules/content-overview-pro/content-overview-pro.php:312
-#: modules/content-overview-pro/content-overview-pro.php:343
+#: modules/calendar-pro/calendar-pro.php:309
+#: modules/content-board-pro/content-board-pro.php:317
+#: modules/content-board-pro/content-board-pro.php:349
+#: modules/content-overview-pro/content-overview-pro.php:318
+#: modules/content-overview-pro/content-overview-pro.php:350
 msgid "PublishPress Checklists"
-msgstr "Awọn atokọ PublishPress"
+msgstr "Àwọn Àkójọ Àyẹ̀wò PublishPress"
 
-#: modules/calendar-pro/calendar-pro.php:305
-#: modules/content-board-pro/content-board-pro.php:312
-#: modules/content-board-pro/content-board-pro.php:343
-#: modules/content-overview-pro/content-overview-pro.php:313
-#: modules/content-overview-pro/content-overview-pro.php:344
+#: modules/calendar-pro/calendar-pro.php:310
+#: modules/content-board-pro/content-board-pro.php:318
+#: modules/content-board-pro/content-board-pro.php:350
+#: modules/content-overview-pro/content-overview-pro.php:319
+#: modules/content-overview-pro/content-overview-pro.php:351
 msgid "You do not have any checklists requirement enabled."
-msgstr "O ko ni eyikeyi ibeere atokọ ti a mu ṣiṣẹ."
+msgstr "O kò ní ìbéèrè àkójọ àyẹ̀wò kankan tí a mú ṣiṣẹ́."
 
-#: modules/calendar-pro/calendar-pro.php:313
-#: modules/content-board-pro/content-board-pro.php:320
-#: modules/content-board-pro/content-board-pro.php:351
-#: modules/content-overview-pro/content-overview-pro.php:321
-#: modules/content-overview-pro/content-overview-pro.php:352, fuzzy
+#: modules/calendar-pro/calendar-pro.php:318
+#: modules/content-board-pro/content-board-pro.php:326
+#: modules/content-board-pro/content-board-pro.php:358
+#: modules/content-overview-pro/content-overview-pro.php:327
+#: modules/content-overview-pro/content-overview-pro.php:359, fuzzy
 msgid "Yoast SEO"
 msgstr "Yoast SEO"
 
-#: modules/calendar-pro/calendar-pro.php:315
-#: modules/content-board-pro/content-board-pro.php:353
-#: modules/content-overview-pro/content-overview-pro.php:354
+#: modules/calendar-pro/calendar-pro.php:320
+#: modules/content-board-pro/content-board-pro.php:360
+#: modules/content-overview-pro/content-overview-pro.php:361
 msgid "SEO Scores"
-msgstr "Awọn Iwọn SEO"
+msgstr "Àwọn Àmì Dídára SEO"
 
-#: modules/content-board-pro/content-board-pro.php:55
+#: modules/content-board-pro/content-board-pro.php:60, fuzzy
 msgid "Content Board Pro"
-msgstr "Igbimọ Ak contenido Pro"
+msgstr "Content Board Pro"
 
-#: modules/content-overview-pro/content-overview-pro.php:55
+#: modules/content-overview-pro/content-overview-pro.php:60, fuzzy
 msgid "Content Overview Pro"
-msgstr "Akopọ Ak contenido Pro"
+msgstr "Content Overview Pro"
 
-#: modules/elementor/elementor.php:54
+#: modules/elementor/elementor.php:55
 msgid "Elementor Integration"
-msgstr "Isopọ Elementor"
+msgstr "Ìsopọ̀ Elementor"
+
+#: modules/includes/class-update-post-authorization.php:249
+msgid "You do not have permission to move post to selected post status."
+msgstr "O kò ní àṣẹ láti gbé ìfìlẹ̀jáde lọ sí ipò ìfìlẹ̀jáde tí a yàn."
+
+#: modules/includes/class-update-post-authorization.php:250
+msgid "You do not have permission to change the author of this post."
+msgstr "O kò ní àṣẹ láti yí òǹkọ̀wé ìfiránṣẹ́ yìí padà."
+
+#: modules/includes/class-update-post-authorization.php:251
+msgid "You do not have permission to assign these terms."
+msgstr "O kò ní àṣẹ láti yan àwọn ọ̀rọ̀ wọ̀nyí."
 
 #: modules/notifynetworkadmin/notifynetworkadmin.php:58
 msgid "Notify Network Admin"
-msgstr "Ṣe iwifunni si Alakoso Nẹtiwọọki"
+msgstr "Fi tó admin Nẹ́tíwọ́ọ̀kì létí"
 
 #: modules/prosettings/prosettings.php:102
 msgid "License"
-msgstr "Iwe-aṣẹ"
+msgstr "Ìwé àṣẹ"
 
 #: modules/prosettings/prosettings.php:185
 msgid "License key:"
-msgstr "Bọtini iwe-aṣẹ:"
+msgstr "Kọ́kọ́rọ́ ìwé àṣẹ:"
 
 #: modules/prosettings/prosettings.php:193
 msgid "Display PublishPress branding in the admin:"
-msgstr "Ṣafihan ami PublishPress ni iṣakoso:"
+msgstr "Fi àmì ìdámọ̀ PublishPress hàn nínú admin:"
 
 #: modules/reminders/core/Workflow/Step/Event/AfterPublishing.php:29
 msgid "After the content is published"
-msgstr "Lẹ́yìn tí ak contenu ti wa ni atẹjade"
+msgstr "Lẹ́yìn tí a bá ti tẹ àkóónú jáde"
 
-#: modules/reminders/core/Workflow/Step/Event/BeforePublishing.php:30
+#: modules/reminders/core/Workflow/Step/Event/BeforePublishing.php:31
 msgid "Before the selected publish date"
-msgstr "Ṣaaju ọjọ́ atẹjade ti a yan"
+msgstr "Ṣáájú ọjọ́ tí a yàn fún títẹ̀jáde"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:76
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:78
 msgid "Amount"
 msgstr "Iye"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:77
-msgid "Unit of time"
-msgstr "Iye akoko"
-
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:78
-msgid "Hours"
-msgstr "Wakati"
-
 #: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:79
+msgid "Unit of time"
+msgstr "Ẹ̀ka àkókò"
+
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:80
+msgid "Hours"
+msgstr "Wákàtí"
+
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:81
 msgid "Days"
 msgstr "Ọjọ́"
 
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:80
-msgid "Weeks"
-msgstr "Ọsẹ"
-
-#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:81
-msgid "Months"
-msgstr "Osù"
-
 #: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:82
+msgid "Weeks"
+msgstr "Ọ̀sẹ̀"
+
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:83
+msgid "Months"
+msgstr "Oṣù"
+
+#: modules/reminders/core/Workflow/Step/Event/Filter/BaseTimer.php:84
 msgid "For content in this status"
-msgstr "Fun ak contenu ni ipo yii"
+msgstr "Fún àkóónú tó wà ní ipò yìí"
 
-#: modules/reminders/reminders.php:54
+#: modules/reminders/reminders.php:55
 msgid "Reminders"
-msgstr "Irántí"
+msgstr "Àwọn ìránnilétí"
 
-#: modules/reminders/reminders.php:197
+#: modules/reminders/reminders.php:200
 msgid "Interval to look for scheduled posts:"
-msgstr "Akoko lati wa fun awọn ifiweranṣẹ ti a ti ṣeto:"
+msgstr "Àárín àkókò láti ṣàyẹ̀wò àwọn ìfiránṣẹ́ tí a ṣètò fún títẹ̀jáde:"
 
-#: modules/reminders/reminders.php:221
+#: modules/reminders/reminders.php:224
 msgid "Not scheduled"
-msgstr "Ko ti ṣeto"
-
-#: modules/reminders/reminders.php:227
-msgid "now"
-msgstr "nisisiyi"
+msgstr "A kò ṣètò fún títẹ̀jáde"
 
 #: modules/reminders/reminders.php:230
+msgid "now"
+msgstr "lọ́wọ́lọ́wọ́"
+
+#: modules/reminders/reminders.php:233
 #, php-format
 msgid "%s seconds"
-msgstr "%s awọn aaya"
+msgstr "ìṣẹ́jú-àáyá %s"
 
-#: modules/reminders/reminders.php:241
+#: modules/reminders/reminders.php:244
 msgid "Never"
-msgstr "Ko si igbiyanju"
-
-#: modules/reminders/reminders.php:249
-msgid "Next run"
-msgstr "Iṣẹ́ tó nbọ"
+msgstr "Má ṣe rí bẹ́ẹ̀ láéláé"
 
 #: modules/reminders/reminders.php:251
+msgid "Next run"
+msgstr "Ìgbà tó kàn"
+
+#: modules/reminders/reminders.php:253
 msgid ""
 "How often should we check for scheduled posts? This enables PublishPress to "
 "process notifications for scheduled content."
 msgstr ""
-"Bawo ni igbakọọkan ni a yẹ ki a ṣayẹwo fun awọn ifiweranṣẹ ti a ti ṣeto? "
-"Eyi n jẹ ki PublishPress ṣe ilana awọn iwifunni fun akoonu ti a ti ṣeto."
+"Ìgbà mélòó ló yẹ ká ṣàyẹ̀wò àwọn ìfiránṣẹ́ tí a ṣètò fún títẹ̀jáde? Èyí yóò "
+"jẹ́ kí PublishPress lè ṣiṣẹ́ lórí àwọn ìfitónilétí fún àkóónú tí a ṣètò."
 
-#: modules/reminders/reminders.php:253
+#: modules/reminders/reminders.php:257
 msgid "Click here for more information."
-msgstr "Tẹ nibi fun alaye diẹ ẹ sii."
+msgstr "Tẹ ibi fún àlàyé sí i."
 
-#: modules/reminders/reminders.php:304
+#: modules/reminders/reminders.php:312
 msgid "Every 10 minutes"
-msgstr "Ní gbogbo iṣẹju 10"
+msgstr "Ní gbogbo ìṣẹ́jú mẹ́wàá"
 
-#: modules/reminders/reminders.php:305
+#: modules/reminders/reminders.php:313
 msgid "Every 15 minutes"
-msgstr "Ní gbogbo iṣẹju 15"
+msgstr "Ní gbogbo ìṣẹ́jú mẹ́ẹ̀ẹ́dógún"
 
-#: modules/reminders/reminders.php:306
+#: modules/reminders/reminders.php:314
 msgid "Every 20 minutes"
-msgstr "Ní gbogbo iṣẹju 20"
+msgstr "Ní gbogbo ìṣẹ́jú ogún"
 
-#: modules/reminders/reminders.php:307
+#: modules/reminders/reminders.php:315
 msgid "Every 30 minutes"
-msgstr "Ní gbogbo iṣẹju 30"
+msgstr "Ní gbogbo ìṣẹ́jú ọgbọ̀n"
 
-#: modules/reminders/reminders.php:308
+#: modules/reminders/reminders.php:316
 msgid "Every 45 minutes"
-msgstr "Gbogbo iṣẹju 45"
+msgstr "Ní gbogbo ìṣẹ́jú márùndínláàádọ́ta"
 
-#: modules/revision-integration/revision-integration.php:56
+#: modules/revision-integration/revision-integration.php:55
 msgid "PublishPress Revision Integration"
-msgstr "Ìkànsí PublishPress"
+msgstr "Ìsopọ̀ Àtúnyẹ̀wò PublishPress"
 
-#: modules/revision-integration/revision-integration.php:184
-#: modules/revision-integration/revision-integration.php:351
-#: modules/revision-integration/revision-integration.php:357
+#: modules/revision-integration/revision-integration.php:181
+#: modules/revision-integration/revision-integration.php:350
+#: modules/revision-integration/revision-integration.php:356
 #: modules/revision-integration/revision-integration.php:376
-#: modules/revision-integration/revision-integration.php:431
-#: modules/revision-integration/revision-integration.php:437
+#: modules/revision-integration/revision-integration.php:433
+#: modules/revision-integration/revision-integration.php:439
 msgid "Revision Status"
-msgstr "Ipo Àtúnṣe"
+msgstr "Ipò Àtúnyẹ̀wò"
 
-#: modules/revision-integration/revision-integration.php:188
+#: modules/revision-integration/revision-integration.php:185
 msgid "All statuses"
-msgstr "Gbogbo ipo"
+msgstr "Gbogbo àwọn ipò"
 
-#: modules/revision-integration/revision-integration.php:276, fuzzy
+#: modules/revision-integration/revision-integration.php:274, fuzzy
 msgid "[Rev]"
 msgstr "[Rev]"
 
-#: modules/revision-integration/revision-integration.php:301
+#: modules/revision-integration/revision-integration.php:299
 msgid "Show Revisions"
-msgstr "Fihan Àtúnṣe"
+msgstr "Fi Àwọn Àtúnyẹ̀wò Hàn"
 
 #: modules/slack/library/Workflow/Step/Channel/Slack.php:27
 #: modules/slack/slack.php:74, fuzzy
 msgid "Slack"
 msgstr "Slack"
 
-#: modules/slack/library/Workflow/Step/Channel/Slack.php:188
-msgid "Slack channel:"
-msgstr "ikan Slack:"
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:202
+msgid "You cannot change this notification preference."
+msgstr "O kò lè yí ààyò ìfitónilétí yìí padà."
 
-#: modules/slack/library/Workflow/Step/Channel/Slack.php:189
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:209
+msgid ""
+"Enter a Slack channel, a Slack user, an email address, or leave the field "
+"blank."
+msgstr ""
+"Tẹ ikanni Slack kan, olumulo Slack kan, àdírẹ́sì ímeèlì kan, tàbí fi pápá "
+"náà sílẹ̀ ní òfo."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:215
+msgid "Preference saving could not be confirmed."
+msgstr "A kò lè fìdí rẹ̀ múlẹ̀ pé a ti tọ́jú ààyò náà."
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:245
+msgid "Slack channel:"
+msgstr "Ikanni Slack:"
+
+#: modules/slack/library/Workflow/Step/Channel/Slack.php:246
 msgid ""
 "Slack channel in which notification will be sent to. For example #general, "
 "@username, or user@email.com"
 msgstr ""
-"Ibi ikanni Slack ti iwifunni yoo ti wa. Fun apẹẹrẹ #general, @username, "
-"tabi user@email.com"
+"Ikanni Slack tí a ó fi ìfitónilétí ránṣẹ́ sí. Fún àpẹẹrẹ, #general, "
+"@username, tàbí user@email.com"
 
 #: modules/slack/slack.php:292
 msgid "Click to connect to Slack"
-msgstr "Tẹ lati so pọ̀ mọ́ Slack"
+msgstr "Tẹ̀ láti so pọ̀ mọ́ Slack"
 
 #: modules/slack/slack.php:293
 msgid "Click to reconnect to Slack"
-msgstr "Tẹ lati tún so pọ̀ mọ́ Slack"
+msgstr "Tẹ̀ láti tún so pọ̀ mọ́ Slack"
 
 #: modules/slack/slack.php:294
 msgid "Continue"
-msgstr "Tẹsiwaju"
+msgstr "Tẹ̀ síwájú"
 
 #: modules/slack/slack.php:295
 msgid "Cancel"
-msgstr "Fagilee"
+msgstr "Fagilé"
 
 #: modules/slack/slack.php:296
 msgid "Success"
-msgstr "Aseyori"
+msgstr "Àṣeyọrí"
 
 #: modules/slack/slack.php:297
 msgid "Error"
-msgstr "Aṣiṣe"
+msgstr "Àṣìṣe"
 
 #: modules/slack/slack.php:298
 msgid "seconds"
-msgstr "ìsẹ́kẹsẹ́"
+msgstr "ìṣẹ́jú àáyá"
 
 #: modules/slack/slack.php:299
 msgid "Elapsed time"
-msgstr "Àkókò ti kọja"
+msgstr "Àkókò tí ó ti kọjá"
 
 #: modules/slack/slack.php:300
 msgid ""
 "Clicking to connect, a new window will open so you can authorize the "
 "PublishPress App on Slack."
 msgstr ""
-"Tite lati sopọ, ferese tuntun kan yoo ṣii ki o le fun ni aṣẹ si ohun elo "
-"PublishPress lori Slack."
+"Tí o bá tẹ̀ láti so pọ̀, fèrèsé tuntun kan yóò ṣí kí o lè fún Ohun èlò "
+"PublishPress ní àṣẹ lórí Slack."
 
 #: modules/slack/slack.php:304
 msgid ""
 "Paste below the temporary authentication code you received on the page that "
 "loaded, and click on Continue."
 msgstr ""
-"Daakọ koodu ìmúṣẹ igba diẹ ti o gba lori oju-iwe ti o ṣii, ki o si tẹ lori "
-"Tesiwaju."
+"Lẹ koodu ìfàṣẹsí fún ìgbà díẹ̀ tí o gba sí ojú ìwé tí ó ṣí sílẹ̀ sí ìsàlẹ̀, "
+"kí o sì tẹ̀ Tẹ̀ síwájú."
 
 #: modules/slack/slack.php:308
 msgid "Slack authentication info is stored."
-msgstr "Alaye ìmúṣẹ́ Slack ti wa ni fipamọ́."
+msgstr "A ti fi ìwífún ìfàṣẹsí Slack pamọ́."
 
 #: modules/slack/slack.php:313
 msgid ""
@@ -460,57 +504,57 @@ msgid ""
 "working soon. Please, reconnect to Slack to avoid having the notifications "
 "interrupted."
 msgstr ""
-"Slack ni API tuntun ati pe o ni iṣeto atijọ ti o le da iṣẹ duro laipẹ. "
-"Jọwọ, tun sopọ si Slack lati yago fun awọn iwifunni ti a da duro."
+"Slack ní API tuntun, o sì ní ìṣètò àtijọ́ kan tí ó lè dá iṣẹ́ dúró láìpẹ́. "
+"Jọ̀wọ́ tún so pọ̀ mọ́ Slack kí àwọn ìfitónilétí má bàa dáwọ́ dúró."
 
 #: modules/slack/slack.php:317
 msgid "Congrats! Slack authentication info is stored."
-msgstr "Ẹ kú àṣeyọrí! Alaye ìmúṣẹ Slack ti wa ni pamọ."
+msgstr "Ẹ kú oríire! A ti fi ìwífún ìfàṣẹsí Slack pamọ́."
 
 #: modules/slack/slack.php:321
 msgid "Authentication info and cache were deleted successfully."
-msgstr "Alaye ìmúṣẹ ati kaṣe ti parẹ ni aṣeyọri."
+msgstr "A ti pa ìwífún ìfàṣẹsí àti káṣì rẹ́ ní àṣeyọrí."
 
 #: modules/slack/slack.php:326
 msgid "Click for sending a test message to the default channel on Slack"
-msgstr "Tẹ lati fi ifiranṣẹ idanwo ranṣẹ si ikanni aiyipada lori Slack"
+msgstr "Tẹ̀ láti fi ìfiránṣẹ́ ìdánwò ránṣẹ́ sí ikanni àìyípadà lórí Slack"
 
 #: modules/slack/slack.php:330
 msgid "Trying to send the message to Slack..."
-msgstr "N trying to send the message to Slack..."
+msgstr "A ń gbìyànjú láti fi ìfiránṣẹ́ náà ránṣẹ́ sí Slack..."
 
 #: modules/slack/slack.php:334
 msgid "Unknown error found."
-msgstr "Aṣiṣe ti ko mọ ni a ri."
+msgstr "A rí àṣìṣe tí a kò mọ̀."
 
 #: modules/slack/slack.php:335
 msgid "Invalid nonce or referer."
-msgstr "Nonce tabi referer ti ko tọ."
+msgstr "Nonce tàbí olùtọ́kasí kò bófin mu."
 
 #: modules/slack/slack.php:336
 #, php-format
 msgid "Congrats! A test message was sent to the channel %s."
-msgstr "Ẹ kú àṣeyọrí! Ifiranṣẹ idanwo ti a ranṣẹ si ikanni %s."
+msgstr "Ẹ kú oríire! A ti fi ìfiránṣẹ́ ìdánwò ránṣẹ́ sí ikanni %s."
 
 #: modules/slack/slack.php:396
 msgid "Authentication:"
-msgstr "Ìmúṣẹ:"
+msgstr "Ìfàṣẹsí:"
 
 #: modules/slack/slack.php:404
 msgid "Default Slack Channel/User:"
-msgstr "Ikanni/Olumulo Slack Aiyipada:"
+msgstr "Ikanni/Olùlò Slack Àìyípadà:"
 
 #: modules/slack/slack.php:412
 msgid "Notification theme:"
-msgstr "Koko iwifunni:"
+msgstr "Àkòrí ìfitónilétí:"
 
 #: modules/slack/slack.php:447
 msgid "Full - Notification body with action buttons"
-msgstr "Kún - Ara iwifunni pẹlu awọn bọtini iṣe"
+msgstr "Kíkún - Ara ìfitónilétí pẹ̀lú àwọn bọ́tìnì ìṣe"
 
 #: modules/slack/slack.php:451
 msgid "Clean - Only the notification body"
-msgstr "Mọ - Ara iwifunni nikan"
+msgstr "Mímọ́ - Ara ìfitónilétí nìkan"
 
 #: modules/slack/slack.php:490
 msgid ""
@@ -518,17 +562,17 @@ msgid ""
 "#general, @username, user@email.com, or the channel ID. Users can override "
 "this on their profile."
 msgstr ""
-"Ikanni Slack aiyipada ti iwifunni yoo ti wa. Fun apẹẹrẹ #general, "
-"@username, user@email.com, tabi ID ikanni. Awọn olumulo le yipada eyi lori "
-"profaili wọn."
+"Ikanni Slack àìyípadà tí a ó ti fi àwọn ìfitónilétí ránṣẹ́ sí. Fún àpẹẹrẹ, "
+"#general, @username, user@email.com, tàbí ID ikanni náà. Àwọn olùlò lè yí "
+"èyí padà lórí profaili wọn."
 
 #: modules/slack/slack.php:562
 msgid "Comment"
-msgstr "Asọye"
+msgstr "Ọ̀rọ̀ àlàyé"
 
 #: modules/slack/slack.php:573
 msgid "Edit"
-msgstr "Ṣatunkọ"
+msgstr "Ṣàtúnṣe"
 
 #: modules/slack/slack.php:584
 msgid "View"
@@ -539,37 +583,46 @@ msgid ""
 "No token found. Please, go to PublishPress > Settings > Slack and reconnect "
 "to Slack."
 msgstr ""
-"Ko si token ti a ri. Jọwọ, lọ si PublishPress > Eto > Slack ki o tun sopọ "
-"si Slack."
+"A kò rí àmì àṣẹ. Jọ̀wọ́ lọ sí PublishPress > Ètò > Slack kí o sì tún so pọ̀ "
+"mọ́ Slack."
 
 #: modules/slack/slack.php:872
 msgid "Please, go to PublishPress > Settings > Slack and reconnect to Slack"
-msgstr "Jọwọ, lọ si PublishPress > Eto > Slack ki o tun sopọ si Slack"
+msgstr "Jọ̀wọ́ lọ sí PublishPress > Ètò > Slack kí o sì tún so pọ̀ mọ́ Slack"
 
-#: modules/slack/slack.php:879
+#: modules/slack/slack.php:880
 msgid "Slack OAuth token not found on PublishPress. Please, reconnect to Slack"
-msgstr "Token OAuth Slack ko ri lori PublishPress. Jọwọ, tun sopọ si Slack"
+msgstr "A kò rí àmì OAuth Slack lórí PublishPress. Jọ̀wọ́ tún so pọ̀ mọ́ Slack"
 
-#: modules/slack/slack.php:955
-#: modules/slack/slack.php:1005
-#: modules/slack/slack.php:1025
+#: modules/slack/slack.php:908
+msgid "The Slack notification body is empty or invalid."
+msgstr "Ara ìfitónilétí Slack ṣófo tàbí kò bófin mu."
+
+#: modules/slack/slack.php:911
+msgid "The Slack notification exceeds the 50-block message limit."
+msgstr "Ìfitónilétí Slack ti kọjá ààlà ìfiránṣẹ́ ìdènà 50."
+
+#: modules/slack/slack.php:965
+#: modules/slack/slack.php:983
+#: modules/slack/slack.php:1001
+#: modules/slack/slack.php:1021
 msgid "Access denied"
-msgstr "Iwọle ti kọ"
+msgstr "A kọ̀ láti fún ní àṣẹ"
 
-#: modules/slack/slack.php:964
-msgid "Invalid OAuth token"
-msgstr "Token OAuth ti ko tọ"
+#: modules/slack/slack.php:968
+msgid "Connect Slack in Planner settings first."
+msgstr " kọ́kọ́ so Slack pọ̀ nínú àwọn ètò Planner."
 
-#: modules/slack/slack.php:969
+#: modules/slack/slack.php:973
 msgid "Hey, congrats! Everything looks good on PublishPress Pro's Slack settings."
 msgstr ""
-"Hey, ikini! Gbogbo nkan dabi ẹnipe o dara lori awọn eto Slack ti "
-"PublishPress Pro."
+"Ẹ kú oríire! Ohun gbogbo dàbí pé ó dára nínú àwọn ètò Slack ti PublishPress "
+"Pro."
 
-#: modules/slack/slack.php:981
-msgid "Error from Slack: "
-msgstr "Aṣiṣe lati Slack: "
+#: modules/slack/slack.php:974
+msgid "Slack did not confirm delivery. Check the native connection settings."
+msgstr "Slack kò fìdí ìfiránṣẹ́ múlẹ̀. Ṣàyẹ̀wò àwọn ètò ìsopọ̀ inú rẹ̀."
 
-#: modules/slack/slack.php:1089
+#: modules/slack/slack.php:1085
 msgid "Error from PublshPress.com: "
-msgstr "Aṣiṣe lati PublshPress.com: "
+msgstr "Àṣìṣe láti ọ̀dọ̀ PublshPress.com: "

@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 02:28+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
+">= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2);\n"
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1: 2);\n"
+"Language: uk\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "Керуйте ліцензіями в Hub"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Установіть PublishPress Hub, щоб керувати ліцензіями та оновлювати свої "
+"Pro-плагіни. Цей ліцензійний ключ і надалі працюватиме в цьому плагіні."
+
+#: src/HubInstaller.php:152
+msgid ""
+"PublishPress Hub is required to activate a new license. It also installs "
+"and updates your Pro plugins."
+msgstr ""
+"Щоб активувати нову ліцензію, потрібно встановити PublishPress Hub. Він "
+"також установлює та оновлює ваші Pro-плагіни."
+
+#: src/HubInstaller.php:169
+msgid "Install the Hub"
+msgstr "Установити Hub"
+
+#: src/HubInstaller.php:195
+#: src/HubInstaller.php:220
+msgid "Activate the Hub"
+msgstr "Активувати Hub"
+
+#: src/HubInstaller.php:217
+msgid "Installed!"
+msgstr "Установлено!"
+
+#: src/HubInstaller.php:223
+msgid "The Hub could not be installed."
+msgstr "Не вдалося встановити Hub."
+
+#: src/LicenseBox.php:83
+msgid "Status: "
+msgstr "Статус: "
+
+#: src/LicenseBox.php:86
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"Введіть ліцензійний ключ, щоб увімкнути оновлення плагінів. Введення нового "
+"ключа замінить наявний."
+
+#: src/LicenseBox.php:97
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "PublishPress Hub керує ліцензією для цього плагіна."
+
+#: src/LicenseBox.php:125
+msgid "Activated"
+msgstr "Активовано"
+
+#: src/LicenseBox.php:127
+msgid "Your license key is expired"
+msgstr "Термін дії вашого ліцензійного ключа минув"
+
+#: src/LicenseBox.php:129
+msgid "Your license key has been disabled"
+msgstr "Ваш ліцензійний ключ вимкнено"
+
+#: src/LicenseBox.php:131
+msgid "Your license is not active for this URL"
+msgstr "Ваша ліцензія не активна для цієї URL-адреси"
+
+#: src/LicenseBox.php:133
+msgid "This appears to be an invalid license key for this product"
+msgstr "Схоже, цей ліцензійний ключ недійсний для цього продукту"
+
+#: src/LicenseBox.php:138
+msgid "Your license key has reached its activation limit"
+msgstr "Досягнуто ліміту активацій вашого ліцензійного ключа"
+
+#: src/LicenseBox.php:146
+msgid "Invalid license"
+msgstr "Недійсна ліцензія"
+
+#: src/LicenseBox.php:175
+msgid "Activate the license"
+msgstr "Активувати ліцензію"
+
+#: src/LicenseBox.php:180
+msgid "Reset license"
+msgstr "Скинути ліцензію"

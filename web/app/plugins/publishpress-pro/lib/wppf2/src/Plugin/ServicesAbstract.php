@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     WPPF2
  * @author      PublishPress <help@publishpress.com>
@@ -11,53 +12,53 @@ namespace WPPF2\Plugin;
 
 abstract class ServicesAbstract
 {
-    const PLUGIN_NAME = 'pluginName';
+    public const PLUGIN_NAME = 'pluginName';
 
-    const PLUGIN_TITLE = 'pluginTitle';
+    public const PLUGIN_TITLE = 'pluginTitle';
 
-    const PLUGIN_VERSION = 'pluginVersion';
+    public const PLUGIN_VERSION = 'pluginVersion';
 
-    const PLUGIN_FILE = 'pluginFile';
+    public const PLUGIN_FILE = 'pluginFile';
 
-    const PLUGIN_DIR_PATH = 'pluginDirPath';
+    public const PLUGIN_DIR_PATH = 'pluginDirPath';
 
-    const MODULES_DIR_PATH = 'modulesDirPath';
+    public const MODULES_DIR_PATH = 'modulesDirPath';
 
-    const TEXT_DOMAIN = 'textDomain';
+    public const TEXT_DOMAIN = 'textDomain';
 
-    const TRANSLATOR = 'translator';
+    public const TRANSLATOR = 'translator';
 
-    const HOOKS_HANDLER = 'hooksLoader';
+    public const HOOKS_HANDLER = 'hooksLoader';
 
-    const PLUGINS_HANDLER = 'pluginsLoader';
+    public const PLUGINS_HANDLER = 'pluginsLoader';
 
-    const PLUGIN_INITIALIZER = 'pluginInitializer';
+    public const PLUGIN_INITIALIZER = 'pluginInitializer';
 
-    const TEMPLATE_LOADER = 'templateLoader';
+    public const TEMPLATE_LOADER = 'templateLoader';
 
-    const ACTIVE_STYLE_SHEET_PATH = 'activeStyleSheetPath';
+    public const ACTIVE_STYLE_SHEET_PATH = 'activeStyleSheetPath';
 
-    const ACTIVE_THEME_PATH = 'activeThemePath';
+    public const ACTIVE_THEME_PATH = 'activeThemePath';
 
-    const FILESYSTEM = 'filesystem';
+    public const FILESYSTEM = 'filesystem';
 
-    const BUFFER = 'buffer';
+    public const BUFFER = 'buffer';
 
-    const EDD_CONNECTOR = 'eddConnector';
+    public const EDD_CONNECTOR = 'eddConnector';
 
-    const LICENSE_KEY = 'licenseKey';
+    public const LICENSE_KEY = 'licenseKey';
 
-    const LICENSE_STATUS = 'licenseStatus';
+    public const LICENSE_STATUS = 'licenseStatus';
 
-    const LEGACY_PLUGIN = 'legacyPlugin';
+    public const LEGACY_PLUGIN = 'legacyPlugin';
 
-    const MAIN_MODULE = 'mainModule';
+    public const MAIN_MODULE = 'mainModule';
 
-    const MATH_HELPER = 'mathHelper';
+    public const MATH_HELPER = 'mathHelper';
 
-    const SETTINGS_HANDLER = 'settingsHandler';
+    public const SETTINGS_HANDLER = 'settingsHandler';
 
-    const DISPLAY_BRANDING = 'display_branding';
+    public const DISPLAY_BRANDING = 'display_branding';
 
-    const SETTINGS = 'settings';
+    public const SETTINGS = 'settings';
 }

@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 /**
  * Declarative field definitions for third-party plugin post metadata.
@@ -132,6 +133,18 @@ class RevisionaryVisualCompareFieldProviders {
                 'marker' => 'FL_BUILDER_VERSION',
                 'files' => ['beaver_builder.php'],
             ],
+            [
+                'plugin' => 'js_composer/js_composer.php',
+                'marker_type' => 'constant',
+                'marker' => 'WPB_VC_VERSION',
+                'files' => ['wpbakery.php'],
+            ],
+            [
+                'plugin' => 'divi-builder/divi-builder.php',
+                'marker_type' => 'constant',
+                'marker' => 'ET_BUILDER_PLUGIN_VERSION',
+                'files' => ['divi.php'],
+            ],
             ['plugin' => 'all-in-one-seo-pack/all_in_one_seo_pack.php', 'marker_type' => 'constant', 'marker' => 'AIOSEO_VERSION', 'files' => ['all_in_one_seo.php']],
             ['plugin' => 'fluentform/fluentform.php', 'marker_type' => 'constant', 'marker' => 'FLUENTFORM_VERSION', 'files' => ['fluent_forms.php']],
             ['plugin' => 'forminator/forminator.php', 'marker_type' => 'constant', 'marker' => 'FORMINATOR_VERSION', 'files' => ['forminator.php']],
@@ -201,6 +214,8 @@ class RevisionaryVisualCompareFieldProviders {
             'bloghash' => 'themes/bloghash.php',
             'denovr-lite' => 'themes/denovr_lite.php',
             'tourze-lite' => 'themes/tourze_lite.php',
+            'divi' => 'divi.php',
+            'bricks' => 'bricks.php',
         ];
 
         foreach ($theme_loaders as $theme_slug => $file) {
@@ -251,7 +266,13 @@ class RevisionaryVisualCompareFieldProviders {
             $active_themes = array_unique(array_filter([get_stylesheet(), get_template()]));
         }
 
-        return in_array($theme_slug, $active_themes, true);
+        foreach ($active_themes as $active_theme) {
+            if (0 === strcasecmp((string) $active_theme, (string) $theme_slug)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 

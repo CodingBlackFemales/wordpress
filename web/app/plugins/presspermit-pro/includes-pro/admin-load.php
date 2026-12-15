@@ -4,10 +4,15 @@ namespace PublishPress\Permissions;
 
 use PublishPress\Permissions\UI\Settings as Settings;
 
+\defined('ABSPATH') || exit;
+
 class AdminLoadPro
 {
     function __construct()
     {
+        require_once PRESSPERMIT_PRO_ABSPATH . '/includes-pro/LicenseScreen.php';
+        LicenseScreen::register();
+
         add_filter('presspermit_default_options', [$this, 'defaultOptions']);
         add_filter('presspermit_option_captions', [$this, 'optionCaptions'], 20);
         add_filter('presspermit_option_sections', [$this, 'optionSections'], 20);
@@ -18,9 +23,7 @@ class AdminLoadPro
 
         add_action('presspermit_load_modules', [$this, 'loadModules']);
 
-        add_action('admin_enqueue_scripts', function () {
-            wp_enqueue_style('publishpress-statuses-admin', plugins_url('', PRESSPERMIT_PRO_FILE) . '/includes-pro/admin.css', [], PRESSPERMIT_PRO_VERSION);
-        });
+        add_action('admin_enqueue_scripts', [$this, 'enqueueLicenseTabAssets']);
 
         if (is_admin() && !defined('PUBLISHPRESS_STATUSES_VERSION')) {
             require_once PRESSPERMIT_PRO_ABSPATH . '/includes-pro/statuses-intro.php';
@@ -60,6 +63,44 @@ class AdminLoadPro
         return $sections;
     }
 
+    public function enqueueLicenseTabAssets($hook_suffix)
+    {
+        if (! is_admin()) {
+            return;
+        }
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if (empty($_REQUEST['page']) || 'presspermit-settings' !== sanitize_key(wp_unslash($_REQUEST['page']))) {
+            return;
+        }
+
+        $admin_css = PRESSPERMIT_PRO_ABSPATH . '/includes-pro/admin.css';
+        $admin_css_version = PRESSPERMIT_PRO_VERSION;
+
+        if (is_readable($admin_css)) {
+            $admin_css_version .= '-' . filemtime($admin_css);
+        }
+
+        wp_enqueue_style(
+            'publishpress-statuses-admin',
+            plugins_url('', PRESSPERMIT_PRO_FILE) . '/includes-pro/admin.css',
+            [],
+            $admin_css_version
+        );
+
+        $script_path = PRESSPERMIT_PRO_ABSPATH . '/includes-pro/settings-license-tab.js';
+        if (! is_readable($script_path)) {
+            return;
+        }
+
+        wp_enqueue_script(
+            'presspermit-pro-settings-license-tab',
+            plugins_url('', PRESSPERMIT_PRO_FILE) . '/includes-pro/settings-license-tab.js',
+            ['jquery'],
+            PRESSPERMIT_PRO_VERSION . '-' . filemtime($script_path),
+            true
+        );
+    }
 
     public function loadModules($args)
     {
@@ -196,12 +237,6 @@ class AdminLoadPro
 
             case 'attached_files_private':
                 return  __('Make attached files unreadable to users who do not have the edit_private_files or pp_list_all_files capability.', 'presspermit-pro');
-
-            case 'small_thumbnails_unfiltered':
-                return __('Improve Media Library performance by disabling file filtering for thumbnails (size specified in Settings > Media).', 'presspermit-pro');
-
-            case 'file_access_apply_redirect':
-                return __('On some sites, an additional redirect is required to correctly deliver protected files. Leave this disabled for better performance if possible.', 'presspermit-pro');
 
             case 'file_filtering_regen_multisite':
                 return __('The File Access feature uses an %1$s.htaccess%2$s file located at %3$suploads/.htaccess%4$s. Normally no action is needed, but clicking the button below will update the URL keys (at next site access) that protect the files.', 'presspermit-pro');

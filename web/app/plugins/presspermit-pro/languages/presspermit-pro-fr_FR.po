@@ -11,24 +11,24 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-18T16:44:05+00:00\n"
-"PO-Revision-Date: 2026-10-01 19:50+0000\n"
+"POT-Creation-Date: 2026-12-10T23:35:57+00:00\n"
+"PO-Revision-Date: 2026-12-11 01:54+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: presspermit-pro\n"
 "Language: fr_FR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: presspermit-pro.php:4, fuzzy
+#: presspermit-pro.php:7
 #. Plugin Name of the plugin
 msgid "PublishPress Permissions Pro"
 msgstr "PublishPress Permissions Pro"
 
-#: presspermit-pro.php:5
+#: presspermit-pro.php:9
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/permissions"
 msgstr "https://publishpress.com/permissions"
 
-#: presspermit-pro.php:6
+#: presspermit-pro.php:11
 #. Description of the plugin
 msgid ""
 "PublishPress Permissions allows you to enable or deny access to posts, "
@@ -37,17 +37,17 @@ msgstr ""
 "PublishPress Permissions vous permet d'activer ou de refuser l'accès aux "
 "articles, pages, catégories, balises et plus encore."
 
-#: presspermit-pro.php:8
+#: presspermit-pro.php:15
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: presspermit-pro.php:9
+#: presspermit-pro.php:17
 #. Author URI of the plugin
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
 
-#: includes-pro/admin-load.php:93
+#: includes-pro/admin-load.php:134
 #, php-format
 msgid ""
 "Should pages with privacy status \"premium\" require set_pages_premium and "
@@ -60,7 +60,7 @@ msgstr ""
 "vous pouvez %1$sassigner un rôle d'éditeur de page spécifique au statut%2$s "
 "ou %3$sajouter les capacités directement à un rôle%4$s."
 
-#: includes-pro/admin-load.php:121
+#: includes-pro/admin-load.php:162
 #, php-format
 msgid ""
 "Note: Workflow sequence and branching for pre-publication is configured "
@@ -69,12 +69,12 @@ msgstr ""
 "Remarque : La séquence de workflow et le ramification pour la "
 "pré-publication sont configurés %son un écran séparé%s"
 
-#: includes-pro/admin-load.php:136
+#: includes-pro/admin-load.php:177
 #, php-format
 msgid "Additional settings provided by the %s module."
 msgstr "Des paramètres supplémentaires fournis par le module %s."
 
-#: includes-pro/admin-load.php:140
+#: includes-pro/admin-load.php:181
 msgid ""
 "Note: If you deactive, re-entry of the license key will be required for "
 "re-activation."
@@ -82,7 +82,7 @@ msgstr ""
 "Remarque : Si vous désactivez, la réentrée de la clé de licence sera "
 "requise pour la réactivation."
 
-#: includes-pro/admin-load.php:145
+#: includes-pro/admin-load.php:186
 msgid ""
 "If enabled, custom group membership is applied network-wide (though role "
 "assignments are still site-specific)."
@@ -91,17 +91,17 @@ msgstr ""
 "l'échelle du réseau (bien que les attributions de rôles soient toujours "
 "spécifiques au site)."
 
-#: includes-pro/admin-load.php:148
+#: includes-pro/admin-load.php:189
 msgid "Can create network-wide permission groups"
 msgstr "Peut créer des groupes de permission à l'échelle du réseau"
 
-#: includes-pro/admin-load.php:151
+#: includes-pro/admin-load.php:192
 msgid "If group editing is allowed, can also modify network group membership"
 msgstr ""
 "Si l'édition de groupe est autorisée, peut également modifier "
 "l'appartenance au groupe du réseau"
 
-#: includes-pro/admin-load.php:156
+#: includes-pro/admin-load.php:197
 msgid ""
 "This feature will control direct URL access to files in /uploads/ folder. "
 "By default, files are blocked if they are attached to a post which the user "
@@ -111,7 +111,7 @@ msgstr ""
 "/uploads/. Par défaut, les fichiers sont bloqués s'ils sont attachés à un "
 "article que l'utilisateur ne peut pas voir."
 
-#: includes-pro/admin-load.php:159
+#: includes-pro/admin-load.php:200
 #, php-format
 msgid ""
 "File Access on multisite installations will require the following rules to "
@@ -122,19 +122,19 @@ msgstr ""
 "règles suivantes soient insérées au-dessus des règles ms-files.php par "
 "défaut dans le %1$smain .htaccess file%2$s :"
 
-#: includes-pro/admin-load.php:162
+#: includes-pro/admin-load.php:203
 msgid "But your .htaccess is missing or not writeable!"
 msgstr "Mais votre .htaccess est manquant ou n'est pas accessible en écriture !"
 
-#: includes-pro/admin-load.php:165
+#: includes-pro/admin-load.php:206
 msgid ".htaccess needs to be updated to include these rules."
 msgstr "Le fichier .htaccess doit être mis à jour pour inclure ces règles."
 
-#: includes-pro/admin-load.php:168
+#: includes-pro/admin-load.php:209
 msgid ".htaccess file has all required rules."
 msgstr "Le fichier .htaccess a toutes les règles requises."
 
-#: includes-pro/admin-load.php:171
+#: includes-pro/admin-load.php:212
 msgid ""
 "These rules will not be inserted automatically.  You are responsible for "
 "editing .htaccess and later removing the rules if the functionality is no "
@@ -144,7 +144,7 @@ msgstr ""
 "l'édition de .htaccess et de la suppression ultérieure des règles si la "
 "fonctionnalité n'est plus souhaitée."
 
-#: includes-pro/admin-load.php:174
+#: includes-pro/admin-load.php:215
 #, php-format
 msgid ""
 "Note that an additional rule will need to be added with each new site. "
@@ -155,7 +155,7 @@ msgstr ""
 "site. %1$sPour éliminer cette exigence, recherchez \"WordPress remove "
 "ms-files\".%2$s"
 
-#: includes-pro/admin-load.php:177
+#: includes-pro/admin-load.php:218
 msgid ""
 "You will need to manually restore the .htacces file to default contents if "
 "anything goes wrong. Proceed?"
@@ -163,23 +163,23 @@ msgstr ""
 "Vous devrez restaurer manuellement le fichier .htaccess aux contenus par "
 "défaut si quelque chose ne va pas. Procéder ?"
 
-#: includes-pro/admin-load.php:180
+#: includes-pro/admin-load.php:221
 msgid "Update .htaccess now"
 msgstr "Mettre à jour .htaccess maintenant"
 
-#: includes-pro/admin-load.php:183
+#: includes-pro/admin-load.php:224
 msgid "only for sites with protected files"
 msgstr "uniquement pour les sites avec des fichiers protégés"
 
-#: includes-pro/admin-load.php:186
+#: includes-pro/admin-load.php:227
 msgid "for all sites"
 msgstr "pour tous les sites"
 
-#: includes-pro/admin-load.php:189
+#: includes-pro/admin-load.php:230
 msgid "NONE: remove Permissions rules"
 msgstr "AUCUN : supprimer les règles de Permissions"
 
-#: includes-pro/admin-load.php:192
+#: includes-pro/admin-load.php:233
 msgid ""
 "Since the plugin is not network-activated, you will need to modify the "
 ".htaccess file manually, inserting a RewriteRule as shown above for each "
@@ -190,7 +190,7 @@ msgstr ""
 "comme indiqué ci-dessus pour chaque site nécessitant un filtrage de "
 "fichiers."
 
-#: includes-pro/admin-load.php:195
+#: includes-pro/admin-load.php:236
 msgid ""
 "This extends the File Access feature to files that are not attached to any "
 "post. This will not apply to user who have the edit_private_files or "
@@ -200,7 +200,7 @@ msgstr ""
 "attachés à aucun article. Cela ne s'appliquera pas aux utilisateurs qui ont "
 "la capacité edit_private_files ou pp_list_all_files."
 
-#: includes-pro/admin-load.php:198
+#: includes-pro/admin-load.php:239
 msgid ""
 "Make attached files unreadable to users who do not have the "
 "edit_private_files or pp_list_all_files capability."
@@ -208,25 +208,7 @@ msgstr ""
 "Rendre les fichiers attachés illisibles pour les utilisateurs qui n'ont pas "
 "la capacité edit_private_files ou pp_list_all_files."
 
-#: includes-pro/admin-load.php:201
-msgid ""
-"Improve Media Library performance by disabling file filtering for "
-"thumbnails (size specified in Settings > Media)."
-msgstr ""
-"Améliorer les performances de la Bibliothèque de Médias en désactivant le "
-"filtrage des fichiers pour les vignettes (taille spécifiée dans Paramètres "
-"> Médias)."
-
-#: includes-pro/admin-load.php:204
-msgid ""
-"On some sites, an additional redirect is required to correctly deliver "
-"protected files. Leave this disabled for better performance if possible."
-msgstr ""
-"Sur certains sites, une redirection supplémentaire est requise pour livrer "
-"correctement les fichiers protégés. Laissez cela désactivé pour de "
-"meilleures performances si possible."
-
-#: includes-pro/admin-load.php:207
+#: includes-pro/admin-load.php:242
 #, php-format
 msgid ""
 "The File Access feature uses an %1$s.htaccess%2$s file located at "
@@ -239,7 +221,7 @@ msgstr ""
 "nécessaire, mais cliquer sur le bouton ci-dessous mettra à jour les clés "
 "d'URL (lors du prochain accès au site) qui protègent les fichiers."
 
-#: includes-pro/admin-load.php:210
+#: includes-pro/admin-load.php:245
 #, php-format
 msgid ""
 "The File Access feature uses an %1$s.htaccess%2$s file located at "
@@ -251,7 +233,7 @@ msgstr ""
 "nécessaire, mais cliquer sur le bouton ci-dessous mettra à jour les clés "
 "d'URL qui protègent les fichiers."
 
-#: includes-pro/admin-load.php:213
+#: includes-pro/admin-load.php:248
 msgid ""
 "Best practice is to access the above url periodically (using your own cron "
 "service) to prevent long-term bookmarking of protected files."
@@ -260,7 +242,7 @@ msgstr ""
 "(en utilisant votre propre service cron) pour éviter le marquage à long "
 "terme des fichiers protégés."
 
-#: includes-pro/admin-load.php:216
+#: includes-pro/admin-load.php:251
 msgid ""
 "Supply a custom key which will enable a support url to regenerate file "
 "access keys.  Then execute the url regularly (using your own cron service) "
@@ -271,7 +253,7 @@ msgstr ""
 "l'URL (en utilisant votre propre service cron) pour éviter le marquage à "
 "long terme des fichiers protégés."
 
-#: includes-pro/admin-load.php:219
+#: includes-pro/admin-load.php:254
 msgid ""
 "File Access can also protect files uploaded by FTP or other manual file "
 "copy, but does not detect them automatically. Click the button below to "
@@ -282,21 +264,21 @@ msgstr ""
 "automatiquement. Cliquez sur le bouton ci-dessous pour scanner votre "
 "dossier de téléchargements pour des fichiers à protéger."
 
-#: includes-pro/admin-load.php:223
+#: includes-pro/admin-load.php:258
 msgid "Invalid file filtering key argument."
 msgstr "Argument de clé de filtrage de fichiers invalide."
 
-#: includes-pro/admin-load.php:226
+#: includes-pro/admin-load.php:261
 msgid "Please configure File Access options!"
 msgstr "Veuillez configurer les options d'Accès aux Fichiers !"
 
-#: includes-pro/admin-load.php:229
+#: includes-pro/admin-load.php:264
 msgid "The wp-content folder cannot be relocated outside the main WordPress folder."
 msgstr ""
 "Le dossier wp-content ne peut pas être déplacé en dehors du dossier "
 "principal de WordPress."
 
-#: includes-pro/admin-load.php:238
+#: includes-pro/admin-load.php:273
 #, php-format
 msgid ""
 "Files linked in post content must be in %1$s (or a subfolder of it). If you "
@@ -308,7 +290,7 @@ msgstr ""
 "d'utiliser un %2$s plugin de recherche et remplacement%3$s pour mettre à "
 "jour ces URL."
 
-#: includes-pro/admin-load.php:241
+#: includes-pro/admin-load.php:276
 msgid ""
 "File Access can also protect files uploaded by FTP or other manual "
 "processes, but does not detect them automatically. This utility can find "
@@ -318,7 +300,7 @@ msgstr ""
 "FTP ou d'autres processus manuels, mais ne les détecte pas automatiquement. "
 "Cet utilitaire peut trouver et protéger tous les fichiers téléchargés."
 
-#: includes-pro/admin-load.php:244
+#: includes-pro/admin-load.php:279
 msgid ""
 "To run this utility by cron task or other direct request, use the following "
 "URL:"
@@ -326,7 +308,7 @@ msgstr ""
 "Pour exécuter cet utilitaire via une tâche cron ou une autre demande "
 "directe, utilisez l'URL suivante :"
 
-#: includes-pro/admin-load.php:247
+#: includes-pro/admin-load.php:282
 msgid ""
 "To run this utility by direct URL, set a file filtering regen key on "
 "Permissions Settings"
@@ -334,7 +316,7 @@ msgstr ""
 "Pour exécuter cet utilitaire par URL directe, définissez une clé de "
 "filtrage de fichier regen dans les paramètres de permissions"
 
-#: includes-pro/admin-load.php:250
+#: includes-pro/admin-load.php:285
 msgid ""
 "Note: Direct access to uploaded file attachments cannot be filtered because "
 "your WP_CONTENT_DIR is not in the WordPress branch."
@@ -342,50 +324,50 @@ msgstr ""
 "Remarque : L'accès direct aux fichiers joints téléchargés ne peut pas être "
 "filtré car votre WP_CONTENT_DIR n'est pas dans la branche WordPress."
 
-#: includes-pro/admin-load.php:253
+#: includes-pro/admin-load.php:288
 msgid "The operation was terminated due to an invalid configuration."
 msgstr "L'opération a été interrompue en raison d'une configuration invalide."
 
-#: includes-pro/admin-load.php:256
+#: includes-pro/admin-load.php:291
 #, php-format
 msgid "Checking %s posts / pages..."
 msgstr "Vérification de %s publications / pages..."
 
-#: includes-pro/admin-load.php:259
+#: includes-pro/admin-load.php:294
 #, php-format
 msgid "%1$s skipping unfilterable file in %2$s \"%3$s\":%4$s %5$s"
 msgstr "%1$s saut de fichier non filtrable dans %2$s \"%3$s\" : %4$s %5$s"
 
-#: includes-pro/admin-load.php:262
+#: includes-pro/admin-load.php:297
 #, php-format
 msgid "%1$s skipping missing file in %2$s \"%3$s\":%4$s %5$s"
 msgstr "%1$s saut de fichier manquant dans %2$s \"%3$s\" : %4$s %5$s"
 
-#: includes-pro/admin-load.php:265
-#: includes-pro/admin-load.php:268
+#: includes-pro/admin-load.php:300
+#: includes-pro/admin-load.php:303
 #, php-format
 msgid "%1$sNew attachment in %2$s \"%3$s\":%4$s %5$s"
 msgstr "%1$sNouvel attachement dans %2$s \"%3$s\" : %4$s %5$s"
 
-#: includes-pro/admin-load.php:271
+#: includes-pro/admin-load.php:306
 #, php-format
 msgid "%s linked uploads were found in your post / page content."
 msgstr ""
 "%s téléchargements liés ont été trouvés dans le contenu de votre "
 "publication / page."
 
-#: includes-pro/admin-load.php:274
+#: includes-pro/admin-load.php:309
 #, php-format
 msgid "%s attachment records were added to the database."
 msgstr "%s enregistrements de pièces jointes ont été ajoutés à la base de données."
 
-#: includes-pro/admin-load.php:277
+#: includes-pro/admin-load.php:312
 msgid "All linked uploads are already registered as attachments."
 msgstr ""
 "Tous les téléchargements liés sont déjà enregistrés en tant que pièces "
 "jointes."
 
-#: includes-pro/admin-load.php:282
+#: includes-pro/admin-load.php:317
 msgid ""
 "Statuses enabled here are available as Visibility options for post "
 "publishing. Affected posts become inaccessable without a corresponding "
@@ -396,7 +378,7 @@ msgstr ""
 "deviennent inaccessibles sans une attribution de rôle spécifique au statut "
 "correspondant."
 
-#: includes-pro/admin-load.php:285
+#: includes-pro/admin-load.php:320
 msgid ""
 "Statuses enabled here are available in the editor as additional steps "
 "between Draft and Published."
@@ -404,7 +386,7 @@ msgstr ""
 "Les statuts activés ici sont disponibles dans l'éditeur comme étapes "
 "supplémentaires entre Brouillon et Publié."
 
-#: includes-pro/admin-load.php:288
+#: includes-pro/admin-load.php:323
 msgid ""
 "Statuses alter your content's accessibility by imposing additional "
 "capability requirements."
@@ -412,7 +394,7 @@ msgstr ""
 "Les statuts modifient l'accessibilité de votre contenu en imposant des "
 "exigences de capacité supplémentaires."
 
-#: includes-pro/admin-load.php:291
+#: includes-pro/admin-load.php:326
 #, php-format
 msgid ""
 "Enable Custom Capabilities by toggling the link below status name. If "
@@ -423,7 +405,7 @@ msgstr ""
 "du statut. Si activé, les non-Éditeurs auront besoin d'un %ssupplemental "
 "role%s correspondant pour éditer des publications de ce statut."
 
-#: includes-pro/admin-load.php:294
+#: includes-pro/admin-load.php:329
 #, php-format
 msgid ""
 "For post edit by a user who cannot publish, %sworkflow is configured%s to "
@@ -434,7 +416,7 @@ msgstr ""
 "%sworkflow est configuré%s pour faire en sorte que le bouton Publier "
 "incrémente la publication au prochain statut de workflow autorisé."
 
-#: includes-pro/admin-load.php:297
+#: includes-pro/admin-load.php:332
 #, php-format
 msgid ""
 "For post edit by a user who cannot publish, %sworkflow is configured%s to "
@@ -445,7 +427,7 @@ msgstr ""
 "%sworkflow est configuré%s pour faire en sorte que le bouton Publier élève "
 "la publication au statut de workflow le plus élevé autorisé."
 
-#: includes-pro/admin-load.php:300
+#: includes-pro/admin-load.php:335
 msgid ""
 "For post edit by a user who cannot publish, the Publish button will "
 "escalate the post to the highest-order status permitted to the user."
@@ -454,12 +436,12 @@ msgstr ""
 "le bouton Publier élèvera la publication au statut de plus haut ordre "
 "autorisé à l'utilisateur."
 
-#: includes-pro/admin-load.php:303
+#: includes-pro/admin-load.php:338
 #, php-format
 msgid "Please enable the PublishPress %sStatuses feature%s."
 msgstr "Veuillez activer la fonctionnalité %sStatuts de PublishPress%s."
 
-#: includes-pro/admin-load.php:306
+#: includes-pro/admin-load.php:341
 #, php-format
 msgid ""
 "Note that the Post Type itself will also need to have %sPermissions%s "
@@ -468,7 +450,7 @@ msgstr ""
 "Notez que le type de publication lui-même devra également avoir "
 "%sPermissions%s activées."
 
-#: includes-pro/admin-load.php:314
+#: includes-pro/admin-load.php:349
 msgid ""
 "To disable custom visibility statuses, first re-assign posts to a different "
 "status."
@@ -476,7 +458,7 @@ msgstr ""
 "Pour désactiver les statuts de visibilité personnalisés, réaffectez d'abord "
 "les publications à un statut différent."
 
-#: includes-pro/admin-load.php:317
+#: includes-pro/admin-load.php:352
 msgid ""
 "Note, this only applies if the role definition includes the pp_moderate_any "
 "capability"
@@ -484,17 +466,17 @@ msgstr ""
 "Remarque, cela ne s'applique que si la définition du rôle inclut la "
 "capacité pp_moderate_any"
 
-#: includes-pro/admin-load.php:320
+#: includes-pro/admin-load.php:355
 msgid "Create or edit custom Privacy or Workflow statuses."
 msgstr ""
 "Créer ou modifier des statuts de confidentialité ou de flux de travail "
 "personnalisés."
 
-#: includes-pro/admin-load.php:323
+#: includes-pro/admin-load.php:358
 msgid "Create or edit custom Privacy statuses."
 msgstr "Créer ou modifier des statuts de confidentialité personnalisés."
 
-#: includes-pro/admin-load.php:326
+#: includes-pro/admin-load.php:361
 msgid ""
 "Extra Roles created as a type-specific copy of this role will enable "
 "assignment of specified custom statuses."
@@ -502,7 +484,7 @@ msgstr ""
 "Les rôles supplémentaires créés comme une copie spécifique à ce type de ce "
 "rôle permettront l'attribution de statuts personnalisés spécifiés."
 
-#: includes-pro/admin-load.php:329
+#: includes-pro/admin-load.php:364
 msgid ""
 "Editors do not need status-specific editing capabilities for workflow posts "
 "(Assigned, In Progress, Approved)."
@@ -510,7 +492,7 @@ msgstr ""
 "Les éditeurs n'ont pas besoin de capacités d'édition spécifiques au statut "
 "pour les publications de flux de travail (Assigné, En cours, Approuvé)."
 
-#: includes-pro/admin-load.php:332
+#: includes-pro/admin-load.php:367
 msgid ""
 "If enabled, non-Editors will need to be granted editing access via the "
 "\"Permissions\" screen."
@@ -518,7 +500,7 @@ msgstr ""
 "Si activé, les non-éditeurs devront se voir accorder un accès à l'édition "
 "via l'écran \"Permissions\"."
 
-#: includes-pro/admin-load.php:335
+#: includes-pro/admin-load.php:370
 msgid ""
 "If enabled, a Visibility Status dropdown will appear in Quick Edit for easy "
 "status assignment."
@@ -526,7 +508,7 @@ msgstr ""
 "Si activé, un menu déroulant de Statut de Visibilité apparaîtra dans "
 "l'édition rapide pour une attribution facile du statut."
 
-#: includes-pro/admin-load.php:338
+#: includes-pro/admin-load.php:373
 msgid ""
 "If enabled, this will add Visibility Statuses support to the PublishPress "
 "Status plugin."
@@ -534,35 +516,35 @@ msgstr ""
 "Si activé, cela ajoutera le support de Statuts de Visibilité au plugin "
 "PublishPress Status."
 
-#: includes-pro/admin-load.php:343
+#: includes-pro/admin-load.php:378
 msgid "Post property or meta field to match with user field"
 msgstr ""
 "Propriété de publication ou champ méta à faire correspondre avec le champ "
 "utilisateur"
 
-#: includes-pro/admin-load.php:346
+#: includes-pro/admin-load.php:381
 msgid "User property or meta field to match with post field"
 msgstr ""
 "Propriété utilisateur ou champ méta à faire correspondre avec le champ de "
 "publication"
 
-#: includes-pro/admin-load.php:349
+#: includes-pro/admin-load.php:384
 msgid "User meta field to match with post field"
 msgstr "Champ méta utilisateur à faire correspondre avec le champ de publication"
 
-#: includes-pro/admin-load.php:352
+#: includes-pro/admin-load.php:387
 msgid "User role to include in synchronization"
 msgstr "Rôle utilisateur à inclure dans la synchronisation"
 
-#: includes-pro/admin-load.php:355
+#: includes-pro/admin-load.php:390
 msgid "Parent id for created posts"
 msgstr "ID parent pour les publications créées"
 
-#: includes-pro/admin-load.php:358
+#: includes-pro/admin-load.php:393
 msgid "Choose post field from suggested meta key names"
 msgstr "Choisissez le champ de publication parmi les noms de clés méta suggérés"
 
-#: includes-pro/admin-load.php:361
+#: includes-pro/admin-load.php:396
 msgid ""
 "When a new user of specified role is added, create or designate a post for "
 "them."
@@ -570,21 +552,21 @@ msgstr ""
 "Lorsqu'un nouvel utilisateur du rôle spécifié est ajouté, créez ou désignez "
 "une publication pour lui."
 
-#: includes-pro/admin-load.php:364
+#: includes-pro/admin-load.php:399
 msgid "Create or designate a post for existing users."
 msgstr "Créer ou désigner une publication pour les utilisateurs existants."
 
-#: includes-pro/admin-load.php:367
+#: includes-pro/admin-load.php:402
 msgid "This post type is not hierarchical"
 msgstr "Ce type de publication n'est pas hiérarchique"
 
-#: includes-pro/admin-load.php:370
+#: includes-pro/admin-load.php:405
 msgid "Automatically create a post for each user in selected roles."
 msgstr ""
 "Créer automatiquement une publication pour chaque utilisateur dans les "
 "rôles sélectionnés."
 
-#: includes-pro/admin-load.php:373
+#: includes-pro/admin-load.php:408
 #, php-format
 msgid ""
 "Hint: If %s have custom fields (like email address), create one to assist "
@@ -593,13 +575,13 @@ msgstr ""
 "Indice : Si %s ont des champs personnalisés (comme une adresse e-mail), "
 "créez-en un pour aider à découvrir les noms de champs."
 
-#: includes-pro/admin-load.php:376
+#: includes-pro/admin-load.php:411
 msgid "Enable each user to edit their own User Posts."
 msgstr ""
 "Permettre à chaque utilisateur d'éditer ses propres Publications "
 "Utilisateur."
 
-#: includes-pro/admin-load.php:380
+#: includes-pro/admin-load.php:415
 #, php-format
 msgid ""
 "Settings for replacing unreadable content with teaser text, provided by the "
@@ -608,7 +590,7 @@ msgstr ""
 "Paramètres pour remplacer le contenu illisible par un texte d'accroche, "
 "fourni par le module %s."
 
-#: includes-pro/admin-load.php:383
+#: includes-pro/admin-load.php:418
 msgid ""
 "Settings on this tab do not apply because teaser filtering is disabled for "
 "all post types."
@@ -616,7 +598,7 @@ msgstr ""
 "Les paramètres de cet onglet ne s'appliquent pas car le filtrage des "
 "accroches est désactivé pour tous les types de post."
 
-#: includes-pro/admin-load.php:386
+#: includes-pro/admin-load.php:421
 msgid ""
 "Since some browsers will cache feeds without regard to user login, block "
 "RSS content even for qualified users."
@@ -625,7 +607,7 @@ msgstr ""
 "de la connexion utilisateur, bloquez le contenu RSS même pour les "
 "utilisateurs qualifiés."
 
-#: includes-pro/admin-load.php:389
+#: includes-pro/admin-load.php:424
 msgid ""
 "This feature controls what users will see when trying to view content they "
 "are blocked from accessing."
@@ -633,7 +615,7 @@ msgstr ""
 "Cette fonctionnalité contrôle ce que les utilisateurs verront lorsqu'ils "
 "essaient de voir du contenu auquel ils n'ont pas accès."
 
-#: includes-pro/admin-load.php:392
+#: includes-pro/admin-load.php:427
 msgid ""
 "These settings adjust which views, link types and visibility statuses the "
 "teaser is applied to."
@@ -641,7 +623,7 @@ msgstr ""
 "Ces paramètres ajustent sur quelles vues, types de liens et statuts de "
 "visibilité l'accroche est appliquée."
 
-#: includes-pro/admin-load.php:401
+#: includes-pro/admin-load.php:436
 msgid ""
 "You can override Teaser settings within the Nav Menu by hiding links to "
 "unreadable posts that are associated with the terms you select below."
@@ -650,7 +632,7 @@ msgstr ""
 "en cachant les liens vers les posts illisibles associés aux termes que vous "
 "sélectionnez ci-dessous."
 
-#: includes-pro/admin-load.php:404
+#: includes-pro/admin-load.php:439
 msgid ""
 "Keep unreadable content hidden in the blogroll and link lists, but show the "
 "teaser on direct access attempts."
@@ -658,7 +640,7 @@ msgstr ""
 "Gardez le contenu illisible caché dans le blogroll et les listes de liens, "
 "mais montrez l'accroche lors des tentatives d'accès direct."
 
-#: includes-pro/admin-load.php:407
+#: includes-pro/admin-load.php:442
 msgid ""
 "Hide unreadable private posts, but show a teaser for posts which are "
 "unreadable due to regular Privacy or Role Restrictions."
@@ -667,7 +649,7 @@ msgstr ""
 "posts qui sont illisibles en raison de restrictions de confidentialité ou "
 "de rôle régulières."
 
-#: includes-pro/admin-load.php:410
+#: includes-pro/admin-load.php:445
 msgid ""
 "If anyone tries to view a post they don't have access to, redirect to "
 "another post instead of displaying a teaser."
@@ -675,7 +657,7 @@ msgstr ""
 "Si quelqu'un essaie de voir un post auquel il n'a pas accès, redirigez vers "
 "un autre post au lieu d'afficher une accroche."
 
-#: includes-pro/admin-load.php:413
+#: includes-pro/admin-load.php:448
 msgid ""
 "Replace post content or excerpt with custom text, possibly including an "
 "inline login form. You can also add text before or after the post title and "
@@ -685,7 +667,7 @@ msgstr ""
 "pouvant inclure un formulaire de connexion en ligne. Vous pouvez également "
 "ajouter du texte avant ou après le titre et l'extrait du post."
 
-#: includes-pro/admin-load.php:416
+#: includes-pro/admin-load.php:451
 msgid ""
 "Unreadable items of these comma-separated types will have nav menu item "
 "hidden."
@@ -693,15 +675,15 @@ msgstr ""
 "Les éléments illisibles de ces types séparés par des virgules auront "
 "l'élément de menu de navigation caché."
 
-#: includes-pro/admin-load.php:420
+#: includes-pro/admin-load.php:455
 msgid "Visibility Circle membership does not limit viewing access."
 msgstr "L'adhésion au Cercle de Visibilité ne limite pas l'accès à la visualisation."
 
-#: includes-pro/admin-load.php:423
+#: includes-pro/admin-load.php:458
 msgid "Editorial Circle membership does not limit editing access."
 msgstr "L'adhésion au Cercle Editorial ne limite pas l'accès à l'édition."
 
-#: includes-pro/admin-load.php:435
+#: includes-pro/admin-load.php:470
 msgid ""
 "When searching for users via Permissions ajax, return return only users "
 "registered to current site"
@@ -709,7 +691,7 @@ msgstr ""
 "Lors de la recherche d'utilisateurs via les ajax de Permissions, ne "
 "renvoyez que les utilisateurs enregistrés sur le site actuel."
 
-#: includes-pro/admin-load.php:438
+#: includes-pro/admin-load.php:473
 msgid ""
 "If user is a super admin or has 'pp_manage_network_members' capability, "
 "user searches via Permissions ajax return users from all sites"
@@ -718,7 +700,7 @@ msgstr ""
 "'pp_manage_network_members', les recherches d'utilisateurs via les ajax de "
 "Permissions renvoient des utilisateurs de tous les sites."
 
-#: includes-pro/admin-load.php:446
+#: includes-pro/admin-load.php:481
 msgid ""
 "Count users as a member of a BuddyPress Permissions Group only if they are "
 "a moderator of the BP group"
@@ -726,7 +708,7 @@ msgstr ""
 "Comptez les utilisateurs comme membres d'un groupe de Permissions "
 "BuddyPress uniquement s'ils sont modérateurs du groupe BP."
 
-#: includes-pro/admin-load.php:449
+#: includes-pro/admin-load.php:484
 msgid ""
 "Count users as a member of a BuddyPress Permissions Group only if they are "
 "an administrator of the BP group"
@@ -734,7 +716,7 @@ msgstr ""
 "Comptez les utilisateurs comme membres d'un groupe de Permissions "
 "BuddyPress uniquement s'ils sont administrateurs du groupe BP."
 
-#: includes-pro/admin-load.php:457
+#: includes-pro/admin-load.php:492
 msgid ""
 "CMS Page Tree View plugin: hide 'add' links (for all hierarchical post "
 "types) based on user's association permissions"
@@ -743,7 +725,7 @@ msgstr ""
 "les types de post hiérarchiques) en fonction des permissions d'association "
 "de l'utilisateur."
 
-#: includes-pro/admin-load.php:460
+#: includes-pro/admin-load.php:495
 msgid ""
 "CMS Page Tree View plugin: hide 'add' links (for pages) based on user's "
 "page association permissions"
@@ -751,7 +733,7 @@ msgstr ""
 "Plugin de vue en arbre de page CMS : masquez les liens 'ajouter' (pour les "
 "pages) en fonction des permissions d'association de l'utilisateur."
 
-#: includes-pro/admin-load.php:463
+#: includes-pro/admin-load.php:498
 msgid ""
 "CMS Page Tree View plugin: hide 'add' links (for specified hierarchical "
 "post type) based on user's association permissions"
@@ -760,27 +742,27 @@ msgstr ""
 "type de post hiérarchique spécifié) en fonction des permissions "
 "d'association de l'utilisateur."
 
-#: includes-pro/admin-load.php:470
+#: includes-pro/admin-load.php:505
 msgid "Prevent Permission from filtering the Nested Pages listing at all"
 msgstr "Empêcher la permission de filtrer la liste des pages imbriquées"
 
-#: includes-pro/admin-load.php:473
+#: includes-pro/admin-load.php:508
 msgid "Force Permissions to filter the Nested Pages listing"
 msgstr "Forcer les permissions à filtrer la liste des pages imbriquées"
 
-#: includes-pro/admin-load.php:476
+#: includes-pro/admin-load.php:511
 msgid "Comma-separated list of roles that are allowed to Quick Edit nested pages"
 msgstr ""
 "Liste des rôles, séparés par des virgules, qui sont autorisés à modifier "
 "rapidement les pages imbriquées"
 
-#: includes-pro/admin-load.php:479
+#: includes-pro/admin-load.php:514
 msgid "Comma-separated list of roles that are allowed to use the Context Menu"
 msgstr ""
 "Liste des rôles, séparés par des virgules, qui sont autorisés à utiliser le "
 "menu contextuel"
 
-#: includes-pro/admin-load.php:482
+#: includes-pro/admin-load.php:517
 msgid ""
 "Never allow unfiltered users to use the Context Menu, even if they have "
 "pp_force_quick_edit capability"
@@ -788,7 +770,7 @@ msgstr ""
 "Ne jamais permettre aux utilisateurs non filtrés d'utiliser le menu "
 "contextuel, même s'ils ont la capacité pp_force_quick_edit"
 
-#: includes-pro/admin-load.php:485
+#: includes-pro/admin-load.php:520
 msgid ""
 "Disable Add Child link unless user is unfiltered (Administrator or has "
 "pp_nested_pages_unfiltered capability)"
@@ -796,230 +778,257 @@ msgstr ""
 "Désactiver le lien Ajouter un enfant sauf si l'utilisateur est non filtré "
 "(Administrateur ou a la capacité pp_nested_pages_unfiltered)"
 
-#: includes-pro/admin-load.php:488
+#: includes-pro/admin-load.php:523
 msgid "Disable Add Child Page link unless user is unfiltered"
 msgstr ""
 "Désactiver le lien Ajouter une page enfant sauf si l'utilisateur est non "
 "filtré"
 
-#: includes-pro/admin-load.php:491
+#: includes-pro/admin-load.php:526
 msgid "Disable Insert Page Before link unless user is unfiltered"
 msgstr ""
 "Désactiver le lien Insérer une page avant sauf si l'utilisateur est non "
 "filtré"
 
-#: includes-pro/admin-load.php:494
+#: includes-pro/admin-load.php:529
 msgid "Disable Insert Page After link unless user is unfiltered"
 msgstr ""
 "Désactiver le lien Insérer une page après sauf si l'utilisateur est non "
 "filtré"
 
-#: includes-pro/admin-load.php:497
+#: includes-pro/admin-load.php:532
 msgid "Disable Push to Top link unless user is unfiltered"
 msgstr "Désactiver le lien Pousser en haut sauf si l'utilisateur est non filtré"
 
-#: includes-pro/admin-load.php:500
+#: includes-pro/admin-load.php:535
 msgid "Disable Push to Bottom link unless user is unfiltered"
 msgstr "Désactiver le lien Pousser en bas sauf si l'utilisateur est non filtré"
 
-#: includes-pro/admin-load.php:503
+#: includes-pro/admin-load.php:538
 msgid "Disable Clone link unless user is unfiltered"
 msgstr "Désactiver le lien Cloner sauf si l'utilisateur est non filtré"
 
-#: includes-pro/SettingsTabInstall.php:21
+#: includes-pro/Mcp/bootstrap.php:82
+msgid "Permissions post-to-user synchronization settings"
+msgstr ""
+"Paramètres de synchronisation des permissions de publication vers "
+"l'utilisateur"
+
+#: includes-pro/Mcp/bootstrap.php:83
+msgid ""
+"Read global synchronization switches or pass a post_type to read its native "
+"new/existing-user switches, roles, match fields, quantity, parent and "
+"status. Use exact native names and JSON booleans/lists/integers. Templates "
+"accept discovered safe user fields. Unknown or secret metadata is rejected. "
+"Updates preserve other types, require a revision and support dry_run."
+msgstr ""
+"Lire les interrupteurs de synchronisation globaux ou passer un post_type "
+"pour lire ses interrupteurs natifs pour les nouveaux/utilisateurs "
+"existants, rôles, champs de correspondance, quantité, parent et statut. "
+"Utilisez des noms natifs exacts et des booléens/listes/entiers JSON. Les "
+"modèles acceptent les champs utilisateur sûrs découverts. Les métadonnées "
+"inconnues ou secrètes sont rejetées. Les mises à jour préservent les autres "
+"types, nécessitent une révision et supportent dry_run."
+
+#: includes-pro/Mcp/bootstrap.php:87
+msgid "Synchronize existing users and posts"
+msgstr "Synchroniser les utilisateurs et les publications existants"
+
+#: includes-pro/Mcp/bootstrap.php:88
+msgid ""
+"Read get-sync-plan for an enabled existing-user synchronization scope and "
+"revision. Native synchronization may create posts, change authors, enable "
+"filtering and assign scoped author permissions. All affected users, posts, "
+"metadata and statuses must be authorized; scopes are limited to 1,000 "
+"objects. dry_run validates without writes. Read back after unconfirmed "
+"native failures."
+msgstr ""
+"Lire le plan de synchronisation pour un champ de synchronisation "
+"d'utilisateur existant activé et une révision. La synchronisation native "
+"peut créer des publications, changer des auteurs, activer le filtrage et "
+"assigner des permissions d'auteur à portée. Tous les utilisateurs, "
+"publications, métadonnées et statuts affectés doivent être autorisés ; les "
+"portées sont limitées à 1 000 objets. dry_run valide sans écritures. Lire "
+"après des échecs natifs non confirmés."
+
+#: includes-pro/Mcp/bootstrap.php:93
+msgid "Permissions file protection maintenance"
+msgstr "Maintenance de la protection des fichiers de permissions"
+
+#: includes-pro/Mcp/bootstrap.php:94
+msgid ""
+"Preview current-site native rebuild, rotate_keys or scan_attachments "
+"maintenance and supply its revision. Active File Access, native settings "
+"permissions, upload_files and access to every affected object are required. "
+"Network legacy uploads require native administration. Keys and filesystem "
+"paths are never returned. dry_run writes nothing; rewrites report actual "
+"native write failures."
+msgstr ""
+"Aperçu de la reconstruction native du site actuel, maintenance rotate_keys "
+"ou scan_attachments et fournir sa révision. L'accès actif aux fichiers, les "
+"permissions de paramètres natifs, upload_files et l'accès à chaque objet "
+"affecté sont requis. Les téléchargements hérités du réseau nécessitent une "
+"administration native. Les clés et chemins de système de fichiers ne sont "
+"jamais retournés. dry_run n'écrit rien ; les réécritures rapportent les "
+"échecs d'écriture natifs réels."
+
+#: includes-pro/Mcp/bootstrap.php:99
+msgid "Permissions visibility and editorial circles"
+msgstr "Visibilité des permissions et cercles éditoriaux"
+
+#: includes-pro/Mcp/bootstrap.php:100
+msgid ""
+"Read group circle rows, native exemption locks and revision before patching "
+"explicit operation/post_type/enabled rows. Circles restrict viewing or "
+"editing to content authored by fellow members; they do not grant editing "
+"capabilities. Active Pro Circles and native group/user/content permissions "
+"are required. All affected content is checked within a 1,000-object bound. "
+"dry_run writes nothing."
+msgstr ""
+"Lire les lignes de cercle de groupe, les verrous d'exemption natifs et la "
+"révision avant de patcher les lignes d'opération/post_type/enabled "
+"explicites. Les cercles restreignent l'affichage ou l'édition au contenu "
+"rédigé par des membres collègues ; ils ne donnent pas de capacités "
+"d'édition. Des cercles Pro actifs et des permissions de "
+"groupe/utilisateur/contenu natif sont requis. Tout le contenu affecté est "
+"vérifié dans une limite de 1 000 objets. dry_run n'écrit rien."
+
+#: includes-pro/Mcp/bootstrap.php:104
+msgid "Permissions membership schedule"
+msgstr "Calendrier d'adhésion aux permissions"
+
+#: includes-pro/Mcp/bootstrap.php:105
+msgid ""
+"Read get-group and supply its revision before patching an existing "
+"custom-group member. Requires active Pro Membership, native group "
+"permissions and edit_user for the member. Uses UTC YYYY-MM-DD HH:MM:SS "
+"dates and JSON date_limited boolean. Omitted dates are preserved. dry_run "
+"saves nothing."
+msgstr ""
+"Lire le groupe et fournir sa révision avant de patcher un membre de groupe "
+"personnalisé existant. Nécessite une adhésion Pro active, des permissions "
+"de groupe natif et edit_user pour le membre. Utilise des dates UTC "
+"YYYY-MM-DD HH:MM:SS et un booléen date_limited JSON. Les dates omises sont "
+"préservées. dry_run ne sauvegarde rien."
+
+#: includes-pro/Mcp/Sync.php:18
+msgid "Create posts for new users"
+msgstr "Créer des publications pour les nouveaux utilisateurs"
+
+#: includes-pro/Mcp/Sync.php:19
+msgid "Synchronize existing users"
+msgstr "Synchroniser les utilisateurs existants"
+
+#: includes-pro/Mcp/Sync.php:28
+msgid "Display Author Column"
+msgstr "Afficher la colonne Auteur"
+
+#: includes-pro/Mcp/Sync.php:112
+msgid ""
+"Store match fields and a post status explicitly before enabling "
+"synchronization."
+msgstr ""
+"Stocker explicitement les champs de correspondance et un statut de "
+"publication avant d'activer la synchronisation."
+
+#: includes-pro/Mcp/Sync.php:174
+msgid "The native scoped author role cannot be granted by this session."
+msgstr "Le rôle d'auteur à portée natif ne peut pas être accordé par cette session."
+
+#: includes-pro/Mcp/Sync.php:287
+msgid "Save explicit match fields and a post status before running synchronization."
+msgstr ""
+"Enregistrer explicitement les champs de correspondance et un statut de "
+"publication avant de lancer la synchronisation."
+
+#: includes-pro/SettingsTabInstall.php:23
 msgid "License"
 msgstr "Licence"
 
-#: includes-pro/SettingsTabInstall.php:28
-#: includes-pro/SettingsTabInstall.php:128
+#: includes-pro/SettingsTabInstall.php:30
 msgid "License Key"
 msgstr "Clé de licence"
 
-#: includes-pro/SettingsTabInstall.php:29, fuzzy
+#: includes-pro/SettingsTabInstall.php:31, fuzzy
 msgid "Version"
 msgstr "Version"
 
-#: includes-pro/SettingsTabInstall.php:41
-#: includes-pro/SettingsTabInstall.php:42
+#: includes-pro/SettingsTabInstall.php:43
+#: includes-pro/SettingsTabInstall.php:44
 msgid "settings"
 msgstr "paramètres"
 
-#: includes-pro/SettingsTabInstall.php:121
-msgid "Key Expired"
-msgstr "Clé expirée"
-
-#: includes-pro/SettingsTabInstall.php:124
-#: includes-pro/SettingsTabInstall.php:136
-#: includes-pro/SettingsTabInstall.php:348
-msgid "Deactivate Key"
-msgstr "Désactiver la clé"
-
-#: includes-pro/SettingsTabInstall.php:127
-msgid "Key Activated"
-msgstr "Clé activée"
-
-#: includes-pro/SettingsTabInstall.php:131
-msgid "(please enter publishpress.com key)"
-msgstr "(veuillez entrer la clé publishpress.com)"
-
-#: includes-pro/SettingsTabInstall.php:135
-#: includes-pro/SettingsTabInstall.php:347
-msgid "Activate Key"
-msgstr "Activer la clé"
-
-#: includes-pro/SettingsTabInstall.php:146
-msgid ""
-"Note: Renewal does not require deactivation. If you do deactivate, re-entry "
-"of the license key will be required."
-msgstr ""
-"Remarque : le renouvellement ne nécessite pas de désactivation. Si vous "
-"désactivez, la saisie de la clé de licence sera requise."
-
-#: includes-pro/SettingsTabInstall.php:178
-#: includes-pro/SettingsTabInstall.php:214
-#, php-format
-msgid ""
-"Your license key has expired. For continued priority support, %1$splease "
-"renew%2$s."
-msgstr ""
-"Votre clé de licence a expiré. Pour un support prioritaire continu, "
-"%1$sveuillez renouveler%2$s."
-
-#: includes-pro/SettingsTabInstall.php:185
-#, php-format
-msgid ""
-"Your license key will expire today. For updates and priority support, "
-"%1$splease renew%2$s."
-msgstr ""
-"Votre clé de licence expirera aujourd'hui. Pour les mises à jour et le "
-"support prioritaire, %1$sveuillez renouveler%2$s."
-
-#: includes-pro/SettingsTabInstall.php:191
-#, php-format
-msgid ""
-"Your license key (for plugin updates) will expire in %1$d day(s). For "
-"updates and priority support, %2$splease renew%3$s."
-msgstr ""
-"Votre clé de licence (pour les mises à jour de plugin) expirera dans %1$d "
-"jour(s). Pour les mises à jour et le support prioritaire, %2$sveuillez "
-"renouveler%3$s."
-
-#: includes-pro/SettingsTabInstall.php:199
-#, php-format
-msgid ""
-"For updates to Permissions Pro, activate your %1$sPublishPress license "
-"key%2$s."
-msgstr ""
-"Pour les mises à jour de Permissions Pro, activez votre %1$sclé de licence "
-"PublishPress%2$s."
-
-#: includes-pro/SettingsTabInstall.php:208
-msgid "reload module info"
-msgstr "recharger les informations du module"
-
-#: includes-pro/SettingsTabInstall.php:258
-#: includes-pro/SettingsTabInstall.php:266
+#: includes-pro/SettingsTabInstall.php:125
+#: includes-pro/SettingsTabInstall.php:133
 #, php-format
 msgid "Permissions Pro Version: %1$s %2$s"
 msgstr "Version de Permissions Pro : %1$s %2$s"
 
-#: includes-pro/SettingsTabInstall.php:262
+#: includes-pro/SettingsTabInstall.php:129
 #, php-format
 msgid "view %s&nbsp;details"
 msgstr "voir %s&nbsp;détails"
 
-#: includes-pro/SettingsTabInstall.php:276
+#: includes-pro/SettingsTabInstall.php:143
 msgid "update check / install"
 msgstr "vérification des mises à jour / installation"
 
-#: includes-pro/SettingsTabInstall.php:280
+#: includes-pro/SettingsTabInstall.php:147
 #, php-format
 msgid "Database Schema Version: %s"
 msgstr "Version du schéma de base de données : %s"
 
-#: includes-pro/SettingsTabInstall.php:291
+#: includes-pro/SettingsTabInstall.php:158
 msgid "Installation History"
 msgstr "Historique des installations"
 
-#: includes-pro/SettingsTabInstall.php:313
+#: includes-pro/SettingsTabInstall.php:180
 #, php-format
 msgid "%s (previous install)"
 msgstr "%s (installation précédente)"
 
-#: includes-pro/SettingsTabInstall.php:330
+#: includes-pro/SettingsTabInstall.php:197
 #, php-format
 msgid "WordPress Version: %s"
 msgstr "Version de WordPress : %s"
 
-#: includes-pro/SettingsTabInstall.php:334
+#: includes-pro/SettingsTabInstall.php:201
 #, php-format
 msgid "PHP Version: %s"
 msgstr "Version de PHP : %s"
 
-#: includes-pro/SettingsTabInstall.php:349
-msgid "The request could not be processed due to a connection failure."
-msgstr "La demande n'a pas pu être traitée en raison d'une défaillance de connexion."
-
-#: includes-pro/SettingsTabInstall.php:350
-msgid "Please enter the license key shown on your order receipt."
-msgstr "Veuillez entrer la clé de licence indiquée sur votre reçu de commande."
-
-#: includes-pro/SettingsTabInstall.php:351
-msgid "An unidentified error occurred."
-msgstr "Une erreur non identifiée s'est produite."
-
-#: includes-pro/SettingsTabInstall.php:353
-msgid "The key has been deactivated."
-msgstr "La clé a été désactivée."
-
-#: includes-pro/SettingsTabInstall.php:354
-msgid "The key has been activated."
-msgstr "La clé a été activée."
-
-#: includes-pro/SettingsTabInstall.php:355
-msgid "The key has expired."
-msgstr "La clé a expiré."
-
-#: includes-pro/SettingsTabInstall.php:356
-msgid "The key is invalid."
-msgstr "La clé est invalide."
-
-#: includes-pro/SettingsTabInstall.php:357
-msgid "The key could not be activated. Please retry."
-msgstr "La clé n'a pas pu être activée. Veuillez réessayer."
-
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:19
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:21
 msgid "Circle Membership"
 msgstr "Adhésion au cercle"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:21
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:23
 msgid "Viewing"
 msgstr "Visualisation"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:21
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:23
 msgid "Editing"
 msgstr "Édition"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:27
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:29
 #, php-format
 msgid "%s is limited to circle authors only, for these post types:"
 msgstr ""
 "%s est limité aux auteurs du cercle uniquement, pour ces types de "
 "publications :"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:47
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:49
 msgid "Circle Activation"
 msgstr "Activation du cercle"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:57
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:59
 msgid "Visibility Circle"
 msgstr "Cercle de visibilité"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:57
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:59
 msgid "Editorial Circle"
 msgstr "Cercle éditorial"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:75
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:77
 msgid ""
 "Users in this group will only be able to view posts that were authored by "
 "other users in this group."
@@ -1027,7 +1036,7 @@ msgstr ""
 "Les utilisateurs de ce groupe ne pourront voir que les publications "
 "rédigées par d'autres utilisateurs de ce groupe."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:76
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:78
 msgid ""
 "Users in this group will only be able to edit posts that were authored by "
 "other users in this group."
@@ -1035,30 +1044,30 @@ msgstr ""
 "Les utilisateurs de ce groupe ne pourront éditer que les publications "
 "rédigées par d'autres utilisateurs de ce groupe."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:78
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:80
 msgid "Normal capability requirements will also be enforced."
 msgstr "Les exigences normales en matière de capacité seront également appliquées."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:82
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:84
 #, php-format
 msgid "This group is a %s"
 msgstr "Ce groupe est un %s"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:95
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:97
 #, php-format
 msgid "Circles cannot be enforced on roles with %s capabilities."
 msgstr "Les cercles ne peuvent pas être appliqués aux rôles avec des capacités %s."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:104
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:106
 #, php-format
 msgid "%s%s restrictions%s do not apply to this role. %s"
 msgstr "%s%s restrictions%s ne s'appliquent pas à ce rôle. %s"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:135
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:137
 msgid "Apply limitation for post types:"
 msgstr "Appliquer la limitation pour les types de publications :"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:213
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:218
 #, php-format
 msgid ""
 "Users may be excused from Circle restrictions by adding the %1$s or %2$s "
@@ -1067,71 +1076,76 @@ msgstr ""
 "Les utilisateurs peuvent être exemptés des restrictions de cercle en "
 "ajoutant la capacité %1$s ou %2$s à leur rôle."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:14
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:16
 msgid "Circle Type"
 msgstr "Type de cercle"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:47
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:49
 msgid "Visibility"
 msgstr "Visibilité"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:55
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:57
 msgid "Editorial"
 msgstr "Éditorial"
 
-#: modules/presspermit-circles/classes/Permissions/CirclesHooksAdmin.php:54
+#: modules/presspermit-circles/classes/Permissions/CirclesHooksAdmin.php:56
 msgid "Access Circle restrictions apply to revisions"
 msgstr "Les restrictions du cercle d'accès s'appliquent aux révisions"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:39
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:41
 msgid "Create Topics in"
 msgstr "Créer des sujets dans"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:40
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:42
 msgid "Topic Creation"
 msgstr "Création de sujet"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:41
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:43
 msgid "Create Topic"
 msgstr "Créer un sujet"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:46
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:48
 msgid "Submit Replies in"
 msgstr "Soumettre des réponses dans"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:47
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:49
 msgid "Reply Submission"
 msgstr "Soumission de réponse"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:48
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:50
 msgid "Submit Reply"
 msgstr "Soumettre une réponse"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/GroupsListTable.php:298
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/GroupsListTable.php:300
 msgid "Show more details"
 msgstr "Afficher plus de détails"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/Hooks.php:37, fuzzy
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/Hooks.php:39, fuzzy
 msgid "BuddyPress Group"
 msgstr "BuddyPress Group"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:160
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:162
 msgid "BP Permission Group"
 msgstr "Groupe de permissions BP"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:161
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:163
 msgid "BP Permission Groups"
 msgstr "Groupes de permissions BP"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:174
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:176
 msgid "Manage"
 msgstr "Gérer"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:185
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:187
 msgid "BuddyPress Groups"
 msgstr "Groupes BuddyPress"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:112
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:55
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:63
+msgid "Invalid reference post."
+msgstr "Référence de publication invalide."
+
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:114
 msgid ""
 "Page creation was blocked because you are not allowed to select that parent "
 "page."
@@ -1139,102 +1153,102 @@ msgstr ""
 "La création de la page a été bloquée car vous n'êtes pas autorisé à "
 "sélectionner cette page parent."
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:113
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:115
 msgid "Back to Dashboard"
 msgstr "Retour au dashboard"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:115
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:117
 msgid "Permission Denied"
 msgstr "Permission refusée"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:117
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:119
 msgid "You are not allowed to select that parent page."
 msgstr "Vous n'êtes pas autorisé à sélectionner cette page parent."
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:19
+#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:21
 msgid "Network Groups"
 msgstr "Groupes de réseau"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:19
+#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:21
 msgid "Network Group"
 msgstr "Groupe de réseau"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:46
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:48
 msgid "Teaser text"
 msgstr "Texte d'accroche"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:54
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:56
 msgid "Network"
 msgstr "Réseau"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:64
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:66
 msgid "Groups"
 msgstr "Groupes"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:73
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:75
 msgid "Forum Teaser"
 msgstr "Aperçu du forum"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:88
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:90
 msgid "Network-wide groups"
 msgstr "Groupes à l'échelle du réseau"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:92
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:94
 msgid "Teaser Topics"
 msgstr "Sujets d'accroche"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:93
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:95
 msgid "Hide Topic / Reply Author Link"
 msgstr "Masquer le lien de l'auteur du sujet / de la réponse"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:126
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:128
 msgid "Compatibility Pack"
 msgstr "Pack de compatibilité"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:184
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:186
 #, php-format
 msgid "Topic Teaser Text (%s):"
 msgstr "Texte d'accroche du sujet (%s) :"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:185
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:187
 #, php-format
 msgid "Reply Teaser Text (%s):"
 msgstr "Texte d'accroche de la réponse (%s) :"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:189
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:191
 msgid "First Reply"
 msgstr "Première réponse"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:190
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:192
 msgid "Other Replies"
 msgstr "Autres réponses"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:207
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:209
 msgid "Not Logged In"
 msgstr "Non connecté"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:207
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:209
 msgid "Logged In Users"
 msgstr "Utilisateurs connectés"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:240
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:242
 #, php-format
 msgid "Insert a login form by using %s[login_form]%s shortcode."
 msgstr "Insérez un formulaire de connexion en utilisant %s[login_form]%s shortcode."
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:284
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:286
 msgid "Hide Topics and Replies"
 msgstr "Masquer les sujets et les réponses"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:285
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:287
 msgid "Tease Topics and Replies"
 msgstr "Apercevoir les sujets et les réponses"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:286
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:288
 msgid "Show Topics, Tease Replies"
 msgstr "Afficher les sujets, apercevoir les réponses"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:320
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:322
 msgid ""
 "The single forum teaser may be customized by "
 "STYLESHEETPATH/press-permit/teaser-content-forum.php"
@@ -1242,52 +1256,49 @@ msgstr ""
 "L'aperçu du forum unique peut être personnalisé par "
 "STYLESHEETPATH/press-permit/teaser-content-forum.php"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:237
 #: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:241
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:245
 msgid "[This topic requires additional permissions or membership.]"
 msgstr "[Ce sujet nécessite des autorisations ou une adhésion supplémentaires.]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:238
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:242, fuzzy
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:242
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:246, fuzzy
 msgid "[...]"
 msgstr "[...]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:239
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:243
 msgid "[This topic requires site login.]"
 msgstr "[Ce sujet nécessite une connexion au site.]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:240
 #: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:244
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:248
 msgid "[login required]"
 msgstr "[connexion requise]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:243
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:247
 msgid "[This reply requires site login.]"
 msgstr "[Cette réponse nécessite une connexion au site.]"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:31
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:38
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:44
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:51
 msgid "File Access"
 msgstr "Accès aux fichiers"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:50
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:286
-msgid "File Access Reset Key:"
-msgstr "Clé de réinitialisation de l'accès aux fichiers :"
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:63
+msgid "Update file rules incrementally on post saves"
+msgstr ""
+"Mettre à jour les règles des fichiers de manière incrémentielle après "
+"l’enregistrement des articles"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:51
-msgid "Small Thumbnails Unfiltered"
-msgstr "Petites vignettes non filtrées"
-
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:52
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:64
 msgid "Make Unattached Files Private"
 msgstr "Rendre les fichiers non attachés privés"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:53
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:65
 msgid "Make Attached Files Private"
 msgstr "Rendre les fichiers attachés privés"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:86
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:96
 #, php-format
 msgid ""
 "%1$sNote%2$s: Direct access to uploaded file attachments cannot be filtered "
@@ -1297,7 +1308,7 @@ msgstr ""
 "téléchargés ne peut pas être filtré car mod_rewrite n'est pas activé sur "
 "votre serveur."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:92
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:102
 #, php-format
 msgid ""
 "%1$sNote%2$s: Direct access to uploaded file attachments will not be "
@@ -1307,7 +1318,7 @@ msgstr ""
 "téléchargés ne sera pas filtré en raison de votre chemin UPLOADS non "
 "standard."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:100
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:110
 #, php-format
 msgid ""
 "%1$sNote%2$s: Direct access to uploaded file attachments cannot be filtered "
@@ -1317,45 +1328,80 @@ msgstr ""
 "téléchargés ne peut pas être filtré car les permaliens de WordPress sont "
 "définis par défaut."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:160
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:170
 msgid "show required rules"
 msgstr "afficher les règles requises"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:292
-msgid "Copy"
-msgstr "Copier"
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:283
+msgid ""
+"Improve server performance by regenerating file rules only for newly "
+"attached files."
+msgstr ""
+"Améliorez les performances du serveur en régénérant les règles des fichiers "
+"uniquement pour les nouveaux fichiers joints."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:303
-msgid "Copied!"
-msgstr "Copié !"
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:296
+#, fuzzy
+msgid "Rebuild File Access Rules"
+msgstr "Clé de réinitialisation de l'accès aux fichiers :"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:353
-msgid "Regenerate Access File"
-msgstr "Régénérer le fichier d'accès"
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:302
+#. translators: %s: Nginx rewrite rules filename.
+#, php-format
+msgid ""
+"Rescan all file uploads and attachments, protecting restricted files using "
+"rewrite rules in %s"
+msgstr ""
+"Analyser à nouveau tous les fichiers téléversés et toutes les pièces "
+"jointes, et protéger les fichiers restreints à l’aide des règles de "
+"réécriture dans %s"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:365
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:80
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:306
+msgid "Validate and reload Nginx after rebuilding to apply the updated rules."
+msgstr ""
+"Validez et rechargez Nginx après la reconstruction pour appliquer les "
+"règles mises à jour."
+
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:308
+msgid ""
+"Rescan all file uploads and attachments, protecting restricted files using "
+"rewrite rules in uploads/.htaccess"
+msgstr ""
+"Analyser à nouveau tous les fichiers téléversés et toutes les pièces "
+"jointes, et protéger les fichiers restreints à l’aide des règles de "
+"réécriture dans uploads/.htaccess"
+
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:312
+msgid ""
+"To regenerate the access file by WP-CLI script or external request, see "
+"FILE-ACCESS.md in the plugin folder."
+msgstr ""
+"Pour régénérer le fichier d’accès à l’aide du script WP-CLI ou d’une "
+"requête externe, consultez FILE-ACCESS.md dans le dossier de l’extension."
+
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:318
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:76
 msgid "Attachments Utility"
 msgstr "Utilitaire de pièces jointes"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:375
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:328
 #, php-format
 msgid "For Nginx integration, see %spublishpress.com documentation%s."
 msgstr "Pour l'intégration Nginx, consultez la documentation %spublishpress.com%s."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:83
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:79
 msgid "Back to Permissions Settings"
 msgstr "Retour aux paramètres de permissions"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:88
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:84
 msgid "File Access for Files Uploaded via FTP"
 msgstr "Accès aux fichiers pour les fichiers téléchargés via FTP"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:95
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:91
 msgid "Find Files Uploaded via FTP"
 msgstr "Trouver des fichiers téléchargés via FTP"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:104
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:100
 msgid ""
 "The network attachment scan has been queued and will continue in the "
 "background via WP-Cron."
@@ -1363,17 +1409,17 @@ msgstr ""
 "Le scan des pièces jointes réseau a été mis en file d'attente et se "
 "poursuivra en arrière-plan via WP-Cron."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:106
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:102
 msgid "A network attachment scan is already in progress or could not be scheduled."
 msgstr ""
 "Un scan des pièces jointes réseau est déjà en cours ou n'a pas pu être "
 "programmé."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:116
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:112
 msgid "Site Configuration Requirements"
 msgstr "Exigences de configuration du site"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:118
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:114
 msgid ""
 "For proper access control of direct file URLs, your site must meet these "
 "requirements:"
@@ -1381,48 +1427,52 @@ msgstr ""
 "Pour un contrôle d'accès approprié des URL de fichiers directs, votre site "
 "doit répondre à ces exigences :"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:150
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:146
 msgid "Automated Processing"
 msgstr "Traitement automatisé"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:166
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:162
 msgid "Utility Endpoint URL:"
 msgstr "URL du point de terminaison de l'utilitaire :"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:168
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:164
 msgid "Copy URL"
 msgstr "Copier l'URL"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:173
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:169
 msgid "Go to Settings"
 msgstr "Aller aux paramètres"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:270
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:316
 msgid "RUNNING"
 msgstr "EN COURS"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:445
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:485
+msgid "Confirm file ownership and attach to this post"
+msgstr "Confirmer la propriété du fichier et joindre à cette publication"
+
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:516
 msgid "Operation complete"
 msgstr "Opération terminée"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:471
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:542
 msgid "Scan Again"
 msgstr "Scanner à nouveau"
 
-#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:178
-#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:184
+#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:180
+#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:186
 #, fuzzy, php-format
 msgid "%1$s (%2$s - %3$s)"
 msgstr "%1$s (%2$s - %3$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncHooksAdmin.php:169
+#: modules/presspermit-sync/classes/Permissions/SyncHooksAdmin.php:171
 #, php-format
 msgid "Role selection is required for %s. Please select at least one role."
 msgstr ""
 "La sélection d'un rôle est requise pour %s. Veuillez sélectionner au moins "
 "un rôle."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/Helper.php:61
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/Helper.php:63
 #, php-format
 msgid ""
 "You seem to be using a Team / Staff plugin. To synchronize posts to users "
@@ -1433,162 +1483,162 @@ msgstr ""
 "publications aux utilisateurs et leur donner des droits d'édition, allez à "
 "%1$sPermissions > Paramètres > Synchroniser les publications%2$s"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:33
-msgid "User Posts"
-msgstr "Publications des utilisateurs"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:41
-msgid "Synchronize Posts"
-msgstr "Synchroniser les publications"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:54
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:112
-msgid "Create Posts for Users"
-msgstr "Créer des publications pour les utilisateurs"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:55
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:130
-msgid "Grant Author Permissions"
-msgstr "Accorder des autorisations d'auteur"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:56
-msgid "Post Types"
-msgstr "Types de publications"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:57
-msgid "Match Post Field"
-msgstr "Champ de publication correspondant"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:58
-msgid "Match User Field"
-msgstr "Champ d'utilisateur correspondant"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:59
-msgid "User Role"
-msgstr "Rôle d'utilisateur"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:60
-msgid "Parent Post"
-msgstr "Publication parente"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:61
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:430
-msgid "Quantity"
-msgstr "Quantité"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:62
-msgid "Post Status"
-msgstr "Statut de publication"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:368
-msgid "Post Title"
-msgstr "Titre de la publication"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:369
-msgid "Post slug"
-msgstr "slug de publication"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:373
-msgid "User Display Name"
-msgstr "Nom d'affichage de l'utilisateur"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:374
-msgid "User email"
-msgstr "email de l'utilisateur"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:375
-msgid "User login"
-msgstr "identifiant de l'utilisateur"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:376
-msgid "User nicename"
-msgstr "nom convivial de l'utilisateur"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:401
-msgid "User Posts Created:"
-msgstr "Publications créées par l'utilisateur :"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:414
-msgid "Post Type"
-msgstr "Post Type"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:415
-msgid "Select where posts will be created for users."
-msgstr "Sélectionnez où les publications seront créées pour les utilisateurs."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:418
-msgid "New Users"
-msgstr "Nouveaux utilisateurs"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:419
-msgid "Create posts for new users."
-msgstr "Créer des publications pour les nouveaux utilisateurs."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:422
-msgid "Current Users"
-msgstr "Utilisateurs actuels"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:423
-msgid "Create posts for existing users."
-msgstr "Créer des publications pour les utilisateurs existants."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:426
-msgid "Role"
-msgstr "Rôle"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:427
-msgid "Create posts for users in these roles."
-msgstr "Créer des publications pour les utilisateurs dans ces rôles."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:431
-msgid "Set the number of posts to create for each user."
-msgstr "Définir le nombre de publications à créer pour chaque utilisateur."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:434
-msgid "Status"
-msgstr "Statut"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:435
-msgid "Set the status for created posts."
-msgstr "Définir le statut des publications créées."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:443
-msgid "No post types are enabled for user pages."
-msgstr "Aucun type de publication n'est activé pour les pages utilisateurs."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:445
-msgid "Go to Permissions Settings"
-msgstr "Aller aux paramètres de permissions"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:487
-msgid "Click to expand/collapse advanced settings"
-msgstr "Cliquez pour développer/replier les paramètres avancés"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:533
-msgid "(All Roles)"
-msgstr "(Tous les rôles)"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:569
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:42
 msgid "Published"
 msgstr "Publié"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:570
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:43
 msgid "Draft"
 msgstr "Brouillon"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:571
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:44
 msgid "Pending Review"
 msgstr "En attente de révision"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:572
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:45
 msgid "Private"
 msgstr "Privé"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:589
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:66
+msgid "User Posts"
+msgstr "Publications des utilisateurs"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:74
+msgid "Synchronize Posts"
+msgstr "Synchroniser les publications"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:87
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:145
+msgid "Create Posts for Users"
+msgstr "Créer des publications pour les utilisateurs"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:88
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:163
+msgid "Grant Author Permissions"
+msgstr "Accorder des autorisations d'auteur"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:89
+msgid "Post Types"
+msgstr "Types de publications"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:90
+msgid "Match Post Field"
+msgstr "Champ de publication correspondant"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:91
+msgid "Match User Field"
+msgstr "Champ d'utilisateur correspondant"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:92
+msgid "User Role"
+msgstr "Rôle d'utilisateur"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:93
+msgid "Parent Post"
+msgstr "Publication parente"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:94
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:438
+msgid "Quantity"
+msgstr "Quantité"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:95
+msgid "Post Status"
+msgstr "Statut de publication"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:376
+msgid "Post Title"
+msgstr "Titre de la publication"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:377
+msgid "Post slug"
+msgstr "slug de publication"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:381
+msgid "User Display Name"
+msgstr "Nom d'affichage de l'utilisateur"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:382
+msgid "User email"
+msgstr "email de l'utilisateur"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:383
+msgid "User login"
+msgstr "identifiant de l'utilisateur"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:384
+msgid "User nicename"
+msgstr "nom convivial de l'utilisateur"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:409
+msgid "User Posts Created:"
+msgstr "Publications créées par l'utilisateur :"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:422
+msgid "Post Type"
+msgstr "Post Type"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:423
+msgid "Select where posts will be created for users."
+msgstr "Sélectionnez où les publications seront créées pour les utilisateurs."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:426
+msgid "New Users"
+msgstr "Nouveaux utilisateurs"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:427
+msgid "Create posts for new users."
+msgstr "Créer des publications pour les nouveaux utilisateurs."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:430
+msgid "Current Users"
+msgstr "Utilisateurs actuels"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:431
+msgid "Create posts for existing users."
+msgstr "Créer des publications pour les utilisateurs existants."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:434
+msgid "Role"
+msgstr "Rôle"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:435
+msgid "Create posts for users in these roles."
+msgstr "Créer des publications pour les utilisateurs dans ces rôles."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:439
+msgid "Set the number of posts to create for each user."
+msgstr "Définir le nombre de publications à créer pour chaque utilisateur."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:442
+msgid "Status"
+msgstr "Statut"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:443
+msgid "Set the status for created posts."
+msgstr "Définir le statut des publications créées."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:451
+msgid "No post types are enabled for user pages."
+msgstr "Aucun type de publication n'est activé pour les pages utilisateurs."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:453
+msgid "Go to Permissions Settings"
+msgstr "Aller aux paramètres de permissions"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:495
+msgid "Click to expand/collapse advanced settings"
+msgstr "Cliquez pour développer/replier les paramètres avancés"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:541
+msgid "(All Roles)"
+msgstr "(Tous les rôles)"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:592
 msgid "Avoid Creating Duplicates"
 msgstr "Éviter de créer des doublons"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:590
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:593
 msgid ""
 "This setting can prevent the creation of duplicate posts for a user. If the "
 "selected fields are a match, a new post will not be created."
@@ -1597,44 +1647,44 @@ msgstr ""
 "utilisateur. Si les champs sélectionnés correspondent, une nouvelle "
 "publication ne sera pas créée."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:595
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:598
 msgid "Post Match Field"
 msgstr "Champ de correspondance de la publication"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:596
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:599
 msgid "Choose which post field to match with users."
 msgstr ""
 "Choisissez quel champ de publication faire correspondre avec les "
 "utilisateurs."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:636
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:683
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:639
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:686
 msgid "(other)"
 msgstr "(autre)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:648
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:692
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:651
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:695
 msgid "select..."
 msgstr "sélectionner..."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:649
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:693
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:652
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:696
 msgid "cancel"
 msgstr "annuler"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:657
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:660
 msgid "User Match Field"
 msgstr "Champ de correspondance de l'utilisateur"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:658
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:661
 msgid "Select which user field to match with posts."
 msgstr "Sélectionnez quel champ utilisateur correspondre avec les publications."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:701
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:704
 msgid "Available Template Parameters"
 msgstr "Paramètres de modèle disponibles"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:704
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:707
 msgid ""
 "You can use these placeholders in the User Match Field to create custom "
 "templates:"
@@ -1642,98 +1692,98 @@ msgstr ""
 "Vous pouvez utiliser ces espaces réservés dans le champ de correspondance "
 "utilisateur pour créer des modèles personnalisés :"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:717
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:720
 msgid "Examples:"
 msgstr "Exemples :"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:731
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:734
 msgid "Additional Field"
 msgstr "Champ supplémentaire"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:732
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:735
 msgid "Additional configuration options for post creation."
 msgstr "Options de configuration supplémentaires pour la création de publications."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:737
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:740
 msgid "Parent Post ID"
 msgstr "ID de publication parent"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:738
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:741
 msgid "Specify the Post ID of a parent post for hierarchical post types."
 msgstr ""
 "Spécifiez l'ID de la publication d'une publication parent pour les types de "
 "publication hiérarchiques."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:749
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:752
 msgid "Enter parent post ID (0 for no parent)"
 msgstr "Entrez l'ID de la publication parent (0 pour aucune parent)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:895
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:898
 msgid "Validation Errors in User Posts Settings:"
 msgstr "Erreurs de validation dans les paramètres des publications utilisateur :"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:903
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:906
 msgid "Please fix these errors and try again."
 msgstr "Veuillez corriger ces erreurs et réessayer."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:156
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:223
 #, php-format
 msgid "%s: Skipping because no roles are selected"
 msgstr "%s : Ignoré car aucun rôle n'est sélectionné"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:190
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:257
 #, php-format
 msgid "%s: Enabled PressPermit filtering (Core > Filtered Post Types)"
 msgstr "%s : Filtrage PressPermit activé (Noyau > Types de publications filtrés)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:208
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:275
 #, php-format
 msgid "%1$s: Assigned extra %2$s Author role to %3$s role"
 msgstr "%1$s : Rôle d'auteur supplémentaire %2$s assigné au rôle %3$s"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:356
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:363
 #, php-format
 msgid "Ambiguous %1$s match (%2$s)"
 msgstr "Correspondance %1$s ambiguë (%2$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:386
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:393
 #, php-format
 msgid "Ambiguous user match for %1$s (%2$s, post id %3$s"
 msgstr "Correspondance utilisateur ambiguë pour %1$s (%2$s, id de publication %3$s"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:411
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:418
 #, php-format
 msgid "Ambiguous user match for %1$s (%2$s, $post id %3$s)"
 msgstr ""
 "Correspondance utilisateur ambiguë pour %1$s (%2$s, id de publication $post "
 "%3$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:560
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:584
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:582
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:606
 #, php-format
 msgid "Ambiguous user match for %1$s (%2$s)"
 msgstr "Correspondance utilisateur ambiguë pour %1$s (%2$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:620
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:652
 #, php-format
 msgid "%1$s: %2$s posts created."
 msgstr "%1$s : %2$s publications créées."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:626
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:658
 #, php-format
 msgid "%1$s: %2$s posts updated."
 msgstr "%1$s : %2$s publications mises à jour."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:642
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:674
 msgid "All Roles"
 msgstr "Tous les rôles"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:646
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:678
 #, php-format
 msgid "%1$s: Done for %2$s."
 msgstr "%1$s : Fait pour %2$s."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:648
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:680
 #, php-format
 msgid "%s: Done."
 msgstr "%s : Fait."

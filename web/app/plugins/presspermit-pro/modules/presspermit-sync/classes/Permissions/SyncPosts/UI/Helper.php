@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\SyncPosts\UI;
 
+\defined('ABSPATH') || exit;
+
 class Helper
 {
     public static function teamPluginNotices()

@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Revisions;
 
+\defined('ABSPATH') || exit;
+
 class PostEditorWorkflowUI {
     public static function revisionLinkParams($args = []) {
         $defaults = ['post' => false, 'do_pending_revisions' => true, 'do_scheduled_revisions' => true];
@@ -25,6 +27,9 @@ class PostEditorWorkflowUI {
 
         $vars = [
             'postID' => $post->ID,
+            // Workflow status lives in post_mime_type. The content save must
+            // retain the stored WordPress status before Submit/Approve runs.
+            'revisionSaveStatus' => rvy_in_revision_workflow($post) && in_array($post->post_status, ['draft', 'pending'], true) ? $post->post_status : '',
             'saveRevision' => pp_revisions_label('update_revision'),
             'scheduledRevisionsEnabled' => $do_scheduled_revisions,
             'multiPreviewActive' => version_compare($wp_version, '5.5-beta', '>='),
@@ -32,16 +37,8 @@ class PostEditorWorkflowUI {
             'ajaxurl' => rvy_admin_url(''),
             'currentPostAuthor' => get_post_field('post_author', $published_post_id),
             'onApprovalCaption' => esc_html__('(on approval)', 'revisionary'),
-            'saveRevisionTooltip' =>  htmlEntities(
-                rvy_get_admin_notice(
-                    $revisionary->admin->tooltipText(
-                        esc_html__('Save changes to continue.', 'revisionary'),
-                        esc_html__('Please save changes to the revision before submitting it.', 'revisionary'),
-                        false
-                    ),
-                    ['type' => 'info', 'additional_classes' => ['rvy-save-revision-tip']]
-                )
-            ),
+            'fullSaveNonce' => wp_create_nonce('rvy-editor-transition:' . $post->ID),
+            'saveError' => esc_html__('The revision could not be updated. Resolve any save or validation errors and try again.', 'revisionary'),
             'canPublish' => $can_publish
         ];
 
@@ -59,20 +56,22 @@ class PostEditorWorkflowUI {
                 $vars['currentStatus'] = 'pending';
         }
 
+        $vars['currentRevisionStatusLabel'] = rvy_editor_revision_status_label($post->ID);
+        $vars['revisionStatusRestRoute'] = $block_editor ? rest_get_route_for_post($post) : '';
+
         $vars['pendingStatus'] = 'pending';
 
         $vars['disableRecaption'] = version_compare($wp_version, '5.9-beta', '>=') || is_plugin_active('gutenberg/gutenberg.php');
         $vars['viewTitle'] = '';
 
-        if (rvy_get_option('revision_preview_links') || is_content_administrator_rvy()) {
+        if (!rvy_revision_has_public_preview($post)) {
+            $vars['viewURL'] = rvy_compare_url($post);
+            $vars['viewCaption'] = esc_html__('Compare Changes', 'revisionary');
+            $vars['viewTitle'] = $vars['viewCaption'];
+        } elseif (rvy_get_option('revision_preview_links') || is_content_administrator_rvy()) {
             $vars['viewURL'] = rvy_preview_url($post);
 
-            if ($type_obj && empty($type_obj->public)) {
-                $vars['viewURL']  = '';
-                $vars['viewCaption'] = '';
-                $vars['viewTitle'] = '';
-
-            } elseif ($can_publish) {
+            if ($can_publish) {
                 if (version_compare($wp_version, '5.5-beta', '>=')) {
                     $vars['viewCaption'] = ($block_editor) ? esc_html__('Preview Revision', 'revisionary') : esc_html__('Preview', 'revisionary');
                 } else {
@@ -105,7 +104,8 @@ class PostEditorWorkflowUI {
         $draft_obj = get_post_status_object('draft-revision');
         $vars['draftStatusCaption'] = $draft_obj->label;
 
-        $vars['draftAjaxField'] = (is_content_administrator_rvy() || current_user_can('set_revision_pending-revision', $post->ID)) ? 'submit_revision' : '';
+        $vars['draftAjaxField'] = !rvy_hide_submit_button($post->ID)
+            && (is_content_administrator_rvy() || current_user_can('set_revision_pending-revision', $post->ID)) ? 'submit_revision' : '';
         $vars['draftErrorCaption'] = esc_html__('Revision Submission Error', 'revisionary');
         $vars['draftDeletionURL'] = get_delete_post_link($post->ID, '', '');
 
@@ -117,8 +117,11 @@ class PostEditorWorkflowUI {
 
             $preview_caption = ($block_editor) ? esc_html__('Preview this Revision', 'revisionary') : esc_html__('Preview', 'revisionary');
 
-            $vars['draftCompletedLinkCaption'] = (!empty($type_obj->public)) ? $preview_caption : '';
-            $vars['draftCompletedURL'] = (!empty($type_obj->public)) ? rvy_preview_url($post) : '';
+            $vars['draftCompletedURL'] = rvy_preview_url($post);
+            $vars['draftCompletedLinkCaption'] = $vars['draftCompletedURL'] ? $preview_caption : __('Compare Changes', 'revisionary');
+            if (!$vars['draftCompletedURL']) {
+                $vars['draftCompletedURL'] = rvy_compare_url($post);
+            }
 
             $vars['draftCompletedEditCaption'] = esc_html__('Edit', 'revisionary');
             $vars['draftCompletedEditURL'] = admin_url("post.php?post={$post->ID}&action=edit");
@@ -195,7 +198,7 @@ class PostEditorWorkflowUI {
 
         global $wp_version;
 
-        if (empty($post)) {
+        if (empty($post) || rvy_builder_schema_blocked($post)) {
             return [];
         }
 
@@ -283,3 +286,31 @@ class PostEditorWorkflowUI {
         return $vars;
     }
 }
+
+
+// Native Classic form save completion; all edit_post() hooks have run here.
+add_filter('redirect_post_location', static function ($location, $post_id) {
+    if ((empty($_POST['_rvy_editor_transition']) && empty($_POST['_rvy_editor_save_verify'])) || !isset($_POST['action']) || 'editpost' !== (sanitize_key(wp_unslash($_POST['action'])) ?? '')
+        || (int) $post_id !== absint($_POST['post_ID'] ?? 0)
+        || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_rvy_editor_transition_nonce'] ?? '')), 'rvy-editor-transition:' . $post_id)
+        || !current_user_can('edit_post', $post_id)) { return $location; }
+    $revision = get_post($post_id);
+    if (!$revision || !rvy_in_revision_workflow($revision)) { return $location; }
+    $operation = sanitize_key(wp_unslash($_POST['_rvy_editor_transition'] ?? 'verify'));
+    if (!in_array($operation, ['submit', 'approve', 'publish', 'verify'], true)) { return $location; }
+    if ('submit' === $operation) {
+        if ('draft-revision' !== $revision->post_mime_type
+            || (!is_content_administrator_rvy() && !current_user_can('set_revision_pending-revision', $post_id))) { return $location; }
+    } elseif ('verify' !== $operation && !current_user_can('approve_revision', $post_id)) { return $location; }
+    $verified = apply_filters('revisionary_editor_save_verified', true, $post_id, $operation);
+    if (is_wp_error($verified) || !$verified) {
+        wp_die(esc_html(is_wp_error($verified) ? $verified->get_error_message() : __('The revision could not be verified as saved.', 'revisionary')), '', ['response' => 400]);
+    }
+    if ('verify' === $operation) { return $location; }
+    $parent_id = rvy_post_id($post_id);
+    if (!$parent_id || $parent_id === (int) $post_id) { return $location; }
+    $url = add_query_arg(['page' => 'rvy-revisions', 'revision' => $post_id, 'action' => $operation, 'rvy_redirect' => 'edit'], admin_url('admin.php'));
+    // No editor=1 flag: this was a full save, so a stale autosave must not
+    // overwrite it in the transition endpoint. That endpoint rechecks access.
+    return html_entity_decode(wp_nonce_url($url, $operation . '-post_' . $parent_id . '|' . $post_id), ENT_QUOTES, 'UTF-8');
+}, PHP_INT_MAX, 2);

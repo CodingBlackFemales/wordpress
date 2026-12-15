@@ -2,6 +2,8 @@
 
 namespace PublishPress\Permissions\UI;
 
+\defined('ABSPATH') || exit;
+
 require_once(PRESSPERMIT_CLASSPATH . '/UI/GroupsListTableBase.php');
 require_once(PRESSPERMIT_CLASSPATH . '/UI/GroupsQuery.php');
 require_once(PRESSPERMIT_CLASSPATH . '/DB/Groups.php');
@@ -58,7 +60,7 @@ class GroupsListTable extends GroupsListTableBase
         // phpcs Note: nonce verification unnecessary for groups listing search / orderby / order parameters
 
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $groupsearch = (!empty($_REQUEST['s'])) ? sanitize_text_field($_REQUEST['s']) : '';
+        $groupsearch = (!empty($_REQUEST['s'])) ? sanitize_text_field(wp_unslash($_REQUEST['s'])) : '';
 
         $groups_per_page = $this->get_items_per_page('groups_per_page');
 
@@ -73,12 +75,12 @@ class GroupsListTable extends GroupsListTableBase
         $args['search'] = '*' . $args['search'] . '*';
 
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        if ($orderby = (!empty($_REQUEST['orderby'])) ? sanitize_sql_orderby($_REQUEST['orderby']) : '') {
+        if ($orderby = (!empty($_REQUEST['orderby'])) ? sanitize_sql_orderby(wp_unslash($_REQUEST['orderby'])) : '') {
             $args['orderby'] = $orderby;
         }
 
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        if ($order = (!empty($_REQUEST['order'])) ? sanitize_sql_orderby($_REQUEST['order']) : '') {
+        if ($order = (!empty($_REQUEST['order'])) ? sanitize_sql_orderby(wp_unslash($_REQUEST['order'])) : '') {
             $args['order'] = $order;
         }
 
@@ -149,6 +151,7 @@ class GroupsListTable extends GroupsListTableBase
 
         if (
             current_user_can('pp_delete_groups')
+            && ('pp_net_group' !== $this->agent_type || is_super_admin())
             && !in_array(PWP::GET_key('group_variant'), ['wp_role', 'login_state'], true) // don't allow deletion of WP roles
         ) {
             $actions['delete'] = esc_html__('Delete', 'press-permit-core');
@@ -247,7 +250,8 @@ class GroupsListTable extends GroupsListTableBase
         // Set up the hover actions for this user
         $actions = [];
 
-        $can_manage_group = $is_administrator || $pp_groups->userCan('pp_edit_groups', $group_id, $this->agent_type);
+        $network_allowed = 'pp_net_group' !== $this->agent_type || is_super_admin();
+        $can_manage_group = $network_allowed && ($is_administrator || $pp_groups->userCan('pp_edit_groups', $group_id, $this->agent_type));
 
         $agent_type_clause = (($this->agent_type) && ('pp_group' != $this->agent_type))
             ? "&amp;agent_type=$this->agent_type"
@@ -261,7 +265,7 @@ class GroupsListTable extends GroupsListTableBase
             $edit_link = '';
         }
 
-        $can_delete_group = $is_administrator || current_user_can('pp_delete_groups', $group_id);
+        $can_delete_group = $network_allowed && ($is_administrator || current_user_can('pp_delete_groups', $group_id));
 
         // allow metagroups for deleted / inactive wp roles to be deleted
         if (
@@ -294,6 +298,7 @@ class GroupsListTable extends GroupsListTableBase
                         $actions && (!$group->metagroup_id || (('wp_role' == $group->metagroup_type)
                             && \PublishPress\Permissions\DB\Groups::isDeletedRole($group->metagroup_id)))
                     ) {
+                        echo "<label class='screen-reader-text' for='group_" . (int) $group_id . "'>" . esc_html(sprintf(__('Select %s', 'press-permit-core'), $group->group_name)) . '</label>';
                         echo "<input type='checkbox' name='groups[]' id='group_" . (int) $group_id . "' value='" . (int) $group_id . "' />";
                     }
 
@@ -425,7 +430,7 @@ class GroupsListTable extends GroupsListTableBase
         $class = implode(' ', array_unique(array_filter($classes)));
 
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        if ($orderby = (!empty($_REQUEST['orderby'])) ? sanitize_sql_orderby($_REQUEST['orderby']) : '') {
+        if ($orderby = (!empty($_REQUEST['orderby'])) ? sanitize_sql_orderby(wp_unslash($_REQUEST['orderby'])) : '') {
             echo '<input type="hidden" name="orderby" value="' . esc_attr($orderby) . '" />';
         }
 

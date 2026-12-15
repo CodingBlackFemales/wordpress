@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat;
 
+\defined('ABSPATH') || exit;
+
 class ACF {
     var $acf_taxonomies = [];
     var $assign_terms = [];
@@ -170,7 +172,7 @@ class ACF {
                         require_once(PRESSPERMIT_COLLAB_CLASSPATH . '/PostTermsSave.php');
 
                         if (isset($_REQUEST['acf']) && isset($_REQUEST['acf'][$field['key']])) {                                // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                            $terms = array_filter(array_map('sanitize_text_field', (array) $_REQUEST['acf'][$field['key']]));   // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                            $terms = array_filter(array_map('sanitize_text_field', (array) wp_unslash($_REQUEST['acf'][$field['key']])));   // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
                             foreach ($terms as $k => $_term) {
                                 if (is_numeric($_term)) {

@@ -12,13 +12,13 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-04-19T15:36:12+00:00\n"
-"PO-Revision-Date: 2026-10-14 11:01+0000\n"
+"PO-Revision-Date: 2026-11-27 08:52+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: capabilities-pro\n"
-"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"% 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
+"&& n%100<=10 ? 3: n%100>=11 ? 4 : 5);\n"
 "Language: ar\n"
 "% 100 >= 3 && n % 100 <= 10 ? 3: n % 100 >= 11 ? 4 : 5);\n"
-"&& n%100<=10 ? 3: n%100>=11 ? 4 : 5);\n"
 "Plural-Forms: nplurals=6; plural=(n == 0 ? 0 : n == 1 ? 1 : n == 2 ? 2 : n % 100 >= 3 && n % 100 <= 10 ? 3 : n % 100 >= 11 ? 4 : 5);\n"
 
 #: capabilities-pro.php:3
@@ -378,7 +378,7 @@ msgstr "حفظ التعديل"
 #: includes-pro/features/admin-features-block-url.php:358
 #: includes-pro/features/admin-features-css-hide.php:278
 #: includes-pro/features/admin-features-css-hide.php:377
-#: includes-pro/features/admin-menus/admin-menus-pro.php:26
+#: includes-pro/features/admin-menus/admin-menus-pro.php:31
 #: includes-pro/features/config/custom-config.php:179
 #: includes-pro/features/config/custom-config.php:248
 msgid "An error occured!"
@@ -545,15 +545,15 @@ msgstr "عنوان URL المستهدف"
 msgid "URL wildcard"
 msgstr "عنوان URL الجملة العامة"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:31
+#: includes-pro/features/admin-menus/admin-menus-pro.php:36
 msgid "Security check failed"
 msgstr "فشل فحص الأمان"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:33
+#: includes-pro/features/admin-menus/admin-menus-pro.php:38
 msgid "Permission denied"
 msgstr "تم رفض الإذن"
 
-#: includes-pro/features/admin-menus/admin-menus-pro.php:76
+#: includes-pro/features/admin-menus/admin-menus-pro.php:81
 msgid "New menu added successfully. Reloading page..."
 msgstr "تمت إضافة قائمة جديدة بنجاح. جاري إعادة تحميل الصفحة..."
 
@@ -783,28 +783,12 @@ msgstr[4] ""
 msgstr[5] ""
 "Your PublishPress license key (for plugin updates) will expire in %d days. "
 "For updates and priority support, <a href=\"%s\">please renew</a>."
-msgstr[0] ""
-"سوف تنتهي صلاحية مفتاح ترخيص PublishPress الخاص بك في %d يوم. للحصول على "
-"التحديثات والدعم ذو الأولوية، <a href=\"%s\">يرجى التجديد</a>."
-msgstr[1] ""
-"سوف تنتهي صلاحية مفتاح ترخيص PublishPress الخاص بك (لتحديثات الإضافات) في "
-"%d يوم. للحصول على التحديثات والدعم ذو الأولوية، <a href=\"%s\">يرجى "
-"التجديد</a>."
-msgstr[2] ""
-"سوف تنتهي صلاحية مفتاح ترخيص PublishPress الخاص بك في %d يومين. للحصول على "
-"التحديثات والدعم ذو الأولوية، <a href=\"%s\">يرجى التجديد</a>."
-msgstr[3] ""
-"سوف تنتهي صلاحية مفتاح ترخيص PublishPress الخاص بك (لتحديثات الإضافات) في "
-"%d يومين. للحصول على التحديثات والدعم ذو الأولوية، <a href=\"%s\">يرجى "
-"التجديد</a>."
-msgstr[4] ""
-"سوف تنتهي صلاحية مفتاح ترخيص PublishPress الخاص بك في %d أيام. للحصول على "
-"التحديثات والدعم ذو الأولوية، <a href=\"%s\">يرجى التجديد</a>."
-msgstr[5] ""
-"Your PublishPress license key (for plugin updates) will expire in %d days. "
-"For updates and priority support, <a href=\"%s\">please renew</a>.سوف تنتهي "
-"صلاحية مفتاح ترخيص PublishPress الخاص بك (لتحديثات الإضافات) في %d أيام. "
-"للحصول على التحديثات والدعم ذو الأولوية، <a href=\"%s\">يرجى التجديد</a>."
+msgstr[0] "ستنتهي صلاحية مفتاح ترخيص PublishPress خلال %d يوم. للتحديثات والدعم ذي الأولوية، <a href=\"%s\">يرجى التجديد</a>."
+msgstr[1] "ستنتهي صلاحية مفتاح ترخيص PublishPress (لتحديثات الإضافة) خلال %d يوم. للتحديثات والدعم ذي الأولوية، <a href=\"%s\">يرجى التجديد</a>."
+msgstr[2] "ستنتهي صلاحية مفتاح ترخيص PublishPress (لتحديثات الإضافة) خلال %d يوم. للتحديثات والدعم ذي الأولوية، <a href=\"%s\">يرجى التجديد</a>."
+msgstr[3] "ستنتهي صلاحية مفتاح ترخيص PublishPress خلال %d أيام. للتحديثات والدعم ذي الأولوية، <a href=\"%s\">يرجى التجديد</a>."
+msgstr[4] "ستنتهي صلاحية مفتاح ترخيص PublishPress خلال %d يومًا. للتحديثات والدعم ذي الأولوية، <a href=\"%s\">يرجى التجديد</a>."
+msgstr[5] "ستنتهي صلاحية مفتاح ترخيص PublishPress (لتحديثات الإضافة) خلال %d يوم. للتحديثات والدعم ذي الأولوية، <a href=\"%s\">يرجى التجديد</a>."
 
 #: includes-pro/settings-ui.php:331
 msgid "Key Expired"

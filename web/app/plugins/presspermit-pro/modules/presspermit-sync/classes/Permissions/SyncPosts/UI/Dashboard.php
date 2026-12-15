@@ -2,6 +2,8 @@
 
 namespace PublishPress\Permissions\SyncPosts\UI;
 
+\defined('ABSPATH') || exit;
+
 class Dashboard
 {
     function __construct() {

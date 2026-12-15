@@ -1,0 +1,120 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 15:39+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id-ID\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "Kelola lisensi di Hub"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Activate PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Aktifkan PublishPress Hub untuk mengelola lisensi dan memperbarui plugin "
+"Pro Anda. Kunci lisensi ini tetap berfungsi di plugin ini."
+
+#: src/HubInstaller.php:152
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Instal PublishPress Hub untuk mengelola lisensi dan memperbarui plugin Pro "
+"Anda. Kunci lisensi ini akan tetap berfungsi di plugin ini."
+
+#: src/HubInstaller.php:157
+msgid ""
+"Install PublishPress Hub to activate a new license. It also installs and "
+"updates your Pro plugins."
+msgstr ""
+"Instal PublishPress Hub untuk mengaktifkan lisensi baru. Aplikasi ini juga "
+"menginstal dan memperbarui plugin Pro Anda."
+
+#: src/HubInstaller.php:174
+msgid "Install the Hub"
+msgstr "Instal Hub"
+
+#: src/HubInstaller.php:200
+#: src/HubInstaller.php:225
+msgid "Activate the Hub"
+msgstr "Aktifkan Hub"
+
+#: src/HubInstaller.php:222
+msgid "Installed!"
+msgstr "Terinstal!"
+
+#: src/HubInstaller.php:228
+msgid "The Hub could not be installed."
+msgstr "Hub tidak dapat diinstal."
+
+#: src/LicenseBox.php:83
+msgid "License key"
+msgstr "Kunci lisensi"
+
+#: src/LicenseBox.php:87, fuzzy
+msgid "Status: "
+msgstr "Status: "
+
+#: src/LicenseBox.php:91
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"Masukkan kunci lisensi untuk mengaktifkan pembaruan plugin. Memasukkan "
+"kunci baru akan menggantikan kunci yang sudah ada."
+
+#: src/LicenseBox.php:102
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "PublishPress Hub mengelola lisensi untuk plugin ini."
+
+#: src/LicenseBox.php:146
+msgid "Activated"
+msgstr "Diaktifkan"
+
+#: src/LicenseBox.php:148
+msgid "Your license key is expired"
+msgstr "Kunci lisensi Anda telah kedaluwarsa"
+
+#: src/LicenseBox.php:150
+msgid "Your license key has been disabled"
+msgstr "Kunci lisensi Anda telah dinonaktifkan"
+
+#: src/LicenseBox.php:152
+msgid "Your license is not active for this URL"
+msgstr "Lisensi Anda tidak aktif untuk URL ini"
+
+#: src/LicenseBox.php:154
+msgid "This appears to be an invalid license key for this product"
+msgstr "Sepertinya ini bukan kunci lisensi yang valid untuk produk ini"
+
+#: src/LicenseBox.php:159
+msgid "Your license key has reached its activation limit"
+msgstr "Kunci lisensi Anda telah mencapai batas aktivasi"
+
+#: src/LicenseBox.php:167
+msgid "Invalid license"
+msgstr "Lisensi tidak valid"
+
+#: src/LicenseBox.php:196
+msgid "Replace and activate the license"
+msgstr "Ganti dan aktifkan lisensi"
+
+#: src/LicenseBox.php:197
+msgid "Activate the license"
+msgstr "Aktifkan lisensi"
+
+#: src/LicenseBox.php:204
+msgid "Reset license"
+msgstr "Atur ulang lisensi"

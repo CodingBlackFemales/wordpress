@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Revisions;
 
+\defined('ABSPATH') || exit;
+
 class RevisionCreation {
 	var $revisionary;
 	var $options = [];
@@ -52,6 +54,11 @@ class RevisionCreation {
 	function copyPost($post_id, $post_status, $args = [], $post_data = []) {
 		global $wpdb, $current_user;
 
+        // Enforce source access here, including direct API and force callers.
+        if (!rvy_can_access_copy_source($post_id)) {
+            return 0;
+        }
+
         $published_post = get_post($post_id);
 
 		$set_post_properties = [       
@@ -94,6 +101,10 @@ class RevisionCreation {
 		}
 
 		$copy_id = $this->insert_post($data, $post_id, $post_status, $args);
+		if (is_wp_error($copy_id)) {
+            if (empty($args['suppress_redirect']) && !isset($args['redirect_url'])) { wp_die(esc_html($copy_id->get_error_message())); }
+            return $copy_id;
+        }
 
 		$post_copy = get_post($copy_id);
 
@@ -125,8 +136,11 @@ class RevisionCreation {
 		if (!empty($base_post) && !empty($base_post->post_status) && ('revision' == $base_post->post_type)) {
 			$post_id = $base_post->post_parent;
 
-		} elseif (!empty($base_post) && !empty($base_post->post_mime_type) && rvy_is_revision_status($base_post->post_mime_type) && empty($args['force_revision_copy'])) {
-			$post_id = $base_post->comment_count;
+		} elseif (!empty($base_post) && rvy_in_revision_workflow($base_post) && empty($args['force_revision_copy'])) {
+			$post_id = rvy_post_id($base_post->ID);
+            if (!$post_id) {
+                return 0;
+            }
 		}
 
 		$enabled_fields = $revisionary->enabled_fields_copy;
@@ -158,17 +172,39 @@ class RevisionCreation {
 			);
 		}
 
+        // A copy created as a live post must not inherit revision identity.
+        if (in_array($data['post_status'], ['publish', 'private', 'future'], true)
+            && !empty($data['post_mime_type'])
+            && rvy_is_revision_status($data['post_mime_type'])
+        ) {
+            $data['post_mime_type'] = '';
+            $data['comment_count'] = 0;
+        }
+
 		$data['post_name'] = wp_unique_post_slug($base_post->post_name, $post_id, $post_status, $base_post->post_type, $base_post->post_parent);
+
+        $skip_meta_keys = is_array($enabled_fields) ? array_keys(array_filter($enabled_fields, static function ($value) { return !$value; })) : [];
+        $skip_unsafe_meta = !empty($args['force_revision_copy']) && rvy_is_revision_status($data['post_mime_type'] ?? '');
+        $meta_check = revisionary_copy_postmeta($post_id, 0, compact('skip_meta_keys', 'skip_unsafe_meta') + ['validate_only' => true]);
+        if (is_wp_error($meta_check)) { return $meta_check; }
 
 		do_action( 'revisionary_pre_copy_post', $post_id, $data );
 
 		add_filter('wp_insert_post_empty_content', [$this, 'disregardEmptyContent']);
 
-		$copy_id = wp_insert_post(\wp_slash($data), true);
+		do_action('revisionary_pre_copy_post_insert', $post_id, $data);
+		try {
+			$copy_id = wp_insert_post(\wp_slash($data), true);
+		} finally {
+			remove_filter('wp_insert_post_empty_content', [$this, 'disregardEmptyContent']);
+			do_action('revisionary_post_copy_post_insert', $post_id, $copy_id ?? 0, $data);
+		}
 
-		remove_filter('wp_insert_post_empty_content', [$this, 'disregardEmptyContent']);
-
-		if (!empty($args['force_revision_copy'])) {
+        // Insert filters may have made the copy a normal live post. Never write
+        // a base-post ID into its real comment count after that transition.
+		if (!is_wp_error($copy_id) && $copy_id && !empty($args['force_revision_copy'])
+            && rvy_in_revision_workflow($copy_id)
+        ) {
 			$update_data = ['comment_count' => rvy_post_id($post_id)];
 
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -196,25 +232,39 @@ class RevisionCreation {
 			$_args['skip_taxonomies'] []= 'post_tag';
 		}
 
+		// A duplicate belongs to the user who created it, so it must not inherit the source post's PublishPress Authors terms.
+		$assign_duplicate_author = empty($args['force_revision_copy']) && defined('PUBLISHPRESS_MULTIPLE_AUTHORS_VERSION') && taxonomy_exists('author');
+
+		if ($assign_duplicate_author) {
+			$_args['skip_taxonomies'] []= 'author';
+		}
+
 		// If term selections are not posted for revision, store current published terms
 		revisionary_copy_terms($post_id, $copy_id, $_args);
 
+		if ($assign_duplicate_author) {
+			rvy_set_duplicate_author_term($copy_id, (int) get_post_field('post_author', $copy_id));
+		}
 
 		if (is_array($enabled_fields)) {
-			$skip_meta_keys = array_filter(
-				$enabled_fields, 
-				function($val) {
-					return is_null($val) || !$val;
-				}
-			);
+			$skip_meta_keys = revisionary_disabled_meta_keys($enabled_fields);
 		} else {
 			$skip_meta_keys = [];
 		}
 
-		revisionary_copy_postmeta($post_id, $copy_id, compact('skip_meta_keys'));
+		$skip_unsafe_meta = $skip_unsafe_meta && rvy_in_revision_workflow($copy_id);
+		$meta_result = revisionary_copy_postmeta($post_id, $copy_id, compact('skip_meta_keys', 'skip_unsafe_meta'));
+
+    if (is_wp_error($meta_result)) {
+        wp_delete_post($copy_id, true);
+        return $meta_result;
+    }
 
 		if ($post_id != $copy_id) {
 			rvy_update_post_meta($copy_id, '_rvy_source_post_id', $post_id);
+			// Editor integrations may initialize field metadata merely by opening the new duplicate.
+			// Do not turn those initialization writes into Past Revisions before the first post update.
+			update_post_meta($copy_id, '_rvy_duplicate_field_archive_pending', 1);
 		}
 	
 		// Set GUID.
@@ -240,13 +290,28 @@ class RevisionCreation {
 	function createRevision($post_id, $revision_status, $args = [], $revision_data = []) {
         global $wpdb, $current_user;
 
+        // Check before reading content, reusing a revision, or copying metadata.
+        if (!rvy_can_access_copy_source($post_id, true)
+            || (!empty($args['meta_post_id']) && !rvy_can_access_copy_source($args['meta_post_id'], true))) {
+            return 0;
+        }
+
 		$is_revision = rvy_in_revision_workflow($post_id);
 
 		$main_post_id = $is_revision ? rvy_post_id($post_id) : $post_id;
 
         $published_post = get_post($main_post_id);
+        if ($published_post && 'wp_block' === $published_post->post_type
+            && (!rvy_is_supported_post_type('wp_block') || 'publish' !== $published_post->post_status
+                || 'unsynced' === get_post_meta($main_post_id, 'wp_pattern_sync_status', true))) {
+            return 0;
+        }
 
-        if (!$is_revision && !empty($args['reuse_unsubmitted']) && 'future-revision' !== $revision_status) {
+        if (rvy_builder_schema_blocked($published_post)) {
+            return new \WP_Error('builder_storage_schema', __('Page Builder integration requires Revisions Pro to be set to standard storage schema.', 'revisionary'));
+        }
+
+		if (rvy_get_option('create_revision_reuse_unsubmitted') && !$is_revision && !empty($args['reuse_unsubmitted']) && 'future-revision' !== $revision_status) {
             // Keep each author's unfinished changes together; do not overwrite a saved draft.
 
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -316,6 +381,11 @@ class RevisionCreation {
 		}
 
 		$revision_id = $this->insert_revision($data, $main_post_id, $revision_status, $args);
+		if (is_wp_error($revision_id)) {
+            if (empty($args['suppress_redirect']) && !isset($args['redirect_url'])) { wp_die(esc_html($revision_id->get_error_message())); }
+            return $revision_id;
+        }
+        if (!$revision_id) { return $revision_id; }
 
 		$revision = get_post($revision_id);
 
@@ -398,8 +468,11 @@ class RevisionCreation {
 		if (!empty($base_post) && !empty($base_post->post_status) && ('revision' == $base_post->post_type)) {
 			$main_post_id = $base_post->post_parent;
 
-		} elseif (!empty($base_post) && !empty($base_post->post_mime_type) && rvy_is_revision_status($base_post->post_mime_type)) {
-			$main_post_id = $base_post->comment_count;
+		} elseif (!empty($base_post) && rvy_in_revision_workflow($base_post)) {
+			$main_post_id = rvy_post_id($base_post->ID);
+            if (!$main_post_id) {
+                return 0;
+            }
 		}
 
 		$data['comment_count'] = $main_post_id; 	// buffer this value in posts table for query efficiency (actual comment count stored for published post will not be overwritten)
@@ -420,6 +493,22 @@ class RevisionCreation {
 		$data['post_name'] = '';
 
 		do_action( 'revisionary_pre_insert_revision', $main_post_id, $data );
+
+        // Validate the sources before insertion. Unsupported keys are omitted from the working copy.
+        $meta_post = !empty($args['meta_post_id']) ? get_post($args['meta_post_id']) : null;
+        $meta_source = $meta_post && !empty($meta_post->post_type)
+            && apply_filters('revisionary_use_autodraft_meta', true, $data) ? (int) $args['meta_post_id'] : $main_post_id;
+        $meta_check = revisionary_copy_postmeta($meta_source, 0, ['validate_only' => true, 'skip_unsafe_meta' => true]);
+        if (is_wp_error($meta_check)) { return $meta_check; }
+        if ($meta_source !== $main_post_id) {
+            $meta_check = revisionary_copy_postmeta($main_post_id, 0, [
+                'validate_only' => true,
+                'skip_unsafe_meta' => true,
+                // Autosave fields supersede these parent fields.
+                'skip_meta_keys' => (array) get_post_custom_keys($meta_source),
+            ]);
+            if (is_wp_error($meta_check)) { return $meta_check; }
+        }
 
 		$revision_id = wp_insert_post(\wp_slash($data), true);
 
@@ -474,18 +563,35 @@ class RevisionCreation {
 			}
 		}
 
-		if (!empty($args['meta_post_id']) && apply_filters('revisionary_use_autodraft_meta', true, $data)) {
-			revisionary_copy_terms($args['meta_post_id'], $revision_id);
-			revisionary_copy_postmeta($args['meta_post_id'], $revision_id);
+		if ($meta_source !== $main_post_id) {
+			revisionary_copy_terms($meta_source, $revision_id);
+			$meta_result = revisionary_copy_postmeta($meta_source, $revision_id, ['skip_unsafe_meta' => true]);
+
+			// Core autosaves have no term snapshot. Clear only the default category
+			// inserted by WordPress, preserving other assignments on the new revision.
+			if (wp_is_post_autosave($meta_source) && !get_post_meta($meta_source, '_rvy_base_post_id', true)) {
+				$default_category = (int) get_option('default_category');
+				$categories = wp_get_object_terms($revision_id, 'category', ['fields' => 'ids']);
+				if ($default_category && !is_wp_error($categories) && array_map('intval', $categories) === [$default_category]) {
+					wp_set_object_terms($revision_id, [], 'category');
+				}
+			}
 
 			// For taxonomies and meta keys not stored for the autosave, use published copies
 			revisionary_copy_terms($main_post_id, $revision_id, ['empty_target_only' => true]);
-			revisionary_copy_postmeta($main_post_id, $revision_id, ['empty_target_only' => true]);
+			if (!is_wp_error($meta_result)) {
+                $meta_result = revisionary_copy_postmeta($main_post_id, $revision_id, ['empty_target_only' => true, 'skip_unsafe_meta' => true]);
+            }
 		} else {
 			// If term selections are not posted for revision, store current published terms
 			revisionary_copy_terms($main_post_id, $revision_id);
-			revisionary_copy_postmeta($main_post_id, $revision_id);
+			$meta_result = revisionary_copy_postmeta($main_post_id, $revision_id, ['skip_unsafe_meta' => true]);
 		}
+
+        if (is_wp_error($meta_result)) {
+            wp_delete_post($revision_id, true);
+            return $meta_result;
+        }
 
 		if ($main_post_id != $revision_id) {
 			rvy_update_post_meta($revision_id, '_rvy_base_post_id', $main_post_id);

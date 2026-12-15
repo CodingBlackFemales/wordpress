@@ -1,0 +1,120 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 15:40+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: nl-NL\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "Licenties beheren in de Hub"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Activate PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Activeer PublishPress Hub om licenties te beheren en je Pro-plug-ins bij te "
+"werken. Deze licentiesleutel blijft werken in deze plug-in."
+
+#: src/HubInstaller.php:152
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Installeer PublishPress Hub om licenties te beheren en je Pro-plug-ins bij "
+"te werken. Deze licentiesleutel blijft werken in deze plug-in."
+
+#: src/HubInstaller.php:157
+msgid ""
+"Install PublishPress Hub to activate a new license. It also installs and "
+"updates your Pro plugins."
+msgstr ""
+"Installeer PublishPress Hub om een nieuwe licentie te activeren. Hiermee "
+"worden ook je Pro-plug-ins geïnstalleerd en bijgewerkt."
+
+#: src/HubInstaller.php:174
+msgid "Install the Hub"
+msgstr "De Hub installeren"
+
+#: src/HubInstaller.php:200
+#: src/HubInstaller.php:225
+msgid "Activate the Hub"
+msgstr "De Hub activeren"
+
+#: src/HubInstaller.php:222
+msgid "Installed!"
+msgstr "Geïnstalleerd!"
+
+#: src/HubInstaller.php:228
+msgid "The Hub could not be installed."
+msgstr "De Hub kon niet worden geïnstalleerd."
+
+#: src/LicenseBox.php:83
+msgid "License key"
+msgstr "Licentiesleutel"
+
+#: src/LicenseBox.php:87, fuzzy
+msgid "Status: "
+msgstr "Status: "
+
+#: src/LicenseBox.php:91
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"Voer de licentiesleutel in om plug-inupdates in te schakelen. Als je een "
+"nieuwe sleutel invoert, wordt de bestaande vervangen."
+
+#: src/LicenseBox.php:102
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "PublishPress Hub beheert de licentie voor deze plug-in."
+
+#: src/LicenseBox.php:146
+msgid "Activated"
+msgstr "Geactiveerd"
+
+#: src/LicenseBox.php:148
+msgid "Your license key is expired"
+msgstr "Je licentiesleutel is verlopen"
+
+#: src/LicenseBox.php:150
+msgid "Your license key has been disabled"
+msgstr "Je licentiesleutel is uitgeschakeld"
+
+#: src/LicenseBox.php:152
+msgid "Your license is not active for this URL"
+msgstr "Je licentie is niet actief voor deze URL"
+
+#: src/LicenseBox.php:154
+msgid "This appears to be an invalid license key for this product"
+msgstr "Dit lijkt een ongeldige licentiesleutel voor dit product te zijn"
+
+#: src/LicenseBox.php:159
+msgid "Your license key has reached its activation limit"
+msgstr "Je licentiesleutel heeft de activeringslimiet bereikt"
+
+#: src/LicenseBox.php:167
+msgid "Invalid license"
+msgstr "Ongeldige licentie"
+
+#: src/LicenseBox.php:196
+msgid "Replace and activate the license"
+msgstr "Licentie vervangen en activeren"
+
+#: src/LicenseBox.php:197
+msgid "Activate the license"
+msgstr "De licentie activeren"
+
+#: src/LicenseBox.php:204
+msgid "Reset license"
+msgstr "Licentie opnieuw instellen"

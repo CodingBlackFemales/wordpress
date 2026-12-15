@@ -3,9 +3,22 @@ namespace PublishPress\Permissions\FileAccess\UI;
 
 use \PublishPress\Permissions\UI\SettingsAdmin as SettingsAdmin;
 
+\defined('ABSPATH') || exit;
+
 class SettingsTabFileAccess
 {
     var $advanced_enabled;
+
+    public static function optionAvailable($name)
+    {
+        if ('attached_files_private' === $name) {
+            return defined('PP_ATTACHED_FILE_AUTOPRIVACY');
+        }
+        if ('small_thumbnails_unfiltered' === $name) {
+            return (bool) presspermit()->getOption('advanced_options');
+        }
+        return true;
+    }
 
     function __construct()
     {
@@ -21,8 +34,8 @@ class SettingsTabFileAccess
 
         add_action('presspermit_file_access_options_ui', [$this, 'fileAccessOptionsUi']);
 
-        if (!$pp->getOption('file_filtering_regen_key')) {
-            $pp->updateOption('file_filtering_regen_key', substr(md5(rand()), 0, 16));  //phpcs:ignore WordPress.WP.AlternativeFunctions.rand_rand
+        if (!preg_match('/^[a-f0-9]{64}$/D', (string) $pp->getOption('file_filtering_regen_key'))) {
+            $pp->updateOption('file_filtering_regen_key', bin2hex(random_bytes(32)));  //phpcs:ignore WordPress.WP.AlternativeFunctions.rand_rand
         }
     }
 
@@ -47,11 +60,9 @@ class SettingsTabFileAccess
     function optionCaptions($captions)
     {
         $opt = [
-            'file_filtering_regen_key' => esc_html__('File Access Reset Key:', 'presspermit-pro'),
-            'small_thumbnails_unfiltered' => esc_html__('Small Thumbnails Unfiltered', 'presspermit-pro'),
+            'incremental_file_rules' => esc_html__('Update file rules incrementally on post saves', 'presspermit-pro'),
             'unattached_files_private' => esc_html__('Make Unattached Files Private', 'presspermit-pro'),
             'attached_files_private' => esc_html__('Make Attached Files Private', 'presspermit-pro'),
-            'file_access_apply_redirect' => esc_html('Compatibility Mode: Apply extra redirect', 'presspermit-pro'),
         ];
 
         return array_merge($captions, $opt);
@@ -60,10 +71,9 @@ class SettingsTabFileAccess
     function optionSections($sections)
     {
         $new = [
-            'file_filtering' => ['file_filtering_regen_key', 'unattached_files_private', 'attached_files_private', 'file_access_apply_redirect'],
+            'file_filtering' => ['unattached_files_private', 'incremental_file_rules', 'attached_files_private'],
         ];
 
-        $new['file_filtering'][] = 'small_thumbnails_unfiltered';
 
         $key = 'file_access';
         $sections[$key] = (isset($sections[$key])) ? array_merge($sections[$key], $new) : $new;
@@ -174,7 +184,7 @@ class SettingsTabFileAccess
                         $htaccess_path = \PublishPress\Permissions\FileAccess\NetworkLegacy::get_home_path() . '.htaccess';
 
                         // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_is_writable
-                        if (!file_exists($htaccess_path) || !is_writable($htaccess_path)) :
+                        if (!file_exists($htaccess_path) || !wp_is_writable($htaccess_path)) :
                             ?>
                             <br/>
                             <div class="pp-warning">
@@ -262,114 +272,57 @@ class SettingsTabFileAccess
 
                     echo '<br />';
                     $ui->optionCheckbox('unattached_files_private', $tab, 'file_filtering', true, '');
+                    if (!is_multisite() && !defined('PP_NGINX_CFG_PATH')) {
+                        $ui->all_options[] = 'incremental_file_rules';
+                        ?>
+                        <label for="incremental_file_rules">
+                            <input type="checkbox" id="incremental_file_rules" name="incremental_file_rules" value="1" <?php checked('1', presspermit()->getOption('incremental_file_rules')); ?> autocomplete="off" />
+                            <?php echo esc_html($ui->option_captions['incremental_file_rules']); ?>
+                        </label>
+                        <div class="pp-subtext">
+                            <?php esc_html_e('Improve server performance by regenerating file rules only for newly attached files.', 'presspermit-pro'); ?>
+                        </div>
+                        <?php
+                    }
 
-                    if (defined('PP_ATTACHED_FILE_AUTOPRIVACY')) {
+                    if (self::optionAvailable('attached_files_private')) {
                         $ui->optionCheckbox('attached_files_private', $tab, 'file_filtering', true, '');
                         echo '<br />';
                     }
 
-                    if ($this->advanced_enabled) {
-                        $ui->optionCheckbox('small_thumbnails_unfiltered', $tab, 'file_filtering', true, '');
-                    }
-                    
-                    echo '<br />';
-                    
-                    $ui->optionCheckbox('file_access_apply_redirect', $tab, 'file_filtering', true, '');
-
-                    $id = 'file_filtering_regen_key';  // retrieve for link display even if option setting is not enabled
-                    $val = get_option("presspermit_{$id}");
-
-                    if ($this->advanced_enabled) :
-                        $ui->all_options[] = $id;
-
-                        echo "<br /><div><label for='" . esc_attr($id) . "'>";
-                        esc_html_e('File Access Reset Key:', 'presspermit-pro');
-                        ?>
-                        <div style="width: 300px;">
-                            <div class="key-display">
-                                <div class="key-value" id="<?php echo esc_attr($id); ?>"><?php echo esc_html($val); ?></div>
-                                <button type="button" class="copy-btn" id="copy-btn" onclick="copyFileFilteringKey()">
-                                    <?php esc_html_e('Copy', 'presspermit-pro'); ?>
-                                </button>
-                            </div>
-                        </div>
-                        <script>
-                        function copyFileFilteringKey() {
-                            var keyElem = document.getElementById('file_filtering_regen_key');
-                            var btnElem = document.getElementById('copy-btn');
-                            if (!keyElem || !btnElem) return;
-                            var text = keyElem.textContent || keyElem.innerText;
-                            var originalText = btnElem.innerHTML;
-                            var copiedText = '<?php echo esc_js(__('Copied!', 'presspermit-pro')); ?>';
-                            if (navigator.clipboard) {
-                                navigator.clipboard.writeText(text).then(function() {
-                                    btnElem.innerHTML = copiedText;
-                                    setTimeout(function() {
-                                        btnElem.innerHTML = originalText;
-                                    }, 1500);
-                                });
-                            } else {
-                                // fallback for older browsers
-                                var tempInput = document.createElement('input');
-                                tempInput.value = text;
-                                document.body.appendChild(tempInput);
-                                tempInput.select();
-                                document.execCommand('copy');
-                                document.body.removeChild(tempInput);
-                                btnElem.innerHTML = copiedText;
-                                setTimeout(function() {
-                                    btnElem.innerHTML = originalText;
-                                }, 1500);
-                            }
-                        }
-                        </script>
-                        </div>
-                    <?php endif; ?>
-                    <div style="margin-top:10px; margin-bottom: 20px;" class="pp-hint">
-                        <?php
-                        if ($val) {
-                            $url = site_url("index.php?action=presspermit-expire-file-rules&amp;key=$val");
-                            echo '<p>';
-                            if (is_multisite()) {
-                                printf(
-                                    esc_html(SettingsAdmin::getStr('file_filtering_regen_multisite')),
-                                    '<strong>',
-                                    '</strong>',
-                                    '<strong>',
-                                    '</strong>'
-                                );
-                            } else {
-                                printf(
-                                    esc_html(SettingsAdmin::getStr('file_filtering_regen')),
-                                    '<strong>',
-                                    '</strong>',
-                                    '<strong>',
-                                    '</strong>'
-                                );
-                            }
-                            echo '</p>';
-                            ?>
-                            <a href="<?php echo esc_url($url); ?>" class="button-secondary">
-                                <?php esc_html_e('Regenerate Access File', 'presspermit-pro'); ?>
-                            </a>
+                    ?>
+                    <div>
+                        <?php wp_nonce_field('pp-file-maintenance_presspermit-expire-file-rules', '_pp_file_maintenance_nonce', false); ?>
+                        <button type="submit" class="button-secondary" formaction="<?php echo esc_url(site_url('index.php?action=presspermit-expire-file-rules')); ?>" formmethod="post" formnovalidate><?php esc_html_e('Rebuild File Access Rules', 'presspermit-pro'); ?></button>
+                        <div class="pp-subtext">
                             <?php
-                        } else {
-                            SettingsAdmin::echoStr('file_filtering_regen_key_prompt');
-                        }
-                        ?>
+                            if (defined('PP_NGINX_CFG_PATH')) {
+                                printf(
+                                    /* translators: %s: Nginx rewrite rules filename. */
+                                    esc_html__('Rescan all file uploads and attachments, protecting restricted files using rewrite rules in %s', 'presspermit-pro'),
+                                    esc_html(wp_basename(PP_NGINX_CFG_PATH))
+                                );
+                                echo '<br />';
+                                esc_html_e('Validate and reload Nginx after rebuilding to apply the updated rules.', 'presspermit-pro');
+                            } else {
+                                esc_html_e('Rescan all file uploads and attachments, protecting restricted files using rewrite rules in uploads/.htaccess', 'presspermit-pro');
+                            }
+                            ?>
+                        </div>
+                        <div class="pp-subtext"><?php esc_html_e('To regenerate the access file by WP-CLI script or external request, see FILE-ACCESS.md in the plugin folder.', 'presspermit-pro'); ?></div>
                     </div>
                     <div>
                     <p>
                     <?php esc_html_e(SettingsAdmin::getStr('file_filtering_regen_attachment_util')); ?>
                     </p>
-                    <a href="<?php echo esc_url(admin_url('admin.php?page=presspermit-attachments_utility')); ?>" class="button-secondary" target="_blank"><?php esc_html_e('Attachments Utility', 'presspermit-pro'); ?></a>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=presspermit-attachments_utility')); ?>" class="button-secondary" style="margin-top: 10px;" target="_blank"><?php esc_html_e('Attachments Utility', 'presspermit-pro'); ?></a>
                     </div>
                     <div>
                         <?php
                         if (
                             !defined('PP_NGINX_CFG_PATH') 
                             && isset($_SERVER['SERVER_SOFTWARE']) 
-                            && stripos(sanitize_text_field($_SERVER['SERVER_SOFTWARE']), 'nginx') !== false
+                            && stripos(sanitize_text_field(wp_unslash($_SERVER['SERVER_SOFTWARE'])), 'nginx') !== false
                         ) {
                             printf(
                                 esc_html__('For Nginx integration, see %spublishpress.com documentation%s.', 'presspermit-pro'),
@@ -385,3 +338,4 @@ class SettingsTabFileAccess
         <?php endif;
     }
 } // end class
+

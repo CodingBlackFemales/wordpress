@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     WPPF2
  * @author      PublishPress <help@publishpress.com>
@@ -8,7 +9,6 @@
  */
 
 namespace WPPF2;
-
 
 interface BufferInterface
 {

@@ -11,25 +11,25 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-02T18:54:49+00:00\n"
-"PO-Revision-Date: 2026-10-01 19:50+0000\n"
+"POT-Creation-Date: 2026-12-10T23:35:57+00:00\n"
+"PO-Revision-Date: 2026-12-11 01:55+0000\n"
 "X-Generator: Weblate 2026.6.1\n"
 "X-Domain: presspermit-pro\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
 "20)) ? 1 : 2;\n"
 "Language: ro-RO\n"
 
-#: presspermit-pro.php:4, fuzzy
+#: presspermit-pro.php:7
 #. Plugin Name of the plugin
 msgid "PublishPress Permissions Pro"
 msgstr "PublishPress Permissions Pro"
 
-#: presspermit-pro.php:5
+#: presspermit-pro.php:9
 #. Plugin URI of the plugin
 msgid "https://publishpress.com/permissions"
 msgstr "https://publishpress.com/permissions"
 
-#: presspermit-pro.php:6
+#: presspermit-pro.php:11
 #. Description of the plugin
 msgid ""
 "PublishPress Permissions allows you to enable or deny access to posts, "
@@ -38,17 +38,17 @@ msgstr ""
 "PublishPress Permisiuni vă permite să activați sau să refuzați accesul la "
 "articole, pagini, categorii, etichete și altele."
 
-#: presspermit-pro.php:8
+#: presspermit-pro.php:15
 #. Author of the plugin
 msgid "PublishPress"
 msgstr "PublishPress"
 
-#: presspermit-pro.php:9
+#: presspermit-pro.php:17
 #. Author URI of the plugin
 msgid "https://publishpress.com/"
 msgstr "https://publishpress.com/"
 
-#: includes-pro/admin-load.php:93
+#: includes-pro/admin-load.php:134
 #, php-format
 msgid ""
 "Should pages with privacy status \"premium\" require set_pages_premium and "
@@ -61,7 +61,7 @@ msgstr ""
 "puteți %1$satribui un rol de Editor de Pagini specific statutului%2$s sau "
 "%3$sadă capacitățile direct unui rol%4$s."
 
-#: includes-pro/admin-load.php:121
+#: includes-pro/admin-load.php:162
 #, php-format
 msgid ""
 "Note: Workflow sequence and branching for pre-publication is configured "
@@ -70,12 +70,12 @@ msgstr ""
 "Notă: Secvența și ramificarea fluxului de lucru pentru pre-publicare sunt "
 "configurate %son a separate screen%s"
 
-#: includes-pro/admin-load.php:136
+#: includes-pro/admin-load.php:177
 #, php-format
 msgid "Additional settings provided by the %s module."
 msgstr "Setări suplimentare furnizate de modulul %s."
 
-#: includes-pro/admin-load.php:140
+#: includes-pro/admin-load.php:181
 msgid ""
 "Note: If you deactive, re-entry of the license key will be required for "
 "re-activation."
@@ -83,7 +83,7 @@ msgstr ""
 "Notă: Dacă dezactivați, va fi necesară reintrarea cheii de licență pentru "
 "reactivare."
 
-#: includes-pro/admin-load.php:145
+#: includes-pro/admin-load.php:186
 msgid ""
 "If enabled, custom group membership is applied network-wide (though role "
 "assignments are still site-specific)."
@@ -91,17 +91,17 @@ msgstr ""
 "Dacă este activat, apartenența personalizată la grup se aplică la nivel de "
 "rețea (deși atribuirea rolurilor este tot site-specifică)."
 
-#: includes-pro/admin-load.php:148
+#: includes-pro/admin-load.php:189
 msgid "Can create network-wide permission groups"
 msgstr "Poate crea grupuri de permisiuni la nivel de rețea"
 
-#: includes-pro/admin-load.php:151
+#: includes-pro/admin-load.php:192
 msgid "If group editing is allowed, can also modify network group membership"
 msgstr ""
 "Dacă editarea grupurilor este permisă, poate modifica de asemenea "
 "apartenența la grupuri de rețea"
 
-#: includes-pro/admin-load.php:156
+#: includes-pro/admin-load.php:197
 msgid ""
 "This feature will control direct URL access to files in /uploads/ folder. "
 "By default, files are blocked if they are attached to a post which the user "
@@ -111,7 +111,7 @@ msgstr ""
 "folderul /uploads/. În mod implicit, fișierele sunt blocate dacă sunt "
 "atașate la o postare pe care utilizatorul nu o poate vizualiza."
 
-#: includes-pro/admin-load.php:159
+#: includes-pro/admin-load.php:200
 #, php-format
 msgid ""
 "File Access on multisite installations will require the following rules to "
@@ -122,19 +122,19 @@ msgstr ""
 "care să fie inserate deasupra regulilor standard ms-files.php din fișierul "
 "%1$smain .htaccess%2$s:"
 
-#: includes-pro/admin-load.php:162
+#: includes-pro/admin-load.php:203
 msgid "But your .htaccess is missing or not writeable!"
 msgstr "Dar fișierul dvs. .htaccess lipsește sau nu este scriabil!"
 
-#: includes-pro/admin-load.php:165
+#: includes-pro/admin-load.php:206
 msgid ".htaccess needs to be updated to include these rules."
 msgstr ".htaccess trebuie actualizat pentru a include aceste reguli."
 
-#: includes-pro/admin-load.php:168
+#: includes-pro/admin-load.php:209
 msgid ".htaccess file has all required rules."
 msgstr "Fișierul .htaccess conține toate regulile necesare."
 
-#: includes-pro/admin-load.php:171
+#: includes-pro/admin-load.php:212
 msgid ""
 "These rules will not be inserted automatically.  You are responsible for "
 "editing .htaccess and later removing the rules if the functionality is no "
@@ -144,7 +144,7 @@ msgstr ""
 ".htaccess și pentru eliminarea ulterioară a regulilor dacă funcționalitatea "
 "nu mai este dorită."
 
-#: includes-pro/admin-load.php:174
+#: includes-pro/admin-load.php:215
 #, php-format
 msgid ""
 "Note that an additional rule will need to be added with each new site. "
@@ -155,7 +155,7 @@ msgstr ""
 "site. %1$sPentru a elimina această cerință, căutați \"WordPress remove "
 "ms-files\".%2$s"
 
-#: includes-pro/admin-load.php:177
+#: includes-pro/admin-load.php:218
 msgid ""
 "You will need to manually restore the .htacces file to default contents if "
 "anything goes wrong. Proceed?"
@@ -163,23 +163,23 @@ msgstr ""
 "Va trebui să restaurezi manual fișierul .htaccess la conținutul implicit "
 "dacă ceva nu merge bine. Continuăm?"
 
-#: includes-pro/admin-load.php:180
+#: includes-pro/admin-load.php:221
 msgid "Update .htaccess now"
 msgstr "Actualizați .htaccess acum"
 
-#: includes-pro/admin-load.php:183
+#: includes-pro/admin-load.php:224
 msgid "only for sites with protected files"
 msgstr "doar pentru site-uri cu fișiere protejate"
 
-#: includes-pro/admin-load.php:186
+#: includes-pro/admin-load.php:227
 msgid "for all sites"
 msgstr "pentru toate site-urile"
 
-#: includes-pro/admin-load.php:189
+#: includes-pro/admin-load.php:230
 msgid "NONE: remove Permissions rules"
 msgstr "NICIUNUL: eliminați regulile de Permisiuni"
 
-#: includes-pro/admin-load.php:192
+#: includes-pro/admin-load.php:233
 msgid ""
 "Since the plugin is not network-activated, you will need to modify the "
 ".htaccess file manually, inserting a RewriteRule as shown above for each "
@@ -189,7 +189,7 @@ msgstr ""
 "manual fișierul .htaccess, inserând o RewriteRule așa cum este arătat mai "
 "sus pentru fiecare site care necesită filtrarea fișierelor."
 
-#: includes-pro/admin-load.php:195
+#: includes-pro/admin-load.php:236
 msgid ""
 "This extends the File Access feature to files that are not attached to any "
 "post. This will not apply to user who have the edit_private_files or "
@@ -199,7 +199,7 @@ msgstr ""
 "sunt atașate la nicio postare. Aceasta nu se va aplica utilizatorilor care "
 "au capacitatea edit_private_files sau pp_list_all_files."
 
-#: includes-pro/admin-load.php:198
+#: includes-pro/admin-load.php:239
 msgid ""
 "Make attached files unreadable to users who do not have the "
 "edit_private_files or pp_list_all_files capability."
@@ -207,24 +207,7 @@ msgstr ""
 "Fă fișierele atașate inaccesibile utilizatorilor care nu au capacitatea "
 "edit_private_files sau pp_list_all_files."
 
-#: includes-pro/admin-load.php:201
-msgid ""
-"Improve Media Library performance by disabling file filtering for "
-"thumbnails (size specified in Settings > Media)."
-msgstr ""
-"Îmbunătățiți performanța Bibliotecii Media dezactivând filtrarea fișierelor "
-"pentru miniaturi (dimensiunea specificată în Setări > Media)."
-
-#: includes-pro/admin-load.php:204
-msgid ""
-"On some sites, an additional redirect is required to correctly deliver "
-"protected files. Leave this disabled for better performance if possible."
-msgstr ""
-"Pe unele site-uri, este necesar un redirect suplimentar pentru a livra "
-"corect fișierele protejate. Lăsați aceasta dezactivată pentru o performanță "
-"mai bună, dacă este posibil."
-
-#: includes-pro/admin-load.php:207
+#: includes-pro/admin-load.php:242
 #, php-format
 msgid ""
 "The File Access feature uses an %1$s.htaccess%2$s file located at "
@@ -237,7 +220,7 @@ msgstr ""
 "dar apăsând butonul de mai jos se vor actualiza cheile URL (la următorul "
 "acces al site-ului) care protejează fișierele."
 
-#: includes-pro/admin-load.php:210
+#: includes-pro/admin-load.php:245
 #, php-format
 msgid ""
 "The File Access feature uses an %1$s.htaccess%2$s file located at "
@@ -249,7 +232,7 @@ msgstr ""
 "dar apăsând butonul de mai jos se vor actualiza cheile URL care protejează "
 "fișierele."
 
-#: includes-pro/admin-load.php:213
+#: includes-pro/admin-load.php:248
 msgid ""
 "Best practice is to access the above url periodically (using your own cron "
 "service) to prevent long-term bookmarking of protected files."
@@ -258,7 +241,7 @@ msgstr ""
 "propriul serviciu cron) pentru a preveni marcarea pe termen lung a "
 "fișierelor protejate."
 
-#: includes-pro/admin-load.php:216
+#: includes-pro/admin-load.php:251
 msgid ""
 "Supply a custom key which will enable a support url to regenerate file "
 "access keys.  Then execute the url regularly (using your own cron service) "
@@ -269,7 +252,7 @@ msgstr ""
 "(folosind propriul serviciu cron) pentru a preveni marcarea pe termen lung "
 "a fișierelor protejate."
 
-#: includes-pro/admin-load.php:219
+#: includes-pro/admin-load.php:254
 msgid ""
 "File Access can also protect files uploaded by FTP or other manual file "
 "copy, but does not detect them automatically. Click the button below to "
@@ -280,21 +263,21 @@ msgstr ""
 "Apăsați butonul de mai jos pentru a scana folderul dvs. uploads pentru "
 "fișiere de protejat."
 
-#: includes-pro/admin-load.php:223
+#: includes-pro/admin-load.php:258
 msgid "Invalid file filtering key argument."
 msgstr "Argumentul cheii de filtrare a fișierelor este invalid."
 
-#: includes-pro/admin-load.php:226
+#: includes-pro/admin-load.php:261
 msgid "Please configure File Access options!"
 msgstr "Vă rugăm să configurați opțiunile de Acces la Fișiere!"
 
-#: includes-pro/admin-load.php:229
+#: includes-pro/admin-load.php:264
 msgid "The wp-content folder cannot be relocated outside the main WordPress folder."
 msgstr ""
 "Folderul wp-content nu poate fi mutat în afara folderului principal "
 "WordPress."
 
-#: includes-pro/admin-load.php:238
+#: includes-pro/admin-load.php:273
 #, php-format
 msgid ""
 "Files linked in post content must be in %1$s (or a subfolder of it). If you "
@@ -306,7 +289,7 @@ msgstr ""
 "unui %2$s plugin de căutare și înlocuire%3$s pentru a actualiza acele "
 "URL-uri."
 
-#: includes-pro/admin-load.php:241
+#: includes-pro/admin-load.php:276
 msgid ""
 "File Access can also protect files uploaded by FTP or other manual "
 "processes, but does not detect them automatically. This utility can find "
@@ -316,7 +299,7 @@ msgstr ""
 "sau alte procese manuale, dar nu le detectează automat. Această utilitate "
 "poate găsi și proteja orice fișiere încărcate."
 
-#: includes-pro/admin-load.php:244
+#: includes-pro/admin-load.php:279
 msgid ""
 "To run this utility by cron task or other direct request, use the following "
 "URL:"
@@ -324,7 +307,7 @@ msgstr ""
 "Pentru a rula această utilitate printr-o sarcină cron sau altă solicitare "
 "directă, folosește următorul URL:"
 
-#: includes-pro/admin-load.php:247
+#: includes-pro/admin-load.php:282
 msgid ""
 "To run this utility by direct URL, set a file filtering regen key on "
 "Permissions Settings"
@@ -332,7 +315,7 @@ msgstr ""
 "Pentru a rula această utilitate printr-un URL direct, setează o cheie de "
 "filtrare a fișierelor în Setările Permisiunilor"
 
-#: includes-pro/admin-load.php:250
+#: includes-pro/admin-load.php:285
 msgid ""
 "Note: Direct access to uploaded file attachments cannot be filtered because "
 "your WP_CONTENT_DIR is not in the WordPress branch."
@@ -340,48 +323,48 @@ msgstr ""
 "Notă: Accesul direct la atașamentele de fișiere încărcate nu poate fi "
 "filtrat deoarece WP_CONTENT_DIR-ul tău nu se află în ramura WordPress."
 
-#: includes-pro/admin-load.php:253
+#: includes-pro/admin-load.php:288
 msgid "The operation was terminated due to an invalid configuration."
 msgstr "Operațiunea a fost terminată din cauza unei configurații invalide."
 
-#: includes-pro/admin-load.php:256
+#: includes-pro/admin-load.php:291
 #, php-format
 msgid "Checking %s posts / pages..."
 msgstr "Verificare %s postări / pagini..."
 
-#: includes-pro/admin-load.php:259
+#: includes-pro/admin-load.php:294
 #, php-format
 msgid "%1$s skipping unfilterable file in %2$s \"%3$s\":%4$s %5$s"
 msgstr "%1$s sărind peste fișierul nefiltrabil în %2$s \"%3$s\":%4$s %5$s"
 
-#: includes-pro/admin-load.php:262
+#: includes-pro/admin-load.php:297
 #, php-format
 msgid "%1$s skipping missing file in %2$s \"%3$s\":%4$s %5$s"
 msgstr "%1$s sărind peste fișierul lipsă în %2$s \"%3$s\":%4$s %5$s"
 
-#: includes-pro/admin-load.php:265
-#: includes-pro/admin-load.php:268
+#: includes-pro/admin-load.php:300
+#: includes-pro/admin-load.php:303
 #, php-format
 msgid "%1$sNew attachment in %2$s \"%3$s\":%4$s %5$s"
 msgstr "%1$sNou atașament în %2$s \"%3$s\":%4$s %5$s"
 
-#: includes-pro/admin-load.php:271
+#: includes-pro/admin-load.php:306
 #, php-format
 msgid "%s linked uploads were found in your post / page content."
 msgstr ""
 "%s încărcări legate au fost găsite în conținutul postării / paginii "
 "dumneavoastră."
 
-#: includes-pro/admin-load.php:274
+#: includes-pro/admin-load.php:309
 #, php-format
 msgid "%s attachment records were added to the database."
 msgstr "%s înregistrări de atașamente au fost adăugate în baza de date."
 
-#: includes-pro/admin-load.php:277
+#: includes-pro/admin-load.php:312
 msgid "All linked uploads are already registered as attachments."
 msgstr "Toate încărcările legate sunt deja înregistrate ca atașamente."
 
-#: includes-pro/admin-load.php:282
+#: includes-pro/admin-load.php:317
 msgid ""
 "Statuses enabled here are available as Visibility options for post "
 "publishing. Affected posts become inaccessable without a corresponding "
@@ -391,7 +374,7 @@ msgstr ""
 "publicarea postărilor. Postările afectate devin inaccesibile fără o "
 "atribuire de rol specifică corespunzătoare stării."
 
-#: includes-pro/admin-load.php:285
+#: includes-pro/admin-load.php:320
 msgid ""
 "Statuses enabled here are available in the editor as additional steps "
 "between Draft and Published."
@@ -399,7 +382,7 @@ msgstr ""
 "Stările activate aici sunt disponibile în editor ca pași suplimentari între "
 "Draft și Publicat."
 
-#: includes-pro/admin-load.php:288
+#: includes-pro/admin-load.php:323
 msgid ""
 "Statuses alter your content's accessibility by imposing additional "
 "capability requirements."
@@ -407,7 +390,7 @@ msgstr ""
 "Stările alterează accesibilitatea conținutului tău impunând cerințe "
 "suplimentare de capacitate."
 
-#: includes-pro/admin-load.php:291
+#: includes-pro/admin-load.php:326
 #, php-format
 msgid ""
 "Enable Custom Capabilities by toggling the link below status name. If "
@@ -418,7 +401,7 @@ msgstr ""
 "stării. Dacă este activat, utilizatorii non-Editor vor avea nevoie de un "
 "%ssuplimentar rol%s corespunzător pentru a edita postările acelei stări."
 
-#: includes-pro/admin-load.php:294
+#: includes-pro/admin-load.php:329
 #, php-format
 msgid ""
 "For post edit by a user who cannot publish, %sworkflow is configured%s to "
@@ -429,7 +412,7 @@ msgstr ""
 "%sfluxul de lucru este configurat%s pentru a face ca butonul Publicare să "
 "crească postul la următoarea stare a fluxului de lucru permisă."
 
-#: includes-pro/admin-load.php:297
+#: includes-pro/admin-load.php:332
 #, php-format
 msgid ""
 "For post edit by a user who cannot publish, %sworkflow is configured%s to "
@@ -440,7 +423,7 @@ msgstr ""
 "%sfluxul de lucru este configurat%s pentru a face ca butonul Publicare să "
 "escaladeze postul la cea mai înaltă stare a fluxului de lucru permisă."
 
-#: includes-pro/admin-load.php:300
+#: includes-pro/admin-load.php:335
 msgid ""
 "For post edit by a user who cannot publish, the Publish button will "
 "escalate the post to the highest-order status permitted to the user."
@@ -449,12 +432,12 @@ msgstr ""
 "butonul Publicare va escalada postul la cea mai înaltă stare permisă "
 "utilizatorului."
 
-#: includes-pro/admin-load.php:303
+#: includes-pro/admin-load.php:338
 #, php-format
 msgid "Please enable the PublishPress %sStatuses feature%s."
 msgstr "Vă rugăm să activați caracteristica %sStări PublishPress%s."
 
-#: includes-pro/admin-load.php:306
+#: includes-pro/admin-load.php:341
 #, php-format
 msgid ""
 "Note that the Post Type itself will also need to have %sPermissions%s "
@@ -463,7 +446,7 @@ msgstr ""
 "Reține că Tipul de Postare în sine va trebui, de asemenea, să aibă "
 "%sPermisiuni%s activate."
 
-#: includes-pro/admin-load.php:314
+#: includes-pro/admin-load.php:349
 msgid ""
 "To disable custom visibility statuses, first re-assign posts to a different "
 "status."
@@ -471,7 +454,7 @@ msgstr ""
 "Pentru a dezactiva stările de vizibilitate personalizate, mai întâi "
 "re-atribuie postările unei stări diferite."
 
-#: includes-pro/admin-load.php:317
+#: includes-pro/admin-load.php:352
 msgid ""
 "Note, this only applies if the role definition includes the pp_moderate_any "
 "capability"
@@ -479,17 +462,17 @@ msgstr ""
 "Notă, aceasta se aplică doar dacă definiția rolului include capacitatea "
 "pp_moderate_any"
 
-#: includes-pro/admin-load.php:320
+#: includes-pro/admin-load.php:355
 msgid "Create or edit custom Privacy or Workflow statuses."
 msgstr ""
 "Creează sau editează stări personalizate de Confidențialitate sau Flux de "
 "lucru."
 
-#: includes-pro/admin-load.php:323
+#: includes-pro/admin-load.php:358
 msgid "Create or edit custom Privacy statuses."
 msgstr "Creează sau editează stări personalizate de Confidențialitate."
 
-#: includes-pro/admin-load.php:326
+#: includes-pro/admin-load.php:361
 msgid ""
 "Extra Roles created as a type-specific copy of this role will enable "
 "assignment of specified custom statuses."
@@ -497,7 +480,7 @@ msgstr ""
 "Rolurile suplimentare create ca o copie specifică tipului a acestui rol vor "
 "permite atribuirea de stări personalizate specificate."
 
-#: includes-pro/admin-load.php:329
+#: includes-pro/admin-load.php:364
 msgid ""
 "Editors do not need status-specific editing capabilities for workflow posts "
 "(Assigned, In Progress, Approved)."
@@ -505,7 +488,7 @@ msgstr ""
 "Editorii nu au nevoie de capacități de editare specifice stării pentru "
 "postările din fluxul de lucru (Atribuit, În desfășurare, Aprobat)."
 
-#: includes-pro/admin-load.php:332
+#: includes-pro/admin-load.php:367
 msgid ""
 "If enabled, non-Editors will need to be granted editing access via the "
 "\"Permissions\" screen."
@@ -513,7 +496,7 @@ msgstr ""
 "Dacă este activat, utilizatorii non-Editor vor trebui să primească acces de "
 "editare prin ecranul \"Permisiuni\"."
 
-#: includes-pro/admin-load.php:335
+#: includes-pro/admin-load.php:370
 msgid ""
 "If enabled, a Visibility Status dropdown will appear in Quick Edit for easy "
 "status assignment."
@@ -521,7 +504,7 @@ msgstr ""
 "Dacă este activat, un dropdown de Stare de Vizibilitate va apărea în "
 "Editare Rapidă pentru o atribuție ușoară a stării."
 
-#: includes-pro/admin-load.php:338
+#: includes-pro/admin-load.php:373
 msgid ""
 "If enabled, this will add Visibility Statuses support to the PublishPress "
 "Status plugin."
@@ -529,33 +512,33 @@ msgstr ""
 "Dacă este activat, aceasta va adăuga suport pentru Stările de Vizibilitate "
 "la pluginul PublishPress Status."
 
-#: includes-pro/admin-load.php:343
+#: includes-pro/admin-load.php:378
 msgid "Post property or meta field to match with user field"
 msgstr ""
 "Proprietate postare sau câmp meta pentru a se potrivi cu câmpul "
 "utilizatorului"
 
-#: includes-pro/admin-load.php:346
+#: includes-pro/admin-load.php:381
 msgid "User property or meta field to match with post field"
 msgstr "Proprietate utilizator sau câmp meta pentru a se potrivi cu câmpul postării"
 
-#: includes-pro/admin-load.php:349
+#: includes-pro/admin-load.php:384
 msgid "User meta field to match with post field"
 msgstr "Câmp meta utilizator pentru a se potrivi cu câmpul postării"
 
-#: includes-pro/admin-load.php:352
+#: includes-pro/admin-load.php:387
 msgid "User role to include in synchronization"
 msgstr "Rol utilizator de inclus în sincronizare"
 
-#: includes-pro/admin-load.php:355
+#: includes-pro/admin-load.php:390
 msgid "Parent id for created posts"
 msgstr "ID părinte pentru postările create"
 
-#: includes-pro/admin-load.php:358
+#: includes-pro/admin-load.php:393
 msgid "Choose post field from suggested meta key names"
 msgstr "Alege câmpul postării din numele sugerate ale cheilor meta"
 
-#: includes-pro/admin-load.php:361
+#: includes-pro/admin-load.php:396
 msgid ""
 "When a new user of specified role is added, create or designate a post for "
 "them."
@@ -563,19 +546,19 @@ msgstr ""
 "Atunci când un nou utilizator cu rolul specificat este adăugat, creează sau "
 "desemnează o postare pentru ei."
 
-#: includes-pro/admin-load.php:364
+#: includes-pro/admin-load.php:399
 msgid "Create or designate a post for existing users."
 msgstr "Creează sau desemnează o postare pentru utilizatorii existenți."
 
-#: includes-pro/admin-load.php:367
+#: includes-pro/admin-load.php:402
 msgid "This post type is not hierarchical"
 msgstr "Acest tip de postare nu este ierarhic"
 
-#: includes-pro/admin-load.php:370
+#: includes-pro/admin-load.php:405
 msgid "Automatically create a post for each user in selected roles."
 msgstr "Creează automat o postare pentru fiecare utilizator din rolurile selectate."
 
-#: includes-pro/admin-load.php:373
+#: includes-pro/admin-load.php:408
 #, php-format
 msgid ""
 "Hint: If %s have custom fields (like email address), create one to assist "
@@ -584,11 +567,11 @@ msgstr ""
 "Sugestie: Dacă %s au câmpuri personalizate (cum ar fi adresa de email), "
 "creează unul pentru a ajuta la descoperirea numelui câmpului."
 
-#: includes-pro/admin-load.php:376
+#: includes-pro/admin-load.php:411
 msgid "Enable each user to edit their own User Posts."
 msgstr "Permite fiecărui utilizator să-și editeze propriile Postări Utilizator."
 
-#: includes-pro/admin-load.php:380
+#: includes-pro/admin-load.php:415
 #, php-format
 msgid ""
 "Settings for replacing unreadable content with teaser text, provided by the "
@@ -597,7 +580,7 @@ msgstr ""
 "Setările pentru înlocuirea conținutului ilizibil cu text de teaser, "
 "furnizat de modulul %s."
 
-#: includes-pro/admin-load.php:383
+#: includes-pro/admin-load.php:418
 msgid ""
 "Settings on this tab do not apply because teaser filtering is disabled for "
 "all post types."
@@ -605,7 +588,7 @@ msgstr ""
 "Setările de pe această filă nu se aplică deoarece filtrarea teaser-elor "
 "este dezactivată pentru toate tipurile de postări."
 
-#: includes-pro/admin-load.php:386
+#: includes-pro/admin-load.php:421
 msgid ""
 "Since some browsers will cache feeds without regard to user login, block "
 "RSS content even for qualified users."
@@ -614,7 +597,7 @@ msgstr ""
 "autentificarea utilizatorului, blochează conținutul RSS chiar și pentru "
 "utilizatorii calificați."
 
-#: includes-pro/admin-load.php:389
+#: includes-pro/admin-load.php:424
 msgid ""
 "This feature controls what users will see when trying to view content they "
 "are blocked from accessing."
@@ -622,7 +605,7 @@ msgstr ""
 "Această funcție controlează ce vor vedea utilizatorii atunci când încearcă "
 "să vizualizeze conținutul la care sunt blocați."
 
-#: includes-pro/admin-load.php:392
+#: includes-pro/admin-load.php:427
 msgid ""
 "These settings adjust which views, link types and visibility statuses the "
 "teaser is applied to."
@@ -630,7 +613,7 @@ msgstr ""
 "Aceste setări ajustează ce vizualizări, tipuri de linkuri și stări de "
 "vizibilitate se aplică teaser-ului."
 
-#: includes-pro/admin-load.php:401
+#: includes-pro/admin-load.php:436
 msgid ""
 "You can override Teaser settings within the Nav Menu by hiding links to "
 "unreadable posts that are associated with the terms you select below."
@@ -638,7 +621,7 @@ msgstr ""
 "Poți înlocui setările teaser-ului în Meniul de Navigare ascunzând linkuri "
 "către postări ilizibile asociate cu termenii pe care îi selectezi mai jos."
 
-#: includes-pro/admin-load.php:404
+#: includes-pro/admin-load.php:439
 msgid ""
 "Keep unreadable content hidden in the blogroll and link lists, but show the "
 "teaser on direct access attempts."
@@ -646,7 +629,7 @@ msgstr ""
 "Păstrează conținutul ilizibil ascuns în blogroll și listele de linkuri, dar "
 "arată teaser-ul la încercările de acces direct."
 
-#: includes-pro/admin-load.php:407
+#: includes-pro/admin-load.php:442
 msgid ""
 "Hide unreadable private posts, but show a teaser for posts which are "
 "unreadable due to regular Privacy or Role Restrictions."
@@ -654,7 +637,7 @@ msgstr ""
 "Ascunde postările private ilizibile, dar arată un teaser pentru postările "
 "care sunt ilizibile din cauza restricțiilor de confidențialitate sau rol."
 
-#: includes-pro/admin-load.php:410
+#: includes-pro/admin-load.php:445
 msgid ""
 "If anyone tries to view a post they don't have access to, redirect to "
 "another post instead of displaying a teaser."
@@ -662,7 +645,7 @@ msgstr ""
 "Dacă cineva încearcă să vizualizeze o postare la care nu au acces, "
 "redirecționează către o altă postare în loc să afișezi un teaser."
 
-#: includes-pro/admin-load.php:413
+#: includes-pro/admin-load.php:448
 msgid ""
 "Replace post content or excerpt with custom text, possibly including an "
 "inline login form. You can also add text before or after the post title and "
@@ -672,7 +655,7 @@ msgstr ""
 "incluzând un formular de autentificare inline. Poți adăuga, de asemenea, "
 "text înainte sau după titlul postării și extras."
 
-#: includes-pro/admin-load.php:416
+#: includes-pro/admin-load.php:451
 msgid ""
 "Unreadable items of these comma-separated types will have nav menu item "
 "hidden."
@@ -680,17 +663,17 @@ msgstr ""
 "Elementele ilizibile de aceste tipuri separate prin virgulă vor avea "
 "elemente de meniu de navigare ascunse."
 
-#: includes-pro/admin-load.php:420
+#: includes-pro/admin-load.php:455
 msgid "Visibility Circle membership does not limit viewing access."
 msgstr ""
 "Calitatea de membru în Cercul de Vizibilitate nu limitează accesul la "
 "vizualizare."
 
-#: includes-pro/admin-load.php:423
+#: includes-pro/admin-load.php:458
 msgid "Editorial Circle membership does not limit editing access."
 msgstr "Calitatea de membru în Cercul Editorial nu limitează accesul la editare."
 
-#: includes-pro/admin-load.php:435
+#: includes-pro/admin-load.php:470
 msgid ""
 "When searching for users via Permissions ajax, return return only users "
 "registered to current site"
@@ -698,7 +681,7 @@ msgstr ""
 "Atunci când cauți utilizatori prin ajax Permisiuni, returnează doar "
 "utilizatorii înregistrați pe site-ul curent"
 
-#: includes-pro/admin-load.php:438
+#: includes-pro/admin-load.php:473
 msgid ""
 "If user is a super admin or has 'pp_manage_network_members' capability, "
 "user searches via Permissions ajax return users from all sites"
@@ -707,7 +690,7 @@ msgstr ""
 "'pp_manage_network_members', căutările utilizatorilor prin ajax Permisiuni "
 "returnează utilizatori din toate site-urile"
 
-#: includes-pro/admin-load.php:446
+#: includes-pro/admin-load.php:481
 msgid ""
 "Count users as a member of a BuddyPress Permissions Group only if they are "
 "a moderator of the BP group"
@@ -715,7 +698,7 @@ msgstr ""
 "Numără utilizatorii ca membri ai unui Grup de Permisiuni BuddyPress doar "
 "dacă sunt moderatori ai grupului BP"
 
-#: includes-pro/admin-load.php:449
+#: includes-pro/admin-load.php:484
 msgid ""
 "Count users as a member of a BuddyPress Permissions Group only if they are "
 "an administrator of the BP group"
@@ -723,7 +706,7 @@ msgstr ""
 "Numără utilizatorii ca membri ai unui Grup de Permisiuni BuddyPress doar "
 "dacă sunt administratori ai grupului BP"
 
-#: includes-pro/admin-load.php:457
+#: includes-pro/admin-load.php:492
 msgid ""
 "CMS Page Tree View plugin: hide 'add' links (for all hierarchical post "
 "types) based on user's association permissions"
@@ -732,7 +715,7 @@ msgstr ""
 "toate tipurile de postări ierarhice) pe baza permisiunilor de asociere ale "
 "utilizatorului"
 
-#: includes-pro/admin-load.php:460
+#: includes-pro/admin-load.php:495
 msgid ""
 "CMS Page Tree View plugin: hide 'add' links (for pages) based on user's "
 "page association permissions"
@@ -740,7 +723,7 @@ msgstr ""
 "Plugin-ul Vizualizare Arbore Pagini CMS: ascunde linkurile 'adaugă' (pentru "
 "pagini) pe baza permisiunilor de asociere ale paginii utilizatorului"
 
-#: includes-pro/admin-load.php:463
+#: includes-pro/admin-load.php:498
 msgid ""
 "CMS Page Tree View plugin: hide 'add' links (for specified hierarchical "
 "post type) based on user's association permissions"
@@ -749,27 +732,27 @@ msgstr ""
 "tipul de postare ierarhic specificat) pe baza permisiunilor de asociere ale "
 "utilizatorului"
 
-#: includes-pro/admin-load.php:470
+#: includes-pro/admin-load.php:505
 msgid "Prevent Permission from filtering the Nested Pages listing at all"
 msgstr "Prevenirea permisiunii de a filtra lista paginilor închise deloc"
 
-#: includes-pro/admin-load.php:473
+#: includes-pro/admin-load.php:508
 msgid "Force Permissions to filter the Nested Pages listing"
 msgstr "Forțarea permisiunilor de a filtra lista paginilor închise"
 
-#: includes-pro/admin-load.php:476
+#: includes-pro/admin-load.php:511
 msgid "Comma-separated list of roles that are allowed to Quick Edit nested pages"
 msgstr ""
 "Listă de roluri separate prin virgulă care au permisiunea de a edita rapid "
 "paginile închise"
 
-#: includes-pro/admin-load.php:479
+#: includes-pro/admin-load.php:514
 msgid "Comma-separated list of roles that are allowed to use the Context Menu"
 msgstr ""
 "Listă de roluri separate prin virgulă care au permisiunea de a folosi "
 "meniul contextual"
 
-#: includes-pro/admin-load.php:482
+#: includes-pro/admin-load.php:517
 msgid ""
 "Never allow unfiltered users to use the Context Menu, even if they have "
 "pp_force_quick_edit capability"
@@ -777,7 +760,7 @@ msgstr ""
 "Niciodată nu permite utilizatorilor nefiltrați să folosească Meniul "
 "Contextual, chiar dacă au capacitatea pp_force_quick_edit"
 
-#: includes-pro/admin-load.php:485
+#: includes-pro/admin-load.php:520
 msgid ""
 "Disable Add Child link unless user is unfiltered (Administrator or has "
 "pp_nested_pages_unfiltered capability)"
@@ -786,236 +769,266 @@ msgstr ""
 "este nefiltrat (Administrator sau are capacitatea "
 "pp_nested_pages_unfiltered)"
 
-#: includes-pro/admin-load.php:488
+#: includes-pro/admin-load.php:523
 msgid "Disable Add Child Page link unless user is unfiltered"
 msgstr ""
 "Dezactivează linkul Adaugă pagină copil, cu excepția cazului în care "
 "utilizatorul este nefiltrat"
 
-#: includes-pro/admin-load.php:491
+#: includes-pro/admin-load.php:526
 msgid "Disable Insert Page Before link unless user is unfiltered"
 msgstr ""
 "Dezactivează linkul Introduce pagină înainte, cu excepția cazului în care "
 "utilizatorul este nefiltrat"
 
-#: includes-pro/admin-load.php:494
+#: includes-pro/admin-load.php:529
 msgid "Disable Insert Page After link unless user is unfiltered"
 msgstr ""
 "Dezactivează linkul Introduce pagină după, cu excepția cazului în care "
 "utilizatorul este nefiltrat"
 
-#: includes-pro/admin-load.php:497
+#: includes-pro/admin-load.php:532
 msgid "Disable Push to Top link unless user is unfiltered"
 msgstr ""
 "Dezactivează linkul Împinge sus, cu excepția cazului în care utilizatorul "
 "este nefiltrat"
 
-#: includes-pro/admin-load.php:500
+#: includes-pro/admin-load.php:535
 msgid "Disable Push to Bottom link unless user is unfiltered"
 msgstr ""
 "Dezactivează linkul Împinge jos, cu excepția cazului în care utilizatorul "
 "este nefiltrat"
 
-#: includes-pro/admin-load.php:503
+#: includes-pro/admin-load.php:538
 msgid "Disable Clone link unless user is unfiltered"
 msgstr ""
 "Dezactivează linkul Clonează, cu excepția cazului în care utilizatorul este "
 "nefiltrat"
 
-#: includes-pro/SettingsTabInstall.php:21
+#: includes-pro/Mcp/bootstrap.php:82
+msgid "Permissions post-to-user synchronization settings"
+msgstr "Setările permisiunilor pentru sincronizarea postărilor către utilizatori"
+
+#: includes-pro/Mcp/bootstrap.php:83
+msgid ""
+"Read global synchronization switches or pass a post_type to read its native "
+"new/existing-user switches, roles, match fields, quantity, parent and "
+"status. Use exact native names and JSON booleans/lists/integers. Templates "
+"accept discovered safe user fields. Unknown or secret metadata is rejected. "
+"Updates preserve other types, require a revision and support dry_run."
+msgstr ""
+"Citiți comutatoarele globale de sincronizare sau transmiteți un post_type "
+"pentru a citi comutatoarele native pentru utilizatori noi/existenți, "
+"rolurile, câmpurile de potrivire, cantitatea, părintele și starea acestuia. "
+"Folosiți denumirile native exacte și valori booleene, liste și numere "
+"întregi JSON. Șabloanele acceptă câmpurile de utilizator sigure "
+"descoperite. Metadatele necunoscute sau secrete sunt respinse. "
+"Actualizările păstrează celelalte tipuri, necesită o revizie și acceptă "
+"dry_run."
+
+#: includes-pro/Mcp/bootstrap.php:87
+#, fuzzy
+msgid "Synchronize existing users and posts"
+msgstr "Sincronizează postările"
+
+#: includes-pro/Mcp/bootstrap.php:88
+msgid ""
+"Read get-sync-plan for an enabled existing-user synchronization scope and "
+"revision. Native synchronization may create posts, change authors, enable "
+"filtering and assign scoped author permissions. All affected users, posts, "
+"metadata and statuses must be authorized; scopes are limited to 1,000 "
+"objects. dry_run validates without writes. Read back after unconfirmed "
+"native failures."
+msgstr ""
+"Citiți get-sync-plan pentru un domeniu de sincronizare activat pentru "
+"utilizatorii existenți și o revizie. Sincronizarea nativă poate crea "
+"postări, schimba autori, activa filtrarea și atribui permisiuni de autor "
+"pentru domeniul specificat. Toți utilizatorii, postările, metadatele și "
+"stările afectate trebuie să fie autorizate; domeniile sunt limitate la "
+"1.000 de obiecte. dry_run validează fără a scrie. Citiți din nou datele "
+"după eșecurile native neconfirmate."
+
+#: includes-pro/Mcp/bootstrap.php:93
+msgid "Permissions file protection maintenance"
+msgstr "Întreținerea protecției fișierelor din Permissions"
+
+#: includes-pro/Mcp/bootstrap.php:94
+msgid ""
+"Preview current-site native rebuild, rotate_keys or scan_attachments "
+"maintenance and supply its revision. Active File Access, native settings "
+"permissions, upload_files and access to every affected object are required. "
+"Network legacy uploads require native administration. Keys and filesystem "
+"paths are never returned. dry_run writes nothing; rewrites report actual "
+"native write failures."
+msgstr ""
+"Previzualizați operațiunea nativă de reconstruire a site-ului curent, "
+"rotate_keys sau scan_attachments și furnizați revizia acesteia. Sunt "
+"necesare File Access activ, permisiunile native pentru setări, upload_files "
+"și accesul la fiecare obiect afectat. Pentru încărcările vechi din rețea "
+"este necesară administrarea nativă. Cheile și căile sistemului de fișiere "
+"nu sunt returnate niciodată. dry_run nu scrie nimic; rescrierile raportează "
+"erorile reale de scriere native."
+
+#: includes-pro/Mcp/bootstrap.php:99
+msgid "Permissions visibility and editorial circles"
+msgstr "Vizibilitatea din Permissions și cercurile editoriale"
+
+#: includes-pro/Mcp/bootstrap.php:100
+msgid ""
+"Read group circle rows, native exemption locks and revision before patching "
+"explicit operation/post_type/enabled rows. Circles restrict viewing or "
+"editing to content authored by fellow members; they do not grant editing "
+"capabilities. Active Pro Circles and native group/user/content permissions "
+"are required. All affected content is checked within a 1,000-object bound. "
+"dry_run writes nothing."
+msgstr ""
+"Citiți rândurile cercurilor grupurilor, blocările native de exceptare și "
+"revizia înainte de a aplica modificări explicite pentru rândurile "
+"operation/post_type/enabled. Cercurile limitează vizualizarea sau editarea "
+"la conținutul creat de ceilalți membri; acestea nu acordă capabilități de "
+"editare. Sunt necesare Pro Circles activ și permisiunile native pentru "
+"grupuri/utilizatori/conținut. Tot conținutul afectat este verificat în "
+"limita a 1.000 de obiecte. dry_run nu scrie nimic."
+
+#: includes-pro/Mcp/bootstrap.php:104
+#, fuzzy
+msgid "Permissions membership schedule"
+msgstr "Permisiune Refuzată"
+
+#: includes-pro/Mcp/bootstrap.php:105
+msgid ""
+"Read get-group and supply its revision before patching an existing "
+"custom-group member. Requires active Pro Membership, native group "
+"permissions and edit_user for the member. Uses UTC YYYY-MM-DD HH:MM:SS "
+"dates and JSON date_limited boolean. Omitted dates are preserved. dry_run "
+"saves nothing."
+msgstr ""
+"Citiți get-group și furnizați revizia acestuia înainte de a modifica un "
+"membru existent al unui grup personalizat. Necesită Pro Membership activ, "
+"permisiuni native pentru grupuri și edit_user pentru membru. Folosește date "
+"în formatul UTC YYYY-MM-DD HH:MM:SS și valoarea booleană JSON date_limited. "
+"Datele omise sunt păstrate. dry_run nu salvează nimic."
+
+#: includes-pro/Mcp/Sync.php:18
+#, fuzzy
+msgid "Create posts for new users"
+msgstr "Creează postări pentru utilizatori noi."
+
+#: includes-pro/Mcp/Sync.php:19
+#, fuzzy
+msgid "Synchronize existing users"
+msgstr "Sincronizează postările"
+
+#: includes-pro/Mcp/Sync.php:28
+msgid "Display Author Column"
+msgstr "Afișează coloana Autor"
+
+#: includes-pro/Mcp/Sync.php:112
+msgid ""
+"Store match fields and a post status explicitly before enabling "
+"synchronization."
+msgstr ""
+"Stocați explicit câmpurile de potrivire și o stare a postării înainte de a "
+"activa sincronizarea."
+
+#: includes-pro/Mcp/Sync.php:174
+msgid "The native scoped author role cannot be granted by this session."
+msgstr ""
+"Rolul nativ de autor cu domeniu limitat nu poate fi acordat de această "
+"sesiune."
+
+#: includes-pro/Mcp/Sync.php:287
+msgid "Save explicit match fields and a post status before running synchronization."
+msgstr ""
+"Salvați explicit câmpurile de potrivire și o stare a postării înainte de a "
+"rula sincronizarea."
+
+#: includes-pro/SettingsTabInstall.php:23
 msgid "License"
 msgstr "Licență"
 
-#: includes-pro/SettingsTabInstall.php:28
-#: includes-pro/SettingsTabInstall.php:128
+#: includes-pro/SettingsTabInstall.php:30
 msgid "License Key"
 msgstr "Cheie de licență"
 
-#: includes-pro/SettingsTabInstall.php:29
+#: includes-pro/SettingsTabInstall.php:31
 msgid "Version"
 msgstr "Versiune"
 
-#: includes-pro/SettingsTabInstall.php:41
-#: includes-pro/SettingsTabInstall.php:42
+#: includes-pro/SettingsTabInstall.php:43
+#: includes-pro/SettingsTabInstall.php:44
 msgid "settings"
 msgstr "setări"
 
-#: includes-pro/SettingsTabInstall.php:121
-msgid "Key Expired"
-msgstr "Cheie expirată"
-
-#: includes-pro/SettingsTabInstall.php:124
-#: includes-pro/SettingsTabInstall.php:136
-#: includes-pro/SettingsTabInstall.php:348
-msgid "Deactivate Key"
-msgstr "Dezactivează cheia"
-
-#: includes-pro/SettingsTabInstall.php:127
-msgid "Key Activated"
-msgstr "Cheie activată"
-
-#: includes-pro/SettingsTabInstall.php:131
-msgid "(please enter publishpress.com key)"
-msgstr "(vă rugăm să introduceți cheia publishpress.com)"
-
-#: includes-pro/SettingsTabInstall.php:135
-#: includes-pro/SettingsTabInstall.php:347
-msgid "Activate Key"
-msgstr "Activează cheia"
-
-#: includes-pro/SettingsTabInstall.php:146
-msgid ""
-"Note: Renewal does not require deactivation. If you do deactivate, re-entry "
-"of the license key will be required."
-msgstr ""
-"Notă: Reînnoirea nu necesită dezactivare. Dacă dezactivezi, reintroducerea "
-"cheii de licență va fi necesară."
-
-#: includes-pro/SettingsTabInstall.php:178
-#: includes-pro/SettingsTabInstall.php:214
-#, php-format
-msgid ""
-"Your license key has expired. For continued priority support, %1$splease "
-"renew%2$s."
-msgstr ""
-"Cheia dumneavoastră de licență a expirat. Pentru suport prioritar continuu, "
-"%1$svă rugăm să reînnoiți%2$s."
-
-#: includes-pro/SettingsTabInstall.php:185
-#, php-format
-msgid ""
-"Your license key will expire today. For updates and priority support, "
-"%1$splease renew%2$s."
-msgstr ""
-"Cheia dumneavoastră de licență va expira astăzi. Pentru actualizări și "
-"suport prioritar, %1$svă rugăm să reînnoiți%2$s."
-
-#: includes-pro/SettingsTabInstall.php:191
-#, php-format
-msgid ""
-"Your license key (for plugin updates) will expire in %1$d day(s). For "
-"updates and priority support, %2$splease renew%3$s."
-msgstr ""
-"Cheia dumneavoastră de licență (pentru actualizările pluginului) va expira "
-"în %1$d zi(zile). Pentru actualizări și suport prioritar, %2$svă rugăm să "
-"reînnoiți%3$s."
-
-#: includes-pro/SettingsTabInstall.php:199
-#, php-format
-msgid ""
-"For updates to Permissions Pro, activate your %1$sPublishPress license "
-"key%2$s."
-msgstr ""
-"Pentru actualizări la Permissions Pro, activați cheia dumneavoastră de "
-"%1$slicență PublishPress%2$s."
-
-#: includes-pro/SettingsTabInstall.php:208
-msgid "reload module info"
-msgstr "reîncărcați informațiile modulului"
-
-#: includes-pro/SettingsTabInstall.php:258
-#: includes-pro/SettingsTabInstall.php:266
+#: includes-pro/SettingsTabInstall.php:125
+#: includes-pro/SettingsTabInstall.php:133
 #, php-format
 msgid "Permissions Pro Version: %1$s %2$s"
 msgstr "Permisiuni Versiune Pro: %1$s %2$s"
 
-#: includes-pro/SettingsTabInstall.php:262
+#: includes-pro/SettingsTabInstall.php:129
 #, php-format
 msgid "view %s&nbsp;details"
 msgstr "vizualizați detalii %s&nbsp;"
 
-#: includes-pro/SettingsTabInstall.php:276
+#: includes-pro/SettingsTabInstall.php:143
 msgid "update check / install"
 msgstr "verificare / instalare actualizare"
 
-#: includes-pro/SettingsTabInstall.php:280
+#: includes-pro/SettingsTabInstall.php:147
 #, php-format
 msgid "Database Schema Version: %s"
 msgstr "Versiune Schema Bază de Date: %s"
 
-#: includes-pro/SettingsTabInstall.php:291
+#: includes-pro/SettingsTabInstall.php:158
 msgid "Installation History"
 msgstr "Istoricul Instalării"
 
-#: includes-pro/SettingsTabInstall.php:313
+#: includes-pro/SettingsTabInstall.php:180
 #, php-format
 msgid "%s (previous install)"
 msgstr "%s (instalare anterioară)"
 
-#: includes-pro/SettingsTabInstall.php:330
+#: includes-pro/SettingsTabInstall.php:197
 #, php-format
 msgid "WordPress Version: %s"
 msgstr "Versiune WordPress: %s"
 
-#: includes-pro/SettingsTabInstall.php:334
+#: includes-pro/SettingsTabInstall.php:201
 #, php-format
 msgid "PHP Version: %s"
 msgstr "Versiune PHP: %s"
 
-#: includes-pro/SettingsTabInstall.php:349
-msgid "The request could not be processed due to a connection failure."
-msgstr "Cererea nu a putut fi procesată din cauza unei erori de conexiune."
-
-#: includes-pro/SettingsTabInstall.php:350
-msgid "Please enter the license key shown on your order receipt."
-msgstr ""
-"Vă rugăm să introduceți cheia de licență afișată pe chitanța comenzii "
-"dumneavoastră."
-
-#: includes-pro/SettingsTabInstall.php:351
-msgid "An unidentified error occurred."
-msgstr "A apărut o eroare neidentificată."
-
-#: includes-pro/SettingsTabInstall.php:353
-msgid "The key has been deactivated."
-msgstr "Cheia a fost dezactivată."
-
-#: includes-pro/SettingsTabInstall.php:354
-msgid "The key has been activated."
-msgstr "Cheia a fost activată."
-
-#: includes-pro/SettingsTabInstall.php:355
-msgid "The key has expired."
-msgstr "Cheia a expirat."
-
-#: includes-pro/SettingsTabInstall.php:356
-msgid "The key is invalid."
-msgstr "Cheia este invalidă."
-
-#: includes-pro/SettingsTabInstall.php:357
-msgid "The key could not be activated. Please retry."
-msgstr "Cheia nu a putut fi activată. Vă rugăm să încercați din nou."
-
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:19
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:21
 msgid "Circle Membership"
 msgstr "Calitatea Cercului"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:21
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:23
 msgid "Viewing"
 msgstr "Vizualizare"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:21
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:23
 msgid "Editing"
 msgstr "Editare"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:27
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/Dashboard/Profile.php:29
 #, php-format
 msgid "%s is limited to circle authors only, for these post types:"
 msgstr "%s este limitat la autorii cercului, pentru aceste tipuri de postări:"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:47
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:49
 msgid "Circle Activation"
 msgstr "Activarea Cercului"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:57
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:59
 msgid "Visibility Circle"
 msgstr "Cercul de Vizibilitate"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:57
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:59
 msgid "Editorial Circle"
 msgstr "Cercul Editorial"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:75
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:77
 msgid ""
 "Users in this group will only be able to view posts that were authored by "
 "other users in this group."
@@ -1023,7 +1036,7 @@ msgstr ""
 "Utilizatorii din acest grup vor putea vedea doar postările scrise de alți "
 "utilizatori din acest grup."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:76
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:78
 msgid ""
 "Users in this group will only be able to edit posts that were authored by "
 "other users in this group."
@@ -1031,30 +1044,30 @@ msgstr ""
 "Utilizatorii din acest grup vor putea edita doar postările scrise de alți "
 "utilizatori din acest grup."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:78
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:80
 msgid "Normal capability requirements will also be enforced."
 msgstr "Cerințele normale de capacitate vor fi, de asemenea, aplicate."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:82
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:84
 #, php-format
 msgid "This group is a %s"
 msgstr "Acest grup este un %s"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:95
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:97
 #, php-format
 msgid "Circles cannot be enforced on roles with %s capabilities."
 msgstr "Cercurile nu pot fi aplicate rolurilor cu capacități de %s."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:104
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:106
 #, php-format
 msgid "%s%s restrictions%s do not apply to this role. %s"
 msgstr "%s%s restricțiile%s nu se aplică acestui rol. %s"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:135
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:137
 msgid "Apply limitation for post types:"
 msgstr "Aplică limitare pentru tipuri de posturi:"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:213
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupEdit.php:218
 #, php-format
 msgid ""
 "Users may be excused from Circle restrictions by adding the %1$s or %2$s "
@@ -1063,174 +1076,179 @@ msgstr ""
 "Utilizatorii pot fi scutiți de restricțiile Cercului adăugând capacitatea "
 "%1$s sau %2$s rolului lor."
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:14
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:16
 msgid "Circle Type"
 msgstr "Tipul Cercului"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:47
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:49
 msgid "Visibility"
 msgstr "Vizibilitate"
 
-#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:55, fuzzy
+#: modules/presspermit-circles/classes/Permissions/Circles/UI/GroupsListing.php:57, fuzzy
 msgid "Editorial"
 msgstr "Editorial"
 
-#: modules/presspermit-circles/classes/Permissions/CirclesHooksAdmin.php:54
+#: modules/presspermit-circles/classes/Permissions/CirclesHooksAdmin.php:56
 msgid "Access Circle restrictions apply to revisions"
 msgstr "Restricțiile Cercului de Acces se aplică revizuirilor"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:39
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:41
 msgid "Create Topics in"
 msgstr "Creează Subiecte în"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:40
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:42
 msgid "Topic Creation"
 msgstr "Crearea Subiectului"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:41
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:43
 msgid "Create Topic"
 msgstr "Creează Subiect"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:46
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:48
 msgid "Submit Replies in"
 msgstr "Trimite Răspunsuri în"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:47
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:49
 msgid "Reply Submission"
 msgstr "Trimiterea Răspunsului"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:48
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BBPress/HooksAdmin.php:50
 msgid "Submit Reply"
 msgstr "Trimite Răspuns"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/GroupsListTable.php:298
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/GroupsListTable.php:300
 msgid "Show more details"
 msgstr "Arată mai multe detalii"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/Hooks.php:37
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/Hooks.php:39
 msgid "BuddyPress Group"
 msgstr "Grup BuddyPress"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:160
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:162
 msgid "BP Permission Group"
 msgstr "Grup de Permisiuni BP"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:161
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:163
 msgid "BP Permission Groups"
 msgstr "Grupuri de Permisiuni BP"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:174
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:176
 msgid "Manage"
 msgstr "Gestionează"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:185
+#: modules/presspermit-compatibility/classes/Permissions/Compat/BuddyPress/PermissionGroups/HooksAdmin.php:187
 msgid "BuddyPress Groups"
 msgstr "Grupuri BuddyPress"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:112
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:55
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:63
+msgid "Invalid reference post."
+msgstr "Referință invalidă la postare."
+
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:114
 msgid ""
 "Page creation was blocked because you are not allowed to select that parent "
 "page."
 msgstr "Nu aveți permisiunea de a selecta acea pagină părinte."
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:113
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:115
 msgid "Back to Dashboard"
 msgstr "Înapoi la Panou de Control"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:115
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:117
 msgid "Permission Denied"
 msgstr "Permisiune Refuzată"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:117
+#: modules/presspermit-compatibility/classes/Permissions/Compat/CMSTreeView.php:119
 msgid "You are not allowed to select that parent page."
 msgstr "Nu aveți permisiunea de a selecta acea pagină părinte."
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:19
+#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:21
 msgid "Network Groups"
 msgstr "Grupuri de Rețea"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:19
+#: modules/presspermit-compatibility/classes/Permissions/Compat/NetwideGroups.php:21
 msgid "Network Group"
 msgstr "Grup de Rețea"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:46
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:48
 msgid "Teaser text"
 msgstr "Text teaser"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:54
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:56
 msgid "Network"
 msgstr "Rețea"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:64
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:66
 msgid "Groups"
 msgstr "Grupuri"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:73
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:75
 msgid "Forum Teaser"
 msgstr "Teaser Forum"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:88
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:90
 msgid "Network-wide groups"
 msgstr "grupuri la nivel de rețea"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:92
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:94
 msgid "Teaser Topics"
 msgstr "Subiecte Teaser"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:93
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:95
 msgid "Hide Topic / Reply Author Link"
 msgstr "Ascunde Linkul Autorului Subiectului / Răspunsului"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:126
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:128
 msgid "Compatibility Pack"
 msgstr "Pachet de Compatibilitate"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:184
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:186
 #, php-format
 msgid "Topic Teaser Text (%s):"
 msgstr "Text Teaser Subiect (%s):"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:185
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:187
 #, php-format
 msgid "Reply Teaser Text (%s):"
 msgstr "Text Teaser Răspuns (%s):"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:189
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:191
 msgid "First Reply"
 msgstr "Primul Răspuns"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:190
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:192
 msgid "Other Replies"
 msgstr "Alte Răspunsuri"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:207
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:209
 msgid "Not Logged In"
 msgstr "Nu sunteți conectat"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:207
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:209
 msgid "Logged In Users"
 msgstr "Utilizatori Conectați"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:240
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:242
 #, php-format
 msgid "Insert a login form by using %s[login_form]%s shortcode."
 msgstr ""
 "Introduceți un formular de autentificare folosind %s[login_form]%s "
 "shortcode."
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:284
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:286
 msgid "Hide Topics and Replies"
 msgstr "Ascunde Subiecte și Răspunsuri"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:285
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:287
 msgid "Tease Topics and Replies"
 msgstr "Provocări Subiecte și Răspunsuri"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:286
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:288
 msgid "Show Topics, Tease Replies"
 msgstr "Afișează Subiecte, Provocări Răspunsuri"
 
-#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:320
+#: modules/presspermit-compatibility/classes/Permissions/Compat/UI/Settings.php:322
 msgid ""
 "The single forum teaser may be customized by "
 "STYLESHEETPATH/press-permit/teaser-content-forum.php"
@@ -1238,52 +1256,47 @@ msgstr ""
 "Teaserul forumului unic poate fi personalizat prin "
 "STYLESHEETPATH/press-permit/teaser-content-forum.php"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:237
 #: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:241
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:245
 msgid "[This topic requires additional permissions or membership.]"
 msgstr "[Acest subiect necesită permisiuni suplimentare sau membru.]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:238
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:242, fuzzy
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:242
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:246, fuzzy
 msgid "[...]"
 msgstr "[...]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:239
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:243
 msgid "[This topic requires site login.]"
 msgstr "[Acest subiect necesită autentificare pe site.]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:240
 #: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:244
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:248
 msgid "[login required]"
 msgstr "[autentificare necesară]"
 
-#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:243
+#: modules/presspermit-compatibility/classes/Permissions/CompatHooks.php:247
 msgid "[This reply requires site login.]"
 msgstr "[Acest răspuns necesită autentificare pe site.]"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:31
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:38
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:44
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:51
 msgid "File Access"
 msgstr "Acces la Fișiere"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:50
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:286
-msgid "File Access Reset Key:"
-msgstr "Cheie Resetare Acces Fișiere:"
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:63
+msgid "Update file rules incrementally on post saves"
+msgstr "Actualizați incremental regulile pentru fișiere la salvarea postărilor"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:51
-msgid "Small Thumbnails Unfiltered"
-msgstr "Miniaturi Mici Fără Filtru"
-
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:52
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:64
 msgid "Make Unattached Files Private"
 msgstr "Faceți Fișierele Neatașate Private"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:53
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:65
 msgid "Make Attached Files Private"
 msgstr "Faceți Fișierele Atașate Private"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:86
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:96
 #, php-format
 msgid ""
 "%1$sNote%2$s: Direct access to uploaded file attachments cannot be filtered "
@@ -1292,7 +1305,7 @@ msgstr ""
 "%1$sNotă%2$s: Accesul direct la atașamentele de fișiere încărcate nu poate "
 "fi filtrat deoarece mod_rewrite nu este activat pe serverul tău."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:92
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:102
 #, php-format
 msgid ""
 "%1$sNote%2$s: Direct access to uploaded file attachments will not be "
@@ -1301,7 +1314,7 @@ msgstr ""
 "%1$sNotă%2$s: Accesul direct la atașamentele de fișiere încărcate nu va fi "
 "filtrat din cauza căii tale nonstandard UPLOADS."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:100
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:110
 #, php-format
 msgid ""
 "%1$sNote%2$s: Direct access to uploaded file attachments cannot be filtered "
@@ -1310,45 +1323,78 @@ msgstr ""
 "%1$sNotă%2$s: Accesul direct la atașamentele de fișiere încărcate nu poate "
 "fi filtrat deoarece permalinkurile WordPress sunt setate pe implicit."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:160
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:170
 msgid "show required rules"
 msgstr "afișați regulile necesare"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:292
-msgid "Copy"
-msgstr "Copiază"
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:283
+msgid ""
+"Improve server performance by regenerating file rules only for newly "
+"attached files."
+msgstr ""
+"Îmbunătățiți performanța serverului regenerând regulile pentru fișiere doar "
+"pentru fișierele atașate recent."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:303
-msgid "Copied!"
-msgstr "Copiat!"
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:296
+#, fuzzy
+msgid "Rebuild File Access Rules"
+msgstr "Cheie Resetare Acces Fișiere:"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:353
-msgid "Regenerate Access File"
-msgstr "Regenerați fișierul de acces"
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:302
+#. translators: %s: Nginx rewrite rules filename.
+#, php-format
+msgid ""
+"Rescan all file uploads and attachments, protecting restricted files using "
+"rewrite rules in %s"
+msgstr ""
+"Rescanați toate încărcările de fișiere și atașamentele, protejând fișierele "
+"restricționate cu ajutorul regulilor de rescriere din %s"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:365
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:80
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:306
+msgid "Validate and reload Nginx after rebuilding to apply the updated rules."
+msgstr ""
+"Validați și reîncărcați Nginx după reconstruire pentru a aplica regulile "
+"actualizate."
+
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:308
+msgid ""
+"Rescan all file uploads and attachments, protecting restricted files using "
+"rewrite rules in uploads/.htaccess"
+msgstr ""
+"Rescanați toate încărcările de fișiere și atașamentele, protejând fișierele "
+"restricționate cu ajutorul regulilor de rescriere din uploads/.htaccess"
+
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:312
+msgid ""
+"To regenerate the access file by WP-CLI script or external request, see "
+"FILE-ACCESS.md in the plugin folder."
+msgstr ""
+"Pentru a regenera fișierul de acces printr-un script WP-CLI sau o "
+"solicitare externă, consultați FILE-ACCESS.md din dosarul pluginului."
+
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:318
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:76
 msgid "Attachments Utility"
 msgstr "Utilitar atașamente"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:375
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsTabFileAccess.php:328
 #, php-format
 msgid "For Nginx integration, see %spublishpress.com documentation%s."
 msgstr "Pentru integrarea Nginx, consultați documentația %spublishpress.com%s."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:83
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:79
 msgid "Back to Permissions Settings"
 msgstr "Înapoi la setările permisiunilor"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:88
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:84
 msgid "File Access for Files Uploaded via FTP"
 msgstr "Acces la fișiere pentru fișierele încărcate prin FTP"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:95
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:91
 msgid "Find Files Uploaded via FTP"
 msgstr "Găsiți fișierele încărcate prin FTP"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:104
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:100
 msgid ""
 "The network attachment scan has been queued and will continue in the "
 "background via WP-Cron."
@@ -1356,17 +1402,17 @@ msgstr ""
 "Scanarea atașamentului de rețea a fost plasată în coadă și va continua în "
 "fundal prin WP-Cron."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:106
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:102
 msgid "A network attachment scan is already in progress or could not be scheduled."
 msgstr ""
 "O scanare a atașamentului de rețea este deja în curs de desfășurare sau nu "
 "a putut fi programată."
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:116
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:112
 msgid "Site Configuration Requirements"
 msgstr "Cerințe pentru configurarea site-ului"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:118
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:114
 msgid ""
 "For proper access control of direct file URLs, your site must meet these "
 "requirements:"
@@ -1374,48 +1420,52 @@ msgstr ""
 "Pentru un control adecvat al accesului la URL-urile fișierelor directe, "
 "site-ul tău trebuie să îndeplinească aceste cerințe:"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:150
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:146
 msgid "Automated Processing"
 msgstr "Procesare automată"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:166
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:162
 msgid "Utility Endpoint URL:"
 msgstr "URL-ul punctului final al utilitarului:"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:168
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:164
 msgid "Copy URL"
 msgstr "Copiați URL-ul"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:173
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:169
 msgid "Go to Settings"
 msgstr "Mergeți la setări"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:270
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:316
 msgid "RUNNING"
 msgstr "ÎN EXECUȚIE"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:445
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:485
+msgid "Confirm file ownership and attach to this post"
+msgstr "Confirmați proprietatea fișierului și atașați-o la această postare"
+
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:516
 msgid "Operation complete"
 msgstr "Operațiune finalizată"
 
-#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:471
+#: modules/presspermit-file-access/classes/Permissions/FileAccess/UI/SettingsUtility.php:542
 msgid "Scan Again"
 msgstr "Scanați din nou"
 
-#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:178
-#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:184
+#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:180
+#: modules/presspermit-membership/classes/Permissions/Membership/UI/GroupEdit.php:186
 #, fuzzy, php-format
 msgid "%1$s (%2$s - %3$s)"
 msgstr "%1$s (%2$s - %3$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncHooksAdmin.php:169
+#: modules/presspermit-sync/classes/Permissions/SyncHooksAdmin.php:171
 #, php-format
 msgid "Role selection is required for %s. Please select at least one role."
 msgstr ""
 "Selectarea rolului este necesară pentru %s. Vă rugăm să selectați cel puțin "
 "un rol."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/Helper.php:61
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/Helper.php:63
 #, php-format
 msgid ""
 "You seem to be using a Team / Staff plugin. To synchronize posts to users "
@@ -1426,162 +1476,162 @@ msgstr ""
 "cu utilizatorii și a le oferi permisiuni de editare, mergi la "
 "%1$sPermisiuni > Setări > Sincronizare Postări%2$s"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:33
-msgid "User Posts"
-msgstr "Postări utilizator"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:41
-msgid "Synchronize Posts"
-msgstr "Sincronizează postările"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:54
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:112
-msgid "Create Posts for Users"
-msgstr "Creează postări pentru utilizatori"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:55
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:130
-msgid "Grant Author Permissions"
-msgstr "Acordă permisiuni de autor"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:56
-msgid "Post Types"
-msgstr "Tipuri de postări"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:57
-msgid "Match Post Field"
-msgstr "Potrivește câmpul postării"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:58
-msgid "Match User Field"
-msgstr "Potrivește câmpul utilizatorului"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:59
-msgid "User Role"
-msgstr "Rol utilizator"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:60
-msgid "Parent Post"
-msgstr "Postare părinte"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:61
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:430
-msgid "Quantity"
-msgstr "Cantitate"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:62
-msgid "Post Status"
-msgstr "Starea postării"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:368
-msgid "Post Title"
-msgstr "Titlul postării"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:369
-msgid "Post slug"
-msgstr "Slug postare"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:373
-msgid "User Display Name"
-msgstr "Numele de afișare al utilizatorului"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:374
-msgid "User email"
-msgstr "Email utilizator"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:375
-msgid "User login"
-msgstr "Conectare utilizator"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:376
-msgid "User nicename"
-msgstr "Numele prietenos al utilizatorului"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:401
-msgid "User Posts Created:"
-msgstr "Postări utilizator create:"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:414
-msgid "Post Type"
-msgstr "Tip postare"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:415
-msgid "Select where posts will be created for users."
-msgstr "Selectează unde vor fi create postările pentru utilizatori."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:418
-msgid "New Users"
-msgstr "Utilizatori noi"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:419
-msgid "Create posts for new users."
-msgstr "Creează postări pentru utilizatori noi."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:422
-msgid "Current Users"
-msgstr "Utilizatori existenți"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:423
-msgid "Create posts for existing users."
-msgstr "Creează postări pentru utilizatori existenți."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:426
-msgid "Role"
-msgstr "Rol"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:427
-msgid "Create posts for users in these roles."
-msgstr "Creează postări pentru utilizatori în aceste roluri."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:431
-msgid "Set the number of posts to create for each user."
-msgstr "Setează numărul de postări de creat pentru fiecare utilizator."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:434
-msgid "Status"
-msgstr "Stare"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:435
-msgid "Set the status for created posts."
-msgstr "Setează starea pentru postările create."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:443
-msgid "No post types are enabled for user pages."
-msgstr "Niciun tip de postare nu este activat pentru paginile utilizatorilor."
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:445
-msgid "Go to Permissions Settings"
-msgstr "Mergi la Setările Permisiunilor"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:487
-msgid "Click to expand/collapse advanced settings"
-msgstr "Click pentru a extinde/contracta setările avansate"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:533
-msgid "(All Roles)"
-msgstr "(Toate rolurile)"
-
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:569
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:42
 msgid "Published"
 msgstr "Publicat"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:570
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:43
 msgid "Draft"
 msgstr "Schita"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:571
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:44
 msgid "Pending Review"
 msgstr "În așteptare de revizuire"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:572
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:45
 msgid "Private"
 msgstr "Privat"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:589
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:66
+msgid "User Posts"
+msgstr "Postări utilizator"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:74
+msgid "Synchronize Posts"
+msgstr "Sincronizează postările"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:87
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:145
+msgid "Create Posts for Users"
+msgstr "Creează postări pentru utilizatori"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:88
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:163
+msgid "Grant Author Permissions"
+msgstr "Acordă permisiuni de autor"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:89
+msgid "Post Types"
+msgstr "Tipuri de postări"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:90
+msgid "Match Post Field"
+msgstr "Potrivește câmpul postării"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:91
+msgid "Match User Field"
+msgstr "Potrivește câmpul utilizatorului"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:92
+msgid "User Role"
+msgstr "Rol utilizator"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:93
+msgid "Parent Post"
+msgstr "Postare părinte"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:94
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:438
+msgid "Quantity"
+msgstr "Cantitate"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:95
+msgid "Post Status"
+msgstr "Starea postării"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:376
+msgid "Post Title"
+msgstr "Titlul postării"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:377
+msgid "Post slug"
+msgstr "Slug postare"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:381
+msgid "User Display Name"
+msgstr "Numele de afișare al utilizatorului"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:382
+msgid "User email"
+msgstr "Email utilizator"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:383
+msgid "User login"
+msgstr "Conectare utilizator"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:384
+msgid "User nicename"
+msgstr "Numele prietenos al utilizatorului"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:409
+msgid "User Posts Created:"
+msgstr "Postări utilizator create:"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:422
+msgid "Post Type"
+msgstr "Tip postare"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:423
+msgid "Select where posts will be created for users."
+msgstr "Selectează unde vor fi create postările pentru utilizatori."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:426
+msgid "New Users"
+msgstr "Utilizatori noi"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:427
+msgid "Create posts for new users."
+msgstr "Creează postări pentru utilizatori noi."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:430
+msgid "Current Users"
+msgstr "Utilizatori existenți"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:431
+msgid "Create posts for existing users."
+msgstr "Creează postări pentru utilizatori existenți."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:434
+msgid "Role"
+msgstr "Rol"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:435
+msgid "Create posts for users in these roles."
+msgstr "Creează postări pentru utilizatori în aceste roluri."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:439
+msgid "Set the number of posts to create for each user."
+msgstr "Setează numărul de postări de creat pentru fiecare utilizator."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:442
+msgid "Status"
+msgstr "Stare"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:443
+msgid "Set the status for created posts."
+msgstr "Setează starea pentru postările create."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:451
+msgid "No post types are enabled for user pages."
+msgstr "Niciun tip de postare nu este activat pentru paginile utilizatorilor."
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:453
+msgid "Go to Permissions Settings"
+msgstr "Mergi la Setările Permisiunilor"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:495
+msgid "Click to expand/collapse advanced settings"
+msgstr "Click pentru a extinde/contracta setările avansate"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:541
+msgid "(All Roles)"
+msgstr "(Toate rolurile)"
+
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:592
 msgid "Avoid Creating Duplicates"
 msgstr "Evită crearea duplicatelor"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:590
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:593
 msgid ""
 "This setting can prevent the creation of duplicate posts for a user. If the "
 "selected fields are a match, a new post will not be created."
@@ -1590,42 +1640,42 @@ msgstr ""
 "utilizator. Dacă câmpurile selectate se potrivesc, o nouă postare nu va fi "
 "creată."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:595
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:598
 msgid "Post Match Field"
 msgstr "Câmp de potrivire a postării"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:596
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:599
 msgid "Choose which post field to match with users."
 msgstr "Alegeți câmpul de postare cu care să se potrivească utilizatorii."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:636
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:683
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:639
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:686
 msgid "(other)"
 msgstr "(altul)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:648
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:692
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:651
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:695
 msgid "select..."
 msgstr "selectați..."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:649
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:693
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:652
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:696
 msgid "cancel"
 msgstr "anulați"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:657
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:660
 msgid "User Match Field"
 msgstr "Câmp de potrivire utilizator"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:658
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:661
 msgid "Select which user field to match with posts."
 msgstr "Selectați câmpul utilizator cu care să se potrivească postările."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:701
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:704
 msgid "Available Template Parameters"
 msgstr "Parametrii de șablon disponibili"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:704
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:707
 msgid ""
 "You can use these placeholders in the User Match Field to create custom "
 "templates:"
@@ -1633,94 +1683,94 @@ msgstr ""
 "Poți folosi aceste marcaje în Câmpul de Potrivire Utilizator pentru a crea "
 "șabloane personalizate:"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:717
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:720
 msgid "Examples:"
 msgstr "Exemple:"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:731
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:734
 msgid "Additional Field"
 msgstr "Câmp suplimentar"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:732
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:735
 msgid "Additional configuration options for post creation."
 msgstr "Opțiuni suplimentare de configurare pentru crearea postărilor."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:737
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:740
 msgid "Parent Post ID"
 msgstr "ID-ul postării părinte"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:738
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:741
 msgid "Specify the Post ID of a parent post for hierarchical post types."
 msgstr "Specificați ID-ul postării părinte pentru tipuri de postări ierarhice."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:749
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:752
 msgid "Enter parent post ID (0 for no parent)"
 msgstr "Introduceți ID-ul postării părinte (0 pentru fără părinte)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:895
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:898
 msgid "Validation Errors in User Posts Settings:"
 msgstr "Erori de validare în setările postărilor utilizatorului:"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:903
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UI/SettingsTabSyncPosts.php:906
 msgid "Please fix these errors and try again."
 msgstr "Vă rugăm să corectați aceste erori și să încercați din nou."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:156
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:223
 #, php-format
 msgid "%s: Skipping because no roles are selected"
 msgstr "%s: Sărind deoarece nu sunt selectate roluri"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:190
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:257
 #, php-format
 msgid "%s: Enabled PressPermit filtering (Core > Filtered Post Types)"
 msgstr "%s: Filtrarea PressPermit activată (Nucleu > Tipuri de postări filtrate)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:208
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:275
 #, php-format
 msgid "%1$s: Assigned extra %2$s Author role to %3$s role"
 msgstr "%1$s: Rolul suplimentar %2$s Autor atribuit rolului %3$s"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:356
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:363
 #, php-format
 msgid "Ambiguous %1$s match (%2$s)"
 msgstr "Potrivire ambiguă %1$s (%2$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:386
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:393
 #, php-format
 msgid "Ambiguous user match for %1$s (%2$s, post id %3$s"
 msgstr "Potrivire ambiguă a utilizatorului pentru %1$s (%2$s, id postare %3$s"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:411
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:418
 #, php-format
 msgid "Ambiguous user match for %1$s (%2$s, $post id %3$s)"
 msgstr "Potrivire ambiguă a utilizatorului pentru %1$s (%2$s, id postare %3$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:560
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:584
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:582
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:606
 #, php-format
 msgid "Ambiguous user match for %1$s (%2$s)"
 msgstr "Potrivire ambiguă a utilizatorului pentru %1$s (%2$s)"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:620
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:652
 #, php-format
 msgid "%1$s: %2$s posts created."
 msgstr "%1$s: %2$s postări create."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:626
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:658
 #, php-format
 msgid "%1$s: %2$s posts updated."
 msgstr "%1$s: %2$s postări actualizate."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:642
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:674
 msgid "All Roles"
 msgstr "Toate rolurile"
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:646
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:678
 #, php-format
 msgid "%1$s: Done for %2$s."
 msgstr "%1$s: Finalizat pentru %2$s."
 
-#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:648
+#: modules/presspermit-sync/classes/Permissions/SyncPosts/UserSync.php:680
 #, php-format
 msgid "%s: Done."
 msgstr "%s: Finalizat."

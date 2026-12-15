@@ -1,9 +1,12 @@
 <?php
 namespace PublishPress\Revisions;
 
+\defined('ABSPATH') || exit;
+
 class RevisionNotifications {
     private $notification_workflow_post = false;
     private $notification_event_args = [];
+    private $submission_revision_id = 0;
 
     function __construct() {
         global $pagenow;
@@ -147,7 +150,8 @@ class RevisionNotifications {
             $post_id = is_object($content_post) ? $content_post->ID : $content_post;
         }
 
-        $is_revision = ($post_id && rvy_in_revision_workflow($post_id)) 
+        $is_revision = ('trigger' === $filter_type && $this->submission_revision_id)
+            || ($post_id && rvy_in_revision_workflow($post_id)) 
             || (!empty($_REQUEST['action']) && (in_array($_REQUEST['action'], ['revise', 'submit_revision', 'decline_revision', 'approve_revision', 'publish_revision', 'unschedule_revision'])))   // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             || (!empty($_REQUEST['page']) && ('rvy-revisions' == $_REQUEST['page']))    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
             || !empty($revisionary_revision_id);
@@ -368,7 +372,14 @@ class RevisionNotifications {
                 ],
             ];
 
-            do_action('publishpress_notifications_trigger_workflows', $params);
+            // Planner filters the candidate workflows without passing the event payload.
+            $previous_revision_id = $this->submission_revision_id;
+            $this->submission_revision_id = (int) $params['params']['revision_id'];
+            try {
+                do_action('publishpress_notifications_trigger_workflows', $params);
+            } finally {
+                $this->submission_revision_id = $previous_revision_id;
+            }
 
         } elseif (!empty($publishpress->notifications) && has_action('pp_send_notification_status_update')) {
             $publishpress->notifications->notification_status_change(

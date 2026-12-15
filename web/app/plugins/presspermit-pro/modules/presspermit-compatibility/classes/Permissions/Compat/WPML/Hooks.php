@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\WPML;
 
+\defined('ABSPATH') || exit;
+
 class Hooks
 {
     private $elem_types;
@@ -12,7 +14,7 @@ class Hooks
         add_filter('presspermit_default_options', [$this, 'fltOptions'], 20);
 
         // Language Role Implementation
-        add_action('save_post', [$this, 'actClearTranslatorId'], 48, 2);
+        // Translation assignment remains under WPML authorization; saving a post must not unassign a job.
 
         // for mirroring of source post roles to translations
         add_action('save_post', [$this, 'actMirrorPostExceptions'], 50, 2);
@@ -57,7 +59,7 @@ class Hooks
     }
 
     // PP Option specifies whether post and term roles should be automatically mirrored to translations.  
-    // Default: true (options UI on Editing tab)
+    // Default: true (options UI on Advanced tab)
     function fltOptions($options)
     {
         $options['mirror_post_translation_exceptions'] = 1;
@@ -263,78 +265,4 @@ class Hooks
         }
     }
 
-    // set translator_id to zero to enable editing based on Language roles (but only if current translator is local)
-    function actClearTranslatorId($post_id, $post_obj)
-    {
-        global $iclTranslationManagement, $current_user, $wpdb;
-
-        if (!empty(presspermit()->flags['ignore_save_post'])) {
-            return;
-        }
-
-        if (in_array($post_obj->post_type, ['revision', 'attachment'])) {
-            if (!$post_obj = get_post($post_obj->post_parent))
-                return;
-
-            $post_id = $post_obj->ID;
-        }
-
-        if (empty($iclTranslationManagement) || PWP::empty_REQUEST('icl_trid') || PWP::empty_REQUEST('icl_post_language')) {
-            return;
-        }
-
-        if (!$job_id = $iclTranslationManagement->get_translation_job_id(
-            PWP::REQUEST_int('icl_trid'), 
-            PWP::sanitizeEntry(PWP::REQUEST_key('icl_post_language', false)))
-        ) {
-            return;
-        }
-
-        // this is done on init
-        $iclTranslationManagement->force_job_retrieval = true;
-
-        $el_type = 'post_' . $post_obj->post_type;
-
-        // phpcs Note: Direct query on WPML table to support permissions filtering
-
-        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        if ($tr_obj = $wpdb->get_row(
-            $wpdb->prepare(
-                "SELECT * FROM {$wpdb->prefix}icl_translations AS t"
-                . " INNER JOIN {$wpdb->prefix}icl_translation_status AS ts ON t.translation_id = ts.translation_id"
-                . " WHERE t.element_id= %d AND t.element_type = %s AND ts.translation_service = 'local' LIMIT 1", 
-                
-                $post_id, 
-                $el_type
-            )
-        )) {  
-            // phpcs Note: Direct query on WPML table to support permissions filtering
-
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching  
-            if ($job = $wpdb->get_row(
-                $wpdb->prepare(
-                    "SELECT * FROM {$wpdb->prefix}icl_translate_job WHERE job_id = %d", 
-                    $job_id
-                )
-            )) {
-                if (($job->translator_id != $current_user->ID) 
-                || ($tr_obj->translator_id && ($tr_obj->translator_id != $current_user->ID))
-                ) {
-                    if (!defined('WPML_TM_FOLDER'))
-                        define('WPML_TM_FOLDER', '');  // WPML throws PHP warnings otherwise
-
-                    // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
-                    // WPML PHP warnings on notification
-
-                    // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
-                    //$iclTranslationManagement->assign_translation_job( (int) $job_id, 0, 'local' );
-
-                    // phpcs Note: Direct query on WPML table to support permissions filtering
-
-                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-                    $wpdb->update("{$wpdb->prefix}icl_translate_job", ['translator_id' => 0], ['job_id' => $job_id]);
-                }
-            }
-        }
-    }
 }

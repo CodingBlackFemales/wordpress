@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 if (!function_exists('pp_user_can_read_file')) {
     function pp_user_can_read_file($file)
     {
@@ -17,7 +19,7 @@ if (!function_exists('pp_expire_file_rules')) {
     function pp_expire_file_rules()
     {
         if (!defined('PRESSPERMIT_LIMIT_HTACCESS_LEGACY_REGEN')) {
-            update_option('presspermit_file_rules_expired', true);
+            \PublishPress\Permissions\FileAccess::expireFileRules();
         }
     }
 }

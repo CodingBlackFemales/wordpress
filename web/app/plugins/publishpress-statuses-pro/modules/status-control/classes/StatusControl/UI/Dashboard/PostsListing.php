@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses\StatusControl\UI\Dashboard;
 
+\defined('ABSPATH') || exit;
+
 class PostsListing
 {
     var $post_ids = [];

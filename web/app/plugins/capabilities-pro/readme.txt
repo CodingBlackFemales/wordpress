@@ -4,9 +4,9 @@ Author: PublishPress
 Author URI: https://publishpress.com
 Tags: user roles, capabilities, permissions, authors, editors, post types, taxonomies
 Requires at least: 5.5
-Requires PHP: 7.2.5
+Requires PHP: 8.2
 Tested up to: 7.1
-Stable tag: 2.53.0
+Stable tag: 2.55.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 

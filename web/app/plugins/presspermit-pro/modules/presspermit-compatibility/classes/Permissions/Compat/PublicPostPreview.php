@@ -5,6 +5,8 @@ namespace PublishPress\Permissions\Compat;
 //
 // If that method is public in Public Post Preview, this class is not loaded. 
 //
+\defined('ABSPATH') || exit;
+
 class PublicPostPreview
 {
     /**

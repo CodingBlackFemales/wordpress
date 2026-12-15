@@ -1,0 +1,120 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 15:40+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"Language: yor\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "Ṣakoso àwọn ìwé-àṣẹ ní Hub"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Activate PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Mu PublishPress Hub ṣiṣẹ láti ṣakoso àwọn ìwé-àṣẹ àti láti ṣe imudojuiwọn "
+"àwọn ohun itanna Pro rẹ. Bọtini ìwé-àṣẹ yìí ṣì ń ṣiṣẹ́ nínú ohun itanna yìí."
+
+#: src/HubInstaller.php:152
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Fi PublishPress Hub sí ẹ̀rọ láti ṣakoso àwọn ìwé-àṣẹ àti láti ṣe àfikún "
+"àwọn plugins Pro rẹ. Kọ́kọ́rọ́ ìwé-àṣẹ yìí yóò máa ṣiṣẹ́ nínú plugin yìí."
+
+#: src/HubInstaller.php:157
+msgid ""
+"Install PublishPress Hub to activate a new license. It also installs and "
+"updates your Pro plugins."
+msgstr ""
+"Fi PublishPress Hub sori ẹrọ láti mú ìwé-àṣẹ tuntun ṣiṣẹ́. Ó tún máa ń fi "
+"àwọn ohun itanna Pro rẹ sori ẹrọ, ó sì máa ń ṣe imudojuiwọn wọn."
+
+#: src/HubInstaller.php:174
+msgid "Install the Hub"
+msgstr "Fi Hub sí ẹ̀rọ"
+
+#: src/HubInstaller.php:200
+#: src/HubInstaller.php:225
+msgid "Activate the Hub"
+msgstr "Mú Hub ṣiṣẹ́"
+
+#: src/HubInstaller.php:222
+msgid "Installed!"
+msgstr "Ti fi sí ẹ̀rọ!"
+
+#: src/HubInstaller.php:228
+msgid "The Hub could not be installed."
+msgstr "Kò ṣeé ṣe láti fi Hub sí ẹ̀rọ."
+
+#: src/LicenseBox.php:83
+msgid "License key"
+msgstr "Bọtini ìwé-àṣẹ"
+
+#: src/LicenseBox.php:87
+msgid "Status: "
+msgstr "Ipò: "
+
+#: src/LicenseBox.php:91
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"Tẹ kọ́kọ́rọ́ ìwé-àṣẹ sí i láti mú àwọn àfikún plugin ṣiṣẹ́. Títẹ kọ́kọ́rọ́ "
+"tuntun sí i yóò rọ́pò èyí tó ti wà tẹ́lẹ̀."
+
+#: src/LicenseBox.php:102
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "PublishPress Hub ló ń ṣakoso ìwé-àṣẹ fún plugin yìí."
+
+#: src/LicenseBox.php:146
+msgid "Activated"
+msgstr "Ti mú ṣiṣẹ́"
+
+#: src/LicenseBox.php:148
+msgid "Your license key is expired"
+msgstr "Ìwé-àṣẹ rẹ ti parí"
+
+#: src/LicenseBox.php:150
+msgid "Your license key has been disabled"
+msgstr "A ti dá kọ́kọ́rọ́ ìwé-àṣẹ rẹ dúró"
+
+#: src/LicenseBox.php:152
+msgid "Your license is not active for this URL"
+msgstr "Ìwé-àṣẹ rẹ kò ṣiṣẹ́ fún URL yìí"
+
+#: src/LicenseBox.php:154
+msgid "This appears to be an invalid license key for this product"
+msgstr "Ó dà bíi pé kọ́kọ́rọ́ ìwé-àṣẹ yìí kò bófin mu fún ọjà yìí"
+
+#: src/LicenseBox.php:159
+msgid "Your license key has reached its activation limit"
+msgstr "Kọ́kọ́rọ́ ìwé-àṣẹ rẹ ti dé ààlà iye ìgbà tí a lè mú un ṣiṣẹ́"
+
+#: src/LicenseBox.php:167
+msgid "Invalid license"
+msgstr "Ìwé-àṣẹ kò bófin mu"
+
+#: src/LicenseBox.php:196
+msgid "Replace and activate the license"
+msgstr "Rọ́pò ìwé-àṣẹ náà kí o sì mú un ṣiṣẹ́"
+
+#: src/LicenseBox.php:197
+msgid "Activate the license"
+msgstr "Mú ìwé-àṣẹ ṣiṣẹ́"
+
+#: src/LicenseBox.php:204
+msgid "Reset license"
+msgstr "Tún ìwé-àṣẹ ṣe"

@@ -2,6 +2,8 @@
 
 namespace PublishPress\Permissions\UI;
 
+\defined('ABSPATH') || exit;
+
 class AgentsAjax
 {
     public function __construct() 
@@ -20,7 +22,10 @@ class AgentsAjax
             return;
         }
 
-        if (!$topic = PWP::sanitizeEntry(PWP::GET_key('pp_topic'))) {
+        // Item exception topics use "operation:item_type:agent_type", so don't strip colons with sanitize_key().
+        $topic = !empty($_GET['pp_topic']) && is_string($_GET['pp_topic']) ? PWP::sanitizeEntry(wp_unslash($_GET['pp_topic'])) : '';  // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+        if (!$topic) {
             return;
         }
 
@@ -28,10 +33,14 @@ class AgentsAjax
         $pp_admin = $pp->admin();
         $pp_groups = $pp->groups();
 
+        if ('user' !== $agent_type && !$pp_groups->groupTypeExists($agent_type)) {
+            wp_die(-1, '', ['response' => 403]);
+        }
+
         $include_ids = [];
         $meta_search = [];
 
-        $search_str = !empty($_GET['pp_agent_search']) ? sanitize_text_field($_GET['pp_agent_search']) : '';
+        $search_str = !empty($_GET['pp_agent_search']) ? sanitize_text_field(wp_unslash($_GET['pp_agent_search'])) : '';
         $orig_search_str = strval($search_str);
         
         $agent_id = PWP::GET_int('pp_agent_id');
@@ -46,6 +55,62 @@ class AgentsAjax
 
         $context = PWP::GET_key('pp_context');
         
+        if ('pp_group' === $agent_type && (PWP::GET_int('pp_exception_post') || PWP::GET_int('pp_exception_term'))) {
+            $operation = PWP::GET_key('pp_operation');
+
+            if ($post_id = PWP::GET_int('pp_exception_post')) {
+                $post = get_post($post_id);
+                $can_set = $post && current_user_can('edit_post', $post->ID)
+                    && $pp_admin->canSetExceptions($operation, $post->post_type, [
+                        'item_id' => $post->ID,
+                        'via_item_type' => $post->post_type,
+                    ]);
+            } else {
+                // Term edit screen: same check ItemSave applies when the exceptions are saved.
+                // 'manage' and 'associate' are stored for the taxonomy, other operations for
+                // the post type in the topic ('' for universal permissions).
+                $tt_id = PWP::GET_int('pp_exception_term');
+                $term = get_term_by('term_taxonomy_id', $tt_id);
+                $arr_topic = explode(',', $topic);
+                $term_op = in_array($operation, ['manage', 'associate'], true);
+                $for_item_type = $term_op ? ($term ? $term->taxonomy : '') : (isset($arr_topic[1]) ? $arr_topic[1] : '');
+
+                $can_set = $term && !is_wp_error($term) && current_user_can('edit_term', $term->term_id)
+                    && ($for_item_type === '' || ($term_op ? taxonomy_exists($for_item_type) : post_type_exists($for_item_type)))
+                    && $pp_admin->canSetExceptions($operation, $for_item_type, [
+                        'item_id' => $tt_id,
+                        'via_item_source' => 'term',
+                        'via_item_type' => $term->taxonomy,
+                        'for_item_source' => $term_op ? 'term' : 'post',
+                    ]);
+            }
+
+            if (empty($can_set)) {
+                wp_die(-1, '', ['response' => 403]);
+            }
+
+            $limit = 20;
+            $page = min(1000, max(1, PWP::GET_int('pp_search_page')));
+            $groups = $pp_groups->getGroups('pp_group', [
+                'search' => $search_str,
+                'skip_meta_types' => 'wp_role',
+                'limit' => $limit + 1,
+                'offset' => ($page - 1) * $limit,
+            ]);
+
+            echo '<span class="pp-search-page" data-more="' . (count($groups) > $limit ? '1' : '0') . '"></span>';
+            $page_groups = array_slice($groups, 0, $limit);
+            $member_counts = !$post_id && $page_groups
+                ? $pp_groups->getGroupMembers(array_column($page_groups, 'ID'), 'pp_group', 'count_by_group')
+                : [];
+
+            foreach ($page_groups as $group) {
+                $count_attr = $post_id ? '' : ' data-user-count="' . esc_attr((int) ($member_counts[$group->ID]->member_count ?? 0)) . '"';
+                echo '<option value="' . esc_attr($group->ID) . '"' . $count_attr . '>' . esc_html($group->name) . '</option>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- The attribute value is escaped above.
+            }
+            return;
+        }
+
         if (strpos($topic, ',')) {
             $arr_topic = explode(',', $topic);
             if (isset($arr_topic[1])) {
@@ -59,7 +124,7 @@ class AgentsAjax
 
                     $operations = apply_filters('presspermit_item_edit_exception_ops', $ops, 'post', $context, $arr_topic[1]);
 
-                    if (!in_array($arr_topic[0], $operations, true)) {
+                    if (empty($operations[$arr_topic[0]])) {
                         die(-1);
                     }
                 } elseif (post_type_exists($arr_topic[1])) {
@@ -77,13 +142,14 @@ class AgentsAjax
                     }
                 }
             }
-        } elseif ('member' == $topic) {
+        } elseif ('member' == $topic && 'user' === $agent_type && (!$context || $pp_groups->groupTypeExists($context))) {
+            // The Group Members selector does not pass a context; it defaults to pp_group.
             $verified = true;
             $group_type = $pp_groups->groupTypeExists($context) ? $context : 'pp_group';
             if (!$pp_groups->userCan('pp_manage_members', $agent_id, $group_type)) {
                 die(-1);
             }
-        } elseif ('select-author' == $topic) {
+        } elseif ('select-author' == $topic && 'user' === $agent_type && post_type_exists($context)) {
             $verified = true;
 
             $post_type = (post_type_exists($context)) ? $context : 'page';
@@ -94,15 +160,17 @@ class AgentsAjax
             if (!current_user_can($type_obj->cap->edit_others_posts)) {
                 die(-1);
             }
+        } elseif ($agent_type === $topic && 'user' !== $agent_type) {
+            // Profile group selectors are bound to a user the caller may edit.
+            $verified = $agent_id && get_userdata($agent_id) && current_user_can('edit_user', $agent_id)
+                && (!is_multisite() || is_super_admin() || is_user_member_of_blog($agent_id));
+        }
+
+        if (empty($verified)) {
+            wp_die(-1, '', ['response' => 403]);
         }
 
         if ('user' == $agent_type) {
-            if (empty($verified)) {
-                    if (!current_user_can('pp_manage_members')) {
-                    die(-1);
-                }
-            }
-
             if (0 === strpos($orig_search_str, ' ')) {
                 $orderby = 'user_login';
                 $order = 'ASC';
@@ -111,10 +179,10 @@ class AgentsAjax
                 $order = 'DESC';
             };
 
-            $um_keys = (!empty($_GET['pp_usermeta_key'])) ? array_map('sanitize_text_field', $_GET['pp_usermeta_key']) : [];
+            $um_keys = (!empty($_GET['pp_usermeta_key'])) ? array_map('sanitize_text_field', wp_unslash($_GET['pp_usermeta_key'])) : [];
             $um_keys = array_map('\PressShack\LibWP::sanitizeEntry', $um_keys);
 
-            $um_vals = (!empty($_GET['pp_usermeta_val'])) ? array_map('sanitize_text_field', $_GET['pp_usermeta_val']) : [];
+            $um_vals = (!empty($_GET['pp_usermeta_val'])) ? array_map('sanitize_text_field', wp_unslash($_GET['pp_usermeta_val'])) : [];
 
             if (defined('PP_USER_LASTNAME_SEARCH') && !defined('PP_USER_SEARCH_FIELD')) {
                 $default_search_field = 'last_name';
@@ -145,7 +213,7 @@ class AgentsAjax
             $um_keys = array_values($um_keys);
             $um_vals = array_values($um_vals);
 
-            $role_filter = !empty($_GET['pp_role_search']) ? sanitize_text_field($_GET['pp_role_search']) : '';
+            $role_filter = !empty($_GET['pp_role_search']) ? sanitize_text_field(wp_unslash($_GET['pp_role_search'])) : '';
 
             // append where clause for meta value criteria
             if (!empty($um_keys)) {
@@ -172,7 +240,9 @@ class AgentsAjax
                 }
             }
 
-            $limit = (defined('PP_USER_SEARCH_LIMIT')) ? abs(intval(constant('PP_USER_SEARCH_LIMIT'))) : 0;
+            $configured_limit = defined('PP_USER_SEARCH_LIMIT') ? absint(PP_USER_SEARCH_LIMIT) : 20;
+            $limit = min(50, max(1, $configured_limit));
+            $page = min(1000, max(1, PWP::GET_int('pp_search_page')));
 
             $args = [
                 'fields' => ['ID', 'user_login', 'display_name'],
@@ -183,6 +253,8 @@ class AgentsAjax
                 'orderby' => $orderby,
                 'order' => $order,
                 'number' => $limit,
+                'offset' => ($page - 1) * $limit,
+                'count_total' => false,
             ];
 
             if ($meta_search) {
@@ -210,6 +282,14 @@ class AgentsAjax
 
 	        $results = $user_search->get_results();
 
+            echo '<span class="pp-search-page" data-more="' . (count($results) === $limit ? '1' : '0') . '"></span>';
+
+            // WP_User_Query's selected-fields mode does not prime metadata.
+            // Prime this bounded page once rather than issuing two queries per row.
+            if ($results) {
+                update_meta_cache('user', array_map('intval', wp_list_pluck($results, 'ID')));
+            }
+
             if ($results) {
                 foreach ($results as $row) {
                     if (!in_array($row->ID, $omit_users)) {
@@ -223,14 +303,14 @@ class AgentsAjax
                         } else {
                             $title = ($row->user_login != $row->display_name) ? $row->display_name : '';
                             $formatted_name = trim($first_name . ' ' . $last_name. ' (' . $row->user_login . ')');
-                            echo "<option value='" . esc_attr($row->ID) . "' class='pp-new-selection title='" . esc_attr($title) . "'>" . esc_html($formatted_name) . "</option>";
+                            echo "<option value='" . esc_attr($row->ID) . "' class='pp-new-selection' title='" . esc_attr($title) . "'>" . esc_html($formatted_name) . "</option>";
                         }
                     }
                 }
             }
         } else {
             // determine all currently stored groups (of any status) for user in question (not necessarily logged user)
-            if (!empty($agent_id)) {
+            if (!empty($agent_id) && $topic === $agent_type) {
                 $omit_groups = $pp_groups->getGroupsForUser($agent_id, $agent_type, ['status' => 'any']);
             } else {
                 $omit_groups = [];
@@ -241,6 +321,9 @@ class AgentsAjax
                 ['search' => $search_str]
             )) {
                 foreach ($groups as $row) {
+                    if ($topic === $agent_type && !$pp_groups->userCan('pp_manage_members', $row->ID, $agent_type)) {
+                        continue;
+                    }
                     if ((empty($row->metagroup_id) || is_null($row->metagroup_id)) && !isset($omit_groups[$row->ID])) {
                         echo "<option value='" . esc_attr($row->ID) . "'>". esc_html($row->name) . "</option>";
                     }
@@ -249,3 +332,4 @@ class AgentsAjax
         }
     }
 }
+

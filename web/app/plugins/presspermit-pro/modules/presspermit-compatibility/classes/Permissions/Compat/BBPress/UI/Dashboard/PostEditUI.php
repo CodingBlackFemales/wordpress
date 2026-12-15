@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\BBPress\UI\Dashboard;
 
+\defined('ABSPATH') || exit;
+
 class PostEditUI
 {
     function __construct()

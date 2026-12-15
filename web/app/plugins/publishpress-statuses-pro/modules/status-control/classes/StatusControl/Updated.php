@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses\StatusControl;
 
+\defined('ABSPATH') || exit;
+
 class Updated
 {
     public function __construct($prev_version)

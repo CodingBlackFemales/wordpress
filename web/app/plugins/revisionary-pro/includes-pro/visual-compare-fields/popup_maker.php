@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 return ['popup_maker' => ['label' => 'Popup Maker', 'classifications' => array_fill_keys([
     'data_version', '_pum_built_in', '_pum_user_modified', 'popup_analytic_last_opened',
     'popup_analytic_opened_count', 'popup_conversion_count', 'popup_count_reset',

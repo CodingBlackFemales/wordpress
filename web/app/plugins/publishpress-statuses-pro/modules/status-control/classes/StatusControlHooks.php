@@ -1,6 +1,6 @@
 <?php
 namespace PublishPress\Statuses;
-
+\defined('ABSPATH') || exit;
 class StatusControlHooks 
 {
     function __construct() 
@@ -161,6 +161,7 @@ class StatusControlHooks
                         'update_count_callback' => '_update_post_term_count',
                         'label' => __('Post Visibility', 'publishpress-statuses-pro'),
                         'labels' => (object) ['name' => __('Post Visibility', 'publishpress-statuses-pro'), 'singular_name' => __('Post Visibility', 'publishpress-statuses-pro')],
+                        'public' => false,
                         'query_var' => false,
                         'rewrite' => false,
                         'show_ui' => false,

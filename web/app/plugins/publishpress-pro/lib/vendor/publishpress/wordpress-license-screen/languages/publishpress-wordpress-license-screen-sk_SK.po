@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 02:28+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : (n >= 2 && n <= 4) ? 1 : 2;\n"
+"Language: sk-SK\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "Spravujte licencie v aplikácii Hub"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Nainštalujte si PublishPress Hub na správu licencií a aktualizáciu svojich "
+"doplnkov Pro. Tento licenčný kľúč bude v tomto doplnku naďalej fungovať."
+
+#: src/HubInstaller.php:152
+msgid ""
+"PublishPress Hub is required to activate a new license. It also installs "
+"and updates your Pro plugins."
+msgstr ""
+"Na aktiváciu novej licencie je potrebný PublishPress Hub. Zároveň inštaluje "
+"a aktualizuje vaše doplnky Pro."
+
+#: src/HubInstaller.php:169
+msgid "Install the Hub"
+msgstr "Nainštalovať Hub"
+
+#: src/HubInstaller.php:195
+#: src/HubInstaller.php:220
+msgid "Activate the Hub"
+msgstr "Aktivovať Hub"
+
+#: src/HubInstaller.php:217
+msgid "Installed!"
+msgstr "Nainštalované!"
+
+#: src/HubInstaller.php:223
+msgid "The Hub could not be installed."
+msgstr "Hub sa nepodarilo nainštalovať."
+
+#: src/LicenseBox.php:83
+msgid "Status: "
+msgstr "Stav: "
+
+#: src/LicenseBox.php:86
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"Zadajte licenčný kľúč, aby ste povolili aktualizácie doplnku. Zadaním "
+"nového kľúča nahradíte existujúci kľúč."
+
+#: src/LicenseBox.php:97
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "PublishPress Hub spravuje licenciu pre tento doplnok."
+
+#: src/LicenseBox.php:125
+msgid "Activated"
+msgstr "Aktivované"
+
+#: src/LicenseBox.php:127
+msgid "Your license key is expired"
+msgstr "Platnosť vášho licenčného kľúča vypršala"
+
+#: src/LicenseBox.php:129
+msgid "Your license key has been disabled"
+msgstr "Váš licenčný kľúč bol deaktivovaný"
+
+#: src/LicenseBox.php:131
+msgid "Your license is not active for this URL"
+msgstr "Vaša licencia nie je aktívna pre túto URL adresu"
+
+#: src/LicenseBox.php:133
+msgid "This appears to be an invalid license key for this product"
+msgstr "Zdá sa, že tento licenčný kľúč nie je pre tento produkt platný"
+
+#: src/LicenseBox.php:138
+msgid "Your license key has reached its activation limit"
+msgstr "Váš licenčný kľúč dosiahol limit aktivácií"
+
+#: src/LicenseBox.php:146
+msgid "Invalid license"
+msgstr "Neplatná licencia"
+
+#: src/LicenseBox.php:175
+msgid "Activate the license"
+msgstr "Aktivovať licenciu"
+
+#: src/LicenseBox.php:180
+msgid "Reset license"
+msgstr "Obnoviť licenciu"

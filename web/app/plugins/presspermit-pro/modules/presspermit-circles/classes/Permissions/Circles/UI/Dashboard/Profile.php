@@ -3,6 +3,8 @@ namespace PublishPress\Permissions\Circles\UI\Dashboard;
 
 use \PublishPress\Permissions\Circles as Circles;
 
+\defined('ABSPATH') || exit;
+
 class Profile
 {
     public static function displayUserCirclesUI($user)

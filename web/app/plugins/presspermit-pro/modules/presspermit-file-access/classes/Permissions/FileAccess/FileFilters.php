@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\FileAccess;
 
+\defined('ABSPATH') || exit;
+
 class FileFilters
 {
     public static function userCanReadFile($file, &$return_attachment_id, &$matched_published_post, $uploads = '')
@@ -20,6 +22,13 @@ class FileFilters
             return true;
         }
 
+        $owners = get_option('presspermit_protected_file_owners', []);
+        if (!is_array($owners)) {
+            return false; // Malformed ownership metadata must fail closed.
+        }
+        if (array_key_exists($file, $owners) && !$owners[$file]) {
+            return false; // Ambiguous physical ownership fails closed.
+        }
         $results = self::getFilePosts($file, compact('uploads'));
 
         $matched_published_post = [];
@@ -27,12 +36,7 @@ class FileFilters
 
         $listed_post_tt_ids = [];
 
-        // optional wp-admin perf enhancement for logged Authors / Editors: no file filtering queries
-        if (!$can_read && defined('PP_NO_ADMIN_FILE_FILTERING') && !empty($current_user) && !empty($current_user->allcaps['upload_files'])) {
-            if (!empty($_SERVER['HTTP_REFERER']) && (false !== strpos(esc_url_raw($_SERVER['HTTP_REFERER']), get_option('siteurl') . '/wp-admin'))) {
-                $can_read = true;
-            }
-        }
+        // A client-controlled Referer is never proof of attachment access.
 
         if (empty($results)) {
             $type_obj = get_post_type_object('attachment');
@@ -215,6 +219,17 @@ class FileFilters
     public static function parseQueryForDirectAccess(&$query)
     {
         $file = $query->query_vars['attachment'];
+        $pending = get_option('presspermit_file_rules_publication_pending');
+        if (is_array($pending)) {
+            require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/AttachmentFiles.php');
+            $path = AttachmentFiles::relativePath($file);
+            if ($path && (isset($pending['uncertain'][$path])
+                || ($pending['previous'][$path] ?? null) !== ($pending['next'][$path] ?? null))) {
+                nocache_headers();
+                status_header(404);
+                exit;
+            }
+        }
 
         $uploads = FileAccess::getUploadInfo();
 
@@ -255,6 +270,18 @@ class FileFilters
             $uploads = FileAccess::getUploadInfo();
         }
 
+
+        require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/AttachmentFiles.php');
+        $relative = AttachmentFiles::relativePath($file);
+        if (!$relative) {
+            return [];
+        }
+        $owners = get_option('presspermit_protected_file_owners', []);
+        if (isset($owners[$relative])) {
+            $post = get_post((int) $owners[$relative]);
+            return $post && 'attachment' === $post->post_type ? [$post->ID => $post] : [];
+        }
+
         // auto-resized copies have -NNNxNNN suffix, but the base filename is stored as attachment.  Strip the suffix out for db query.
         $orig_file = preg_replace("/-[0-9]{2,4}x[0-9]{2,4}\./", '.', $file);
 
@@ -286,7 +313,7 @@ class FileFilters
         $results = $wpdb->get_results(
             $wpdb->prepare(
                 "SELECT ID, post_parent, post_name FROM $wpdb->posts WHERE post_type = 'attachment'"
-                . " AND guid = %s OR ID IN ('$id_csv') ORDER BY post_modified_gmt DESC",   // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+                . " AND (guid = %s OR ID IN ('$id_csv')) ORDER BY ID ASC LIMIT 1",   // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
                 $orig_file_url
             ), 
@@ -296,98 +323,78 @@ class FileFilters
         return $results;
     }
 
+
+    /** A bounded single-range response; unsupported multi-ranges fall back to full delivery. */
+    private static function fileResponseRange($size, $method, $range = '', $if_range = '') {
+        $full = ['status' => 200, 'start' => 0, 'length' => $size, 'content_range' => ''];
+        // We issue no reusable validators, so an If-Range condition cannot be confirmed.
+        if ('GET' !== $method || $if_range !== '' || !is_string($range) || strlen($range) > 128
+            || !preg_match('/^bytes=([0-9]*)-([0-9]*)$/D', $range, $match)
+            || ($match[1] === '' && $match[2] === '')) {
+            return $full;
+        }
+        $unsatisfied = ['status' => 416, 'start' => 0, 'length' => 0, 'content_range' => 'bytes */' . $size];
+        if (!$size) return $unsatisfied;
+        if ($match[1] === '') {
+            $suffix = (int) $match[2];
+            if (!$suffix) return $unsatisfied;
+            $start = max(0, $size - $suffix);
+            $end = $size - 1;
+        } else {
+            $start = (int) $match[1];
+            $end = $match[2] === '' ? $size - 1 : min($size - 1, (int) $match[2]);
+            if ($start >= $size || $end < $start) return $unsatisfied;
+        }
+        return ['status' => 206, 'start' => $start, 'length' => $end - $start + 1,
+            'content_range' => 'bytes ' . $start . '-' . $end . '/' . $size];
+    }
+
+    private static function streamFileBytes($handle, $start, $length) {
+        if (fseek($handle, $start) !== 0) return false;
+        while ($length > 0 && !feof($handle) && !connection_aborted()) {
+            $chunk = fread($handle, min(65536, $length)); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread -- Bounded binary streaming requires a local file handle; path is confined by realpath to the uploads directory.
+            if ($chunk === false || $chunk === '') return false;
+            echo $chunk; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Authorized binary file response must preserve exact bytes; HTML escaping would corrupt downloads.
+            $length -= strlen($chunk);
+        }
+        return $length === 0;
+    }
+
     private static function returnFile($file_path, $attachment_id = 0)
     {
         $uploads = FileAccess::getUploadInfo();
-
-        if (false === strpos($file_path, $uploads['basedir'])) {
-            $file_path = untrailingslashit($uploads['basedir']) . "/$file_path";
+        require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/AttachmentFiles.php');
+        $relative = AttachmentFiles::relativePath($file_path);
+        $root = realpath($uploads['basedir']);
+        $path = $relative && $root ? realpath($root . DIRECTORY_SEPARATOR . $relative) : false;
+        if (!$path || 0 !== strpos($path, $root . DIRECTORY_SEPARATOR) || !is_file($path) || !is_readable($path)) {
+            status_header(404);
+            exit;
         }
-
-        $file_url = str_replace(untrailingslashit($uploads['basedir']), untrailingslashit($uploads['baseurl']), $file_path);
-
-        if (!$attachment_id) {
-            global $wpdb;  // we've already confirmed that this user can read the file; if it is attached to more than one post any corresponding file key will do
-
-            // Resized copies have -NNNxNNN suffix, but the base filename is stored as attachment.  Strip the suffix out for db query.
-            $orig_file_url = preg_replace("/-[0-9]{2,4}x[0-9]{2,4}./", '.', $file_url);
-
-            // phpcs Note: Direct query on posts table during low-level filtering operation to query to retrieve a post without further filtering
-            // Prefer attachments that already have a _rs_file_key to avoid picking orphaned records from cloned/migrated sites.
-
-            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-            $attachment_id = $wpdb->get_var(
-                $wpdb->prepare(
-                    "SELECT p.ID FROM $wpdb->posts p"
-                    . " LEFT JOIN $wpdb->postmeta pm ON p.ID = pm.post_id AND pm.meta_key = '_rs_file_key'"
-                    . " WHERE p.post_type = 'attachment' AND p.guid = %s"
-                    . " ORDER BY (pm.meta_value IS NOT NULL) DESC LIMIT 1",
-                    $orig_file_url
-                )
-            );
-
-            // Fallback: guid may contain a different domain (e.g. on cloned/migrated sites),
-            // or the guid-matched attachment may be an orphaned record with no file key (e.g. after migration).
-            // Query by _wp_attached_file meta to find an attachment that has a file key.
-            if (!$attachment_id || !get_post_meta($attachment_id, '_rs_file_key', true)) {
-                $relative_path = str_replace(trailingslashit($uploads['baseurl']), '', $orig_file_url);
-
-                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-                if ($meta_attachment_id = $wpdb->get_var(
-                    $wpdb->prepare(
-                        "SELECT pm1.post_id FROM $wpdb->postmeta pm1"
-                        . " INNER JOIN $wpdb->postmeta pm2 ON pm1.post_id = pm2.post_id AND pm2.meta_key = '_rs_file_key'"
-                        . " WHERE pm1.meta_key = '_wp_attached_file' AND pm1.meta_value = %s LIMIT 1",
-                        $relative_path
-                    )
-                )) {
-                    $attachment_id = $meta_attachment_id;
-                }
-            }
-
-            if (!$attachment_id) {
-                return;
-            }
+        $handle = fopen($path, 'rb'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- Bounded binary streaming requires a local file handle; path is confined by realpath to the uploads directory.
+        if (!$handle || false === ($stat = fstat($handle))) {
+            if ($handle) fclose($handle); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Bounded binary streaming requires a local file handle; path is confined by realpath to the uploads directory.
+            status_header(500);
+            exit;
         }
-
-        if (!$key = get_post_meta($attachment_id, '_rs_file_key')) {
-            // The key was lost from DB, so regenerate it (and files / uploads .htaccess)
-            require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/RewriteRules.php');
-            RewriteRules::resyncFileRules();
-
-            // If the key is still not available, fail out to avoid recursion
-            if (!$key = get_post_meta($attachment_id, '_rs_file_key')) {
-                exit(0);
-            }
-        } elseif (!empty($_SERVER['REQUEST_URI']) && strpos(esc_url_raw($_SERVER['REQUEST_URI']), 'rs_file_key')) {
-            // Apparantly, the .htaccess rules contain an entry for this file, but with invalid file key.  URL with this valid key already passed through RewriteRules.  
-            // Regenerate .htaccess file in uploads folder, but don't risk recursion by redirecting again.  Note that Firefox browser cache may need to be cleared following this error.
-            $last_resync = get_option('presspermit_last_htaccess_resync');
-            if ((!$last_resync) || (time() - $last_resync > 3600)) {  // prevent abuse (mismatched .htaccess keys should not be a frequent occurance)
-                update_option('presspermit_last_htaccess_resync', time());
-                require_once(PRESSPERMIT_FILEACCESS_CLASSPATH . '/RewriteRules.php');
-                RewriteRules::resyncFileRules();
-            }
-            exit(0);  // If htaccess rewrite was instantaneous, we could just continue without this exit.  But settle for the one-time image access failure to avoid a redirect loop on delayed file update.
+        $method = $_SERVER['REQUEST_METHOD'] ?? 'GET'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Compare the HTTP method only; this value is not stored or rendered.
+        $range = self::fileResponseRange($stat['size'], $method,
+            $_SERVER['HTTP_RANGE'] ?? '', $_SERVER['HTTP_IF_RANGE'] ?? ''); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- fileResponseRange strictly validates byte-range syntax and uses If-Range only to force full delivery.
+        nocache_headers();
+        status_header($range['status']);
+        header('Accept-Ranges: bytes');
+        if ($range['content_range'] !== '') header('Content-Range: ' . $range['content_range']);
+        header('Cache-Control: private, no-store, max-age=0');
+        header('X-Content-Type-Options: nosniff');
+        header('Referrer-Policy: no-referrer');
+        $type = wp_check_filetype($path);
+        header('Content-Type: ' . ($type['type'] ?: 'application/octet-stream'));
+        header('Content-Length: ' . $range['length']);
+        header('Content-Disposition: inline; filename*=UTF-8\'\'' . rawurlencode(basename($path)));
+        if ('HEAD' !== $method && $range['status'] !== 416) {
+            self::streamFileBytes($handle, $range['start'], $range['length']);
         }
-
-        if (is_array($key))
-            $key = reset($key);
-
-        if (is_multisite() && get_site_option('ms_files_rewriting')) {
-            $basedir = wp_parse_url($uploads['basedir']);
-            $baseurl = wp_parse_url($uploads['baseurl']);
-
-            global $base;
-
-            $file_url = str_replace(ABSPATH, $baseurl['scheme'] . '://' . $baseurl['host'] . $base, $file_path);
-            $file_url = str_replace('\\', '/', $file_url);
-        }
-
-        $redirect = $file_url . "?rs_file_key=$key";
-
-        usleep(10);
-        wp_redirect($redirect);
-        exit(0);
+        fclose($handle); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Bounded binary streaming requires a local file handle; path is confined by realpath to the uploads directory.
+        exit;
     }
 }

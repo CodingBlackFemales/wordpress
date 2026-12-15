@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses\StatusControl;
 
+\defined('ABSPATH') || exit;
+
 class Workflow {
     // This is only called if Status Control is using built-in (Approved, Member, Staff, Premium) statuses without PublishPress Statuses or PublishPress Planner
     public static function getUserStatusPermissions($perm_name, $post_type, $check_statuses, $args = [])

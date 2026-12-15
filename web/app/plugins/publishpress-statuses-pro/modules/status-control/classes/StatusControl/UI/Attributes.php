@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses\StatusControl\UI;
 
+\defined('ABSPATH') || exit;
+
 class Attributes
 {
     public static function attributes_ui($object_type, $type_caps, $role_name = '')

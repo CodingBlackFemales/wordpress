@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\FileAccess;
 
+\defined('ABSPATH') || exit;
+
 class Network {
     public static function msBlogsRewriting()
     {
@@ -9,7 +11,7 @@ class Network {
 
     public static function networkActivating() 
     {
-        return isset($_SERVER['REQUEST_URI']) && strpos(esc_url_raw($_SERVER['REQUEST_URI']), 'network/plugins.php')
+        return isset($_SERVER['REQUEST_URI']) && strpos(esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])), 'network/plugins.php')
         && ( !PWP::empty_REQUEST('activate') || PWP::is_REQUEST('action', 'activate'));
     }
 }

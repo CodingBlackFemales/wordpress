@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 class RevisionaryProSettingsUI {
     function __construct() {
         add_action('revisionary_settings_ui', [$this, 'actSettingsUI']);
@@ -25,7 +27,7 @@ class RevisionaryProSettingsUI {
         $captions['publish_by_revision'] = (rvy_get_option('revision_statuses_noun_labels')) ? esc_html__('Publish by Change Request', 'revisionary-pro') :  esc_html__('Publish by Revision', 'revisionary-pro');
 
         if (class_exists('FLBuilderUserAccess')) {
-            $captions['beaver_builder_revisor_access'] = esc_html__('Allow Revisors to launch Beaver Builder', 'revisionary-pro');
+            $captions['beaver_builder_revisor_access'] = esc_html__('Allow Revisors full editing in Beaver Builder', 'revisionary-pro');
         }
         
         if (class_exists('ACF')) {
@@ -53,8 +55,7 @@ class RevisionaryProSettingsUI {
     }
 
     function actPendingRevisionsUI($settings_ui, $sitewide = false, $customize_defaults = false) {
-        $hint = '';
-        $settings_ui->option_checkbox('pending_revision_unpublished', 'features', 'pending_revisions', $hint, '');
+        $settings_ui->option_checkbox('pending_revision_unpublished', 'features', 'pending_revisions', __('Normally, New Revisions are only created and submitted for published posts. Enable this setting to also allow New Revisions to Drafts.', 'revisionary-pro'), '', ['hint_class' => 'pp-subtext']);
 
         $hint = (rvy_get_option('revision_statuses_noun_labels')) 
         ? esc_html__('Approval of a Change Request to an unpublished post causes it to be published.', 'revisionary-pro')
@@ -93,7 +94,7 @@ class RevisionaryProSettingsUI {
         }
 
         if (class_exists('FLBuilderUserAccess')) {
-            $hint = esc_html__('Add the Revisor role to Beaver Builder Builder Access. Existing access for other roles is preserved.', 'revisionary-pro');
+            $hint = esc_html__('Add roles with Revisor-like capabilities to Beaver Builder Builder Access and Unrestricted Editing. Existing settings for other roles are preserved.', 'revisionary-pro');
             $settings_ui->option_checkbox('beaver_builder_revisor_access', 'features', 'revisions', $hint, '');
         }
     }

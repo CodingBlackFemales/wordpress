@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 return [
     'beaver_builder' => [
@@ -16,7 +17,8 @@ return [
             '_fl_theme_layout_type' => RevisionaryVisualCompareFieldProviders::field('Theme layout type', 'Theme Builder'),
         ],
         'blacklist' => [
-            '_fl_builder_draft', '_fl_builder_draft_settings', '_fl_builder_history_data',
+            '_fl_builder_data', '_fl_builder_data_settings', '_fl_builder_draft', '_fl_builder_draft_settings',
+            '_fl_builder_history_data',
             '_fl_builder_history_position', '_fl_builder_layout', '_fl_builder_layout_post_id',
             '_fl_builder_site_editor_temp',
         ],

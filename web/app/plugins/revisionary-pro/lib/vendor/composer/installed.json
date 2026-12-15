@@ -59,17 +59,17 @@
         },
         {
             "name": "publishpress/bundled-translations",
-            "version": "v1.0.3",
-            "version_normalized": "1.0.3.0",
+            "version": "v1.0.6",
+            "version_normalized": "1.0.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/publishpress/library-bundled-translations.git",
-                "reference": "95b06baed793a3a4ec44c5d932b68785302a0559"
+                "reference": "29e91e3dddcdf63fa635d3e6fa43b0a43b0ddeb6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/publishpress/library-bundled-translations/zipball/95b06baed793a3a4ec44c5d932b68785302a0559",
-                "reference": "95b06baed793a3a4ec44c5d932b68785302a0559",
+                "url": "https://api.github.com/repos/publishpress/library-bundled-translations/zipball/29e91e3dddcdf63fa635d3e6fa43b0a43b0ddeb6",
+                "reference": "29e91e3dddcdf63fa635d3e6fa43b0a43b0ddeb6",
                 "shasum": ""
             },
             "require": {
@@ -79,12 +79,12 @@
                 "publishpress/dev-workspace": "^1.0",
                 "publishpress/version-loader-generator": "^1.0"
             },
-            "time": "2026-05-13T14:34:02+00:00",
+            "time": "2026-10-23T14:11:03+00:00",
             "type": "library",
             "extra": {
                 "generator": {
                     "src-dir": "core",
-                    "version": "1.0.3",
+                    "version": "1.0.6",
                     "lib-class-test": "class_exists('PublishPress\\BundledTranslations\\BundledTranslations')",
                     "action-register-priority": "-200",
                     "action-initialize-priority": "-190"
@@ -115,7 +115,7 @@
             ],
             "support": {
                 "issues": "https://github.com/publishpress/library-bundled-translations/issues",
-                "source": "https://github.com/publishpress/library-bundled-translations/tree/v1.0.3"
+                "source": "https://github.com/publishpress/library-bundled-translations/tree/v1.0.6"
             },
             "install-path": "../publishpress/bundled-translations"
         },
@@ -355,26 +355,26 @@
         },
         {
             "name": "publishpress/publishpress-revisions",
-            "version": "v4.2.0",
-            "version_normalized": "4.2.0.0",
+            "version": "dev-release-4-4-0",
+            "version_normalized": "dev-release-4-4-0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/publishpress/publishpress-revisions.git",
-                "reference": "d85839c2d0f27cb3e91444a2983a04396418c5b2"
+                "url": "git@github.com:publishpress/publishpress-revisions-security.git",
+                "reference": "e16d5466e96e185f78d174df4c0e28557c9592d0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/publishpress/publishpress-revisions/zipball/d85839c2d0f27cb3e91444a2983a04396418c5b2",
-                "reference": "d85839c2d0f27cb3e91444a2983a04396418c5b2",
+                "url": "https://api.github.com/repos/publishpress/publishpress-revisions-security/zipball/e16d5466e96e185f78d174df4c0e28557c9592d0",
+                "reference": "e16d5466e96e185f78d174df4c0e28557c9592d0",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.2.5"
+                "php": ">=8.2"
             },
             "require-dev": {
-                "publishpress/dev-workspace": "^1.2"
+                "publishpress/dev-workspace": "^2.1.10"
             },
-            "time": "2026-10-15T20:52:55+00:00",
+            "time": "2026-12-11T03:52:21+00:00",
             "type": "wordpress-plugin",
             "extra": {
                 "plugin-slug": "revisionary",
@@ -392,6 +392,9 @@
                 ],
                 "check:phpcs": [
                     "phpcs"
+                ],
+                "i18n:js": [
+                    "wp i18n make-json languages languages && wp i18n make-json languages languages --use-map=i18n-js-map.json"
                 ],
                 "-pre-autoload-dump": [
                     "composer dumpautoload --working-dir=./lib"
@@ -426,24 +429,24 @@
             ],
             "homepage": "https://publishpress.com/",
             "support": {
-                "source": "https://github.com/publishpress/publishpress-revisions/tree/v4.2.0",
-                "issues": "https://github.com/publishpress/publishpress-revisions/issues"
+                "source": "https://github.com/publishpress/publishpress-revisions-security/tree/release-4-4-0",
+                "issues": "https://github.com/publishpress/publishpress-revisions-security/issues"
             },
             "install-path": "../publishpress/publishpress-revisions"
         },
         {
             "name": "publishpress/wordpress-edd-license",
-            "version": "3.0.6",
-            "version_normalized": "3.0.6.0",
+            "version": "3.0.7",
+            "version_normalized": "3.0.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/publishpress/library-wordpress-edd-license.git",
-                "reference": "458d118df7d319b42212e26a51a93245a18b7671"
+                "reference": "0d46b27a130817899de878b2c84fbba69fd533c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/publishpress/library-wordpress-edd-license/zipball/458d118df7d319b42212e26a51a93245a18b7671",
-                "reference": "458d118df7d319b42212e26a51a93245a18b7671",
+                "url": "https://api.github.com/repos/publishpress/library-wordpress-edd-license/zipball/0d46b27a130817899de878b2c84fbba69fd533c0",
+                "reference": "0d46b27a130817899de878b2c84fbba69fd533c0",
                 "shasum": ""
             },
             "require": {
@@ -455,7 +458,8 @@
             "require-dev": {
                 "publishpress/version-loader-generator": "^1.0"
             },
-            "time": "2026-05-13T14:49:36+00:00",
+            "time": "2026-12-09T02:12:32+00:00",
+            "published-time": "2026-12-09T02:12:49+00:00",
             "type": "library",
             "extra": {
                 "generator": {
@@ -502,9 +506,81 @@
             ],
             "support": {
                 "issues": "https://github.com/publishpress/library-wordpress-edd-license/issues",
-                "source": "https://github.com/publishpress/library-wordpress-edd-license/tree/3.0.6"
+                "source": "https://github.com/publishpress/library-wordpress-edd-license/tree/3.0.7"
             },
             "install-path": "../publishpress/wordpress-edd-license"
+        },
+        {
+            "name": "publishpress/wordpress-license-screen",
+            "version": "1.0.10",
+            "version_normalized": "1.0.10.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/publishpress/library-wordpress-license-screen.git",
+                "reference": "b93a536091c4a424174d4be1ed34c0c9227a80d9c5f25f8ca3f1bcd2576ff6fd"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/publishpress/library-wordpress-license-screen/zipball/b93a536091c4a424174d4be1ed34c0c9227a80d9c5f25f8ca3f1bcd2576ff6fd",
+                "reference": "b93a536091c4a424174d4be1ed34c0c9227a80d9c5f25f8ca3f1bcd2576ff6fd",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.2.5"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.49",
+                "overtrue/phplint": "^9.1",
+                "phpcompatibility/php-compatibility": "^9.3",
+                "phpstan/phpstan": "^1.10",
+                "publishpress/dev-workspace": "^2.1.0",
+                "publishpress/publishpress-phpcs-standards": "^1.0.0",
+                "publishpress/translations": "^1.0.0",
+                "publishpress/version-loader-generator": "^1.0",
+                "squizlabs/php_codesniffer": "^3.8",
+                "wp-coding-standards/wpcs": "^3"
+            },
+            "time": "2026-12-10T21:23:08+00:00",
+            "published-time": "2026-12-10T21:27:28+00:00",
+            "type": "library",
+            "extra": {
+                "generator": {
+                    "src-dir": "src",
+                    "lib-class-test": "class_exists('PublishPress\\\\WordPressLicenseScreen\\\\LicenseBox', false)",
+                    "generate-test-file": false,
+                    "action-register-priority": "-190",
+                    "action-initialize-priority": "-150"
+                },
+                "plugin-name": "PublishPress WordPress License Screen",
+                "plugin-slug": "publishpress-wordpress-license-screen",
+                "plugin-folder": "wordpress-license-screen",
+                "plugin-github-repo": "publishpress/library-wordpress-license-screen",
+                "plugin-lang-domain": "publishpress-wordpress-license-screen",
+                "plugin-composer-package": "publishpress/wordpress-license-screen"
+            },
+            "installation-source": "dist",
+            "autoload": {
+                "files": [
+                    "src/include.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "PublishPress",
+                    "email": "help@publishpress.com"
+                }
+            ],
+            "description": "Shared Settings > License screen for PublishPress plugins.",
+            "homepage": "https://publishpress.com/",
+            "support": {
+                "issues": "https://github.com/publishpress/library-wordpress-license-screen/issues",
+                "source": "https://github.com/publishpress/library-wordpress-license-screen/tree/v1.0.10"
+            },
+            "install-path": "../publishpress/wordpress-license-screen"
         },
         {
             "name": "publishpress/wordpress-reviews",
@@ -650,6 +726,56 @@
                 "source": "https://github.com/publishpress/library-wordpress-version-notices/tree/2.2.1"
             },
             "install-path": "../publishpress/wordpress-version-notices"
+        },
+        {
+            "name": "woocommerce/action-scheduler",
+            "version": "4.1.0",
+            "version_normalized": "4.1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/woocommerce/action-scheduler.git",
+                "reference": "40a3df93a251590c58717b91b1049a13410e2ac4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/woocommerce/action-scheduler/zipball/40a3df93a251590c58717b91b1049a13410e2ac4",
+                "reference": "40a3df93a251590c58717b91b1049a13410e2ac4",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.2"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^8.5",
+                "sirbrillig/phpcs-changed": "^2.11",
+                "woocommerce/woocommerce-sniffs": "^1.0.1",
+                "wp-cli/wp-cli": "~2.5.0",
+                "yoast/phpunit-polyfills": "^2.0"
+            },
+            "time": "2026-08-05T21:19:48+00:00",
+            "type": "wordpress-plugin",
+            "extra": {
+                "scripts-description": {
+                    "lint": "Run phpcs against PHP files with unstaged changes",
+                    "test": "Run unit tests",
+                    "phpcs": "Analyze code against the WordPress coding standards with PHP_CodeSniffer",
+                    "phpcbf": "Fix coding standards warnings/errors automatically with PHP Code Beautifier",
+                    "lint-branch": "Run phpcs against PHP files changed on the current branch compared to its base branch",
+                    "lint-staged": "Run phpcs against PHP files with staged changes"
+                }
+            },
+            "installation-source": "dist",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-3.0-or-later"
+            ],
+            "description": "Action Scheduler for WordPress and WooCommerce",
+            "homepage": "https://actionscheduler.org/",
+            "support": {
+                "issues": "https://github.com/woocommerce/action-scheduler/issues",
+                "source": "https://github.com/woocommerce/action-scheduler/tree/4.1.0"
+            },
+            "install-path": "../woocommerce/action-scheduler"
         }
     ],
     "dev": false,

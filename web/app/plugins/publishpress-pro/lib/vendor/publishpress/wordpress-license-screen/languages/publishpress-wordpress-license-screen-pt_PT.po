@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 02:28+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"Language: pt-PT\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "Gerir licenças no Hub"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Instale o PublishPress Hub para gerir licenças e atualizar os seus plugins "
+"Pro. Esta chave de licença continuará a funcionar neste plugin."
+
+#: src/HubInstaller.php:152
+msgid ""
+"PublishPress Hub is required to activate a new license. It also installs "
+"and updates your Pro plugins."
+msgstr ""
+"O PublishPress Hub é necessário para ativar uma nova licença. Também "
+"instala e atualiza os seus plugins Pro."
+
+#: src/HubInstaller.php:169
+msgid "Install the Hub"
+msgstr "Instalar o Hub"
+
+#: src/HubInstaller.php:195
+#: src/HubInstaller.php:220
+msgid "Activate the Hub"
+msgstr "Ativar o Hub"
+
+#: src/HubInstaller.php:217
+msgid "Installed!"
+msgstr "Instalado!"
+
+#: src/HubInstaller.php:223
+msgid "The Hub could not be installed."
+msgstr "Não foi possível instalar o Hub."
+
+#: src/LicenseBox.php:83
+msgid "Status: "
+msgstr "Estado: "
+
+#: src/LicenseBox.php:86
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"Introduza a chave de licença para ativar as atualizações do plugin. Ao "
+"introduzir uma nova chave, a existente será substituída."
+
+#: src/LicenseBox.php:97
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "O PublishPress Hub gere a licença deste plugin."
+
+#: src/LicenseBox.php:125
+msgid "Activated"
+msgstr "Ativada"
+
+#: src/LicenseBox.php:127
+msgid "Your license key is expired"
+msgstr "A sua chave de licença expirou"
+
+#: src/LicenseBox.php:129
+msgid "Your license key has been disabled"
+msgstr "A sua chave de licença foi desativada"
+
+#: src/LicenseBox.php:131
+msgid "Your license is not active for this URL"
+msgstr "A sua licença não está ativa para este URL"
+
+#: src/LicenseBox.php:133
+msgid "This appears to be an invalid license key for this product"
+msgstr "Esta chave de licença parece ser inválida para este produto"
+
+#: src/LicenseBox.php:138
+msgid "Your license key has reached its activation limit"
+msgstr "A sua chave de licença atingiu o limite de ativações"
+
+#: src/LicenseBox.php:146
+msgid "Invalid license"
+msgstr "Licença inválida"
+
+#: src/LicenseBox.php:175
+msgid "Activate the license"
+msgstr "Ativar a licença"
+
+#: src/LicenseBox.php:180
+msgid "Reset license"
+msgstr "Repor licença"

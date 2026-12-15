@@ -1,0 +1,123 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PublishPress WordPress License Screen\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T00:50:34+00:00\n"
+"PO-Revision-Date: 2026-12-09 15:40+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: publishpress-wordpress-license-screen\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2);\n"
+"Language: ro-RO\n"
+
+#: src/HubInstaller.php:92
+msgid "Manage licenses in the Hub"
+msgstr "Gestionați licențele în Hub"
+
+#: src/HubInstaller.php:147
+msgid ""
+"Activate PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Activați PublishPress Hub pentru a gestiona licențele și a actualiza "
+"pluginurile Pro. Această cheie de licență continuă să funcționeze în acest "
+"plugin."
+
+#: src/HubInstaller.php:152
+msgid ""
+"Install PublishPress Hub to manage licenses and update your Pro plugins. "
+"This license key keeps working in this plugin."
+msgstr ""
+"Instalați PublishPress Hub pentru a gestiona licențele și a actualiza "
+"pluginurile Pro. Această cheie de licență va continua să funcționeze în "
+"acest plugin."
+
+#: src/HubInstaller.php:157
+msgid ""
+"Install PublishPress Hub to activate a new license. It also installs and "
+"updates your Pro plugins."
+msgstr ""
+"Instalați PublishPress Hub pentru a activa o licență nouă. De asemenea, "
+"instalează și actualizează pluginurile Pro."
+
+#: src/HubInstaller.php:174
+msgid "Install the Hub"
+msgstr "Instalați Hub"
+
+#: src/HubInstaller.php:200
+#: src/HubInstaller.php:225
+msgid "Activate the Hub"
+msgstr "Activați Hub"
+
+#: src/HubInstaller.php:222
+msgid "Installed!"
+msgstr "Instalat!"
+
+#: src/HubInstaller.php:228
+msgid "The Hub could not be installed."
+msgstr "Hub nu a putut fi instalat."
+
+#: src/LicenseBox.php:83
+msgid "License key"
+msgstr "Cheie de licență"
+
+#: src/LicenseBox.php:87
+msgid "Status: "
+msgstr "Stare: "
+
+#: src/LicenseBox.php:91
+msgid ""
+"Enter the license key to enable plugin updates. Entering a new key replaces "
+"the existing one."
+msgstr ""
+"Introduceți cheia de licență pentru a activa actualizările pluginului. "
+"Introducerea unei chei noi o înlocuiește pe cea existentă."
+
+#: src/LicenseBox.php:102
+msgid "PublishPress Hub manages the license for this plugin."
+msgstr "PublishPress Hub gestionează licența pentru acest plugin."
+
+#: src/LicenseBox.php:146
+msgid "Activated"
+msgstr "Activată"
+
+#: src/LicenseBox.php:148
+msgid "Your license key is expired"
+msgstr "Cheia dvs. de licență a expirat"
+
+#: src/LicenseBox.php:150
+msgid "Your license key has been disabled"
+msgstr "Cheia dvs. de licență a fost dezactivată"
+
+#: src/LicenseBox.php:152
+msgid "Your license is not active for this URL"
+msgstr "Licența dvs. nu este activă pentru acest URL"
+
+#: src/LicenseBox.php:154
+msgid "This appears to be an invalid license key for this product"
+msgstr "Aceasta pare să fie o cheie de licență nevalidă pentru acest produs"
+
+#: src/LicenseBox.php:159
+msgid "Your license key has reached its activation limit"
+msgstr "Cheia dvs. de licență a atins limita de activări"
+
+#: src/LicenseBox.php:167
+msgid "Invalid license"
+msgstr "Licență nevalidă"
+
+#: src/LicenseBox.php:196
+msgid "Replace and activate the license"
+msgstr "Înlocuiți și activați licența"
+
+#: src/LicenseBox.php:197
+msgid "Activate the license"
+msgstr "Activați licența"
+
+#: src/LicenseBox.php:204
+msgid "Reset license"
+msgstr "Resetați licența"

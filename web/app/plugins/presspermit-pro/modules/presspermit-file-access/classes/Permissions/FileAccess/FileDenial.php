@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\FileAccess;
 
+\defined('ABSPATH') || exit;
+
 class FileDenial 
 {
     public static function response404($file, $matched_published_post, $uploads, $attachment_id)

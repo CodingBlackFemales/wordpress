@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Compat\BuddyPress\PermissionGroups;
 
+\defined('ABSPATH') || exit;
+
 class GroupsQuery
 {
 
@@ -72,7 +74,7 @@ class GroupsQuery
         // phpcs Note: Nonce verification unnecessary for search parameter of Groups listing
 
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing
-        $search_terms = (!empty($_REQUEST['s'])) ? sanitize_text_field($_REQUEST['s']) : '';
+        $search_terms = (!empty($_REQUEST['s'])) ? sanitize_text_field(wp_unslash($_REQUEST['s'])) : '';
 
         $populate_extras = false;
 

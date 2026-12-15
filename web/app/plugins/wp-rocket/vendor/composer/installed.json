@@ -23,6 +23,7 @@
                 "squizlabs/php_codesniffer": "2.*"
             },
             "time": "2017-10-10T15:44:33+00:00",
+            "published-time": "2017-10-19T15:52:42+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -72,6 +73,7 @@
                 "symfony/polyfill-php80": "^1.16"
             },
             "time": "2024-09-25T14:11:13+00:00",
+            "published-time": "2024-10-27T12:57:29+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -140,6 +142,7 @@
                 "php": ">=7.2"
             },
             "time": "2026-09-25T15:50:05+00:00",
+            "published-time": "2026-09-30T10:23:35+00:00",
             "type": "library",
             "extra": {
                 "thanks": {
@@ -237,6 +240,7 @@
                 "voku/portable-utf8": "If you need e.g. UTF-8 fixed output."
             },
             "time": "2024-07-03T16:05:14+00:00",
+            "published-time": "2024-07-03T16:06:45+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -293,136 +297,6 @@
             "install-path": "../voku/simple_html_dom"
         },
         {
-            "name": "wordpress/mcp-adapter",
-            "version": "v0.5.0",
-            "version_normalized": "0.5.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/WordPress/mcp-adapter.git",
-                "reference": "7bfc49f46b3ea7544dded49d5a606089f825a80b"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/WordPress/mcp-adapter/zipball/7bfc49f46b3ea7544dded49d5a606089f825a80b",
-                "reference": "7bfc49f46b3ea7544dded49d5a606089f825a80b",
-                "shasum": ""
-            },
-            "require": {
-                "ext-json": "*",
-                "php": "^7.4 || ^8.0",
-                "wordpress/php-mcp-schema": "^0.1.0"
-            },
-            "require-dev": {
-                "automattic/vipwpcs": "^3.0",
-                "php-stubs/wordpress-stubs": "^6.9",
-                "php-stubs/wp-cli-stubs": "^2.12",
-                "phpcompatibility/php-compatibility": "10.x-dev as 9.99.99",
-                "phpcompatibility/phpcompatibility-wp": "^2.1",
-                "phpstan/extension-installer": "^1.3",
-                "phpstan/php-8-stubs": "^0.4.24",
-                "phpstan/phpstan": "^2.1.22",
-                "phpstan/phpstan-deprecation-rules": "^2.0.3",
-                "phpunit/phpunit": "^9.6",
-                "slevomat/coding-standard": "^8.0",
-                "szepeviktor/phpstan-wordpress": "^2.0",
-                "wp-phpunit/wp-phpunit": "^6.5",
-                "wpackagist-plugin/plugin-check": "^1.6",
-                "yoast/phpunit-polyfills": "^4.0"
-            },
-            "time": "2026-04-14T12:12:58+00:00",
-            "type": "wordpress-plugin",
-            "extra": {
-                "installer-paths": {
-                    "vendor/{$vendor}/{$name}/": [
-                        "wpackagist-plugin/plugin-check"
-                    ]
-                }
-            },
-            "installation-source": "dist",
-            "autoload": {
-                "psr-4": {
-                    "WP\\MCP\\": "includes/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "WordPress AI Team",
-                    "homepage": "https://make.wordpress.org/ai/"
-                }
-            ],
-            "description": "Adapter for Abilities API, letting WordPress abilities to be used as MCP tools, resources or prompts",
-            "homepage": "https://github.com/wordpress/mcp-adapter",
-            "keywords": [
-                "abilities-api",
-                "adapter",
-                "ai",
-                "api",
-                "integration",
-                "mcp",
-                "model-context-protocol",
-                "wordpress"
-            ],
-            "support": {
-                "issues": "https://github.com/wordpress/mcp-adapter/issues",
-                "source": "https://github.com/wordpress/mcp-adapter"
-            },
-            "install-path": "../wordpress/mcp-adapter"
-        },
-        {
-            "name": "wordpress/php-mcp-schema",
-            "version": "v0.1.3",
-            "version_normalized": "0.1.3.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/WordPress/php-mcp-schema",
-                "reference": "b2fcf97aa023ce46e9f03493c194a72d5a46bea2"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/WordPress/php-mcp-schema/zipball/b2fcf97aa023ce46e9f03493c194a72d5a46bea2",
-                "reference": "b2fcf97aa023ce46e9f03493c194a72d5a46bea2",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=7.4"
-            },
-            "require-dev": {
-                "phpstan/phpstan": "^1.10"
-            },
-            "time": "2026-08-10T09:12:14+00:00",
-            "type": "library",
-            "installation-source": "dist",
-            "autoload": {
-                "psr-4": {
-                    "WP\\McpSchema\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "WordPress",
-                    "homepage": "https://wordpress.org"
-                }
-            ],
-            "description": "PHP DTOs for the Model Context Protocol (MCP) specification",
-            "homepage": "https://github.com/WordPress/php-mcp-schema",
-            "keywords": [
-                "dto",
-                "mcp",
-                "model-context-protocol",
-                "php",
-                "schema"
-            ],
-            "install-path": "../wordpress/php-mcp-schema"
-        },
-        {
             "name": "wp-media/apply-filters-typed",
             "version": "v1.2",
             "version_normalized": "1.2.0.0",
@@ -445,6 +319,7 @@
                 "wp-media/phpunit": "^3"
             },
             "time": "2024-09-16T12:21:47+00:00",
+            "published-time": "2024-09-16T12:28:24+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -471,22 +346,21 @@
         },
         {
             "name": "wp-media/mcp-oauth",
-            "version": "v1.1.1",
-            "version_normalized": "1.1.1.0",
+            "version": "v2.0",
+            "version_normalized": "2.0.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wp-media/mcp-oauth.git",
-                "reference": "0b07f7616a5776ef59aa333cbb949eaa3749421d"
+                "reference": "0031bc3d1e74f07fabd09e05ec114d9fb1863b7c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wp-media/mcp-oauth/zipball/0b07f7616a5776ef59aa333cbb949eaa3749421d",
-                "reference": "0b07f7616a5776ef59aa333cbb949eaa3749421d",
+                "url": "https://api.github.com/repos/wp-media/mcp-oauth/zipball/0031bc3d1e74f07fabd09e05ec114d9fb1863b7c",
+                "reference": "0031bc3d1e74f07fabd09e05ec114d9fb1863b7c",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.4",
-                "wordpress/mcp-adapter": "^0.5",
                 "wp-media/apply-filters-typed": "^1.0"
             },
             "require-dev": {
@@ -499,10 +373,15 @@
                 "phpstan/phpstan-phpunit": "^2.0",
                 "roave/security-advisories": "dev-master",
                 "szepeviktor/phpstan-wordpress": "^2.0",
+                "wordpress/mcp-adapter": "^0.7",
                 "wp-coding-standards/wpcs": "^3",
                 "wp-media/phpunit": "^3"
             },
-            "time": "2026-08-24T17:43:13+00:00",
+            "suggest": {
+                "wordpress/mcp-adapter": "Install and activate the MCP Adapter plugin (https://wordpress.org/plugins/mcp-adapter/)"
+            },
+            "time": "2026-10-07T12:14:22+00:00",
+            "published-time": "2026-10-07T17:28:29+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -529,7 +408,7 @@
             ],
             "support": {
                 "issues": "https://github.com/wp-media/mcp-oauth/issues",
-                "source": "https://github.com/wp-media/mcp-oauth/tree/v1.1.1"
+                "source": "https://github.com/wp-media/mcp-oauth/tree/v2.0"
             },
             "install-path": "../wp-media/mcp-oauth"
         },
@@ -560,6 +439,7 @@
                 "wp-media/phpunit": "^3"
             },
             "time": "2025-12-29T12:10:38+00:00",
+            "published-time": "2025-12-30T00:28:24+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -615,6 +495,7 @@
                 "wp-media/phpunit": "^3"
             },
             "time": "2026-08-05T15:47:15+00:00",
+            "published-time": "2026-08-05T15:48:19+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {

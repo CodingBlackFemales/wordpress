@@ -1,6 +1,11 @@
 <?php
+defined('ABSPATH') || exit;
 
 class RevisionaryFront {
+
+    private $preview_parents = [];
+    private $preview_inheritance_busy = false;
+    private $public_preview_ids = [];
 
 	function __construct() {
 		global $revisionary;
@@ -12,6 +17,7 @@ class RevisionaryFront {
 
 		add_action('parse_query', [$this, 'actSetQueriedObject'], 20);
 		add_action('pre_get_posts', [$this, 'configureNativeRevisionPreview'], 99);
+		add_action('pre_get_posts', [$this, 'configureWorkflowRevisionPreview'], 99);
 		add_action('parse_query', [$this, 'actFlagHomeRevision'], 20);
 
 		if (!defined('ET_BUILDER_VERSION') || defined('REVISIONARY_DIVI_HOME_PREVIEW_FILTER')) {
@@ -21,6 +27,7 @@ class RevisionaryFront {
 		add_filter('body_class', [$this, 'fltBodyClass'], 20, 2);
 
 		add_filter('acf/load_value', [$this, 'fltACFLoadValue'], 10, 3);
+        add_filter('get_object_terms', [$this, 'inheritPreviewTerms'], 10, 4);
 		add_filter('get_post_metadata', [$this, 'fltGetPostMeta'], 10, 5);
 		add_action('revisionary_preview_load', [$this, 'setPreviewTemplateContext'], 10, 2);
 
@@ -35,6 +42,10 @@ class RevisionaryFront {
 
 		if (!empty($_REQUEST['_ppp'])) {									//phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			add_action('template_redirect', [$this, 'actRevisionPreviewRedirect'], 1);
+
+			// Public Post Preview fires this only after verifying its link nonce for an opted-in post.
+			add_action('ppp_show_public_preview', [$this, 'actPublicPostPreview']);
+			add_filter('revisionary_can_read_revision_and_parent', [$this, 'fltPublicPostPreviewAccess'], 10, 3);
 		}
 
 
@@ -43,6 +54,29 @@ class RevisionaryFront {
 		do_action('revisionary_front_init');
 	}
 
+    /** Admit an authorized singular preview without granting its edit meta cap. */
+    public function configureWorkflowRevisionPreview($query) {
+        if (is_admin() || !is_user_logged_in() || !$query->is_main_query()
+            || !$query->is_singular() || !empty($_POST) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Reject form submissions; this callback performs no form action.
+            || (defined('REST_REQUEST') && REST_REQUEST)
+            || (defined('DOING_AJAX') && DOING_AJAX)
+            || !isset($_SERVER['REQUEST_METHOD'])
+            || 'GET' !== strtoupper(sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'])))) {
+            return;
+        }
+        $id = (int) ($query->get('page_id') ?: $query->get('p'));
+        $revision = $id ? get_post($id) : null;
+        if (!$revision || !rvy_in_revision_workflow($revision)
+            || 'future-revision' !== $revision->post_mime_type
+            || in_array($revision->post_status, ['publish', 'private', 'future', 'trash', 'inherit'], true)
+            || !rvy_can_read_revision_and_parent($id)) {
+            return;
+        }
+        // WP_Query accepts an explicitly requested status without its edit_post
+        // preview gate. This exact main query has already passed read checks.
+        $query->set('post_status', $revision->post_status);
+        $query->is_preview = true;
+    }
 	function fltHomePreviewRequest($clauses, $_wp_query = false, $args = []) {
 		global $wpdb, $wp_query;
 
@@ -69,10 +103,15 @@ class RevisionaryFront {
 		global $wp_query;
 		$revision = get_post($revision_id);
 		$published = get_post($published_post_id);
-		if (!$revision || !$published || !$wp_query || ($revision_id == $published_post_id)
-			|| (!current_user_can('read_post', $revision_id) && !current_user_can('edit_post', $published_post_id))) {
+		if (!$revision || !$published || ($revision_id == $published_post_id)
+			|| !rvy_can_read_revision_and_parent($revision_id)) {
 			return;
 		}
+        // Inheritance is enabled only by an authorized preview initialization.
+        $this->preview_parents[(int) $revision_id] = (int) $published_post_id;
+        if (!$wp_query) {
+            return;
+        }
 		// Keep the revision ID/content, but select the original post type's
 		// template hierarchy. Do not alter the stored revision or loop object.
 		$queried = clone $revision;
@@ -92,60 +131,108 @@ class RevisionaryFront {
 		$wp_query->is_singular = true;
 	}
 
-	function fltGetPostMeta($meta_val, $object_id, $meta_key, $single, $meta_type) {
-		static $busy;
+    private function previewParentId($revision_id) {
+        $revision_id = (int) $revision_id;
+        if (empty($this->preview_parents[$revision_id])
+            || $this->preview_parents[$revision_id] !== (int) rvy_post_id($revision_id)
+            || !rvy_can_read_revision_and_parent($revision_id)) {
+            return 0;
+        }
+        $parent_id = $this->preview_parents[$revision_id];
+        // Do not follow malformed or cyclic revision-to-revision associations.
+        return $parent_id !== $revision_id && get_post($parent_id)
+            && !rvy_in_revision_workflow($parent_id) && !wp_is_post_revision($parent_id)
+            ? $parent_id : 0;
+    }
 
-		if (!empty($busy) || ('post' != $meta_type)) {
-			return $meta_val;
-		}
+    private function previewMetaKeyAllowed($key) {
+        if (!$key || defined('REVISIONARY_PREVIEW_NO_META_MIRROR') || class_exists('CWS_PageLinksTo')) {
+            return false;
+        }
+        foreach (revisionary_unrevisioned_postmeta() as $excluded) {
+            $pattern = '/^' . str_replace('\\*', '.*', preg_quote($excluded, '/')) . '$/D';
+            if (preg_match($pattern, $key)) {
+                return false;
+            }
+        }
+        return true;
+    }
 
-		$busy = true;
-		try {
-			// Missing template metadata inherits the original template. An explicitly
-			// stored default/empty template is a deliberate revision setting.
-			if ('_wp_page_template' === $meta_key && !metadata_exists('post', $object_id, $meta_key)
-				&& (rvy_in_revision_workflow($object_id) || wp_is_post_revision($object_id))) {
-				$parent_id = rvy_post_id($object_id);
-				if ($parent_id && ($parent_id != $object_id)) {
-					return get_post_meta($parent_id, $meta_key, $single);
-				}
-			}
+    function inheritPreviewTerms($terms, $object_ids, $taxonomies, $args) {
+        if ($this->preview_inheritance_busy || defined('REVISIONARY_PREVIEW_NO_TERM_MIRROR')
+            || is_wp_error($terms) || $terms || count((array) $object_ids) !== 1
+            || count((array) $taxonomies) !== 1) {
+            return $terms;
+        }
+        $object_ids = (array) $object_ids;
+        $taxonomies = (array) $taxonomies;
+        $revision_id = (int) reset($object_ids);
+        $taxonomy = reset($taxonomies);
+        if (in_array($taxonomy, (array) apply_filters('revisionary_skip_taxonomies', []), true)
+            || ('author' === $taxonomy && defined('REVISIONARY_DISABLE_MA_PREVIEW_CORRECTION'))) {
+            return $terms;
+        }
+        $this->preview_inheritance_busy = true;
+        try {
+            if (!($parent_id = $this->previewParentId($revision_id))) {
+                return $terms;
+            }
+            // An empty constrained query must not override a revision's own terms.
+            $stored = wp_get_object_terms($revision_id, $taxonomies, ['fields' => 'ids', 'number' => 1]);
+            if (is_wp_error($stored) || $stored) {
+                return $terms;
+            }
+            $inherited = wp_get_object_terms($parent_id, $taxonomies, $args);
+            if (is_array($inherited) && 'all_with_object_id' === ($args['fields'] ?? 'all')) {
+                foreach ($inherited as $key => $term) {
+                    if (is_object($term)) {
+                        $inherited[$key] = clone $term;
+                        $inherited[$key]->object_id = $revision_id;
+                    }
+                }
+            }
+            return $inherited;
+        } finally {
+            $this->preview_inheritance_busy = false;
+        }
+    }
 
-			if (wp_is_post_revision($object_id)) {
-				$unfiltered_meta_val = get_post_meta($object_id, $meta_key, $single);
-	
-				if (in_array($unfiltered_meta_val, [null, []], true)) {
-					if ($published_post_id = get_post_field('post_parent', $object_id)) {
-						$published_meta_val = get_post_meta($published_post_id, $meta_key, $single);
-	
-						if (null !== $published_meta_val) {
-							$meta_val = $published_meta_val;
-						}
-					}
-				}
-			}
-		} finally {
-			$busy = false;
-		}
+    function fltGetPostMeta($meta_val, $object_id, $meta_key, $single, $meta_type) {
+        if ($this->preview_inheritance_busy || null !== $meta_val || 'post' !== $meta_type
+            || !$this->previewMetaKeyAllowed($meta_key)) {
+            return $meta_val;
+        }
+        $this->preview_inheritance_busy = true;
+        try {
+            if (!($parent_id = $this->previewParentId($object_id))
+                || metadata_exists('post', $object_id, $meta_key)) {
+                return $meta_val;
+            }
+            $value = get_post_meta($parent_id, $meta_key, $single);
+            // get_metadata_raw() unwraps array filter results for single reads.
+            return $single ? [$value] : $value;
+        } finally {
+            $this->preview_inheritance_busy = false;
+        }
+    }
 
-		return $meta_val;
-	}
-
-	function fltACFLoadValue($value, $post_id, $field) {
-		if ((null === $value) 
-		&& (rvy_in_revision_workflow($post_id) || wp_is_post_revision($post_id))
-		&& function_exists('acf_get_value')
-		) {
-			if ($published_post_id = rvy_post_id($post_id)) {
-
-				if (($published_post_id != $post_id) && !rvy_in_revision_workflow($published_post_id)) {
-					return acf_get_value($published_post_id, $field);
-				}
-			}
-		}
-
-		return $value;
-	}
+    function fltACFLoadValue($value, $post_id, $field) {
+        $key = is_array($field) && isset($field['name']) ? $field['name'] : '';
+        if ($this->preview_inheritance_busy || null !== $value || !is_numeric($post_id)
+            || !function_exists('acf_get_value') || !$this->previewMetaKeyAllowed($key)) {
+            return $value;
+        }
+        $this->preview_inheritance_busy = true;
+        try {
+            if (!($parent_id = $this->previewParentId($post_id))
+                || metadata_exists('post', $post_id, $key)) {
+                return $value;
+            }
+            return acf_get_value($parent_id, $field);
+        } finally {
+            $this->preview_inheritance_busy = false;
+        }
+    }
 
 	function fltOptionPageOnFront($front_page_id) {
 		global $post;
@@ -191,7 +278,7 @@ class RevisionaryFront {
 
 		$parent = get_post($revision->post_parent);
 		$authorized = $parent && is_user_logged_in()
-			&& (current_user_can('read_post', $revision_id) || current_user_can('edit_post', $parent->ID));
+			&& (rvy_can_read_post($revision_id) || current_user_can('edit_post', $parent->ID));
 		if (!$authorized) {
 			// Prevent an explicit status query from exposing archives to guests.
 			$query->set('p', 0);
@@ -270,6 +357,36 @@ class RevisionaryFront {
 		}
 	}
 
+	public function actPublicPostPreview($post_id) {
+		$post_id = (int) $post_id;
+
+		if ($post_id && rvy_in_revision_workflow($post_id)) {
+			$this->public_preview_ids[$post_id] = true;
+		}
+	}
+
+	/**
+	 * A Public Post Preview link verified for this revision grants read access to it,
+	 * including private and unpublished parents supported by the preview workflow.
+	 */
+	public function fltPublicPostPreviewAccess($can_read, $revision_id, $parent_id = 0) {
+		if ($can_read || empty($this->public_preview_ids[(int) $revision_id])) {
+			return $can_read;
+		}
+
+		$parent_id = (int) $parent_id ?: (int) rvy_post_id($revision_id);
+
+		if (!$parent_id || ($parent_id === (int) $revision_id) || rvy_in_revision_workflow($parent_id)) {
+			return $can_read;
+		}
+
+		$parent = get_post($parent_id);
+		$status_obj = $parent ? get_post_status_object($parent->post_status) : null;
+		return $status_obj && 'trash' !== $parent->post_status
+			&& (!empty($status_obj->public) || in_array($parent->post_status, ['private', 'draft', 'pending', 'future'], true))
+			&& is_post_type_viewable($parent->post_type);
+	}
+
 	public function fltAuthor($display_name) {
 		if ($_post = get_post(rvy_detect_post_id())) {
 			if (rvy_in_revision_workflow($_post) || wp_is_post_revision($_post)) {
@@ -330,7 +447,7 @@ class RevisionaryFront {
 			if($revision && ('revision' == $revision->post_type)) {
 				if ($pub_post = get_post($revision->post_parent)) {
 					if ( $type_obj = get_post_type_object( $pub_post->post_type ) ) {
-						if (current_user_can('read_post', $revision_id ) || current_user_can('edit_post', $revision_id)) {
+						if (rvy_can_read_revision_and_parent($revision_id)) {
 							$request = str_replace( "post_type = 'post'", "post_type = 'revision'", $request );
 							$request = str_replace( "post_type = '{$pub_post->post_type}'", "post_type = 'revision'", $request );
 						}
@@ -390,6 +507,10 @@ class RevisionaryFront {
 			}
 		}
 
+        if ((rvy_in_revision_workflow($revision_id) || wp_is_post_revision($revision_id)) && !rvy_can_read_revision_and_parent($revision_id)) {
+            wp_die(esc_html__('You are not allowed to view this revision.', 'revisionary'), '', ['response' => 403]);
+        }
+
 		do_action('revisionary_front', $revision_id);
 
 		global $wpdb;
@@ -422,53 +543,49 @@ class RevisionaryFront {
 			} else {
 				$published_post_id = rvy_post_id($revision_id);
 
-				if (!current_user_can('read_post', $revision_id) && !current_user_can('edit_post', $published_post_id)) {
-					return;
+				if (!rvy_can_read_revision_and_parent($revision_id)) {
+                    wp_die(esc_html__('You are not allowed to view this revision.', 'revisionary'), '', ['response' => 403]);
 				}
 
 				do_action('revisionary_preview_load', $revision_id, $published_post_id);
 
-				if (!defined('REVISIONARY_PREVIEW_NO_META_MIRROR') && !class_exists('CWS_PageLinksTo')) {
-					// For display integrity, copy any missing keys from published post. Note: Any fields missing from revision are left unmodified at revision approval.
-					revisionary_copy_postmeta($published_post_id, $revision_id, ['empty_target_only' => true]);
-				}
+                // Preview is read-only: missing metadata inherits through fltGetPostMeta().
 
-				if (!defined('REVISIONARY_PREVIEW_NO_TERM_MIRROR')) {
-					revisionary_copy_terms($published_post_id, $revision_id, ['empty_target_only' => true]);
-				}
+                // Multiple Authors terms inherit through the read-only term filter too.
 
-				if (defined('PUBLISHPRESS_MULTIPLE_AUTHORS_VERSION') && !defined('REVISIONARY_DISABLE_MA_PREVIEW_CORRECTION') 
-				&& (rvy_in_revision_workflow($post) || wp_is_post_revision($post))
-				) {
-					$_authors = get_multiple_authors($revision_id);
-
-					if (count($_authors) == 1) {
-						$_author = reset($_authors);
-
-						if ($_author && empty($_author->ID)) { // @todo: is this still necessary?
-							$_author = MultipleAuthors\Classes\Objects\Author::get_by_term_id($_author->term_id);
-						}
-					}
-
-					// If revision does not have valid multiple authors stored, correct to published post values
-					if (empty($_authors) || (!empty($_author) && $_author->ID == $post->post_author)) {
-						if (!$published_authors = wp_get_object_terms($published_post_id, 'author')) {
-							if ($published_post = get_post($published_post_id)) {
-								if ($author = MultipleAuthors\Classes\Objects\Author::get_by_user_id((int) $published_post->post_author)) {
-									$published_authors = [$author];
-								}
-							}
-						}
-
-						rvy_set_ma_post_authors($revision_id, $published_authors);
-					}
-				}
 			}
 
 			if (empty($post)) {
 				return;
 			}
 
+			$html = self::previewBarHtml($post, $published_post_id);
+			if ($html) {
+				// Keep workflow preview controls outside integrated builder canvases.
+				// Preview authorization above still runs for the builder shell.
+				$suppress_preview_bar = apply_filters('revisionary_suppress_preview_bar', false, $revision_id);
+				if (!$suppress_preview_bar && function_exists('bricks_is_builder_main') && bricks_is_builder_main()) {
+					$suppress_preview_bar = true;
+				}
+				if (!$suppress_preview_bar) {
+					add_action('wp_enqueue_scripts', [$this, 'rvyEnqueueStyle'], 50);
+
+					add_action('wp_enqueue_scripts', [$this, 'rvyEnqueuePreviewJS']);
+
+					if (defined('REVISIONARY_LEGACY_PREVIEW_OUTPUT')) {
+						new RvyScheduledHtml( $html, 'wp_head', 99 );  // this should be inserted at the top of <body> instead, but currently no way to do it
+					} else {
+						new RvyScheduledHtml( $html, 'wp_print_scripts', 99 );
+					}
+				}
+			}
+		}
+	}
+
+	/** Standard preview markup, without preview initialization or metadata writes. */
+	public static function previewBarHtml($post, $published_post_id, $editor_shell = false) {
+		$revision_id = $post->ID;
+		if (!rvy_can_read_revision_and_parent($revision_id)) { return ''; }
 				$datef = get_option('date_format') . ' ' . get_option('time_format');
 			$date = agp_date_i18n( $datef, strtotime( $post->post_date ) );
 
@@ -499,7 +616,7 @@ class RevisionaryFront {
 				rvy_admin_url( $queue_page )
 			);
 
-			if (((!rvy_get_option('revisor_hide_others_revisions') || current_user_can('list_others_revisions')) && !empty($type_obj) && current_user_can($type_obj->cap->edit_posts)) || current_user_can('read_post', $revision_id)) {
+			if (((!rvy_get_option('revisor_hide_others_revisions') || current_user_can('list_others_revisions')) && !empty($type_obj) && current_user_can($type_obj->cap->edit_posts)) || rvy_can_read_post($revision_id)) {
 				if ($published_url) {
 					$view_published = sprintf(
 						apply_filters(
@@ -563,16 +680,22 @@ class RevisionaryFront {
 			}
 
 			$is_past_revision = ('revision' === $post->post_type);
+			$can_approve = !$is_past_revision && current_user_can('approve_revision', $revision_id);
+			$publish_url = '';
 			if ($is_past_revision) {
 				$publish_url = $can_publish
 					? wp_nonce_url(rvy_admin_url("admin.php?page=rvy-revisions&revision=$revision_id&action=restore$redirect_arg"), "restore-post_$published_post_id|$revision_id")
 					: '';
 			} elseif ( !in_array( $post->post_mime_type, array( 'pending-revision', 'revision-approved', 'future-revision', 'inherit' ), true ) ) {
 				if ($can_edit = current_user_can('edit_post', $revision_id)) {
-					$submit_url = wp_nonce_url( rvy_admin_url("admin.php?page=rvy-revisions&revision=$revision_id&action=submit$redirect_arg"), "submit-post_$published_post_id|$revision_id" );
-					$publish_url =  wp_nonce_url( rvy_admin_url("admin.php?page=rvy-revisions&revision=$revision_id&action=approve$redirect_arg"), "approve-post_$published_post_id|$revision_id" );
+				$submit_url = rvy_admin_url("admin.php?page=rvy-revisions&revision=$revision_id&action=submit$redirect_arg");
+				$submit_url = apply_filters('revisionary_preview_submit_url', $submit_url, $revision_id);
+				$submit_url = wp_nonce_url($submit_url, "submit-post_$published_post_id|$revision_id");
 				}
-			} elseif ($can_approve = current_user_can('approve_revision', $revision_id)) {
+				if ($can_approve) {
+					$publish_url = wp_nonce_url( rvy_admin_url("admin.php?page=rvy-revisions&revision=$revision_id&action=approve$redirect_arg"), "approve-post_$published_post_id|$revision_id" );
+				}
+			} elseif ($can_approve) {
 				if ( !in_array( $post->post_mime_type, array( 'future-revision', 'inherit' ), true ) ) {
 					$publish_url = wp_nonce_url( rvy_admin_url("admin.php?page=rvy-revisions&revision=$revision_id&action=approve$redirect_arg"), "approve-post_$published_post_id|$revision_id" );
 
@@ -620,18 +743,18 @@ class RevisionaryFront {
 					$class = 'draft';
 					$status_obj = get_post_status_object(get_post_field('post_status', rvy_post_id($revision_id)));
 
-					$approve_caption = esc_html__( 'Approve', 'revisionary' );
+					$approve_caption = rvy_approval_will_schedule($post) ? esc_html__('Schedule', 'revisionary') : esc_html__('Approve', 'revisionary');
 
-					if (!empty($submit_url) && current_user_can("set_revision_pending-revision", $revision_id)) {
+					if (!empty($submit_url) && !rvy_hide_submit_button($revision_id) && current_user_can("set_revision_pending-revision", $revision_id)) {
 						$submit_caption = esc_html__( 'Submit', 'revisionary' );
 						$publish_button = '<a href="' . $submit_url . '" class="button button-secondary rvy-submit-revision">' . $submit_caption . '</a>';
 					} else {
 						$publish_button = '';
 					}
 
-					if ($can_publish || !empty($can_approve)) {
-						$publish_caption = (!empty($status_obj->public) || !empty($status_obj->private)) ? esc_html__('Approve', 'revisionary') : $approve_caption;
-						$publish_button .= ($can_publish) ? '<a href="' . $publish_url . '" class="button button-primary rvy-approve-revision">' . $publish_caption . '</a>' : '';
+					if ($can_approve && $publish_url) {
+						$publish_caption = $approve_caption;
+						$publish_button .= '<a href="' . $publish_url . '" class="button button-primary rvy-approve-revision">' . $publish_caption . '</a>';
 					}
 					
 					if (!empty($_REQUEST['elementor-preview'])) {													//phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -660,9 +783,9 @@ class RevisionaryFront {
 					if ('future-revision' != $post->post_mime_type) {
 						$approve_caption = esc_html__( 'Approve', 'revisionary' );
 
-						if ($can_publish && !defined('REVISIONARY_PREVIEW_NO_DECLINE_BUTTON')) {
+						if ($can_approve && current_user_can('set_revision_pending-revision', $revision_id) && !defined('REVISIONARY_PREVIEW_NO_DECLINE_BUTTON')) {
 							$decline_url = wp_nonce_url(admin_url("post.php?post=$revision_id&action=decline_revision"), "decline-revision_{$post->ID}");
-							$decline_button = ($can_publish) ? '<a href="' . $decline_url . '" class="button button-secondary">' . esc_html__('Decline', 'revisionary') . '</a>' : '';
+							$decline_button = '<a href="' . $decline_url . '" class="button button-secondary">' . esc_html__('Decline', 'revisionary') . '</a>';
 						} else {
 							$decline_button = '';
 						}
@@ -672,7 +795,7 @@ class RevisionaryFront {
 						if ( strtotime( $post->post_date_gmt ) > agp_time_gmt() ) {
 							$class = 'pending_future';
 							$approve_caption = esc_html__('Schedule', 'revisionary');
-							$publish_button = ($can_publish || !empty($can_approve)) ? '<a href="' . $publish_url . '" class="button button-primary rvy-approve-revision">' . $approve_caption . '</a>' : '';
+							$publish_button = ($can_approve && $publish_url) ? '<a href="' . $publish_url . '" class="button button-primary rvy-approve-revision">' . $approve_caption . '</a>' : '';
 							
 							if ('pending-revision' == $post->post_mime_type) {
 								if (!empty($_REQUEST['elementor-preview'])) {												//phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -693,7 +816,7 @@ class RevisionaryFront {
 							$class = 'pending';
 							$status_obj = get_post_status_object(get_post_field('post_status', rvy_post_id($revision_id)));
 							$publish_caption = (!empty($status_obj->public) || !empty($status_obj->private)) ? esc_html__('Approve', 'revisionary') : $approve_caption;
-							$publish_button = ($can_publish || !empty($can_approve)) ? '<a href="' . $publish_url . '" class="button button-primary rvy-approve-revision">' . $publish_caption . '</a>' : '';
+							$publish_button = ($can_approve && $publish_url) ? '<a href="' . $publish_url . '" class="button button-primary rvy-approve-revision">' . $publish_caption . '</a>' : '';
 							
 							if ('pending-revision' == $post->post_mime_type) {
 								if (!empty($_REQUEST['elementor-preview'])) {				// phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -728,7 +851,7 @@ class RevisionaryFront {
 						$class = 'future';
 						
 						$edit_url = rvy_admin_url("post.php?action=edit&amp;post=$revision_id");
-						$publish_button = ($can_publish) ? '<a href="' . $publish_url . '" class="button button-primary">' . esc_html__( 'Publish Now', 'revisionary' ) . '</a>' : '';
+						$publish_button = ($can_publish && $publish_url) ? '<a href="' . $publish_url . '" class="button button-primary">' . esc_html__( 'Publish Now', 'revisionary' ) . '</a>' : '';
 						
 						if (!empty($_REQUEST['elementor-preview'])) {													//phpcs:ignore WordPress.Security.NonceVerification.Recommended
 								$message = sprintf( esc_html__('This is a %s (for %s). %s %s %s', 'revisionary'), pp_revisions_status_label('future-revision', 'name'), $date, '', '', '' );
@@ -786,187 +909,34 @@ class RevisionaryFront {
 					}
 				}
 
-				add_action('wp_enqueue_scripts', [$this, 'rvyEnqueueStyle'], 50);
-
-				add_action('wp_enqueue_scripts', [$this, 'rvyEnqueuePreviewJS']);
-
-				if (empty($_REQUEST['elementor-preview'])) {														//phpcs:ignore WordPress.Security.NonceVerification.Recommended
-					if (apply_filters('revisionary_admin_bar_absolute', !defined('REVISIONARY_PREVIEW_BAR_RELATIVE'))) {
-						add_action('wp_print_footer_scripts', [$this, 'rvyPreviewJS'], 50);
-					}
-				}
-
-					$html = '<div id="pp_revisions_top_bar" class="' . esc_attr("rvy_view_revision rvy_view_" . $class) . '">' .
+				$position_bar = $editor_shell ? 'relative' : (apply_filters('revisionary_admin_bar_absolute', !defined('REVISIONARY_PREVIEW_BAR_RELATIVE')) ? 'fixed' : 'relative');  // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				$legacy_divi_offset = !$editor_shell && !empty($_REQUEST['et_fb']) && !defined('PP_REVISIONS_DIVI_NO_ADMIN_BAR')													  // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+					&& function_exists('et_divi_replace_parent_stylesheet')
+					&& (!defined('ET_BUILDER_PRODUCT_VERSION') || version_compare(ET_BUILDER_PRODUCT_VERSION, '4.14.8', '<='));
+				$html = '<div id="pp_revisions_top_bar" class="' . esc_attr("rvy_view_revision rvy_view_" . $class) . '"'
+					. ' data-position-bar="' . esc_attr($position_bar) . '" data-legacy-divi-offset="' . ($legacy_divi_offset ? '1' : '0') . '"'
+					. ($editor_shell ? ' data-rvy-editor-shell="siteorigin"' : '')
+					. ' data-menu-label="' . esc_attr__('More revision actions', 'revisionary') . '">' .
 							'<div class="rvy_preview_msgspan" data-compact-caption="' . esc_attr( $compact_caption ) . '">' . $message . '</div></div>';
-
-				if (defined('REVISIONARY_LEGACY_PREVIEW_OUTPUT')) {
-					new RvyScheduledHtml( $html, 'wp_head', 99 );  // this should be inserted at the top of <body> instead, but currently no way to do it
-				} else {
-					new RvyScheduledHtml( $html, 'wp_print_scripts', 99 );
-				}
-			}
+				return $html;
 		}
+		return '';
 	}
 
 	function rvyEnqueueStyle() {
-		wp_enqueue_style('revisionary-front', esc_url(plugins_url('', REVISIONARY_FILE)) . '/revisionary-front.css', [], PUBLISHPRESS_REVISIONS_VERSION);
+		wp_enqueue_style('revisionary-front', esc_url(plugins_url('', REVISIONARY_FILE)) . '/revisionary-front.css', [], defined('PUBLISHPRESS_REVISIONS_PRO_VERSION') ? PUBLISHPRESS_REVISIONS_PRO_VERSION : PUBLISHPRESS_REVISIONS_VERSION);
 	}
 
 	function rvyEnqueuePreviewJS() {
-		wp_enqueue_script('jquery');
+		wp_enqueue_script('revisionary-preview-bar', plugins_url('revisionary-preview.js', REVISIONARY_FILE), ['jquery'], defined('PUBLISHPRESS_REVISIONS_PRO_VERSION') ? PUBLISHPRESS_REVISIONS_PRO_VERSION : PUBLISHPRESS_REVISIONS_VERSION, true);
 	}
 
+	// Compatibility entry point for callers which previously printed the inline bar script.
 	function rvyPreviewJS() {
-		?>
-		<script type="text/javascript">
-		/* <![CDATA[ */
-		jQuery(document).ready( function($) {
-			var rvyAdminBarMenuZindex = 100001;
-			var $previewMessage = $('#pp_revisions_top_bar .rvy_preview_msgspan');
-
-			if ($previewMessage.length) {
-				var compactCaption = $previewMessage.attr('data-compact-caption') || '';
-				var fullCaption = '';
-				$previewMessage.contents().filter(function() {
-					return this.nodeType === 3;
-				}).each(function() {
-					if (!fullCaption && $.trim(this.nodeValue)) {
-						fullCaption = $.trim(this.nodeValue);
-					}
-					$(this).remove();
-				});
-
-				$previewMessage.find('span.rvy-preview-link').remove();
-				$previewMessage.prepend(
-					$('<span class="rvy-preview-caption rvy-preview-caption-wide"></span>').text(fullCaption),
-					$('<span class="rvy-preview-caption rvy-preview-caption-compact"></span>').text(compactCaption || fullCaption)
-				);
-
-				var $compare = $previewMessage.find('a[target="_revision_diff"]').addClass('rvy-preview-compare components-button is-secondary ppr-purple-button');
-				var $primaryActions = $previewMessage.find('a.rvy-submit-revision, a.rvy-approve-revision, a.button-primary');
-				var $menuActions = $previewMessage.find('a').not($compare).not($primaryActions);
-				var $menuCompare = $compare.clone().removeClass('rvy-preview-compare rvy-preview-link rvy_has_empty_spacing components-button is-secondary ppr-purple-button').addClass('rvy-preview-menu-item');
-				var $menu = $('<span class="rvy-preview-actions"></span>');
-				var $menuButton = $('<button type="button" class="rvy-preview-actions-toggle" aria-expanded="false" aria-label="<?php echo esc_attr__( 'More revision actions', 'revisionary' ); ?>"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6.5h16v2H4zM4 11h16v2H4zM4 15.5h16v2H4z"></path></svg></button>');
-				var $menuPanel = $('<span class="rvy-preview-actions-menu" hidden></span>');
-				var primarySlots = [];
-				var primaryClasses = [];
-
-				$menuActions.each(function() {
-					$(this).removeClass('button button-primary button-secondary rvy-preview-link rvy_has_empty_spacing').addClass('rvy-preview-menu-item').appendTo($menuPanel);
-				});
-				$primaryActions.each(function(index) {
-					var $slot = $('<span class="rvy-preview-primary-slot"></span>');
-					primaryClasses[index] = $(this).attr('class') || '';
-					$(this).before($slot);
-					primarySlots[index] = $slot;
-				});
-
-				if ($menuActions.length || $menuCompare.length || $primaryActions.length) {
-					$menu.append($menuButton, $menuPanel);
-					if ($primaryActions.length) {
-						$menu.insertBefore(primarySlots[0]);
-					} else if ($compare.length) {
-						$menu.insertAfter($compare.last());
-					} else {
-						$previewMessage.append($menu);
-					}
-				}
-
-				function closeRevisionActions() {
-					$menuButton.attr('aria-expanded', 'false');
-					$menuPanel.attr('hidden', 'hidden');
-				}
-
-				function updateRevisionActionsLayout() {
-					var narrowest = window.matchMedia('(max-width: 560px)').matches;
-					$menuCompare.detach();
-					if ($compare.length && !$compare.is(':visible')) {
-						$menuCompare.appendTo($menuPanel);
-					}
-					$primaryActions.each(function(index) {
-						if (narrowest) {
-							$(this).removeClass('button button-primary button-secondary').addClass('rvy-preview-menu-item rvy-preview-menu-primary').appendTo($menuPanel);
-						} else {
-							$(this).attr('class', primaryClasses[index]).removeAttr('role').insertAfter(primarySlots[index]);
-						}
-					});
-					$menu.toggle(0 < $menuPanel.children('a.rvy-preview-menu-item').length);
-					closeRevisionActions();
-				}
-
-				$menuButton.on('click', function(event) {
-					event.stopPropagation();
-					var expanded = 'true' === $menuButton.attr('aria-expanded');
-					$menuButton.attr('aria-expanded', expanded ? 'false' : 'true');
-					$menuPanel.attr('hidden', expanded ? 'hidden' : null);
-				});
-				$(document).on('click', closeRevisionActions).on('keydown', function(event) {
-					if ('Escape' === event.key) {
-						var focusInMenu = $menuPanel.has(document.activeElement).length > 0;
-						closeRevisionActions();
-						if (focusInMenu) $menuButton.trigger('focus');
-					}
-				});
-				$(window).on('resize', updateRevisionActionsLayout);
-				updateRevisionActionsLayout();
+		$this->rvyEnqueuePreviewJS();
+		wp_print_scripts('revisionary-preview-bar');
 			}
 
-			if ($('#wpadminbar').length) {
-				var rvyAdminBarHeight = $('#wpadminbar').height();
-				var barZ = parseInt($('#wpadminbar').css('z-index'));
-				if (barZ > rvyAdminBarMenuZindex) {
-					rvyAdminBarMenuZindex = barZ;
-				}
-			} else {
-				if (!empty($_REQUEST['et_fb']) && !defined('PP_REVISIONS_DIVI_NO_ADMIN_BAR') && function_exists('et_divi_replace_parent_stylesheet') && (!defined('ET_BUILDER_PRODUCT_VERSION') || version_compare(ET_BUILDER_PRODUCT_VERSION, '4.14.8', '<='))) {
-					var rvyAdminBarHeight = '32px';
-				} else {
-					var rvyAdminBarHeight = 0;
-				}
-			}
-
-			$('div.rvy_view_revision').css('position', 'fixed').css('top', '32px');
-
-			var rvyTotalHeight = $('div.rvy_view_revision').height() + rvyAdminBarHeight;
-			var rvyTopBarZindex = $('div.rvy_view_revision').css('z-index');
-			var rvyAdminBarZindex = $('#wpadminbar').css('z-index');
-			var rvyOtherElemZindex = 0;
-
-			$('div.rvy_view_revision').css('top', rvyAdminBarHeight);
-
-			$('body').css('padding-top', $('div.rvy_view_revision').height());
-
-			$('header,div').each(function(i,e) {
-				if ($(this).css('position') == 'fixed' && ($(this).attr('id') != 'wpadminbar') && (!$(this).hasClass('rvy_view_revision'))) {
-					if ($(this).position().top < rvyTotalHeight ) {
-						rvyOtherElemZindex = parseInt($(this).css('z-index'));
-
-						if (rvyOtherElemZindex >= rvyAdminBarMenuZindex) {
-							rvyOtherElemZindex = rvyAdminBarMenuZindex - 1;
-						}
-
-						if (rvyOtherElemZindex >= rvyTopBarZindex) {
-							rvyTopBarZindex = rvyOtherElemZindex + 1;
-
-							if (rvyTopBarZindex > rvyAdminBarZindex) {
-								rvyTopBarZindex = rvyAdminBarZindex - 1;
-							}
-
-							$('div.rvy_view_revision').css('z-index', rvyTopBarZindex);
-						}
-
-						$(this).css('padding-top', rvyTotalHeight.toString() + 'px');
-
-						return false;
-					}
-				}
-			});
-		});
-		/* ]]> */
-		</script>
-		<?php
-	}
 }
 
 class RvyScheduledHtml {

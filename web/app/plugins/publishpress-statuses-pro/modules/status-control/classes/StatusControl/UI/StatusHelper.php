@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses\StatusControl\UI;
 
+\defined('ABSPATH') || exit;
+
 class StatusHelper
 {
     public static function getUrlProperties(&$url, &$referer, &$redirect)

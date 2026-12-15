@@ -3,6 +3,8 @@ namespace PublishPress\Permissions;
 
 use PublishPress\Permissions\UI\SettingsAdmin;
 
+\defined('ABSPATH') || exit;
+
 class CompatHooksAdmin
 {
     var $netwide_groups;
@@ -60,7 +62,7 @@ class CompatHooksAdmin
                     global $wpdb;
 
                     if (!empty($_REQUEST['list'])) {        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                        $list = (array) $_REQUEST['list'];  // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Recommended
+                        $list = (array) wp_unslash($_REQUEST['list']);  // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Recommended
 
                         $top_level_ids = [];
 

@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions\Circles\UI;
 
+\defined('ABSPATH') || exit;
+
 class GroupEdit
 {
     public static function circlesUI($group_type, $group_id)
@@ -138,14 +140,17 @@ class GroupEdit
                     foreach (array_keys($all_types) as $post_type) {
                         $ordered_types[$post_type] = $all_types[$post_type]->labels->singular_name;
                     }
-                    asort($ordered_types);
+                    $core_types = array_intersect_key($ordered_types, array_flip(['post', 'page']));
+                    $other_types = array_diff_key($ordered_types, array_flip(['post', 'page']));
+                    asort($other_types, SORT_NATURAL | SORT_FLAG_CASE);
+                    $ordered_types = $core_types + $other_types;
 
                     ?>
                     <div class="checkbox-group">
                         <label class="checkbox-item">
                             <input type="checkbox" class="ppc-check-all-master"/>
                             <span class="checkmark"></span>
-                            <?php esc_html_e('(toggle all)', 'presspermit'); ?>
+                            <?php esc_html_e('Toggle All', 'presspermit'); ?>
                         </label>
                         <?php
                         foreach (array_keys($ordered_types) as $post_type) {

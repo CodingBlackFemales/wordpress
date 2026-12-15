@@ -1,10 +1,17 @@
 <?php
 namespace PublishPress\Permissions;
 
+\defined('ABSPATH') || exit;
+
 require_once(PRESSPERMIT_PRO_ABSPATH . '/includes-pro/pro-maint.php');
 
-$pp_ajax_settings = PWP::GET_key('pp_ajax_settings');
-$key = PWP::GET_key('key');
+if ('POST' !== ($_SERVER['REQUEST_METHOD'] ?? '')) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Compare the HTTP method only; this value is not stored or rendered.
+    wp_die('Method not allowed.', '', ['response' => 405]);
+}
+nocache_headers();
+header('Cache-Control: no-store, private');
+$pp_ajax_settings = PWP::POST_key('pp_ajax_settings');
+$key = PWP::POST_key('key');
 
 switch ($pp_ajax_settings) {
     case 'activate_key':
@@ -113,3 +120,4 @@ switch ($pp_ajax_settings) {
 
         break;
 }
+

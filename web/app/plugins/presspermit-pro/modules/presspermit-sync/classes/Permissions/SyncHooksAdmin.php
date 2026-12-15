@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Permissions;
 
+\defined('ABSPATH') || exit;
+
 class SyncHooksAdmin
 {
     function __construct()
@@ -61,7 +63,7 @@ class SyncHooksAdmin
                 $sanitized_data = [];
                 
                 // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-                foreach ($_POST[$option_basename] as $post_type => $roles) {
+                foreach (wp_unslash($_POST[$option_basename]) as $post_type => $roles) {
                     $sanitized_post_type = sanitize_text_field($post_type);
                     
                     if (is_array($roles)) {
@@ -81,7 +83,7 @@ class SyncHooksAdmin
                 $sanitized_data = [];
                 
                 // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-                foreach ($_POST[$option_basename] as $post_type => $template) {
+                foreach (wp_unslash($_POST[$option_basename]) as $post_type => $template) {
                     $sanitized_post_type = sanitize_text_field($post_type);
                     
                     // Sanitize template value while preserving square brackets for placeholders
@@ -111,7 +113,7 @@ class SyncHooksAdmin
         // Verify nonce before processing form data
         if (
             empty($_POST['_wpnonce']) ||
-            !wp_verify_nonce(sanitize_text_field($_POST['_wpnonce']), 'presspermit_sync_settings')
+            !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['_wpnonce'])), 'presspermit_sync_settings')
         ) {
             return;
         }
@@ -130,7 +132,7 @@ class SyncHooksAdmin
             // Sanitize post type keys and values
             $sanitized_types = [];
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below
-            foreach ($_POST['sync_posts_to_users_types'] as $post_type => $enabled) {
+            foreach (wp_unslash($_POST['sync_posts_to_users_types']) as $post_type => $enabled) {
                 $sanitized_post_type = sanitize_text_field($post_type);
                 $sanitized_enabled = sanitize_text_field($enabled);
                 $sanitized_types[$sanitized_post_type] = $sanitized_enabled;
@@ -151,7 +153,7 @@ class SyncHooksAdmin
                 // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified above
                 if (isset($_POST['sync_posts_to_users_role'][$post_type])) {
                     // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized below
-                    $roles_input = $_POST['sync_posts_to_users_role'][$post_type];
+                    $roles_input = wp_unslash($_POST['sync_posts_to_users_role'][$post_type]);
                     if (is_array($roles_input)) {
                         // Sanitize and filter out empty values
                         $roles = array_filter(array_map('sanitize_text_field', $roles_input), function($role) {
@@ -179,7 +181,7 @@ class SyncHooksAdmin
             set_transient('presspermit_sync_validation_errors_' . get_current_user_id(), $validation_errors, 60);
             
             // Get the current tab for redirect
-            $tab = (!empty($_POST['pp_tab'])) ? "&pp_tab=" . sanitize_text_field($_POST['pp_tab']) : '';
+            $tab = (!empty($_POST['pp_tab'])) ? "&pp_tab=" . sanitize_text_field(wp_unslash($_POST['pp_tab'])) : '';
             
             // Redirect back to settings page with error flag
             wp_redirect(admin_url("admin.php?page=presspermit-settings{$tab}&presspermit_validation_error=1"));

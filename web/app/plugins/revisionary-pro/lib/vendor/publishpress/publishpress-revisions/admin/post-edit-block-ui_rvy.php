@@ -1,5 +1,5 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+defined('ABSPATH') || exit; // Exit if accessed directly
 
 // Gutenberg Block Editor support
 //
@@ -95,6 +95,9 @@ class RVY_PostBlockEditUI {
 	public static function act_object_guten_scripts() {
         global $current_user, $revisionary, $pagenow, $post, $wp_version;
 
+        // This hook runs on existing post editor screens, not post-new.php.
+        $is_new_post = false;
+
         if ('post-new.php' == $pagenow) {
             return;
         }
@@ -117,7 +120,8 @@ class RVY_PostBlockEditUI {
         $do_scheduled_revisions = rvy_get_option('scheduled_revisions');
 
         if (('revision' == $post->post_type) || rvy_in_revision_workflow($post)) {
-            wp_enqueue_script( 'rvy_object_edit', RVY_URLPATH . "/admin/rvy_revision-block-edit{$suffix}.js", array('jquery', 'jquery-form'), PUBLISHPRESS_REVISIONS_VERSION, true );
+            wp_enqueue_script('rvy_editor_save', RVY_URLPATH . '/admin/revision-editor-save.js', ['wp-data', 'wp-api-fetch', 'wp-editor'], PUBLISHPRESS_REVISIONS_VERSION, true);
+            wp_enqueue_script( 'rvy_object_edit', RVY_URLPATH . "/admin/rvy_revision-block-edit{$suffix}.js", array('jquery', 'jquery-form', 'rvy_editor_save', 'wp-a11y'), defined('PUBLISHPRESS_REVISIONS_PRO_VERSION') ? PUBLISHPRESS_REVISIONS_PRO_VERSION : PUBLISHPRESS_REVISIONS_VERSION, true );
 
             $args = \PublishPress\Revisions\PostEditorWorkflowUI::revisionLinkParams(compact('post', 'do_pending_revisions', 'do_scheduled_revisions'));
 
@@ -127,23 +131,28 @@ class RVY_PostBlockEditUI {
                 add_action('admin_print_footer_scripts', ['RVY_PostBlockEditUI', 'author_ui'], 20);
             }
 
-            $args['disableSubmitUntilSave'] = !defined('ET_BUILDER_PLUGIN_VERSION') && (false === stripos(get_template(), 'divi')) && !defined('REVISIONARY_EDITOR_NO_BUTTON_DISABLE');
 
         } elseif (current_user_can('edit_post', $post->ID)) {
             $status_obj = get_post_status_object($post->post_status);
 
-		    if (empty($status_obj->public) && empty($status_obj->private) && !rvy_get_option('pending_revision_unpublished')) {
+		    if (!$is_new_post && empty($status_obj->public) && empty($status_obj->private) && !rvy_get_option('pending_revision_unpublished')) {
                 return;
             }
 
-            wp_enqueue_script( 'rvy_object_edit', RVY_URLPATH . "/admin/rvy_post-block-edit{$suffix}.js", array('jquery', 'jquery-form'), PUBLISHPRESS_REVISIONS_VERSION, true );
+            wp_enqueue_script( 'rvy_object_edit', RVY_URLPATH . "/admin/rvy_post-block-edit{$suffix}.js", array('jquery', 'jquery-form', 'wp-editor'), defined('PUBLISHPRESS_REVISIONS_PRO_VERSION') ? PUBLISHPRESS_REVISIONS_PRO_VERSION : PUBLISHPRESS_REVISIONS_VERSION, true );
 
             $args = \PublishPress\Revisions\PostEditorWorkflowUI::postLinkParams(compact('post', 'do_pending_revisions', 'do_scheduled_revisions'));
+
+            if ($is_new_post) {
+                $args['waitForInitialSave'] = true;
+                $args['allowUnpublished'] = (bool) rvy_get_option('pending_revision_unpublished');
+                $args['eligibleSavedStatuses'] = array_values(array_merge(get_post_stati(['public' => true]), get_post_stati(['private' => true])));
+            }
 
             $args['createRevisionNonce'] = wp_create_nonce('create_revision');
             $args['submitRevisionNonce'] = wp_create_nonce('submit_revision');
             $args['createScheduledRevisionNonce'] = wp_create_nonce('create_scheduled_revision');
-            $args['authorSelectNonce'] = wp_create_nonce('author_select');
+            $args['authorSelectNonce'] = wp_create_nonce('author_select_' . $post->ID);
         }
 
         $wp_timezone = wp_timezone();
@@ -158,7 +167,7 @@ class RVY_PostBlockEditUI {
         $args['isStatusesPro'] = rvy_status_revisions_active($post->post_type);
 
         $args['newRevisionDirectLink'] = (rvy_get_option('create_revision_direct_link')) 
-        ? rvy_admin_url("admin.php?page=rvy-revisions&post={$post->ID}&action=revise")
+        ? rvy_creation_action_url($post->ID, 'revise')
         : false;
 
         $args['nowCaption'] = esc_html__('Now', 'revisionary');
@@ -181,6 +190,10 @@ class RVY_PostBlockEditUI {
         }
 
         if (!rvy_get_option('allow_post_author_revision')) {
+            return;
+        }
+
+        if (!rvy_can_change_revision_author($post->ID)) {
             return;
         }
 
@@ -207,8 +220,8 @@ class RVY_PostBlockEditUI {
 		jQuery(document).ready( function($) {
             $(document).on('loaded-ui', 'div.rvy-submission-div', function() {
                 if (!$('div.rvy-author-selection').length) {
-                    $('div.rvy-submission-div').append(
-                        "<br /><div class='rvy-author-selection'>"
+                    $(this).prepend(
+                        "<div class='rvy-author-selection'>"
                         + '<label for="rvy_post_author">' + '<?php esc_html_e("Author", 'revisionary');?>&nbsp;</label>'
                         + '</div>'
                         + "<div class='rvy-author-selection'>"
@@ -219,7 +232,7 @@ class RVY_PostBlockEditUI {
             });
 
             $(document).on('change', 'div.rvy-author-selection select', function(e) {
-                var data = {'rvy_ajax_field': 'author_select', 'rvy_ajax_value': <?php echo esc_attr($post->ID);?>, 'rvy_selection': $('div.rvy-author-selection select').val(), '_rvynonce': '<?php echo esc_attr(wp_create_nonce('author_select'));?>'};
+                var data = {'rvy_ajax_field': 'author_select', 'rvy_ajax_value': <?php echo esc_attr($post->ID);?>, 'rvy_selection': $('div.rvy-author-selection select').val(), '_rvynonce': '<?php echo esc_attr(wp_create_nonce('author_select_' . $post->ID));?>'};
 
                 // Keep focus on the select while saving (WCAG 2.4.3); announce the result (WCAG 4.1.3)
                 $('div.rvy-author-selection select').attr('aria-busy', 'true');

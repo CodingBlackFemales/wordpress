@@ -1,4 +1,5 @@
 <?php
+defined('ABSPATH') || exit;
 
 /**
  * Clears third-party page caches after a Revision is applied to its published post.

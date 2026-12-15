@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     WPPF2
  * @author      PublishPress <help@publishpress.com>
@@ -7,6 +8,6 @@
  * @since       1.0.0
  */
 
-if ( ! defined('WPPF2_FRAMEWORK_LOADED')) {
+if (! defined('WPPF2_FRAMEWORK_LOADED')) {
     define('WPPF2_FRAMEWORK_LOADED', 1);
 }

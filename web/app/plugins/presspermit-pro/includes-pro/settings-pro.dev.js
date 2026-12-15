@@ -76,6 +76,7 @@ jQuery(document).ready(function ($) {
             var data = {'pp_ajax_settings': 'deactivate_key'};
             $.ajax({
                 url: ppSettings.deactivateURL,
+                type: "POST",
                 data: data,
                 dataType: "json",
                 cache: false,
@@ -94,6 +95,7 @@ jQuery(document).ready(function ($) {
             var data = {'pp_ajax_settings': 'activate_key', 'key': key};
             $.ajax({
                 url: ppSettings.activateURL,
+                type: "POST",
                 data: data,
                 dataType: "json",
                 cache: false,

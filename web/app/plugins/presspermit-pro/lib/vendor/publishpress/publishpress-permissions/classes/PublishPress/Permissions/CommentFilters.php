@@ -2,6 +2,8 @@
 
 namespace PublishPress\Permissions;
 
+\defined('ABSPATH') || exit;
+
 class CommentFilters
 {
     public function __construct() {
@@ -26,6 +28,20 @@ class CommentFilters
 
         if (did_action('comment_post'))  // don't filter comment retrieval for email notification
             return $clauses;
+
+        // Core queries a post's Notes through post__in and checks each note before returning it.
+        // The public comment clauses can otherwise exclude an editable unpublished post.
+        if (defined('REST_REQUEST') && REST_REQUEST && $qry_obj
+            && 'note' === ($qry_obj->query_vars['type'] ?? '')
+        ) {
+            $post_ids = (array) ($qry_obj->query_vars['post__in'] ?? []);
+            if (1 === count($post_ids)) {
+                $note_post_id = (int) reset($post_ids);
+                if ($note_post_id > 0 && current_user_can('edit_post', $note_post_id)) {
+                    return $clauses;
+                }
+            }
+        }
 
         if (is_admin() && defined('PP_NO_COMMENT_FILTERING')) {
             global $current_user;
@@ -143,14 +159,17 @@ class CommentFilters
     {
         static $readable = [];
 
-        if (isset($readable[$post_id])) {
-            return $readable[$post_id];
+        // Notification processing can switch users or sites within the same request.
+        $cache_key = get_current_blog_id() . ':' . get_current_user_id() . ':' . (int) $post_id;
+
+        if (isset($readable[$cache_key])) {
+            return $readable[$cache_key];
         }
 
         $post_type = get_post_field('post_type', $post_id);
 
         if (!$post_type || !in_array($post_type, presspermit()->getEnabledPostTypes(), true)) {
-            return $readable[$post_id] = true;
+            return $readable[$cache_key] = true;
         }
 
         if (!class_exists('\PublishPress\Permissions\PostFilters')) {
@@ -177,6 +196,12 @@ class CommentFilters
             )
         );
 
-        return $readable[$post_id] = !empty($result);
+        // A user who can edit the post (for example a revisor working on their own pending revision)
+        // may also see its comments, including editorial comments used in notifications.
+        if (empty($result) && is_user_logged_in() && current_user_can('edit_post', $post_id)) {
+            $result = $post_id;
+        }
+
+        return $readable[$cache_key] = !empty($result);
     }
 }

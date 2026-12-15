@@ -1,4 +1,6 @@
 <?php
+defined('ABSPATH') || exit;
+
 return [
     'ultimate_addons_elementor' => [
         'label' => 'Ultimate Addons for Elementor',

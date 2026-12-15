@@ -1,6 +1,8 @@
 <?php
 namespace PublishPress\Statuses;
 
+\defined('ABSPATH') || exit;
+
 class StatusControl {
     private static $instance = null;
     private static $attributes = null;

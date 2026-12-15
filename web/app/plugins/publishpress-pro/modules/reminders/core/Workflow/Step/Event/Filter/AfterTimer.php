@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPress\Notifications
  * @author      PublishPress <help@publishpress.com>
@@ -14,9 +15,9 @@ use PublishPress\Addon\Reminders\Workflow\Step\Event\AfterPublishing;
 
 class AfterTimer extends BaseTimer
 {
-    const META_KEY_POST_STATUS_AMOUNT = '_psppno_pubafteramount';
+    public const META_KEY_POST_STATUS_AMOUNT = '_psppno_pubafteramount';
 
-    const META_KEY_POST_STATUS_UNIT = '_psppno_pubafterunit';
+    public const META_KEY_POST_STATUS_UNIT = '_psppno_pubafterunit';
 
     /**
      * The constructor.
@@ -45,7 +46,7 @@ class AfterTimer extends BaseTimer
         }
 
         // Get the workflow's interval settings
-        $amount = (int)get_post_meta($workflowId, static::META_KEY_POST_STATUS_AMOUNT, true);
+        $amount = (int) get_post_meta($workflowId, static::META_KEY_POST_STATUS_AMOUNT, true);
         $unit   = get_post_meta($workflowId, static::META_KEY_POST_STATUS_UNIT, true);
 
         // Calculate the interval in seconds
@@ -65,6 +66,6 @@ class AfterTimer extends BaseTimer
 
     private function workflowHasTheFilterEnabled($workflowId)
     {
-        return (bool)get_post_meta($workflowId, AfterPublishing::META_KEY_SELECTED, true);
+        return (bool) get_post_meta($workflowId, AfterPublishing::META_KEY_SELECTED, true);
     }
 }

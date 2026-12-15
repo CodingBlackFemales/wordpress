@@ -710,6 +710,7 @@ class StatusCapabilities
 
     // Deprecated, using __() instead
     // Wrapper to prevent poEdit from adding core WordPress strings to the plugin .po
+    // phpcs:ignore PHPCompatibility.FunctionNameRestrictions.ReservedFunctionNames.MethodDoubleUnderscore -- Preserve the deprecated public translation wrapper.
     public static function __wp($string, $unused = '')
     {
         return __($string);

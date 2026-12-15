@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @package     PublishPress\Slack
  * @author      PublishPress <help@publishpress.com>
@@ -15,8 +16,7 @@ use PublishPress\Notifications\Workflow\Step\Channel\Channel_Interface;
 
 class Slack extends Base implements Channel_Interface
 {
-
-    const META_KEY_SELECTED = '_psppno_chnslack';
+    public const META_KEY_SELECTED = '_psppno_chnslack';
 
     /**
      * The constructor
@@ -63,7 +63,7 @@ class Slack extends Base implements Channel_Interface
         // Check if the notification was already sent
         $signature  = $this->get_notification_signature(
             $content,
-            $channel . ':' . ':' . $slack_channel . serialize($receiverData['receiver'])
+            $channel . ':' . ':' . $slack_channel . serialize($receiverData['receiver']), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- Input to a hash signature only; nothing unserializes it, and the format must match signatures already registered.
         );
         $controller = $this->get_service('workflows_controller');
 
@@ -89,7 +89,9 @@ class Slack extends Base implements Channel_Interface
 
         $deliveryResult = true;
 
-        if (isset($result['response']) && is_wp_error($result['response'])) {
+        if (isset($result['error']) && is_wp_error($result['error'])) {
+            $deliveryResult = $result['error']->get_error_message();
+        } elseif (isset($result['response']) && is_wp_error($result['response'])) {
             $deliveryResult = $result['response']->get_error_message();
         }
 
@@ -109,7 +111,7 @@ class Slack extends Base implements Channel_Interface
             $subject,
             $body,
             $deliveryResult,
-            $async
+            $async,
         );
 
         $controller->register_notification_signature($signature);
@@ -133,7 +135,7 @@ class Slack extends Base implements Channel_Interface
             $channel = get_user_meta($receiver, 'psppno_workflow_' . $workflow_id . '_slack_channel', true);
         }
 
-        // If empty, we use the global channel
+        // Fall back to the global channel when the user has none.
         if (empty($channel)) {
             $channel = \PP_Slack::get_default_slack_channel();
         }
@@ -149,13 +151,68 @@ class Slack extends Base implements Channel_Interface
      */
     public function action_save_user_profile($user_id)
     {
-        if (isset($_POST['psppno_workflow_slack_channel'])) {
-            if (!empty($_POST['psppno_workflow_slack_channel'])) {
-                foreach ($_POST['psppno_workflow_slack_channel'] as $workflow_id => $channel) {
-                    update_user_meta($user_id, 'psppno_workflow_' . (int)$workflow_id . '_slack_channel', $channel);
-                }
-            }
+        if (! current_user_can('edit_user', $user_id) || ! current_user_can('pp_set_notification_channel')) {
+            return;
         }
+
+        if (! isset($_POST['psppno_user_profile_nonce'])
+            || ! wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['psppno_user_profile_nonce'])), 'psppno_user_profile')
+        ) {
+            return;
+        }
+
+        if (empty($_POST['psppno_workflow_slack_channel']) || ! is_array($_POST['psppno_workflow_slack_channel'])) {
+            return;
+        }
+
+        foreach (map_deep(wp_unslash($_POST['psppno_workflow_slack_channel']), 'sanitize_text_field') as $workflow_id => $channel) {
+            self::saveSlackPreference($user_id, (int) $workflow_id, $channel);
+        }
+    }
+
+    /**
+     * Allow a blank value, a #channel, an @user, or an email address.
+     *
+     * @param mixed $channel
+     * @return string|null
+     */
+    private static function sanitize_profile_slack_channel($channel)
+    {
+        $channel = sanitize_text_field((string) $channel);
+        if ($channel === '') {
+            return '';
+        }
+
+        if (preg_match('/^[#@][A-Za-z0-9_.-]{1,80}$/', $channel) === 1) {
+            return $channel;
+        }
+
+        $email = sanitize_email($channel);
+        if ($email !== '' && is_email($email)) {
+            return $email;
+        }
+
+        return null;
+    }
+
+    public static function saveSlackPreference($userId, $workflowId, $channel)
+    {
+        if (!current_user_can('edit_user', $userId) || !current_user_can('pp_set_notification_channel')
+            || get_post_type($workflowId) !== PUBLISHPRESS_NOTIF_POST_TYPE_WORKFLOW || !current_user_can('read_post', $workflowId)) {
+            return new \WP_Error('planner_slack_denied', __('You cannot change this notification preference.', 'publishpress-pro'));
+        }
+
+        $channel = self::sanitize_profile_slack_channel($channel);
+        if ($channel === null) {
+            return new \WP_Error(
+                'planner_slack_invalid',
+                __('Enter a Slack channel, a Slack user, an email address, or leave the field blank.', 'publishpress-pro'),
+            );
+        }
+
+        $key = 'psppno_workflow_' . $workflowId . '_slack_channel';
+        update_user_meta($userId, $key, $channel);
+        return get_user_meta($userId, $key, true) === $channel ? true : new \WP_Error('planner_slack_unconfirmed', __('Preference saving could not be confirmed.', 'publishpress-pro'));
     }
 
     /**
@@ -187,10 +244,10 @@ class Slack extends Base implements Channel_Interface
                 'placeholder' => $defaultChannel,
                 'label'       => esc_html__('Slack channel:', 'publishpress-pro'),
                 'description' => esc_html__('Slack channel in which notification will be sent to. For example #general, @username, or user@email.com', 'publishpress-pro'),
-            ]
+            ],
         );
 
-        $options[] = (object)[
+        $options[] = (object) [
             'name' => 'channel',
             'html' => $html,
         ];
@@ -248,7 +305,7 @@ class Slack extends Base implements Channel_Interface
             $receiverText .= sprintf(
                 '<span class="user-details muted">(user_id:%d, channel:%s)</span>',
                 $user->ID,
-                $channel
+                $channel,
             );
         }
 

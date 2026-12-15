@@ -1,7 +1,9 @@
 <?php
 
 use Alledia\EDD_SL_Plugin_Updater;
-use PublishPress\WordPressEDDLicense\Setting\Field\License_key;
+use PublishPress\WordPressLicenseScreen\LicenseActions;
+use PublishPress\WordPressLicenseScreen\LicenseBox;
+use PublishPress\WordPressLicenseScreen\LicenseKey;
 use PublishPressPro\Factory;
 use WPPF2\Plugin\ServicesAbstract;
 
@@ -21,13 +23,15 @@ use WPPF2\Plugin\ServicesAbstract;
 #[\AllowDynamicProperties]
 class PP_ProSettings extends PP_Module
 {
-    const OPTIONS_GROUP_NAME = 'publishpress_prosettings_options';
+    public const OPTIONS_GROUP_NAME = 'publishpress_prosettings_options';
 
-    const LICENSE_STATUS_VALID = 'valid';
+    public const PLUGIN_SLUG = 'publishpress-pro';
 
-    const LICENSE_STATUS_INVALID = 'invalid';
+    public const LICENSE_STATUS_VALID = 'valid';
 
-    const SETTINGS_SLUG = 'pp-prosettings-prosettings';
+    public const LICENSE_STATUS_INVALID = 'invalid';
+
+    public const SETTINGS_SLUG = 'pp-prosettings-prosettings';
 
     public $module_name = 'prosettings';
 
@@ -126,14 +130,14 @@ class PP_ProSettings extends PP_Module
     {
         $view = new \PublishPress\Core\View();
 
-        echo $view->render(
+        $view->display(
             'settings-tab',
             [
                 'form_action' => menu_page_url($this->module->settings_slug, false),
                 'options_group_name' => $this->module->options_group_name,
                 'module_name' => $this->module->slug,
             ],
-            PUBLISHPRESS_PRO_DIR_PATH . '/views'
+            PUBLISHPRESS_PRO_DIR_PATH . '/views',
         );
     }
 
@@ -148,24 +152,10 @@ class PP_ProSettings extends PP_Module
     private function setHooks()
     {
         add_action('admin_init', [$this, 'registerSettings']);
-        add_action('admin_enqueue_scripts', [$this, 'enqueueAdminScripts']);
+        add_action(LicenseActions::RESET, [$this, 'resetLicense']);
+        add_action(LicenseActions::ACTIVATE, [$this, 'activateLicense']);
         add_filter('publishpress_validate_module_settings', [$this, 'validateModuleSettings'], 10, 2);
         add_filter('publishpress_show_footer', [$this, 'filterDisplayBranding'], 11);
-    }
-
-    /**
-     * Enqueue scripts and stylesheets for the admin pages.
-     */
-    public function enqueueAdminScripts()
-    {
-        if (isset($_GET['page']) && $_GET['page'] === 'pp-modules-settings') {
-            wp_enqueue_style(
-                'publishpress_prosettings_admin',
-                PUBLISHPRESS_PRO_PLUGIN_URL . 'modules/prosettings/assets/css/admin.css',
-                [],
-                PUBLISHPRESS_PRO_VERSION
-            );
-        }
     }
 
     public function registerSettings()
@@ -175,17 +165,17 @@ class PP_ProSettings extends PP_Module
 
         add_settings_section(
             $section_id,
-            '',//__('General:', 'publishpress-pro'),
+            '',
             '__return_false',
-            $this->module->options_group_name
+            $this->module->options_group_name,
         );
-        
+
         add_settings_field(
             'license_key',
             __('License key:', 'publishpress-pro'),
             [$this, 'settingsLicenseKeyOption'],
             $this->module->options_group_name,
-            $section_id
+            $section_id,
         );
 
         add_settings_field(
@@ -193,30 +183,28 @@ class PP_ProSettings extends PP_Module
             __('Display PublishPress branding in the admin:', 'publishpress-pro'),
             [$this, 'settingsBrandingOption'],
             $this->module->options_group_name,
-            $section_id
+            $section_id,
         );
     }
 
     public function settingsLicenseKeyOption()
     {
-        $container = Factory::getContainer();
+        $storedKey = (string) $this->licenseKey;
+        $status = (string) $this->licenseStatus;
+        $licenseBox = new LicenseBox();
 
-        $value  = isset($container[ServicesAbstract::LICENSE_KEY]) ? $container[ServicesAbstract::LICENSE_KEY] : '';
-        $status = isset($container[ServicesAbstract::LICENSE_STATUS]) ? $container[ServicesAbstract::LICENSE_STATUS] : self::LICENSE_STATUS_INVALID;
-
-        echo new License_key(
+        $licenseBoxHtml = $licenseBox->render(
             [
-                'options_group_name' => self::OPTIONS_GROUP_NAME,
-                'name' => 'license_key',
-                'id' => self::OPTIONS_GROUP_NAME . '_license_key',
-                'value' => $value,
-                'class' => '',
-                'license_status' => $status,
-                'link_more_info' => '',
+                'stored_key' => $storedKey,
+                'display_value' => (new LicenseKey())->maskedLicenseKey($storedKey),
+                'input_name' => self::OPTIONS_GROUP_NAME . '[license_key]',
+                'input_id' => 'publishpress_pro_license_key',
+                'plugin_slug' => self::PLUGIN_SLUG,
+                'status' => $status,
             ]
         );
 
-        echo '<input name="publishpress_module_name[]" type="hidden" value="prosettings" />';
+        echo $licenseBoxHtml; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- LicenseBox escapes its values.
     }
 
     /**
@@ -228,9 +216,9 @@ class PP_ProSettings extends PP_Module
     {
         $id = self::OPTIONS_GROUP_NAME . '_display_branding';
 
-        echo '<label for="' . $id . '">';
-        echo '<input id="' . $id . '" name="'
-            . self::OPTIONS_GROUP_NAME . '[display_branding]"';
+        echo '<label for="' . esc_attr($id) . '">';
+        echo '<input id="' . esc_attr($id) . '" name="'
+            . esc_attr(self::OPTIONS_GROUP_NAME) . '[display_branding]"';
         checked($this->displayBranding, true);
         echo ' type="checkbox" value="on" /></label>';
     }
@@ -238,9 +226,26 @@ class PP_ProSettings extends PP_Module
     public function validateModuleSettings($options, $moduleName)
     {
         if ($moduleName === 'prosettings') {
-            if (isset($options['license_key'])) {
-                if ($this->licenseKey !== $options['license_key'] || empty($this->licenseStatus) || $this->licenseStatus !== self::LICENSE_STATUS_VALID) {
-                    $options['license_status'] = $this->validateLicenseKey($options['license_key']);
+            $storedKey = (string) $this->licenseKey;
+            $submitted = isset($options['license_key']) ? (string) $options['license_key'] : '';
+            $licenseBox = new LicenseBox();
+
+            if (! $licenseBox->acceptsSubmittedKey($storedKey)) {
+                $options['license_key'] = '';
+            } else {
+                $revalidateStored = $storedKey !== ''
+                    && ($this->licenseStatus === '' || $this->licenseStatus !== self::LICENSE_STATUS_VALID);
+                $result = (new LicenseKey())->applySubmittedKey(
+                    $this->eddConnector['license_manager'],
+                    $storedKey,
+                    $submitted,
+                    PUBLISHPRESS_PRO_ITEM_ID,
+                    $revalidateStored
+                );
+                $options['license_key'] = $result['key'];
+
+                if ($result['status'] !== null) {
+                    $options['license_status'] = $result['status'];
                 }
             }
 
@@ -252,11 +257,68 @@ class PP_ProSettings extends PP_Module
         return $options;
     }
 
-    public function validateLicenseKey($licenseKey)
+    /**
+     * @param string $slug
+     */
+    public function resetLicense($slug)
     {
-        $licenseManager = $this->eddConnector['license_manager'];
+        if ($slug !== self::PLUGIN_SLUG) {
+            return;
+        }
 
-        return $licenseManager->validate_license_key($licenseKey, PUBLISHPRESS_PRO_ITEM_ID);
+        $options = $this->licenseOptions();
+        $licenseKey = isset($options->license_key) ? (string) $options->license_key : '';
+        $result = (new LicenseKey())->clearStoredKey(
+            $this->eddConnector['license_manager'],
+            $licenseKey,
+            PUBLISHPRESS_PRO_ITEM_ID
+        );
+        $options->license_key = $result['key'];
+        $options->license_status = $result['status'];
+        update_option(self::OPTIONS_GROUP_NAME, $options);
+    }
+
+    /**
+     * @param string $slug
+     */
+    public function activateLicense($slug)
+    {
+        if ($slug !== self::PLUGIN_SLUG) {
+            return;
+        }
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- LicenseActions checks the nonce before this action.
+        $posted = isset($_POST[self::OPTIONS_GROUP_NAME]) ? wp_unslash($_POST[self::OPTIONS_GROUP_NAME]) : [];
+        $submitted = isset($posted['license_key']) ? sanitize_text_field($posted['license_key']) : '';
+        $storedKey = (string) $this->licenseKey;
+        $options = $this->licenseOptions();
+        $result = (new LicenseKey())->applySubmittedKey(
+            $this->eddConnector['license_manager'],
+            $storedKey,
+            $submitted,
+            PUBLISHPRESS_PRO_ITEM_ID
+        );
+        $options->license_key = $result['key'];
+
+        if ($result['status'] !== null) {
+            $options->license_status = $result['status'];
+        }
+
+        update_option(self::OPTIONS_GROUP_NAME, $options);
+    }
+
+    /**
+     * @return object
+     */
+    private function licenseOptions()
+    {
+        $options = get_option(self::OPTIONS_GROUP_NAME);
+
+        if (! is_object($options)) {
+            $options = (object) (array) $options;
+        }
+
+        return $options;
     }
 
     public function filterDisplayBranding($shouldDisplay = true)
