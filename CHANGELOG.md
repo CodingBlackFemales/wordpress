@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.1.71](https://github.com/CodingBlackFemales/wordpress/compare/v0.1.70...v0.1.71) (2026-12-15)
+
+### Features
+
+* improve glossary reference styling ([5b53895](https://github.com/CodingBlackFemales/wordpress/commit/5b53895d6854556e3d54375c2b89eae075924640))
+
+### Bug Fixes
+
+* fix broken plugin reference ([03015b8](https://github.com/CodingBlackFemales/wordpress/commit/03015b8252235f8a914ab99a7b8a4ea92fdc8e8b))
+
 ## [0.1.70](https://github.com/CodingBlackFemales/wordpress/compare/v0.1.69...v0.1.70) (2026-11-16)
 
 ### Bug Fixes
