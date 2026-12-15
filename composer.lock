@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "803727d4b2d6d113db7187bffcdd9625",
+    "content-hash": "abdf776620a1277b2017358d3bbf039e",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -7470,34 +7470,6 @@
             "time": "2026-12-04T11:40:51+00:00"
         },
         {
-            "name": "wp-plugin/wpjm-extra-fields",
-            "version": "dev-trunk",
-            "source": {
-                "type": "svn",
-                "url": "https://plugins.svn.wordpress.org/wpjm-extra-fields/",
-                "reference": "trunk"
-            },
-            "require": {
-                "composer/installers": "~1.0|~2.0"
-            },
-            "type": "wordpress-plugin",
-            "notification-url": "https://wp-packages.org/downloads",
-            "authors": [
-                {
-                    "name": "Gabriel Maldonado"
-                }
-            ],
-            "description": "Adds Salary and Important Information extra fields to WP Job Manager plugin. Both in the front-end for Job Submissions as well as in the back end for  …",
-            "homepage": "https://tilcode.blog/wpjm-extra-fields-adds-extra-fields-to-wp-job-manager-job-listings",
-            "support": {
-                "changelog": "https://wordpress.org/plugins/wpjm-extra-fields/#developers",
-                "issues": "https://wordpress.org/support/plugin/wpjm-extra-fields",
-                "source": "https://plugins.svn.wordpress.org/wpjm-extra-fields"
-            },
-            "time": "2020-04-22T09:49:00+00:00",
-            "published-time": "2020-04-22T09:49:00+00:00"
-        },
-        {
             "name": "wp-plugin/zapier",
             "version": "1.5.3",
             "source": {
@@ -13026,8 +12998,7 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "roave/security-advisories": 20,
-        "wp-coding-standards/wpcs": 20,
-        "wp-plugin/wpjm-extra-fields": 20
+        "wp-coding-standards/wpcs": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
