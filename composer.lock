@@ -7130,15 +7130,15 @@
         },
         {
             "name": "wp-plugin/social-networks-auto-poster-facebook-twitter-g",
-            "version": "4.5.3",
+            "version": "4.5.4",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/social-networks-auto-poster-facebook-twitter-g/",
-                "reference": "tags/4.5.3"
+                "reference": "tags/4.5.4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/social-networks-auto-poster-facebook-twitter-g.4.5.3.zip"
+                "url": "https://downloads.wordpress.org/plugin/social-networks-auto-poster-facebook-twitter-g.4.5.4.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -7157,8 +7157,7 @@
                 "issues": "https://wordpress.org/support/plugin/social-networks-auto-poster-facebook-twitter-g",
                 "source": "https://plugins.svn.wordpress.org/social-networks-auto-poster-facebook-twitter-g"
             },
-            "time": "2026-11-23T22:51:37+00:00",
-            "published-time": "2026-11-23T22:51:37+00:00"
+            "time": "2026-12-15T12:06:41+00:00"
         },
         {
             "name": "wp-plugin/webberzone-code-block-highlighting",
@@ -13009,5 +13008,5 @@
     "platform-overrides": {
         "php": "8.5.13"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
