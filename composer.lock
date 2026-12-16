@@ -7157,8 +7157,7 @@
                 "issues": "https://wordpress.org/support/plugin/social-networks-auto-poster-facebook-twitter-g",
                 "source": "https://plugins.svn.wordpress.org/social-networks-auto-poster-facebook-twitter-g"
             },
-            "time": "2026-11-23T22:51:37+00:00",
-            "published-time": "2026-11-23T22:51:37+00:00"
+            "time": "2026-11-23T22:51:37+00:00"
         },
         {
             "name": "wp-plugin/webberzone-code-block-highlighting",
@@ -7317,15 +7316,15 @@
         },
         {
             "name": "wp-plugin/wp-graphql",
-            "version": "2.30.0",
+            "version": "2.31.0",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/wp-graphql/",
-                "reference": "tags/2.30.0"
+                "reference": "tags/2.31.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/wp-graphql.2.30.0.zip"
+                "url": "https://downloads.wordpress.org/plugin/wp-graphql.2.31.0.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -7344,7 +7343,7 @@
                 "issues": "https://wordpress.org/support/plugin/wp-graphql",
                 "source": "https://plugins.svn.wordpress.org/wp-graphql"
             },
-            "time": "2026-12-04T02:12:13+00:00"
+            "time": "2026-12-15T20:40:36+00:00"
         },
         {
             "name": "wp-plugin/wp-job-manager",
@@ -13009,5 +13008,5 @@
     "platform-overrides": {
         "php": "8.5.13"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
