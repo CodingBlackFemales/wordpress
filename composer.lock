@@ -6852,15 +6852,15 @@
         },
         {
             "name": "wp-plugin/myworks-woo-sync-for-quickbooks-online",
-            "version": "3.1.2",
+            "version": "3.1.3",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/myworks-woo-sync-for-quickbooks-online/",
-                "reference": "tags/3.1.2"
+                "reference": "tags/3.1.3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/myworks-woo-sync-for-quickbooks-online.3.1.2.zip"
+                "url": "https://downloads.wordpress.org/plugin/myworks-woo-sync-for-quickbooks-online.3.1.3.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -6879,7 +6879,7 @@
                 "issues": "https://wordpress.org/support/plugin/myworks-woo-sync-for-quickbooks-online",
                 "source": "https://plugins.svn.wordpress.org/myworks-woo-sync-for-quickbooks-online"
             },
-            "time": "2026-12-12T21:25:30+00:00"
+            "time": "2026-12-16T23:35:19+00:00"
         },
         {
             "name": "wp-plugin/optimole-wp",
@@ -7157,8 +7157,7 @@
                 "issues": "https://wordpress.org/support/plugin/social-networks-auto-poster-facebook-twitter-g",
                 "source": "https://plugins.svn.wordpress.org/social-networks-auto-poster-facebook-twitter-g"
             },
-            "time": "2026-11-23T22:51:37+00:00",
-            "published-time": "2026-11-23T22:51:37+00:00"
+            "time": "2026-11-23T22:51:37+00:00"
         },
         {
             "name": "wp-plugin/webberzone-code-block-highlighting",
@@ -13009,5 +13008,5 @@
     "platform-overrides": {
         "php": "8.5.13"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
