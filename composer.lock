@@ -6913,15 +6913,15 @@
         },
         {
             "name": "wp-plugin/otter-blocks",
-            "version": "3.2.15",
+            "version": "3.2.16",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/otter-blocks/",
-                "reference": "tags/3.2.15"
+                "reference": "tags/3.2.16"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/otter-blocks.3.2.15.zip"
+                "url": "https://downloads.wordpress.org/plugin/otter-blocks.3.2.16.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -6940,7 +6940,7 @@
                 "issues": "https://wordpress.org/support/plugin/otter-blocks",
                 "source": "https://plugins.svn.wordpress.org/otter-blocks"
             },
-            "time": "2026-12-10T15:10:37+00:00"
+            "time": "2026-12-17T08:45:27+00:00"
         },
         {
             "name": "wp-plugin/pdf-embedder",
@@ -7157,8 +7157,7 @@
                 "issues": "https://wordpress.org/support/plugin/social-networks-auto-poster-facebook-twitter-g",
                 "source": "https://plugins.svn.wordpress.org/social-networks-auto-poster-facebook-twitter-g"
             },
-            "time": "2026-11-23T22:51:37+00:00",
-            "published-time": "2026-11-23T22:51:37+00:00"
+            "time": "2026-11-23T22:51:37+00:00"
         },
         {
             "name": "wp-plugin/webberzone-code-block-highlighting",
@@ -13009,5 +13008,5 @@
     "platform-overrides": {
         "php": "8.5.13"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
