@@ -6604,15 +6604,15 @@
         },
         {
             "name": "wp-plugin/facebook-for-woocommerce",
-            "version": "3.7.9",
+            "version": "3.7.10",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/facebook-for-woocommerce/",
-                "reference": "tags/3.7.9"
+                "reference": "tags/3.7.10"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/facebook-for-woocommerce.3.7.9.zip"
+                "url": "https://downloads.wordpress.org/plugin/facebook-for-woocommerce.3.7.10.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -6631,7 +6631,7 @@
                 "issues": "https://wordpress.org/support/plugin/facebook-for-woocommerce",
                 "source": "https://plugins.svn.wordpress.org/facebook-for-woocommerce"
             },
-            "time": "2026-11-17T13:56:32+00:00"
+            "time": "2026-12-16T13:35:35+00:00"
         },
         {
             "name": "wp-plugin/header-footer-code-manager",
@@ -7157,8 +7157,7 @@
                 "issues": "https://wordpress.org/support/plugin/social-networks-auto-poster-facebook-twitter-g",
                 "source": "https://plugins.svn.wordpress.org/social-networks-auto-poster-facebook-twitter-g"
             },
-            "time": "2026-11-23T22:51:37+00:00",
-            "published-time": "2026-11-23T22:51:37+00:00"
+            "time": "2026-11-23T22:51:37+00:00"
         },
         {
             "name": "wp-plugin/webberzone-code-block-highlighting",
@@ -13009,5 +13008,5 @@
     "platform-overrides": {
         "php": "8.5.13"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
